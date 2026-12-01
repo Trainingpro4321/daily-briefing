@@ -46,6 +46,8 @@ class RunReport:
     sources_ok: int = 0
     sources_total: int = 0
     sources_failed: list[str] = field(default_factory=list)
+    sources_rescued: list[str] = field(default_factory=list)    # saved by their plan B today
+    sources_to_fix: list[str] = field(default_factory=list)     # failing several days in a row
     unique_articles: int = 0
     google_links: dict = field(default_factory=dict)
     fulltext: dict = field(default_factory=dict)
@@ -86,6 +88,12 @@ def run_daily(cfg: Config, briefings: list[Briefing], deliver: bool = False, log
         rep.sources_ok = sum(1 for f in c.fetches if f.ok)
         rep.sources_total = len(c.fetches)
         rep.sources_failed = [f"{f.label[:60]} — {f.error}" for f in c.fetches if not f.ok]
+        rep.sources_rescued = [f"{f.label} (via {'autre adresse' if f.via == 'fallback_url' else 'Google site:'} ; "
+                               f"principal : {f.primary_error})" for f in c.fetches if f.ok and f.via != "primary"]
+        from .health import failing_streaks
+        from .storage import OUTPUT
+        rep.sources_to_fix = [f"{s.source} — en panne depuis {s.days} jours ({s.last_error[:120]})"
+                              for s in failing_streaks(OUTPUT / "source_health.csv")]
         rep.unique_articles = len(c.articles)
         if prep.resolve_stats:
             r = prep.resolve_stats
@@ -154,6 +162,11 @@ def summary_markdown(rep: RunReport) -> str:
          f"{rep.sources_ok}/{rep.sources_total} · articles uniques : {rep.unique_articles}", ""]
     if rep.fatal:
         L += [f"**Erreur bloquante :** {rep.fatal}", ""]
+    if rep.sources_to_fix:
+        L += ["### 🔧 Sources à réparer", "",
+              "En panne plusieurs jours de suite, plan B compris. Remplacer l'adresse dans config.toml, "
+              "ajouter une adresse de secours (`fallback_urls`) ou mettre `enabled = false`.", ""]
+        L += [f"- {s}" for s in rep.sources_to_fix] + [""]
     L += ["| | Thème | Modèle | Mots | Avertissements | Envoi | Problème |",
           "|---|---|---|---:|---|---|---|"]
     for b in rep.briefings:
@@ -173,6 +186,9 @@ def summary_markdown(rep: RunReport) -> str:
     if rep.fulltext:
         f = rep.fulltext
         L.append(f"Texte complet : {f['ok']} réussis, {f['short']} trop courts, {f['errors']} échecs")
+    if rep.sources_rescued:
+        L += ["", f"Sources sauvées par leur plan B ({len(rep.sources_rescued)}) : "
+              + " ; ".join(rep.sources_rescued[:10])]
     if rep.sources_failed:
         L += ["", f"Sources sans réponse ({len(rep.sources_failed)}) : "
               + " ; ".join(rep.sources_failed[:10])]

@@ -99,12 +99,16 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Historique des jours précédents
-        # topic_history.csv carries over from day to day (measures which topics are weekly)
+        # topic_history.csv and source_health.csv carry over from day to day
         run: |
-          git fetch --depth=1 origin history 2>/dev/null \
-            && git show origin/history:topic_history.csv > /tmp/topic_history.csv 2>/dev/null \
-            && mkdir -p output && cp /tmp/topic_history.csv output/ \
-            && echo "historique restauré" || echo "pas encore d'historique"
+          mkdir -p output
+          if git fetch --depth=1 origin history 2>/dev/null; then
+            for f in topic_history.csv source_health.csv; do
+              git show "origin/history:$f" > "output/$f" 2>/dev/null && echo "$f restauré" || rm -f "output/$f"
+            done
+          else
+            echo "pas encore d'historique"
+          fi
 
       - name: Vérification de la configuration
         run: python -m briefing check-config
@@ -163,7 +167,9 @@ jobs:
               [ -f "$b$f" ] && cp "$b$f" "$dest/$id/"
             done
           done
-          [ -f output/topic_history.csv ] && cp output/topic_history.csv /tmp/hist/
+          for f in topic_history.csv source_health.csv; do
+            [ -f "output/$f" ] && cp "output/$f" /tmp/hist/
+          done
           # « sent » marker — only if something actually reached Telegram: then the hourly check
           # will not send a second time today. If nothing was delivered (network, Telegram down…),
           # no marker: the next hourly check retries (within the grace period).

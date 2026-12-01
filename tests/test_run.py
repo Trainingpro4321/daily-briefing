@@ -21,8 +21,8 @@ def env(monkeypatch, tmp_path):
     monkeypatch.setattr(storage, "OUTPUT", tmp_path)
     monkeypatch.setattr(storage, "load_articles", lambda date=None: [])
     prep = SimpleNamespace(
-        collect=SimpleNamespace(fetches=[SimpleNamespace(ok=True, label="a", error=""),
-                                         SimpleNamespace(ok=False, label="dead feed", error="HTTP 404")],
+        collect=SimpleNamespace(fetches=[SimpleNamespace(ok=True, label="a", error="", via="primary", primary_error=""),
+                                         SimpleNamespace(ok=False, label="dead feed", error="HTTP 404", via="primary", primary_error="")],
                                 articles=[1, 2, 3]),
         resolve_stats=None, selections=[],
         enrich_stats=SimpleNamespace(count=lambda s: 0))

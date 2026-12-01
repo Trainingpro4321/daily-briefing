@@ -201,7 +201,7 @@ def load_config(path: str | Path | None = None) -> Config:
     for i, f in enumerate(top.get("feed", list, []) or []):
         c = _Checker(errors, f"[[feed]] n°{i + 1}", f, {
             "id", "name", "url", "region", "language", "affiliation", "tier", "kind", "enabled", "note",
-            "type"})
+            "type", "fallback_urls", "google_fallback", "site"})
         c.where = f"[[feed]] « {c.table.get('id', i + 1)} »"
         url = c.get("url", str)
         if url and not url.startswith(("http://", "https://")):
@@ -216,7 +216,13 @@ def load_config(path: str | Path | None = None) -> Config:
             kind=c.get("kind", str, choices=FEED_KINDS),
             enabled=c.get("enabled", bool, True),
             type=c.get("type", str, "rss", choices=FEED_TYPES),
+            fallback_urls=c.str_list("fallback_urls", []),
+            google_fallback=c.get("google_fallback", bool, True),
+            site=c.get("site", str, ""),
         )
+        for alt in feed.fallback_urls:
+            if not alt.startswith(("http://", "https://")):
+                c.err(f"« fallback_urls » : {alt!r} doit commencer par http:// ou https://")
         feed_list.append(feed)
         if feed.id:
             feeds[feed.id] = feed

@@ -32,6 +32,10 @@ class Feed:
     kind: str                 # "specialised" (on-topic by nature) or "general" (must match keywords)
     enabled: bool = True
     type: str = "rss"         # one of FEED_TYPES
+    # Plan B, tried in order when the main URL fails (or returns nothing):
+    fallback_urls: tuple[str, ...] = ()   # other feeds / sitemap / official API of the same source
+    google_fallback: bool = True          # last resort: Google News « site:<site> » (last 24 h)
+    site: str = ""                        # domain for that search; default: derived from url
 
 
 @dataclass(frozen=True)

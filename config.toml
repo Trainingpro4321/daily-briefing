@@ -262,6 +262,15 @@ N'utilise pas de tableaux. Longueur : entre 600 et 1500 mots selon la richesse d
 #   type        rss (par défaut) ou sitemap : « news sitemap » public d'un site, qui liste
 #               ses articles des dernières 48 h (adresse trouvée dans son fichier robots.txt)
 #
+#  PLAN B (facultatif) — si l'adresse principale ne répond pas, ou répond vide :
+#   fallback_urls    autres adresses du même média, essayées dans l'ordre
+#                    (autre flux RSS, sitemap, API officielle…)
+#   google_fallback  true (par défaut) : en dernier recours, les articles du média des
+#                    dernières 24 h sont cherchés dans Google Actualités (« site:domaine »).
+#                    Le média garde sa région et son affiliation. false pour les sources
+#                    absentes de Google Actualités (prépublications scientifiques).
+#   site             domaine à utiliser pour cette recherche, s'il diffère de celui du flux
+#
 #  ⚠ Liste de départ reprise du prototype : à vérifier (étape 3).
 
 # ---- Quantique --------------------------------------------------------------
@@ -269,6 +278,8 @@ N'utilise pas de tableaux. Longueur : entre 600 et 1500 mots selon la richesse d
 id = "arxiv_quant_ph"
 name = "arXiv quant-ph"
 url = "https://rss.arxiv.org/rss/quant-ph"
+fallback_urls = ["https://export.arxiv.org/api/query?search_query=cat:quant-ph&sortBy=submittedDate&sortOrder=descending&max_results=100"]  # API officielle d'arXiv
+google_fallback = false   # les prépublications ne sont pas dans Google Actualités
 region = "western"
 language = "en"
 tier = 3
@@ -430,6 +441,8 @@ kind = "specialised"
 id = "arxiv_cs_ai"
 name = "arXiv cs.AI"
 url = "https://rss.arxiv.org/rss/cs.AI"
+fallback_urls = ["https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=100"]  # API officielle d'arXiv
+google_fallback = false   # les prépublications ne sont pas dans Google Actualités
 region = "western"
 language = "en"
 tier = 3
@@ -440,6 +453,8 @@ note = "Très gros volume ; prépublications non relues par les pairs"
 id = "arxiv_cs_ro"
 name = "arXiv cs.RO"
 url = "https://rss.arxiv.org/rss/cs.RO"
+fallback_urls = ["https://export.arxiv.org/api/query?search_query=cat:cs.RO&sortBy=submittedDate&sortOrder=descending&max_results=100"]  # API officielle d'arXiv
+google_fallback = false   # les prépublications ne sont pas dans Google Actualités
 region = "western"
 language = "en"
 tier = 3
@@ -583,6 +598,7 @@ kind = "specialised"
 id = "medrxiv"
 name = "medRxiv"
 url = "https://connect.medrxiv.org/medrxiv_xml.php?subject=all"
+google_fallback = false   # les prépublications ne sont pas dans Google Actualités
 region = "western"
 language = "en"
 tier = 2
@@ -593,6 +609,7 @@ note = "Prépublications médicales non relues par les pairs"
 id = "biorxiv_neuro"
 name = "bioRxiv"
 url = "https://connect.biorxiv.org/biorxiv_xml.php?subject=neuroscience"
+google_fallback = false   # les prépublications ne sont pas dans Google Actualités
 region = "western"
 language = "en"
 tier = 2
@@ -679,6 +696,7 @@ kind = "specialised"
 id = "bbc_world"
 name = "BBC"
 url = "https://feeds.bbci.co.uk/news/world/rss.xml"
+site = "bbc.com"          # le flux est sur feeds.bbci.co.uk, les articles sur bbc.com
 region = "western"
 language = "en"
 affiliation = "public"
@@ -942,6 +960,7 @@ id = "indian_express_sitemap"
 name = "The Indian Express"
 type = "sitemap"
 url = "https://indianexpress.com/news-sitemap.xml"
+fallback_urls = ["https://indianexpress.com/section/world/feed/", "https://indianexpress.com/section/india/feed/"]
 region = "indian"
 language = "en"
 tier = 1

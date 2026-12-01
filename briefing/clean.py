@@ -171,10 +171,13 @@ def entries_to_articles(
     now = now or datetime.now(timezone.utc)
     cutoff = now - timedelta(hours=s.lookback_hours)
     is_search = result.engine in ("google_news", "bing_news")
+    # Google « site: » results standing in for one of OUR sources (its plan B): they keep that
+    # source's identity (name, region, affiliation) and its routing (feeds + keywords)
+    stands_in = is_search and result.feed is not None
     blocked = {_norm_name(b) for b in s.blocked_outlets}
     target_briefings: list[Briefing] = (
-        [cfg.briefing(result.briefing_id)] if is_search
-        else [b for b in cfg.briefings if result.feed and result.feed in b.feeds]
+        [b for b in cfg.briefings if any(f.id == result.feed.id for f in b.feeds)] if result.feed
+        else [cfg.briefing(result.briefing_id)]
     )
     candidates: list[tuple[int, datetime, Article]] = []
 
@@ -207,12 +210,16 @@ def entries_to_articles(
             # Google's "summary" is usually just the title + outlet again
             if summary.startswith(title) or summary in (name, ""):
                 summary = ""
-            info = outlets.lookup(name, href, url)
-            if info is None:
-                stats.unknown_outlets[name or "?"] += 1
-                info = OutletInfo(name or domain_of(href) or "?", "other", "independent", UNKNOWN_TIER)
-            source, region, affiliation, tier = info.name, info.region, info.affiliation, info.tier
-            language = info.language or {"in": "en"}.get(result.query.edition, result.query.edition)
+            if stands_in:
+                f = result.feed
+                source, region, affiliation, tier, language = f.name, f.region, f.affiliation, f.tier, f.language
+            else:
+                info = outlets.lookup(name, href, url)
+                if info is None:
+                    stats.unknown_outlets[name or "?"] += 1
+                    info = OutletInfo(name or domain_of(href) or "?", "other", "independent", UNKNOWN_TIER)
+                source, region, affiliation, tier = info.name, info.region, info.affiliation, info.tier
+                language = info.language or {"in": "en"}.get(result.query.edition, result.query.edition)
         else:
             f = result.feed
             source, region, affiliation, tier, language = f.name, f.region, f.affiliation, f.tier, f.language
@@ -221,7 +228,7 @@ def entries_to_articles(
         routed, hits = [], 0
         for b in target_briefings:
             n = len(matchers[b.id].hits(text))
-            if is_search or result.feed.kind == "specialised" or n > 0:
+            if (is_search and not stands_in) or result.feed.kind == "specialised" or n > 0:
                 routed.append(b.id)
                 hits += n
         if not routed:
@@ -232,7 +239,7 @@ def entries_to_articles(
             id=article_id(url), title=title, url=url, source=source, region=region,
             affiliation=affiliation, language=language, tier=tier, published=published,
             summary=truncate(summary, s.snippet_max_chars), publisher_url=href,
-            feed_id=result.engine if is_search else result.feed.id,
+            feed_id=result.feed.id if result.feed else result.engine,
             from_search=is_search, briefing_ids=routed,
         )
         # Sort key: searches keep Google's relevance order; feeds prefer keyword hits, then recency

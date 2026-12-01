@@ -260,6 +260,10 @@ def prepare_day(cfg: Config, briefings: list[Briefing], partial: bool = False, l
     partial=True (collect --only): the day's cache is UPDATED, never wiped."""
     from .storage import load_articles, merge_cache, save_articles, save_text
     res = collect_articles(cfg, briefings)
+    if not partial:                       # full runs only, so that days are comparable
+        from .health import record
+        from .storage import OUTPUT, today
+        record(OUTPUT / "source_health.csv", today(), res.fetches)
     report = collect_report(cfg, res)
     log("")
     log(report.split("## Points de vue")[0].split("## Échantillon")[0])
