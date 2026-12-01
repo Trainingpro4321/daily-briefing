@@ -111,7 +111,9 @@ def test_title_match():
     from briefing.resolve import TITLE_MATCH
     same = "UBTech unveils Walker S3 humanoid with eight-hour battery life"
     assert title_match(same, same) == 1.0
-    assert title_match(same, "UBTech unveils Walker S3 humanoid with 8-hour battery life") >= TITLE_MATCH
+    assert title_match(same, "UBTech unveils its Walker S3 humanoid with eight-hour battery life") >= TITLE_MATCH
+    # figures written differently (eight / 8): rejected on purpose — keep the Google link when in doubt
+    assert title_match(same, "UBTech unveils Walker S3 humanoid with 8-hour battery life") == 0.0
     assert title_match("UBTech unveils Walker S3", "Xiaomi launches new phone") == 0
 
 
@@ -123,6 +125,15 @@ def test_title_match_rejects_containment_and_opposite_meaning():
                        "Iran and US will not hold talks in Oman this week") == 0.0      # negation guard
     assert title_match("UBTech unveils Walker S3 humanoid robot",
                        "UBTech unveils Walker S3 humanoid with eight-hour battery life") < TITLE_MATCH
+
+
+def test_title_match_typographic_apostrophe_and_numbers():
+    # Second review: « will » vs « won’t » (curly apostrophe) scored 0.8; 24 vs 28 satellites scored 1.0
+    assert title_match("Iran and US will hold talks in Oman", "Iran and US won’t hold talks in Oman") == 0.0
+    assert title_match("Iran and US will hold talks in Oman", "Iran and US don't hold talks in Oman") == 0.0
+    assert title_match("SpaceX launches 24 Starlink satellites", "SpaceX launches 28 Starlink satellites") == 0.0
+    assert title_match("SpaceX launches 24 Starlink satellites", "SpaceX launches 24 Starlink satellites") == 1.0
+    assert title_match("Deal worth $1,200 million signed", "Deal worth $1200 million signed") == 1.0
 
 
 # ---- orchestration ---------------------------------------------------------------
@@ -193,7 +204,7 @@ def test_found_in_own_collection_without_network(monkeypatch, settings):
     monkeypatch.setattr(resolve, "decode_google_news", no_network)
     monkeypatch.setattr(resolve.requests, "get", no_network)
     g = google_art()
-    same = Article(id="p1", title="UBTech unveils Walker S3 humanoid with 8-hour battery life",
+    same = Article(id="p1", title="UBTech unveils its Walker S3 humanoid with eight-hour battery life",
                    url="https://technode.com/2026/11/30/ubtech/", source="TechNode", region="chinese",
                    affiliation="independent", language="en", tier=2, published=NOW - timedelta(hours=2))
     other_outlet = replace_source(same, "Other", "https://other.com/x")

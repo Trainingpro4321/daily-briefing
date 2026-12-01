@@ -58,6 +58,25 @@ def test_real_false_alarms_from_1_december_are_not_failures(cfg):
     assert check(cfg, "Une interface BCI aide un patient atteint de SLA à parler [1].", arts).status == "ok"
 
 
+def test_numbers_are_compared_whole():
+    # Second review: a source mentioning 1999 « supported » an invented 99 qubits
+    from briefing.validate import _number_in_text
+    assert not _number_in_text("99", "The lab was founded in 1999.")
+    assert not _number_in_text("65", "an error rate of 6.5 percent")
+    assert not _number_in_text("6,5", "a 65-qubit chip")
+    assert _number_in_text("11 000", "carrying approximately 11,000 pounds")
+    assert _number_in_text("6,5", "6.5 billion solar masses")
+    assert _number_in_text("2 285", "a combined mass of 2,285 kg")
+
+
+def test_invented_number_hidden_in_a_year_is_caught(cfg):
+    arts = [Article(id="1", title="IBM unveils new quantum chip", url="https://x.com/1", source="S",
+                    region="western", affiliation="independent", language="en", tier=1, published=NOW,
+                    full_text="IBM, founded long before 1999, unveiled a chip. " * 20)]
+    c = {x.name: x for x in validate("IBM dévoile une puce de 99 qubits [1].", cfg, cfg.briefing("quantique"), arts)}
+    assert c["chiffres sourcés"].status == "warn" and "99" in c["chiffres sourcés"].items[0]
+
+
 def test_helpers():
     assert proper_nouns("Selon Reuters, Volvo teste à Göteborg [1].") == ["Reuters", "Volvo", "Göteborg"]
     assert name_in_titles("Téhéran", "Tehran says talks are off")

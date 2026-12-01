@@ -176,17 +176,35 @@ NEGATIONS = {"deny", "denies", "denied", "denial", "reject", "rejects", "rejecte
              "dément", "dément", "démenti", "nie", "rejette", "pas", "non", "jamais", "faux"}
 
 
+def _plain(t: str) -> str:
+    """Typographic apostrophes/quotes → plain ones (« won’t » must read as « won't »)."""
+    return t.replace("’", "'").replace("‘", "'").replace("ʼ", "'")
+
+
+def _negations(t: str) -> set[str]:
+    words = set(re.findall(r"[\w']+", _plain(t).lower()))
+    return {w for w in words if w in NEGATIONS or w.endswith("n't")}
+
+
+def _numbers(t: str) -> set[str]:
+    """Every figure in a headline, separators removed: « 1,200 » → « 1200 »."""
+    return {re.sub(r"[.,\s]", "", n) for n in re.findall(r"\d[\d.,]*\d|\d", t)}
+
+
 def title_match(a: str, b: str) -> float:
     """Similarity of two headlines, used to substitute a real URL — so it must be strict.
 
-    Symmetric (Jaccard): « Iran, US to hold talks » is NOT a match for « Iran denies it will hold
-    talks with US », although every word of the first is in the second. And if only one of the
-    two headlines contains a negation, they are not the same story (score 0)."""
-    ta, tb = title_tokens(a), title_tokens(b)
-    if not ta or not tb:
+    - Symmetric (Jaccard): « Iran, US to hold talks » is NOT a match for « Iran denies it will hold
+      talks with US », although every word of the first is in the second.
+    - Negation in only one headline (denies, not, won't, won’t…) → not the same story (0).
+    - Different figures (« 24 satellites » vs « 28 satellites ») → not the same story (0)."""
+    a, b = _plain(a), _plain(b)
+    if _negations(a) != _negations(b) or _numbers(a) != _numbers(b):
         return 0.0
-    words = lambda t: set(re.findall(r"[\w']+", t.lower()))
-    if (words(a) & NEGATIONS) != (words(b) & NEGATIONS):
+    # compare numbers as single words: « 1,200 » and « 1200 » are the same token
+    same_numbers = lambda t: re.sub(r"\d[\d.,]*\d", lambda m: re.sub(r"[.,]", "", m.group(0)), t)
+    ta, tb = title_tokens(same_numbers(a)), title_tokens(same_numbers(b))
+    if not ta or not tb:
         return 0.0
     return len(ta & tb) / len(ta | tb)
 

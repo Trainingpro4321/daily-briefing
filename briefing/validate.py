@@ -25,7 +25,9 @@ CITATION = re.compile(r"\[(\d+(?:\s*[,;–-]\s*\d+)*)\]")
 URL = re.compile(r"https?://\S+|www\.\S+\.\w{2,}")
 FRENCH_WORDS = set("""le la les un une des du de et est sont dans pour par sur avec qui que ne pas
 plus cette ces son sa ses leur leurs aux au ou mais comme entre selon depuis vers lors""".split())
-SLOW_DAY = re.compile(r"actualité (du jour )?(est )?(pauvre|calme|limitée)|peu d'actualité|journée calme", re.I)
+SLOW_DAY = re.compile(
+    r"actualités? (du jour )?(est |reste |a été )?(trop |très |particulièrement |assez )?"
+    r"(pauvre|calme|limitée|maigre|rare)|peu d['’]actualité|journée calme|aucune actualité notable", re.I)
 
 
 @dataclass
@@ -83,17 +85,29 @@ def numbers_in(sentence: str, ignore: tuple[str, ...] = ()) -> list[str]:
 def _norm_variants(num: str) -> set[str]:
     """'11 000' / '11,000' / '11000' / '6,5' / '6.5' → comparable forms."""
     compact = re.sub(r"[\s  ]", "", num)
-    v = {compact, compact.replace(",", "."), compact.replace(".", ","),
-         compact.replace(",", "").replace(".", "")}
+    v = {compact, compact.replace(",", "."), compact.replace(".", ",")}
+    # Remove separators only for a thousands grouping ('11,000' → '11000'), never for a
+    # decimal: '6,5' must not become '65'
     if re.fullmatch(r"\d{1,3}([.,]\d{3})+", compact):
         v.add(re.sub(r"[.,]", "", compact))
     return v
 
 
+NUMBER = re.compile(r"\d{1,3}(?:[\s  ]\d{3}(?!\d))+(?:[.,]\d+)?|\d+(?:[.,]\d+)*")
+
+
+def _numbers_of(text: str) -> set[str]:
+    """Every complete number of a text, in all its comparable forms."""
+    out: set[str] = set()
+    for n in NUMBER.findall(text):
+        out |= _norm_variants(n)
+    return out
+
+
 def _number_in_text(num: str, text: str) -> bool:
-    flat = re.sub(r"[\s  ]", "", text)
-    flat_nosep = flat.replace(",", "").replace(".", "")
-    return any(x in flat or x in flat_nosep for x in _norm_variants(num))
+    """True only if the SAME complete number is in the text: « 99 » is not in « 1999 »,
+    but « 11 000 » is in « 11,000 » and « 6,5 » is in « 6.5 »."""
+    return bool(_norm_variants(num) & _numbers_of(text))
 
 
 FRENCH_CAPITALISED = set("""le la les un une des du de au aux en et ou mais selon pour dans sur avec par
@@ -187,8 +201,11 @@ def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article]
     weak = secs.get(_find(secs, "signaux") or "", "")
     n_weak = len(re.findall(r"^\s*[-•*]|\n\s*\d+\.", weak, flags=re.M)) or (1 if weak.strip() else 0)
     slow = bool(SLOW_DAY.search(text))
+    # A short notice that the day is quiet is a VALID output (the brief: "say so in one or two
+    # sentences instead of padding"; the prompt asks for it when there are no articles).
+    quiet_notice = slow and n_words < s.min_words
     problems = []
-    if missing:
+    if missing and not quiet_notice:
         problems.append("sections manquantes : " + ", ".join(missing))
     if not slow and not 3 <= len(stories) <= 7:
         problems.append(f"{len(stories)} sujets (attendu 3 à 7)")
@@ -196,15 +213,19 @@ def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article]
         problems.append(f"{len(incomplete)} sujet(s) sans Faits/Analyse/Monde-Afrique")
     if weak and not 1 <= n_weak <= 3:
         problems.append(f"{n_weak} signaux faibles (attendu 1 à 3)")
-    results.append(CheckResult("structure", "fail" if missing else ("warn" if problems else "ok"),
-                               "; ".join(problems) or f"{len(stories)} sujets, {n_weak} signal(aux) faible(s)",
-                               incomplete))
+    if quiet_notice:
+        results.append(CheckResult("structure", "ok", f"avis de journée calme ({n_words} mots)"))
+    else:
+        results.append(CheckResult("structure", "fail" if missing else ("warn" if problems else "ok"),
+                                   "; ".join(problems) or f"{len(stories)} sujets, {n_weak} signal(aux) faible(s)",
+                                   incomplete))
 
-    # ---- length
-    if s.min_words <= n_words <= s.max_words or (slow and n_words < s.min_words):
+    # ---- length: the brief's 600–1,500 words is a hard limit above (the condensing step and,
+    # as a last resort, trimming whole stories, run before this check)
+    if s.min_words <= n_words <= s.max_words or quiet_notice:
         st, det = "ok", f"{n_words} mots"
     elif n_words > s.max_words:
-        st, det = ("warn" if n_words <= s.max_words * 1.15 else "fail"), f"{n_words} mots (max {s.max_words})"
+        st, det = "fail", f"{n_words} mots (max {s.max_words})"
     else:
         st, det = "warn", f"{n_words} mots (min {s.min_words}) sans mention de journée calme"
     results.append(CheckResult("longueur", st, det))
@@ -302,7 +323,7 @@ def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article]
                                f"{len(wrong)} média(s) mal attribué(s)", wrong))
 
     # ---- viewpoints
-    if briefing.required_regions:
+    if briefing.required_regions and not quiet_notice:
         key = _find(secs, "lecture") or _find(secs, "points de vue")
         if not key:
             results.append(CheckResult("points de vue", "fail", "section « Lecture croisée » absente"))

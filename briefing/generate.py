@@ -83,7 +83,32 @@ class QualityError(LLMError):
 
 
 # Failures of these checks block delivery (warnings never do)
-BLOCKING_CHECKS = {"français", "structure", "citations", "titres seuls", "attribution", "points de vue"}
+BLOCKING_CHECKS = {"français", "structure", "longueur", "citations", "titres seuls", "attribution",
+                   "points de vue"}
+MIN_STORIES = 3
+RESULT_FILES = ("raw_response.txt", "raw_response_long.txt", "raw_response_rejected_1.txt",
+                "raw_response_rejected_2.txt", "briefing.md", "checks.json")
+
+
+def trim_to_max(text: str, max_words: int) -> str:
+    """Last resort when condensing failed: drop whole stories from the END of the Analysis
+    section (stories are ordered by importance) until the text fits — never below 3 stories.
+    Only removes text, never rewrites it, so it cannot introduce an error.
+    A closing « Sans actualité notable… » line of the Analysis section is kept."""
+    import re
+    lines = text.splitlines()
+    start = next((i for i, l in enumerate(lines) if l.startswith("## ") and "nalyse" in l), None)
+    if start is None:
+        return text
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    stories = [i for i in range(start + 1, end) if lines[i].startswith("### ")]
+    while len(" ".join(lines).split()) > max_words and len(stories) > MIN_STORIES:
+        first = stories.pop()
+        block = lines[first:end]
+        keep = [l for l in block if re.match(r"\s*\**sans actualité notable", l, re.I)]
+        lines[first:end] = keep + ([""] if keep else [])
+        end = first + len(keep) + (1 if keep else 0)
+    return "\n".join(lines)
 
 
 def blocking_failures(checks) -> list:
@@ -113,6 +138,12 @@ def produce(cfg: Config, briefing: Briefing, chosen: list[Article], messages: li
             shorter = condense(cfg, text, log)
             if shorter:
                 condensed_from, text = len(text.split()), shorter
+        if len(text.split()) > cfg.settings.max_words:
+            trimmed = trim_to_max(text, cfg.settings.max_words)
+            if trimmed != text:
+                log(f"  ✂️  encore {len(text.split())} mots : derniers sujets retirés → {len(trimmed.split())} mots")
+                condensed_from = condensed_from or len(text.split())
+                text = trimmed
         checks = validate(text, cfg, briefing, chosen)
         bad = blocking_failures(checks)
         if not bad:
@@ -158,8 +189,10 @@ def generate_briefing(cfg: Config, briefing: Briefing, articles: list[Article], 
     meta = {"briefing_id": briefing.id, "date": now.isoformat(), "articles": len(chosen),
             "article_ids": [a.id for a in chosen],
             "content_levels": levels, "estimated_prompt_tokens": estimate_tokens(messages)}
-    for stale in ("raw_response.txt", "raw_response_rejected_1.txt", "raw_response_rejected_2.txt"):
-        (out / stale).unlink(missing_ok=True)        # never leave an older answer next to a new failure
+    # Never leave a previous run's results next to a new attempt: if this one fails, nobody must
+    # open an old briefing.md / checks.json that looks valid.
+    for stale in RESULT_FILES:
+        (out / stale).unlink(missing_ok=True)
     try:
         text, res, checks, condensed_from, retried = produce(cfg, briefing, chosen, messages, out, log)
     except LLMError as e:
@@ -236,6 +269,8 @@ def render_outputs(cfg: Config, briefings: list[Briefing], articles: list[Articl
         meta = json.loads(gen.read_text(encoding="utf-8")) if gen.exists() else {}
         chosen = generation_articles(b.id, articles, date, log)
         if not raw.exists() or meta.get("status") == "failed":
+            for stale in ("briefing.md", "checks.json"):     # nothing that looks like a valid result
+                (d / stale).unlink(missing_ok=True)
             sections.append(PageSection(b.id, b.emoji, b.title, "", chosen, meta, [],
                                         error=meta.get("error", "pas encore générée")))
             continue
