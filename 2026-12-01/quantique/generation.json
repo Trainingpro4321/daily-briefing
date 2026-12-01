@@ -1,0 +1,70 @@
+{
+ "briefing_id": "quantique",
+ "date": "2026-12-01T12:43:31.968425+00:00",
+ "articles": 25,
+ "article_ids": [
+  "091c3f48d565",
+  "d4777006b6d4",
+  "e9cb0c07a6bc",
+  "c022883bee42",
+  "ace89b1175a8",
+  "c12de61a5562",
+  "907aeb0db3f9",
+  "9bf818a42f4d",
+  "6424924a1818",
+  "42c873d3976b",
+  "0e1572192f3f",
+  "69093723c939",
+  "6877123cb854",
+  "7c8923971243",
+  "d76c3baaceb3",
+  "9eb3940e666f",
+  "c2185fb4ae49",
+  "97b0d78aaf92",
+  "0947a9a91634",
+  "13019bb5f8c7",
+  "1ba45861c003",
+  "a766dbf6e478",
+  "8c97990bd5c6",
+  "2361bb6bdef2",
+  "5fb5779ac66f"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 5,
+  "TITRE SEUL": 9
+ },
+ "estimated_prompt_tokens": 13290,
+ "condensed_from_words": 1522,
+ "regenerated_after_failed_checks": true,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok"
+ },
+ "status": "ok",
+ "model": "ernie-flash",
+ "elapsed_s": 185.8,
+ "prompt_tokens": 11207,
+ "completion_tokens": 10153,
+ "words": 1336,
+ "attempts": [
+  {
+   "model_id": "ernie-flash",
+   "ok": false,
+   "detail": "HTTPError: HTTP 429 : Provider returned error",
+   "elapsed_s": 0.4832292279999706
+  },
+  {
+   "model_id": "ernie-flash",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 43.04427110199998
+  }
+ ]
+}

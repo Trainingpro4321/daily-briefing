@@ -1,0 +1,57 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "31% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "5 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1135 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "14 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "4 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 31 000 » — L'Inde confirme la montée en puissance de son interface de paiement unifiée (UPI), avec plus de 31 000 milliar [6, 1]",
+   "« 500 » — L'Inde confirme la montée en puissance de son interface de paiement unifiée (UPI), avec plus de 31 000 milliar [6, 1]",
+   "« 1 149 » — Le projet Kazarman (trois centrales sur le Naryn : Ala-Buga 600 MW, Kara-Bulun-1 149 MW, Kara-Bulun-2 163 MW ; [24]",
+   "« 2 163 » — Le projet Kazarman (trois centrales sur le Naryn : Ala-Buga 600 MW, Kara-Bulun-1 149 MW, Kara-Bulun-2 163 MW ; [24]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "warn",
+  "detail": "0 chiffre(s) et 1 nom(s) absents des titres cités seuls",
+  "items": [
+   "« 500 » conversion probable — Le service de presse indien PIB (média d'État) annonce un événement le 17 décembre célébrant les technologies  [1]"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ }
+]

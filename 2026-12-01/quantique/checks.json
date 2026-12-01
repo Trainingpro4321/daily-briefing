@@ -1,0 +1,55 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "28% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "5 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1336 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "10 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 128 » — Cloudflare précise qu'une mise en œuvre nécessiterait au moins des milliards de qubits logiques et que la comp [7]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "warn",
+  "detail": "0 chiffre(s) et 2 nom(s) absents des titres cités seuls",
+  "items": [
+   "« Turquie » absent du titre — La livraison par IQM d'un calculateur quantique de 54 qubits au TÜBİTAK en Turquie : un État hors G7 qui outil [4]",
+   "« État » absent du titre — La livraison par IQM d'un calculateur quantique de 54 qubits au TÜBİTAK en Turquie : un État hors G7 qui outil [4]"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ }
+]

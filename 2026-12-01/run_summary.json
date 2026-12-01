@@ -1,0 +1,131 @@
+{
+ "date": "2026-12-01",
+ "started": "2026-12-01T12:41:17+00:00",
+ "mode": "normal",
+ "briefings": [
+  {
+   "id": "quantique",
+   "title": "🔬 Quantique",
+   "status": "ok",
+   "model": "ernie-flash",
+   "words": 1336,
+   "elapsed_s": 185.8,
+   "warnings": [
+    "chiffres sourcés",
+    "titres seuls"
+   ],
+   "regenerated": true,
+   "condensed_from": 1522,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "espace",
+   "title": "🚀 Espace",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1387,
+   "elapsed_s": 370.0,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": 1501,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "ia",
+   "title": "🤖 IA & robotique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1346,
+   "elapsed_s": 61.7,
+   "warnings": [
+    "angle africain"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "sante",
+   "title": "🧬 Santé & sciences du vivant",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1071,
+   "elapsed_s": 84.2,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "defense",
+   "title": "🛡️ Défense & technologies militaires",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1357,
+   "elapsed_s": 73.6,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "geopolitique",
+   "title": "🌍 Géopolitique & crise Iran–Golfe",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1358,
+   "elapsed_s": 204.6,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": 1657,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "developpement",
+   "title": "🌾 Chine, Inde & développement",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1135,
+   "elapsed_s": 127.3,
+   "warnings": [
+    "chiffres sourcés",
+    "titres seuls"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  }
+ ],
+ "sources_ok": 138,
+ "sources_total": 138,
+ "sources_failed": [],
+ "sources_rescued": [
+  "nasaspaceflight (via Google site: ; principal : HTTP 403)"
+ ],
+ "sources_to_fix": [],
+ "unique_articles": 1668,
+ "google_links": {
+  "decoded": 3,
+  "publisher": 21,
+  "own_collection": 0,
+  "title_only": 51,
+  "google_blocked": true
+ },
+ "fulltext": {
+  "ok": 72,
+  "short": 3,
+  "errors": 7
+ },
+ "empty_topics": [],
+ "duration_s": 1277.5,
+ "fatal": "",
+ "index": "/home/runner/work/daily-briefing/daily-briefing/output/2026-12-01/index.html",
+ "exit_code": 0
+}
