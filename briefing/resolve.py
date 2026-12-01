@@ -186,9 +186,20 @@ def _negations(t: str) -> set[str]:
     return {w for w in words if w in NEGATIONS or w.endswith("n't")}
 
 
+FIGURE = re.compile(r"\d[\d.,]*\d|\d")
+
+
+def _norm_number(n: str) -> str:
+    """Canonical form of a figure. Thousands separators are removed (« 1,200 » / « 1.200 » → « 1200 »),
+    but a decimal stays a decimal (« 1.2 » / « 1,2 » → « 1.2 »): « $1.2 billion » ≠ « $12 billion »."""
+    if re.fullmatch(r"\d{1,3}([.,]\d{3})+", n):
+        return re.sub(r"[.,]", "", n)
+    return n.replace(",", ".")
+
+
 def _numbers(t: str) -> set[str]:
-    """Every figure in a headline, separators removed: « 1,200 » → « 1200 »."""
-    return {re.sub(r"[.,\s]", "", n) for n in re.findall(r"\d[\d.,]*\d|\d", t)}
+    """Every figure in a headline, in canonical form."""
+    return {_norm_number(n) for n in FIGURE.findall(t)}
 
 
 def title_match(a: str, b: str) -> float:
@@ -201,8 +212,9 @@ def title_match(a: str, b: str) -> float:
     a, b = _plain(a), _plain(b)
     if _negations(a) != _negations(b) or _numbers(a) != _numbers(b):
         return 0.0
-    # compare numbers as single words: « 1,200 » and « 1200 » are the same token
-    same_numbers = lambda t: re.sub(r"\d[\d.,]*\d", lambda m: re.sub(r"[.,]", "", m.group(0)), t)
+    # compare each figure as ONE word in canonical form (« 1,200 » = « 1200 »; « 1.2 » → « 1_2 »,
+    # so the decimal is not split into « 1 » and « 2 »)
+    same_numbers = lambda t: FIGURE.sub(lambda m: _norm_number(m.group(0)).replace(".", "_"), t)
     ta, tb = title_tokens(same_numbers(a)), title_tokens(same_numbers(b))
     if not ta or not tb:
         return 0.0

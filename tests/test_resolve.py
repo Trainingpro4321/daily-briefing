@@ -136,6 +136,15 @@ def test_title_match_typographic_apostrophe_and_numbers():
     assert title_match("Deal worth $1,200 million signed", "Deal worth $1200 million signed") == 1.0
 
 
+def test_title_match_keeps_decimals():
+    # Third review: « $1.2 billion » and « $12 billion » scored 1.0 (decimal point removed)
+    assert title_match("Fund raises $1.2 billion for satellites", "Fund raises $12 billion for satellites") == 0.0
+    assert title_match("Fund raises $1.2 billion for satellites", "Fund raises $1,2 billion for satellites") == 1.0
+    assert title_match("Fund raises $1.2 billion for satellites", "Fund raises $1.2 billion for satellites") == 1.0
+    assert title_match("Plant output 1.200 tonnes a day", "Plant output 1,200 tonnes a day") == 1.0   # thousands
+    assert title_match("Rate falls to 0.5% as GDP grows 2.5%", "Rate falls to 5% as GDP grows 25%") == 0.0
+
+
 # ---- orchestration ---------------------------------------------------------------
 RSS = """<?xml version="1.0"?><rss version="2.0"><channel><title>T</title>
 <item><title>UBTech unveils Walker S3 humanoid with eight-hour battery life</title>
