@@ -14,9 +14,7 @@ from .utils import log
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = PROJECT_ROOT / "output"
 
-NOT_YET = {
-    "run": "étapes 4 à 10",
-}
+NOT_YET: dict[str, str] = {}
 
 
 def cmd_check_config(args) -> int:
@@ -70,57 +68,13 @@ def cmd_sources(args) -> int:
 
 def cmd_collect(args) -> int:
     """Full data pipeline: fetch → clean → dedupe → rank → full text → cache."""
-    from .pipeline import (collect_articles, collect_report, enrich_report, enrich_selected,
-                           rank_all, resolve_selected)
-    from .storage import save_articles, save_text
+    from .pipeline import prepare_day
     cfg = load_config(args.config)
-    briefings = select_briefings(cfg, args.only)
-    res = collect_articles(cfg, briefings)
-    report = collect_report(cfg, res)
-    log("")
-    log(report.split("## Points de vue")[0].split("## Échantillon")[0])
-    log(f"Rapport complet : {save_text('collect.md', report)}")
-    log("")
-    selections = rank_all(cfg, briefings, res.articles)
-    resolved = resolve_selected(cfg, selections, res.articles)
-    stats = enrich_selected(cfg, selections)
-    to_save = res.articles
-    if args.only:
-        # Partial run: update the day's cache, never wipe the other briefings' articles
-        from .storage import load_articles, merge_cache
-        try:
-            to_save = merge_cache(load_articles(), res.articles, [b.id for b in briefings])
-        except FileNotFoundError:
-            pass
-    log(f"Articles enregistrés : {save_articles(to_save)}")
-    save_text("enrich.md", enrich_report(cfg, selections, stats, resolved))
-    log("")
-    save_selections(cfg, selections)
+    prepare_day(cfg, select_briefings(cfg, args.only), partial=bool(args.only), log=log)
     return 0
 
 
-def save_selections(cfg, selections) -> None:
-    import json
-    from .rank import selection_report, selection_to_json
-    from .storage import day_dir, save_text
-    for sel in selections:
-        d = day_dir() / sel.briefing_id
-        d.mkdir(exist_ok=True)
-        (d / "selected.json").write_text(
-            json.dumps(selection_to_json(sel), ensure_ascii=False, indent=1), encoding="utf-8")
-    report = selection_report(cfg, selections)
-    path = save_text("selection.md", report)
-    log(report.split("\nScore =")[0])
-    log(f"Détail : {path}  (+ <thème>/selected.json)")
-    from .rank import append_topic_history, topic_report
-    from .storage import OUTPUT, today
-    topics = topic_report(cfg, selections)
-    log(f"Sujets : {save_text('topics.md', topics)}")
-    if len(selections) == len(cfg.briefings):          # full runs only, so days are comparable
-        append_topic_history(OUTPUT / "topic_history.csv", today(), selections)
-    empty = [(sel.briefing_id, t) for sel in selections for t in sel.empty_topics]
-    if empty:
-        log("Sujets sans article retenu aujourd'hui : " + " ; ".join(f"{b} › {t}" for b, t in empty))
+from .pipeline import save_selections  # noqa: E402  (shared with run)
 
 
 def _load_cache():
@@ -226,6 +180,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--only", help="identifiant d'un seul thème")
     p = sub.add_parser("enrich", help="reclasser puis télécharger le texte complet des articles retenus")
     p.add_argument("--only", help="identifiant d'un seul thème")
+    p = sub.add_parser("run", help="chaîne complète : collecte, rédaction, contrôles, page (et envoi)")
+    p.add_argument("--only", help="identifiant d'un seul thème")
+    p.add_argument("--send", action="store_true",
+                   help="envoyer sur Telegram (sinon : mode test, rien n'est envoyé)")
+    p = sub.add_parser("send", help="envoyer sur Telegram les synthèses déjà rédigées aujourd'hui")
+    p.add_argument("--only", help="identifiant d'un seul thème")
+    sub.add_parser("telegram-setup", help="trouver le chat ID des personnes qui ont écrit au bot")
     sub.add_parser("models", help="vérifier la clé, les modèles gratuits disponibles et les modèles configurés")
     p = sub.add_parser("generate", help="rédiger les synthèses à partir des articles déjà collectés")
     p.add_argument("--only", help="identifiant d'un seul thème")
@@ -251,6 +212,32 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_rank(args)
         if args.command == "enrich":
             return cmd_enrich(args)
+        if args.command == "run":
+            from .run import run_daily
+            cfg = load_config(args.config)
+            return run_daily(cfg, select_briefings(cfg, args.only), deliver=args.send, log=log).exit_code
+        if args.command == "send":
+            from .deliver import TelegramError, deliver_day
+            cfg = load_config(args.config)
+            articles = _load_cache() or []
+            try:
+                res = deliver_day(cfg, select_briefings(cfg, args.only), articles, log=log)
+            except TelegramError as e:
+                log(f"❌ {e}")
+                return 1
+            return 1 if any(r.status == "failed" for r in res) else 0
+        if args.command == "telegram-setup":
+            from .deliver import TelegramError, recent_chats
+            try:
+                chats = recent_chats()
+            except TelegramError as e:
+                log(f"❌ {e}")
+                return 1
+            if not chats:
+                log("Aucun message reçu : ouvrez le bot dans Telegram, appuyez sur « Démarrer » et écrivez-lui.")
+            for c in chats:
+                log(f"chat ID {c['id']} — {c['type']} — {c['name']} {('@' + c['username']) if c['username'] else ''}")
+            return 0
         if args.command == "generate":
             return cmd_generate(args)
         if args.command == "render":

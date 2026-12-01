@@ -221,3 +221,61 @@ def collect_report(cfg: Config, res: CollectResult, sample: int = 12) -> str:
                      f"{a.title}  `[{kws}]`")
         L.append("")
     return "\n".join(L) + "\n"
+
+
+def save_selections(cfg: Config, selections: list, log=log) -> None:
+    import json
+    from .rank import selection_report, selection_to_json
+    from .storage import day_dir, save_text
+    for sel in selections:
+        d = day_dir() / sel.briefing_id
+        d.mkdir(exist_ok=True)
+        (d / "selected.json").write_text(
+            json.dumps(selection_to_json(sel), ensure_ascii=False, indent=1), encoding="utf-8")
+    report = selection_report(cfg, selections)
+    path = save_text("selection.md", report)
+    log(report.split("\nScore =")[0])
+    log(f"Détail : {path}  (+ <thème>/selected.json)")
+    from .rank import append_topic_history, topic_report
+    from .storage import OUTPUT, today
+    topics = topic_report(cfg, selections)
+    log(f"Sujets : {save_text('topics.md', topics)}")
+    if len(selections) == len(cfg.briefings):          # full runs only, so days are comparable
+        append_topic_history(OUTPUT / "topic_history.csv", today(), selections)
+    empty = [(sel.briefing_id, t) for sel in selections for t in sel.empty_topics]
+    if empty:
+        log("Sujets sans article retenu aujourd'hui : " + " ; ".join(f"{b} › {t}" for b, t in empty))
+
+
+@dataclass
+class PrepareResult:
+    collect: CollectResult
+    selections: list
+    resolve_stats: object
+    enrich_stats: object
+
+
+def prepare_day(cfg: Config, briefings: list[Briefing], partial: bool = False, log=log) -> PrepareResult:
+    """Everything before the AI: fetch → clean → dedupe → rank → real links → full text → cache.
+    partial=True (collect --only): the day's cache is UPDATED, never wiped."""
+    from .storage import load_articles, merge_cache, save_articles, save_text
+    res = collect_articles(cfg, briefings)
+    report = collect_report(cfg, res)
+    log("")
+    log(report.split("## Points de vue")[0].split("## Échantillon")[0])
+    log(f"Rapport complet : {save_text('collect.md', report)}")
+    log("")
+    selections = rank_all(cfg, briefings, res.articles)
+    resolved = resolve_selected(cfg, selections, res.articles)
+    stats = enrich_selected(cfg, selections)
+    to_save = res.articles
+    if partial:
+        try:
+            to_save = merge_cache(load_articles(), res.articles, [b.id for b in briefings])
+        except FileNotFoundError:
+            pass
+    log(f"Articles enregistrés : {save_articles(to_save)}")
+    save_text("enrich.md", enrich_report(cfg, selections, stats, resolved))
+    log("")
+    save_selections(cfg, selections, log)
+    return PrepareResult(res, selections, resolved, stats)
