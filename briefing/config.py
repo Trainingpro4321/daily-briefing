@@ -104,7 +104,7 @@ def load_config(path: str | Path | None = None) -> Config:
 
     errors: list[str] = []
     top = _Checker(errors, path.name, raw,
-                   {"general", "search", "ranking", "prompt", "model", "feed", "briefing", "outlet"})
+                   {"general", "search", "delivery", "ranking", "prompt", "model", "feed", "briefing", "outlet"})
 
     # ---- [general] --------------------------------------------------------
     g = _Checker(errors, "[general]", raw.get("general", {}), {
@@ -133,6 +133,8 @@ def load_config(path: str | Path | None = None) -> Config:
         blocked_outlets=s.str_list("blocked_outlets", []),
         decode_google_links=s.get("decode_google_links", bool, False),
         publisher_rss_fallback=s.get("publisher_rss_fallback", bool, True),
+        delivery_hour_utc=_Checker(errors, "[delivery]", raw.get("delivery", {}), {"hour_utc"}).get(
+            "hour_utc", int, 5, choices=tuple(range(0, 13))),
     )
     if isinstance(settings.min_words, int) and isinstance(settings.max_words, int) \
             and settings.min_words >= settings.max_words:

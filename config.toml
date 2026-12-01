@@ -44,6 +44,20 @@ exclude_keywords = [
 
 
 # -----------------------------------------------------------------------------
+#  HEURE D'ENVOI
+# -----------------------------------------------------------------------------
+#  Les 7 synthèses sont envoyées chaque matin vers HH:20, heure UTC (heure universelle).
+#  Valeurs possibles : 0 à 12. Exemples :
+#    hour_utc = 5  → envoi vers 05:20 UTC = 06:20 à Paris (hiver), 07:20 (été) ; 05:20 à Dakar ;
+#                     06:20 à Lagos et Kinshasa ; 07:20 au Caire et à Johannesburg ; 08:20 à Nairobi
+#    hour_utc = 4  → une heure plus tôt partout
+#  La rédaction prend environ 20 minutes : les messages arrivent vers HH:40.
+#  GitHub démarre parfois avec du retard (jusqu'à une heure) ; l'envoi n'a lieu qu'une fois par jour.
+[delivery]
+hour_utc = 5
+
+
+# -----------------------------------------------------------------------------
 #  RECHERCHE PAR MOTS-CLÉS
 # -----------------------------------------------------------------------------
 [search]

@@ -95,6 +95,7 @@ class Settings:
     blocked_outlets: tuple[str, ...] = ()
     decode_google_links: bool = False
     publisher_rss_fallback: bool = True
+    delivery_hour_utc: int = 5          # the briefings are sent at HH:20 UTC (0 to 12)
 
 
 @dataclass(frozen=True)

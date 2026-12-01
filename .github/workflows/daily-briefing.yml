@@ -1,0 +1,176 @@
+# Daily Intelligence Briefing — runs every morning on GitHub's servers.
+#
+# The DELIVERY TIME is set in config.toml ([delivery] hour_utc), not here: this workflow wakes up
+# every hour at :20 from 00:20 to 12:20 UTC, and a quick check (a few seconds) decides whether it
+# is time to send — at most once a day.
+#
+# Manual run: Actions tab → « Daily briefing » → Run workflow, with a mode:
+#   normal  = write and SEND the briefings now (even if already sent today)
+#   test    = write the briefings, send nothing (results in the run's summary and artifact)
+#   sources = only check that every news source answers
+#   models  = only check the AI key and models
+#
+# Secrets (Settings → Secrets and variables → Actions):
+#   OPENROUTER_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID   (optional: GEMINI_API_KEY, MISTRAL_API_KEY)
+#
+# Failure e-mails: when a run fails (exit code 1), GitHub e-mails the person who last edited the
+# schedule (`cron`) of this file — make sure that is the repository owner.
+
+name: Daily briefing
+
+on:
+  schedule:
+    - cron: "20 0-12 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "normal = écrire et ENVOYER · test = écrire sans envoyer · sources · models"
+        type: choice
+        options: [normal, test, sources, models]
+        default: test
+      only:
+        description: "Un seul thème (quantique, espace, ia, sante, defense, geopolitique, developpement) — vide = tous"
+        required: false
+        default: ""
+
+permissions:
+  contents: write          # to save the day's results on the `history` branch
+
+concurrency:
+  group: daily-briefing    # never two runs at the same time
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Heure d'envoi ?
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      due: ${{ steps.decide.outputs.due }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            briefing
+            config.toml
+      - name: Déjà envoyé aujourd'hui ?
+        id: marker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          day=$(date -u +%F)
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${{ github.repository }}/contents/$day/sent?ref=history")
+          echo "done=$([ "$code" = 200 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Décision
+        id: decide
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "▶ lancement manuel"; echo "due=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ steps.marker.outputs.done }}" = "true" ]; then
+            python3 -m briefing.schedule --done-today
+          else
+            python3 -m briefing.schedule
+          fi
+
+  briefing:
+    name: Veille du jour
+    needs: check
+    if: needs.check.outputs.due == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      MODE: ${{ github.event.inputs.mode || 'normal' }}
+      ONLY: ${{ github.event.inputs.only }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installation
+        run: pip install -r requirements.txt
+
+      - name: Historique des jours précédents
+        # topic_history.csv carries over from day to day (measures which topics are weekly)
+        run: |
+          git fetch --depth=1 origin history 2>/dev/null \
+            && git show origin/history:topic_history.csv > /tmp/topic_history.csv 2>/dev/null \
+            && mkdir -p output && cp /tmp/topic_history.csv output/ \
+            && echo "historique restauré" || echo "pas encore d'historique"
+
+      - name: Vérification de la configuration
+        run: python -m briefing check-config
+
+      - name: Veille
+        id: run
+        run: |
+          set +e
+          only=""; [ -n "$ONLY" ] && only="--only $ONLY"
+          case "$MODE" in
+            normal)  python -m briefing run --send $only ;;
+            test)    python -m briefing run $only ;;
+            sources) python -m briefing sources $only ;;
+            models)  python -m briefing models ;;
+          esac
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit $code
+
+      - name: Résumé sur la page du run
+        if: always()
+        run: |
+          f="output/$(date -u +%F)/run_summary.md"
+          if [ -f "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"
+          else echo "Pas de résumé (mode ${MODE})." >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Fichiers du jour (téléchargeables 30 jours)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: veille-${{ github.run_id }}
+          path: output/
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Historique permanent (branche history)
+        # Small files only (briefings, checks, summaries) — not the raw articles.
+        if: always() && (env.MODE == 'normal' || env.MODE == 'test')
+        run: |
+          day=$(date -u +%F)
+          [ -d "output/$day" ] || { echo "rien à archiver"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin history 2>/dev/null; then
+            git worktree add -B history /tmp/hist origin/history
+          else
+            git worktree add --orphan -b history /tmp/hist
+          fi
+          dest="/tmp/hist/$day"; mkdir -p "$dest"
+          for f in run_summary.md run_summary.json topics.md assessment.md spotcheck.md; do
+            [ -f "output/$day/$f" ] && cp "output/$day/$f" "$dest/"
+          done
+          for b in output/$day/*/; do
+            id=$(basename "$b"); mkdir -p "$dest/$id"
+            for f in briefing.md checks.json generation.json; do
+              [ -f "$b$f" ] && cp "$b$f" "$dest/$id/"
+            done
+          done
+          [ -f output/topic_history.csv ] && cp output/topic_history.csv /tmp/hist/
+          # « sent » marker — only if something actually reached Telegram: then the hourly check
+          # will not send a second time today. If nothing was delivered (network, Telegram down…),
+          # no marker: the next hourly check retries (within the grace period).
+          if [ "$MODE" = "normal" ] && python3 -c "import json,sys; d=json.load(open('output/$day/run_summary.json')); sys.exit(0 if any(b['delivered'] in ('sent','notice') for b in d['briefings']) else 1)" 2>/dev/null; then
+            echo "$(date -u +%FT%TZ) run ${{ github.run_id }}" > "$dest/sent"
+          fi
+          cd /tmp/hist
+          git add -A
+          git commit -q -m "Veille du $day ($MODE, run ${{ github.run_id }})" || { echo "rien de nouveau"; exit 0; }
+          for i in 1 2 3; do git push origin history && break; sleep 5; git pull --rebase origin history; done
