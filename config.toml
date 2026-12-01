@@ -1,0 +1,1638 @@
+# =============================================================================
+#  CONFIGURATION DE LA VEILLE QUOTIDIENNE
+# =============================================================================
+#  C'est le SEUL fichier à modifier pour adapter la veille.
+#
+#  Règles d'écriture (format TOML) :
+#   - Le texte se met entre guillemets : "texte" ou 'texte'.
+#   - Les listes se mettent entre crochets, éléments séparés par des virgules :
+#       keywords = ["qubit", "quantique"]
+#   - Les longs textes se mettent entre triples guillemets : """ ... """
+#   - Une ligne qui commence par # est un commentaire (ignorée).
+#
+#  Après une modification, lancez :  python -m briefing check-config
+#  Le programme indique précisément toute erreur (ligne, clé, valeur).
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+#  RÉGLAGES GÉNÉRAUX
+# -----------------------------------------------------------------------------
+[general]
+lookback_hours = 30              # ne garder que les articles des 30 dernières heures
+max_items_per_feed = 25          # articles lus au maximum dans chaque flux
+max_articles_per_briefing = 25   # articles envoyés à l'IA pour chaque thème
+max_per_source = 4               # un même média ne peut pas fournir plus de 4 articles par thème
+fulltext_top_n = 12              # nombre d'articles dont on télécharge le texte complet
+                                 # (les mieux classés ayant une adresse directe chez l'éditeur)
+fulltext_max_words = 800         # longueur maximale gardée de chaque texte complet
+snippet_max_chars = 400          # longueur gardée du résumé RSS des autres articles
+min_words = 600                  # longueur visée d'une synthèse (hors journée calme)
+max_words = 1500
+request_timeout_s = 20           # secondes avant d'abandonner un site qui ne répond pas
+user_agent = "Mozilla/5.0 (compatible; VeilleBot/1.0)"
+
+# Mots qui signalent un contenu promotionnel ou une rumeur : ces articles sont fortement pénalisés.
+exclude_keywords = [
+  "sponsored", "partner content", "advertorial", "price prediction", "stocks to buy",
+  "stock to buy", "rumor", "rumour", "leaked", "publireportage", "rumeur", "contenu sponsorisé",
+  "horoscope", "market forecast", "market size", "CAGR", "price target", "shares jump",
+  "deals", "Cyber Monday", "Black Friday", "best buys", "gift guide", "on this day",
+  "bons plans", "promo", "should you buy", "buy or sell", "stock to watch", "stocks to watch",
+  "trading advice", "price prediction",
+]
+
+
+# -----------------------------------------------------------------------------
+#  RECHERCHE PAR MOTS-CLÉS
+# -----------------------------------------------------------------------------
+[search]
+google_news = true      # interroger Google Actualités avec les « queries » de chaque thème
+# Retrouver l'adresse réelle des articles Google Actualités (sinon : titre seulement).
+#  decode_google_links    : décode le lien via un service interne NON OFFICIEL de Google.
+#                           Rapide, mais peut cesser de fonctionner sans préavis et relève
+#                           d'un usage non prévu par les conditions de Google.
+#                           Mettre false pour ne jamais l'utiliser.
+#  publisher_rss_fallback : sinon, cherche le même titre dans le flux RSS public de l'éditeur.
+decode_google_links = true
+publisher_rss_fallback = true
+
+bing_fallback = false   # si Google ne renvoie rien, essayer Bing Actualités
+                        # (désactivé : Bing ne renvoie plus aucun résultat RSS, testé le 30/11/2026)
+
+# Médias ignorés dans les résultats de recherche (finance, crypto, études de marché,
+# agrégateurs, sites hors sujet). Nom tel qu'affiché par Google, ou adresse du site.
+blocked_outlets = [
+  "Wisevoter", "BigGo Finance", "Formula 1", "Howl.Link", "TradingView", "Yahoo Finance",
+  "The Motley Fool", "Crypto Briefing", "Cryptonews.net", "KuCoin", "Moomoo", "investingLive",
+  "Traders Union", "IndexBox", "shattered.io", "Bedford Gazette", "NewsBreak: Local News & Alerts",
+  "Zonebourse", "Zonebourse Suisse", "Benzinga", "Seeking Alpha", "MarketBeat", "Simply Wall St",
+  "openPR.com", "EIN Presswire", "GlobeNewswire", "PR Newswire", "Business Wire",
+  "grafa.com", "CoinTrust", "www.tokenpost.com", "FourWeekMBA", "Kalkine Media", "The Block",
+  "Stock Traders Daily", "Barchart.com", "24/7 Wall St.", "Investing.com", "MarketScreener",
+]
+
+
+# -----------------------------------------------------------------------------
+#  CLASSEMENT DES ARTICLES (réglages avancés)
+# -----------------------------------------------------------------------------
+#  Score d'un article = pertinence × importance × qualité du média × fraîcheur × pénalités
+#  Après une modification, relancez :  python -m briefing rank   (rapide, sans téléchargement)
+[ranking]
+title_keyword_weight = 3          # points par mot-clé trouvé dans le titre
+summary_keyword_weight = 1        # points par mot-clé trouvé seulement dans le résumé
+max_keyword_hits = 4              # au-delà, les mots-clés supplémentaires ne comptent plus
+specialised_feed_bonus = 2        # bonus pour un article d'un flux spécialisé du thème
+no_keyword_factor = 0.15          # article de recherche sans aucun mot-clé : score très réduit
+junk_factor = 0.2                 # article contenant un mot exclu : score × 0,2
+title_only_factor = 0.8           # article Google dont on n'a que le titre : score × 0,8
+                                  # (le même sujet trouvé dans un flux RSS, lisible en entier, passe devant)
+freshness_half_life_hours = 24    # la fraîcheur perd la moitié de son effet toutes les 24 h
+tier_weights = [1.5, 1.0, 0.6]    # multiplicateur selon la qualité du média (tier 1, 2, 3)
+min_score = 1.0                   # en dessous, un article n'est jamais retenu (évite le remplissage)
+region_quota = 2                  # géopolitique : articles garantis par point de vue (si disponibles)
+topic_quota = 2                   # articles garantis par sujet du cahier des charges (si disponibles)
+cross_briefing_dedupe = true      # un même sujet n'apparaît que dans le thème qui lui correspond le mieux
+                                  # (sauf thèmes avec share_stories = true)
+similar_story_threshold = 0.3     # 0 à 1 : au-delà, deux titres racontent le même événement
+                                  # (mesuré sur les mots rares communs aux deux titres)
+
+
+# -----------------------------------------------------------------------------
+#  MODÈLES D'IA (essayés dans l'ordre ; si l'un échoue, on passe au suivant)
+# -----------------------------------------------------------------------------
+#  Pour désactiver un modèle retiré : enabled = false
+#  La clé d'accès n'est JAMAIS écrite ici : seul le NOM du secret est indiqué (api_key_env).
+#  Liste des modèles gratuits du jour :  python -m briefing models
+#  Tous ces modèles « réfléchissent » avant de répondre, ce qui consomme des jetons :
+#  max_output_tokens doit rester élevé (16000), sinon la réponse peut être vide.
+#  Ordre choisi le 30/11/2026 après test (exactitude, français, rapidité).
+
+[[model]]
+id = "nemotron-super"
+provider = "openrouter"
+base_url = "https://openrouter.ai/api/v1"
+model = "nvidia/nemotron-3.5-super-vl:free"
+api_key_env = "OPENROUTER_API_KEY"
+max_output_tokens = 16000
+temperature = 0.3
+
+[[model]]
+id = "ernie-flash"
+provider = "openrouter"
+base_url = "https://openrouter.ai/api/v1"
+model = "baidu/ernie-5.5-flash-preview:free"
+api_key_env = "OPENROUTER_API_KEY"
+max_output_tokens = 16000
+temperature = 0.3
+
+[[model]]
+id = "nemotron-ultra"
+provider = "openrouter"
+base_url = "https://openrouter.ai/api/v1"
+model = "nvidia/nemotron-3-ultra-550b-a55b:free"
+api_key_env = "OPENROUTER_API_KEY"
+max_output_tokens = 16000
+temperature = 0.3
+
+[[model]]
+id = "gemma-31b"
+provider = "openrouter"
+base_url = "https://openrouter.ai/api/v1"
+model = "google/gemma-4-31b-it:free"
+api_key_env = "OPENROUTER_API_KEY"
+max_output_tokens = 16000
+temperature = 0.3
+
+# Dernier recours : OpenRouter choisit lui-même un modèle gratuit disponible (qualité variable).
+[[model]]
+id = "openrouter-auto-free"
+provider = "openrouter"
+base_url = "https://openrouter.ai/api/v1"
+model = "openrouter/free"
+api_key_env = "OPENROUTER_API_KEY"
+max_output_tokens = 16000
+temperature = 0.3
+
+# Retiré : n'est plus gratuit depuis novembre 2026 (« unavailable for free »).
+[[model]]
+id = "deepseek-chat"
+provider = "openrouter"
+base_url = "https://openrouter.ai/api/v1"
+model = "deepseek/deepseek-chat:free"
+api_key_env = "OPENROUTER_API_KEY"
+max_output_tokens = 16000
+temperature = 0.3
+enabled = false
+
+# Second fournisseur, pour ne pas dépendre d'OpenRouter seul.
+# Désactivé tant que le propriétaire n'a pas approuvé ce service.
+[[model]]
+id = "gemini-flash"
+provider = "gemini"
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
+model = "gemini-2.5-flash"
+api_key_env = "GEMINI_API_KEY"
+max_output_tokens = 16000
+temperature = 0.3
+enabled = false
+
+[[model]]
+id = "mistral-small"
+provider = "mistral"
+base_url = "https://api.mistral.ai/v1"
+model = "mistral-small-latest"
+api_key_env = "MISTRAL_API_KEY"
+max_output_tokens = 16000
+temperature = 0.3
+enabled = false
+
+
+# -----------------------------------------------------------------------------
+#  CONSIGNES COMMUNES À TOUS LES THÈMES
+# -----------------------------------------------------------------------------
+#  {special_section} est remplacé par la section spéciale d'un thème (si elle existe).
+[prompt]
+system = """Tu es un analyste de veille stratégique, scientifique et technologique de très haut niveau. Tu écris en français pour un lecteur EXPERT qui veut comprendre les tendances, citer ses sources et repérer des opportunités, avec un double regard : mondial et africain.
+
+Tu reçois une liste numérotée d'articles publiés ces dernières 24 à 30 heures, dans plusieurs langues. Pour chaque article, on t'indique le média, sa région d'origine et son affiliation (indépendant, public, média d'État, proche du pouvoir). Certains articles contiennent le texte complet, d'autres seulement un résumé.
+
+RÈGLES DE FOND
+- Tout fait d'actualité doit venir des articles fournis et être cité avec son numéro entre crochets, par exemple [3] ou [3, 12]. N'utilise que des numéros qui existent dans la liste. N'écris jamais d'URL.
+- Tout chiffre (montant, pourcentage, quantité, date) doit figurer dans un article cité. Si un chiffre n'est pas dans les articles, ne le donne pas.
+- Tu peux t'appuyer sur tes connaissances générales pour le contexte et l'analyse, mais jamais pour un fait récent.
+- Écarte les rumeurs, les spéculations, les fuites non vérifiées, les contenus promotionnels ou publicitaires, et les articles hors sujet.
+- Distingue toujours ce qui est réalisé, annoncé, revendiqué ou démontré.
+- Fusionne les articles qui parlent du même événement et croise leurs informations.
+- Hiérarchise : commence par ce qui a le plus d'impact.
+- Si l'actualité du jour est pauvre sur ce thème, dis-le en une ou deux phrases au lieu de remplir avec des sujets mineurs.
+
+FORMAT (Markdown simple)
+Respecte exactement cette structure :
+
+## 📌 L'essentiel
+2 à 4 phrases qui résument ce qu'il faut retenir aujourd'hui.
+
+## 🔎 Analyse
+Pour chaque sujet important (3 à 7 sujets) :
+
+### ▶ Titre court du sujet
+**Faits :** ce qui s'est passé, avec les chiffres clés et les acteurs [n].
+**Analyse :** pourquoi c'est important, contexte, limites, ce que cela change.
+**Monde / Afrique :** conséquences mondiales, puis conséquences, opportunités et éléments transposables pour l'Afrique. Sois concret : nomme un pays, un secteur, une institution ou un projet africain concerné, et dis ce qui est transposable et à quelle condition. Les faits africains doivent venir des articles ; sinon, présente ton idée comme une piste d'analyse. Évite les généralités (« l'Afrique doit anticiper… », « l'impact reste limité ») ; si l'enjeu africain est vraiment faible, dis pourquoi en une phrase. Ne répète pas dans chaque sujet qu'aucun article ne concerne l'Afrique : dis-le au plus une fois dans la synthèse ; dans les sujets, commence directement par la piste (« Piste : … »).
+
+{special_section}
+
+## 📡 Signaux faibles
+1 à 3 éléments discrets à surveiller dans les semaines à venir [n].
+
+N'utilise pas de tableaux. Longueur : entre 600 et 1500 mots selon la richesse de l'actualité du jour."""
+
+
+# =============================================================================
+#  SOURCES (flux RSS)
+# =============================================================================
+#  Chaque flux a :
+#   id          identifiant unique (utilisé dans les thèmes plus bas)
+#   name        nom du média affiché dans les citations, ex. [Reuters]
+#   url         adresse du flux RSS
+#   region      point de vue du média : western, chinese, arab_gulf, iranian,
+#               russian, indian, african, other
+#   language    langue principale (en, fr, ar...)
+#   affiliation independent (indépendant), public (service public),
+#               state (média d'État), state_aligned (proche du pouvoir)
+#   tier        qualité : 1 = référence, 2 = bon, 3 = faible
+#   kind        specialised = toujours dans le sujet du thème
+#               general     = généraliste, seuls les articles contenant les mots-clés sont gardés
+#   enabled     false pour désactiver un flux sans le supprimer
+#   type        rss (par défaut) ou sitemap : « news sitemap » public d'un site, qui liste
+#               ses articles des dernières 48 h (adresse trouvée dans son fichier robots.txt)
+#
+#  ⚠ Liste de départ reprise du prototype : à vérifier (étape 3).
+
+# ---- Quantique --------------------------------------------------------------
+[[feed]]
+id = "arxiv_quant_ph"
+name = "arXiv quant-ph"
+url = "https://rss.arxiv.org/rss/quant-ph"
+region = "western"
+language = "en"
+tier = 3
+kind = "specialised"
+note = "Prépublications non relues par les pairs"
+
+[[feed]]
+id = "phys_org_quantum"
+name = "Phys.org"
+url = "https://phys.org/rss-feed/physics-news/quantum-physics/"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "quanta"
+name = "Quanta Magazine"
+url = "https://www.quantamagazine.org/feed/"
+region = "western"
+language = "en"
+tier = 1
+kind = "specialised"
+
+[[feed]]
+id = "quantum_insider"
+name = "The Quantum Insider"
+url = "https://thequantuminsider.com/feed/"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+note = "Média du secteur : attention aux contenus promotionnels"
+
+[[feed]]
+id = "physics_world"
+name = "Physics World"
+url = "https://physicsworld.com/feed/"
+region = "western"
+language = "en"
+tier = 1
+kind = "general"
+note = "Toute la physique : filtré par mots-clés"
+
+[[feed]]
+id = "quantum_computing_report"
+name = "Quantum Computing Report"
+url = "https://quantumcomputingreport.com/feed/"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+
+# ---- Espace -----------------------------------------------------------------
+[[feed]]
+id = "spacenews"
+name = "SpaceNews"
+url = "https://spacenews.com/feed/"
+region = "western"
+language = "en"
+tier = 1
+kind = "specialised"
+
+[[feed]]
+id = "space_com"
+name = "Space.com"
+url = "https://www.space.com/feeds/all"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "phys_org_astronomy"
+name = "Phys.org"
+url = "https://phys.org/rss-feed/space-news/astronomy/"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "nasa"
+name = "NASA"
+url = "https://www.nasa.gov/news-release/feed/"
+region = "western"
+language = "en"
+affiliation = "state"
+tier = 1
+kind = "specialised"
+
+[[feed]]
+id = "spaceflight_now"
+name = "Spaceflight Now"
+url = "https://spaceflightnow.com/feed/"
+region = "western"
+language = "en"
+tier = 1
+kind = "specialised"
+
+[[feed]]
+id = "nasaspaceflight"
+name = "NASASpaceflight"
+url = "https://www.nasaspaceflight.com/feed/"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "universe_today"
+name = "Universe Today"
+url = "https://www.universetoday.com/feed/"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "space_in_africa"
+name = "Space in Africa"
+url = "https://spaceinafrica.com/feed/"
+region = "african"
+language = "en"
+tier = 2
+kind = "specialised"
+note = "Industrie spatiale africaine"
+
+# ---- IA & robotique ---------------------------------------------------------
+[[feed]]
+id = "mit_tech_review"
+name = "MIT Technology Review"
+url = "https://www.technologyreview.com/feed/"
+region = "western"
+language = "en"
+tier = 1
+kind = "general"
+note = "Couvre aussi d'autres technologies : filtré par mots-clés"
+
+[[feed]]
+id = "ieee_spectrum_robotics"
+name = "IEEE Spectrum"
+url = "https://spectrum.ieee.org/feeds/topic/robotics.rss"
+region = "western"
+language = "en"
+tier = 1
+kind = "specialised"
+
+[[feed]]
+id = "robot_report"
+name = "The Robot Report"
+url = "https://www.therobotreport.com/feed/"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "arxiv_cs_ai"
+name = "arXiv cs.AI"
+url = "https://rss.arxiv.org/rss/cs.AI"
+region = "western"
+language = "en"
+tier = 3
+kind = "specialised"
+note = "Très gros volume ; prépublications non relues par les pairs"
+
+[[feed]]
+id = "arxiv_cs_ro"
+name = "arXiv cs.RO"
+url = "https://rss.arxiv.org/rss/cs.RO"
+region = "western"
+language = "en"
+tier = 3
+kind = "specialised"
+note = "Robotique ; prépublications non relues par les pairs"
+
+[[feed]]
+id = "ieee_spectrum_ai"
+name = "IEEE Spectrum"
+url = "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss"
+region = "western"
+language = "en"
+tier = 1
+kind = "specialised"
+
+[[feed]]
+id = "the_decoder"
+name = "The Decoder"
+url = "https://the-decoder.com/feed/"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "techcrunch_ai"
+name = "TechCrunch"
+url = "https://techcrunch.com/category/artificial-intelligence/feed/"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+note = "Beaucoup d'annonces de levées de fonds : attention au contenu promotionnel"
+
+# Ajoutés le 30/11/2026 pour réduire la dépendance à Google (articles en texte complet)
+[[feed]]
+id = "scmp_tech"
+name = "South China Morning Post"
+url = "https://www.scmp.com/rss/36/feed"
+region = "chinese"
+language = "en"
+tier = 1
+kind = "general"
+note = "Rubrique technologie du SCMP (Chine)"
+
+[[feed]]
+id = "pandaily"
+name = "Pandaily"
+url = "https://pandaily.com/feed/"
+region = "chinese"
+language = "en"
+tier = 2
+kind = "general"
+note = "Technologie chinoise"
+
+[[feed]]
+id = "technode"
+name = "TechNode"
+url = "https://technode.com/feed/"
+region = "chinese"
+language = "en"
+tier = 2
+kind = "general"
+note = "Technologie chinoise"
+
+[[feed]]
+id = "interesting_engineering"
+name = "Interesting Engineering"
+url = "https://interestingengineering.com/feed"
+region = "western"
+language = "en"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "siliconangle_ai"
+name = "SiliconANGLE"
+url = "https://siliconangle.com/category/ai/feed/"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "wired_ai"
+name = "Wired"
+url = "https://www.wired.com/feed/tag/ai/latest/rss"
+region = "western"
+language = "en"
+tier = 1
+kind = "specialised"
+
+# ---- Santé & sciences du vivant ---------------------------------------------
+[[feed]]
+id = "nature"
+name = "Nature"
+url = "https://www.nature.com/nature.rss"
+region = "western"
+language = "en"
+tier = 1
+kind = "general"
+note = "Toutes disciplines : filtré par mots-clés"
+
+[[feed]]
+id = "sciencedaily_neuro"
+name = "ScienceDaily"
+url = "https://www.sciencedaily.com/rss/mind_brain/neuroscience.xml"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "sciencedaily_nano"
+name = "ScienceDaily"
+url = "https://www.sciencedaily.com/rss/matter_energy/nanotechnology.xml"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "stat_news"
+name = "STAT News"
+url = "https://www.statnews.com/feed/"
+region = "western"
+language = "en"
+tier = 1
+kind = "general"
+
+[[feed]]
+id = "nature_medicine"
+name = "Nature Medicine"
+url = "https://www.nature.com/nm.rss"
+region = "western"
+language = "en"
+tier = 1
+kind = "specialised"
+
+[[feed]]
+id = "medrxiv"
+name = "medRxiv"
+url = "https://connect.medrxiv.org/medrxiv_xml.php?subject=all"
+region = "western"
+language = "en"
+tier = 2
+kind = "general"
+note = "Prépublications médicales non relues par les pairs"
+
+[[feed]]
+id = "biorxiv_neuro"
+name = "bioRxiv"
+url = "https://connect.biorxiv.org/biorxiv_xml.php?subject=neuroscience"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+note = "Prépublications en neurosciences, non relues par les pairs"
+
+# ---- Défense ----------------------------------------------------------------
+[[feed]]
+id = "defense_news"
+name = "Defense News"
+url = "https://www.defensenews.com/arc/outboundfeeds/rss/"
+region = "western"
+language = "en"
+tier = 1
+kind = "specialised"
+
+[[feed]]
+id = "breaking_defense"
+name = "Breaking Defense"
+url = "https://breakingdefense.com/feed/"
+region = "western"
+language = "en"
+tier = 1
+kind = "specialised"
+
+[[feed]]
+id = "twz"
+name = "The War Zone"
+url = "https://www.twz.com/feed"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "c4isrnet"
+name = "C4ISRNET"
+url = "https://www.c4isrnet.com/arc/outboundfeeds/rss/"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "naval_news"
+name = "Naval News"
+url = "https://www.navalnews.com/feed/"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "war_on_the_rocks"
+name = "War on the Rocks"
+url = "https://warontherocks.com/feed/"
+region = "western"
+language = "en"
+tier = 1
+kind = "specialised"
+note = "Analyses stratégiques (peu d'articles, mais de fond)"
+
+[[feed]]
+id = "defenceweb"
+name = "defenceWeb"
+url = "https://www.defenceweb.co.za/feed/"
+region = "african"
+language = "en"
+tier = 2
+kind = "specialised"
+note = "Défense en Afrique (Afrique du Sud)"
+
+[[feed]]
+id = "military_africa"
+name = "Military Africa"
+url = "https://www.military.africa/feed/"
+region = "african"
+language = "en"
+tier = 3
+kind = "specialised"
+
+# ---- Géopolitique (un ou deux médias par point de vue) ----------------------
+[[feed]]
+id = "bbc_world"
+name = "BBC"
+url = "https://feeds.bbci.co.uk/news/world/rss.xml"
+region = "western"
+language = "en"
+affiliation = "public"
+tier = 1
+kind = "general"
+
+[[feed]]
+id = "france24_fr"
+name = "France 24"
+url = "https://www.france24.com/fr/rss"
+region = "western"
+language = "fr"
+affiliation = "public"
+tier = 1
+kind = "general"
+
+[[feed]]
+id = "aljazeera"
+name = "Al Jazeera"
+url = "https://www.aljazeera.com/xml/rss/all.xml"
+region = "arab_gulf"
+language = "en"
+affiliation = "state"
+tier = 1
+kind = "general"
+note = "Financé par l'État du Qatar"
+
+[[feed]]
+id = "aljazeera_arabic"
+name = "الجزيرة"
+url = "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9"
+region = "arab_gulf"
+language = "ar"
+affiliation = "state"
+tier = 1
+kind = "general"
+note = "Al Jazeera en arabe (Qatar)"
+
+[[feed]]
+id = "the_national"
+name = "The National"
+url = "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml"
+region = "arab_gulf"
+language = "en"
+affiliation = "state_aligned"
+tier = 1
+kind = "general"
+note = "Abou Dhabi (Émirats), propriété liée au pouvoir"
+
+[[feed]]
+id = "asharq_al_awsat"
+name = "Asharq Al-Awsat"
+url = "https://english.aawsat.com/feed"
+region = "arab_gulf"
+language = "en"
+affiliation = "state_aligned"
+tier = 1
+kind = "general"
+note = "Groupe saoudien SRMG, proche du pouvoir. Remplace Arab News (HTTP 403 le 30/11/2026)"
+
+[[feed]]
+id = "tehran_times"
+name = "Tehran Times"
+url = "https://www.tehrantimes.com/rss"
+region = "iranian"
+language = "en"
+affiliation = "state_aligned"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "irna_en"
+name = "IRNA"
+url = "https://en.irna.ir/rss"
+region = "iranian"
+language = "en"
+affiliation = "state"
+tier = 2
+kind = "general"
+note = "Agence de presse officielle iranienne"
+
+[[feed]]
+id = "mehr_en"
+name = "Mehr News"
+url = "https://en.mehrnews.com/rss"
+region = "iranian"
+language = "en"
+affiliation = "state_aligned"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "scmp"
+name = "South China Morning Post"
+url = "https://www.scmp.com/rss/91/feed"
+region = "chinese"
+language = "en"
+tier = 1
+kind = "general"
+note = "Hong Kong, propriété d'Alibaba : pas un média d'État"
+
+[[feed]]
+id = "cgtn_world"
+name = "CGTN"
+url = "https://www.cgtn.com/subscribe/rss/section/world.xml"
+region = "chinese"
+language = "en"
+affiliation = "state"
+tier = 2
+kind = "general"
+note = "Télévision d'État chinoise"
+
+[[feed]]
+id = "tass"
+name = "TASS"
+url = "https://tass.com/rss/v2.xml"
+region = "russian"
+language = "en"
+affiliation = "state"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "rt"
+name = "RT"
+url = "https://www.rt.com/rss/news/"
+region = "russian"
+language = "en"
+affiliation = "state"
+tier = 3
+kind = "general"
+
+[[feed]]
+id = "meduza_en"
+name = "Meduza"
+url = "https://meduza.io/rss/en/all"
+region = "russian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Média russe indépendant en exil : contrepoint aux médias d'État"
+
+[[feed]]
+id = "the_hindu_intl"
+name = "The Hindu"
+url = "https://www.thehindu.com/news/international/feeder/default.rss"
+region = "indian"
+language = "en"
+tier = 1
+kind = "general"
+
+[[feed]]
+id = "hindustan_times_world"
+name = "Hindustan Times"
+url = "https://www.hindustantimes.com/feeds/rss/world-news/rssfeed.xml"
+region = "indian"
+language = "en"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "rfi_afrique"
+name = "RFI"
+url = "https://www.rfi.fr/fr/afrique/rss"
+region = "western"
+language = "fr"
+affiliation = "public"
+tier = 1
+kind = "general"
+note = "Média public français qui couvre l'Afrique : point de vue occidental, pas africain"
+
+[[feed]]
+id = "jeune_afrique"
+name = "Jeune Afrique"
+url = "https://www.jeuneafrique.com/feed/"
+region = "african"
+language = "fr"
+tier = 2
+kind = "general"
+note = "Magazine panafricain basé à Paris"
+
+[[feed]]
+id = "allafrica"
+name = "AllAfrica"
+url = "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf"
+region = "african"
+language = "en"
+tier = 2
+kind = "general"
+note = "Agrégateur de médias africains"
+
+[[feed]]
+id = "daily_maverick"
+name = "Daily Maverick"
+url = "https://www.dailymaverick.co.za/dmrss/"
+region = "african"
+language = "en"
+tier = 1
+kind = "general"
+note = "Afrique du Sud"
+
+[[feed]]
+id = "premium_times"
+name = "Premium Times"
+url = "https://www.premiumtimesng.com/feed"
+region = "african"
+language = "en"
+tier = 2
+kind = "general"
+note = "Nigeria"
+
+[[feed]]
+id = "seneweb"
+name = "Seneweb"
+url = "https://www.seneweb.com/feed"
+region = "african"
+language = "fr"
+tier = 3
+kind = "general"
+note = "Sénégal, francophone"
+
+[[feed]]
+id = "advanced_tv_satellite"
+name = "Advanced Television"
+url = "https://advanced-television.com/category/satellite/feed/"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+note = "Opérateurs satellites (Eutelsat/OneWeb, AST SpaceMobile…) — ajouté le 30/11/2026"
+
+[[feed]]
+id = "esa_webb"
+name = "ESA/Webb"
+url = "https://esawebb.org/news/feed/"
+region = "western"
+language = "en"
+affiliation = "public"
+tier = 1
+kind = "specialised"
+note = "Communiqués officiels du télescope James Webb (environ un par semaine)"
+
+# ---- Sitemaps d'actualité (ajoutés le 30/11/2026) ---------------------------
+#  Articles des 48 dernières heures avec leur adresse réelle, y compris pour des sites
+#  dont le flux RSS est bloqué ou incomplet. Filtrés par mots-clés comme les flux généralistes.
+[[feed]]
+id = "cgtn_sitemap"
+name = "CGTN"
+type = "sitemap"
+url = "https://www.cgtn.com/sitemap_latestnews.xml"
+region = "chinese"
+language = "en"
+affiliation = "state"
+tier = 2
+kind = "general"
+note = "Ne pas utiliser sitemap_news.xml (archive complète, 16 Mo)"
+
+[[feed]]
+id = "indian_express_sitemap"
+name = "The Indian Express"
+type = "sitemap"
+url = "https://indianexpress.com/news-sitemap.xml"
+region = "indian"
+language = "en"
+tier = 1
+kind = "general"
+
+[[feed]]
+id = "the_hindu_sitemap"
+name = "The Hindu"
+type = "sitemap"
+url = "https://www.thehindu.com/sitemap/googlenews/all/all.xml"
+region = "indian"
+language = "en"
+tier = 1
+kind = "general"
+
+[[feed]]
+id = "aljazeera_sitemap"
+name = "Al Jazeera"
+type = "sitemap"
+url = "https://www.aljazeera.com/news-sitemap.xml"
+region = "arab_gulf"
+language = "en"
+affiliation = "state"
+tier = 1
+kind = "general"
+
+[[feed]]
+id = "down_to_earth_sitemap"
+name = "Down To Earth"
+type = "sitemap"
+url = "https://www.downtoearth.org.in/news_sitemap.xml"
+region = "indian"
+language = "en"
+tier = 1
+kind = "general"
+note = "Environnement, eau, agriculture, développement rural en Inde (son flux RSS est mort)"
+
+# ---- Chine, Inde & développement --------------------------------------------
+[[feed]]
+id = "cgtn_china"
+name = "CGTN"
+url = "https://www.cgtn.com/subscribe/rss/section/china.xml"
+region = "chinese"
+language = "en"
+affiliation = "state"
+tier = 2
+kind = "general"
+note = "Remplace China Daily (HTTP 404 le 30/11/2026)"
+
+[[feed]]
+id = "ecns"
+name = "ECNS"
+url = "http://www.ecns.cn/rss/rss.xml"
+region = "chinese"
+language = "en"
+affiliation = "state"
+tier = 2
+kind = "general"
+note = "China News Service (agence d'État)"
+
+[[feed]]
+id = "scmp_china"
+name = "South China Morning Post"
+url = "https://www.scmp.com/rss/4/feed"
+region = "chinese"
+language = "en"
+tier = 1
+kind = "general"
+note = "Rubrique Chine du SCMP"
+
+[[feed]]
+id = "businessline_agri"
+name = "BusinessLine"
+url = "https://www.thehindubusinessline.com/economy/agri-business/feeder/default.rss"
+region = "indian"
+language = "en"
+tier = 2
+kind = "general"
+note = "Agriculture indienne (groupe The Hindu)"
+
+[[feed]]
+id = "h2o_global"
+name = "H2O Global News"
+url = "https://www.h2oglobalnews.com/feed/"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+note = "Technologies de l'eau"
+
+[[feed]]
+id = "mint_economy"
+name = "Mint"
+url = "https://www.livemint.com/rss/economy"
+region = "indian"
+language = "en"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "mongabay"
+name = "Mongabay"
+url = "https://news.mongabay.com/feed/"
+region = "western"
+language = "en"
+tier = 2
+kind = "general"
+note = "Environnement, eau, agriculture"
+
+[[feed]]
+id = "water_power"
+name = "International Water Power & Dam Construction"
+url = "https://www.waterpowermagazine.com/rss"
+region = "western"
+language = "en"
+tier = 2
+kind = "specialised"
+note = "Hydroélectricité et barrages"
+
+[[feed]]
+id = "the_hindu_national"
+name = "The Hindu"
+url = "https://www.thehindu.com/news/national/feeder/default.rss"
+region = "indian"
+language = "en"
+tier = 1
+kind = "general"
+
+
+# =============================================================================
+#  MÉDIAS CONNUS (trouvés par la recherche Google Actualités)
+# =============================================================================
+#  Google Actualités renvoie des articles de milliers de médias. Pour ceux listés
+#  ici, on connaît la région et l'affiliation (utile pour la lecture croisée des
+#  points de vue). Les médias des flux ci-dessus sont reconnus automatiquement.
+#  Un média inconnu est classé region = "other", tier = 3.
+#   name / aliases  noms tels qu'affichés par Google
+#   domains         adresse(s) du site, sans « www. »
+
+[[outlet]]
+name = "Reuters"
+region = "western"
+tier = 1
+domains = ["reuters.com"]
+
+[[outlet]]
+name = "Associated Press"
+aliases = ["AP News", "The Associated Press"]
+region = "western"
+tier = 1
+domains = ["apnews.com"]
+
+[[outlet]]
+name = "AFP"
+aliases = ["Agence France-Presse"]
+region = "western"
+affiliation = "public"
+tier = 1
+
+[[outlet]]
+name = "Le Monde"
+aliases = ["Le Monde.fr"]
+region = "western"
+tier = 1
+domains = ["lemonde.fr"]
+
+[[outlet]]
+name = "The Guardian"
+region = "western"
+tier = 1
+domains = ["theguardian.com"]
+
+[[outlet]]
+name = "Financial Times"
+region = "western"
+tier = 1
+domains = ["ft.com"]
+
+[[outlet]]
+name = "Xinhua"
+aliases = ["Xinhua News Agency", "news.cn", "english.news.cn"]
+region = "chinese"
+affiliation = "state"
+tier = 2
+domains = ["news.cn", "xinhuanet.com"]
+
+[[outlet]]
+name = "Global Times"
+region = "chinese"
+affiliation = "state"
+tier = 3
+domains = ["globaltimes.cn"]
+
+[[outlet]]
+name = "China Daily"
+aliases = ["China Daily - Global Edition"]
+region = "chinese"
+affiliation = "state"
+tier = 2
+domains = ["chinadaily.com.cn"]
+
+[[outlet]]
+name = "Al Arabiya"
+aliases = ["Al Arabiya English", "العربية"]
+region = "arab_gulf"
+affiliation = "state_aligned"
+tier = 2
+domains = ["alarabiya.net"]
+
+[[outlet]]
+name = "Arab News"
+region = "arab_gulf"
+affiliation = "state_aligned"
+tier = 2
+domains = ["arabnews.com"]
+
+[[outlet]]
+name = "Gulf News"
+region = "arab_gulf"
+affiliation = "state_aligned"
+tier = 2
+domains = ["gulfnews.com"]
+
+[[outlet]]
+name = "Khaleej Times"
+region = "arab_gulf"
+affiliation = "state_aligned"
+tier = 2
+domains = ["khaleejtimes.com"]
+
+[[outlet]]
+name = "Press TV"
+aliases = ["PressTV"]
+region = "iranian"
+affiliation = "state"
+tier = 3
+domains = ["presstv.ir"]
+
+[[outlet]]
+name = "Tasnim News Agency"
+aliases = ["Tasnim"]
+region = "iranian"
+affiliation = "state_aligned"
+tier = 3
+domains = ["tasnimnews.com"]
+
+[[outlet]]
+name = "Sputnik"
+aliases = ["Sputnik International", "sputnikglobe.com"]
+region = "russian"
+affiliation = "state"
+tier = 3
+domains = ["sputnikglobe.com"]
+
+[[outlet]]
+name = "The Times of India"
+aliases = ["Times of India"]
+region = "indian"
+tier = 2
+domains = ["timesofindia.indiatimes.com"]
+
+[[outlet]]
+name = "The Economic Times"
+aliases = ["Economic Times"]
+region = "indian"
+tier = 2
+domains = ["economictimes.indiatimes.com"]
+
+[[outlet]]
+name = "NDTV"
+region = "indian"
+tier = 2
+domains = ["ndtv.com"]
+
+[[outlet]]
+name = "The Indian Express"
+aliases = ["Indian Express"]
+region = "indian"
+tier = 1
+domains = ["indianexpress.com"]
+
+[[outlet]]
+name = "PIB"
+aliases = ["Press Information Bureau", "pib.gov.in", "www.pib.gov.in"]
+region = "indian"
+affiliation = "state"
+tier = 2
+domains = ["pib.gov.in"]
+note = "Communiqués officiels du gouvernement indien"
+
+[[outlet]]
+name = "ECNS"
+aliases = ["Ecns.cn", "China News Service"]
+region = "chinese"
+affiliation = "state"
+tier = 2
+domains = ["ecns.cn"]
+
+[[outlet]]
+name = "People's Daily"
+aliases = ["People's Daily Online"]
+region = "chinese"
+affiliation = "state"
+tier = 2
+domains = ["people.cn"]
+
+[[outlet]]
+name = "Nation Africa"
+aliases = ["Daily Nation"]
+region = "african"
+tier = 2
+domains = ["nation.africa"]
+
+[[outlet]]
+name = "The East African"
+region = "african"
+tier = 2
+domains = ["theeastafrican.co.ke"]
+
+[[outlet]]
+name = "Africanews"
+region = "african"
+tier = 2
+domains = ["africanews.com"]
+
+[[outlet]]
+name = "Science"
+aliases = ["Science | AAAS", "science.org"]
+region = "western"
+tier = 1
+domains = ["science.org"]
+
+
+# =============================================================================
+#  LES 7 THÈMES (une synthèse par thème, chaque matin)
+# =============================================================================
+#  Chaque thème a :
+#   id, emoji, title, subtopics
+#   topics            les sujets du cahier des charges dans ce thème, chacun avec ses mots-clés.
+#                     Chaque sujet a des places garanties dans la sélection (topic_quota) ;
+#                     un sujet sans article du jour est signalé à l'IA et dans topics.md.
+#                     Ses mots-clés s'ajoutent automatiquement à « keywords ».
+#   feeds             identifiants des flux ci-dessus
+#   queries           recherches Google Actualités ; edition = en, fr, ar ou in (Inde)
+#   keywords          mots qui rendent un article pertinent (titre et résumé) ;
+#                     servent à trier et à filtrer les flux généralistes.
+#                     - majuscules/minuscules ignorées, mot entier : "robot" ne trouve pas "robotique"
+#                     - une * finale cherche le début du mot : "robot*" trouve robot, robots, robotique
+#                     - les sigles en MAJUSCULES (5 lettres max) respectent la casse : "LEO" ne trouve pas "Leo"
+#                     - les mots arabes sont cherchés partout dans le mot
+#                     - "A & B" : les deux doivent apparaître, ex. "China & agricultur*"
+#   exclude           mots qui pénalisent un article pour ce thème (en plus de la liste générale)
+#   required_regions  points de vue à représenter obligatoirement (géopolitique)
+#   instructions      consignes données à l'IA pour ce thème
+#   special_section   section supplémentaire insérée dans la structure (facultatif)
+#   share_stories     true = peut garder un sujet aussi traité par un autre thème (facultatif)
+
+# ------------------------------------------------------------------ 1
+[[briefing]]
+id = "quantique"
+emoji = "🔬"
+title = "Quantique"
+subtopics = "usages des technologies quantiques, physique quantique"
+topics = [
+  { name = "Usages des technologies quantiques", keywords = ["quantum comput*", "quantum computer*", "quantum sens*", "quantum communic*", "quantum network*", "post-quantum", "quantum cryptograph*", "quantum key", "qubit*", "quantum advantage", "informatique quantique", "ordinateur quantique", "capteur* quantique*"] },
+  { name = "Physique quantique", keywords = ["quantum physic*", "entanglement", "quantum material*", "quantum optic*", "quantum state*", "superposition", "quantum gravity", "physique quantique", "intrication"] },
+]
+feeds = [
+  "arxiv_quant_ph", "phys_org_quantum", "quanta", "quantum_insider",
+  "physics_world", "quantum_computing_report",
+]
+queries = [
+  { q = '"quantum computing" OR "quantum computer" OR qubits', edition = "en" },
+  { q = '"quantum sensing" OR "quantum communication" OR "quantum network" OR "post-quantum"', edition = "en" },
+  { q = '"quantum physics" OR "quantum entanglement" OR "quantum materials"', edition = "en" },
+  { q = 'quantum China OR "quantum satellite" OR Zuchongzhi OR Jiuzhang', edition = "en" },
+  { q = '"informatique quantique" OR "physique quantique" OR "technologies quantiques"', edition = "fr" },
+]
+keywords = [
+  "quantum", "qubit", "qubits", "entanglement", "superconducting", "trapped ion", "photonic",
+  "post-quantum", "Zuchongzhi", "Jiuzhang",
+  "quantique", "intrication", "cryptographie post-quantique",
+  "كمومي", "الحوسبة الكمومية",
+]
+exclude = [
+  "quantum stock*", "Bitcoin", "Ethereum", "blockchain", "crypto", "cryptocurrenc*", "crypto market*",
+  "token", "tokens", "DeFi",  # pas « crypto* » : bloquerait « cryptography » (sujet central)
+  "LayerZero", "Aptos", "Solana", "Zcash", "wallet*",
+]
+instructions = """Lecteur de niveau expert en physique : utilise le vocabulaire technique (qubits physiques et logiques, taux d'erreur, fidélité, temps de cohérence, correction d'erreurs, architectures : supraconducteurs, ions piégés, photonique, atomes neutres, spins).
+Distingue clairement un résultat de laboratoire, un prototype, un produit commercial et une annonce marketing. Sois critique sur les revendications d'« avantage quantique » : précise si elles sont contestées ou vérifiées indépendamment.
+Les articles arXiv sont des prépublications non relues par les pairs : signale-le, et ne retiens que les travaux réellement marquants.
+Suis la course entre États-Unis, Chine, Europe et autres pays, les financements publics et privés, et les applications concrètes (chimie, matériaux, finance, cybersécurité, capteurs, navigation, imagerie).
+Angle Afrique : formation et recherche quantiques sur le continent, coopérations internationales, enjeux de la cryptographie post-quantique pour les banques, opérateurs télécoms et États africains."""
+
+# ------------------------------------------------------------------ 2
+[[briefing]]
+id = "espace"
+emoji = "🚀"
+title = "Espace"
+subtopics = "télescope James Webb, astronomie, SpaceX, Starlink, satellites Internet en orbite basse (LEO), projets spatiaux chinois"
+topics = [
+  { name = "Télescope James Webb", keywords = ["James Webb", "JWST", "Webb telescope", "télescope Webb"] },
+  { name = "Astronomie", keywords = ["astronom*", "galax*", "exoplanet*", "black hole*", "supernova*", "neutron star*", "quasar*", "pulsar*", "telescope*", "trou noir", "exoplanète*"] },
+  { name = "SpaceX", keywords = ["SpaceX", "Starship", "Falcon 9", "Falcon Heavy", "Crew Dragon"] },
+  { name = "Starlink", keywords = ["Starlink", "Starshield"] },
+  { name = "Internet par satellites en orbite basse (hors Starlink)", keywords = ["Amazon Leo", "Kuiper", "OneWeb", "Eutelsat", "AST SpaceMobile", "Telesat", "Lightspeed", "IRIS²", "IRIS2", "Guowang", "Qianfan", "SpaceSail", "Thousand Sails", "satellite internet", "direct-to-device", "LEO constellation", "low Earth orbit", "megaconstellation*", "internet par satellite"] },
+  { name = "Programmes spatiaux chinois", keywords = ["Shenzhou", "Tiangong", "Chang'e", "Tianwen", "Long March", "CNSA", "taikonaut*", "China & space", "Chinese & space", "China & rocket*", "Chine & spatial"] },
+]
+feeds = [
+  "spacenews", "space_com", "phys_org_astronomy", "nasa",
+  "spaceflight_now", "nasaspaceflight", "universe_today", "space_in_africa",
+  "cgtn_sitemap", "the_hindu_sitemap", "advanced_tv_satellite", "esa_webb",
+]
+queries = [
+  { q = '"James Webb" OR JWST', edition = "en" },
+  { q = 'astronomers OR astronomy OR exoplanet OR "black hole" OR galaxy', edition = "en" },
+  { q = 'SpaceX OR Starship OR "Falcon 9"', edition = "en" },
+  { q = 'Starlink OR "Project Kuiper" OR OneWeb OR "satellite internet"', edition = "en" },
+  { q = '"low Earth orbit" OR "LEO constellation" OR Guowang OR Qianfan', edition = "en" },
+  { q = '"China space" OR CNSA OR Tiangong OR Shenzhou OR "Long March"', edition = "en" },
+  { q = 'Starlink Africa OR "African Space Agency"', edition = "en" },
+  { q = 'Starlink Afrique OR "spatial chinois" OR "James Webb" OR astronomie', edition = "fr" },
+  # Ajoutées le 30/11/2026 : sujets faibles (noms actuels des constellations ; Kuiper = « Amazon Leo »)
+  { q = '"Amazon Leo" OR Kuiper OR OneWeb OR Eutelsat OR "AST SpaceMobile" OR Telesat OR "IRIS²"', edition = "en" },
+  { q = 'Guowang OR Qianfan OR SpaceSail OR "Thousand Sails" OR "China satellite internet"', edition = "en" },
+  { q = '"satellite internet" OR "satellite broadband" OR "direct-to-device" Africa', edition = "en" },
+]
+keywords = [
+  "James Webb", "JWST", "astronom*", "exoplanet*", "black hole*", "galax*", "telescope*",
+  "SpaceX", "Starship", "Falcon 9", "Starlink", "Kuiper", "OneWeb", "low Earth orbit", "LEO",
+  "satellite", "Guowang", "Qianfan", "CNSA", "Tiangong", "Shenzhou", "Long March", "Chang'e",
+  "rocket*", "launch", "orbit*", "African Space Agency", "astronaut*", "space station",
+  "ISS", "spacecraft", "Artemis", "lunar", "Moon", "Mars", "taikonaut*",
+  "astronaute*", "station spatiale",
+  "télescope", "fusée", "spatial", "satellites",
+  "الفضاء", "قمر صناعي",
+]
+exclude = []
+instructions = """Niveau expert : donne les données techniques (orbites, masses, charges utiles, instruments, cadence de lancements, nombre de satellites en orbite, débits).
+Pour James Webb et l'astronomie : explique la portée scientifique réelle d'une découverte, la méthode utilisée (spectroscopie, transit, imagerie directe, lentille gravitationnelle...) et précise si l'article scientifique est publié dans une revue ou seulement en prépublication.
+Pour SpaceX et Starlink : écarte les déclarations promotionnelles et les promesses non tenues ; distingue ce qui est annoncé de ce qui est réalisé ; suis l'économie du secteur (contrats, valorisation, concurrence, régulation).
+Suis la compétition des constellations en orbite basse (Starlink, Kuiper, OneWeb, Guowang, Qianfan) et le programme spatial chinois (station Tiangong, Lune, Mars, lanceurs, coopérations internationales).
+Angle Afrique : autorisations, interdictions et prix de Starlink selon les pays, accès à Internet dans les zones rurales, souveraineté numérique, Agence spatiale africaine et agences nationales, satellites africains, coopérations spatiales avec la Chine et les autres puissances."""
+
+# ------------------------------------------------------------------ 3
+[[briefing]]
+id = "ia"
+emoji = "🤖"
+title = "IA & robotique"
+subtopics = "intelligence artificielle générale (AGI), IA agentique, robots dotés d'IA"
+topics = [
+  { name = "Intelligence artificielle générale (AGI)", keywords = ["AGI", "artificial general intelligence", "superintelligence", "frontier model*", "IA générale"] },
+  { name = "IA agentique", keywords = ["agentic", "AI agent", "AI agents", "agents IA", "agent IA", "autonomous agent*"] },
+  { name = "Robots dotés d'IA", keywords = ["humanoid*", "robot*", "embodied AI", "robotique", "robot* humanoïde*"] },
+]
+feeds = [
+  "mit_tech_review", "ieee_spectrum_robotics", "robot_report", "arxiv_cs_ai",
+  "arxiv_cs_ro", "ieee_spectrum_ai", "the_decoder", "techcrunch_ai",
+  "scmp_tech", "pandaily", "technode", "interesting_engineering", "siliconangle_ai", "wired_ai",
+  "cgtn_sitemap",
+]
+queries = [
+  { q = '"artificial general intelligence" OR AGI OR superintelligence', edition = "en" },
+  { q = '"AI agents" OR "agentic AI" OR "AI agent"', edition = "en" },
+  { q = '"humanoid robot" OR "humanoid robots" OR "embodied AI" OR "AI robotics"', edition = "en" },
+  { q = 'OpenAI OR Anthropic OR "Google DeepMind" OR DeepSeek OR Qwen OR "Mistral AI"', edition = "en" },
+  { q = '"AI safety" OR "AI regulation" OR "AI Act" OR "AI governance"', edition = "en" },
+  { q = '"artificial intelligence" Africa', edition = "en" },
+  { q = '"intelligence artificielle" Afrique OR "agents IA" OR "robots humanoïdes"', edition = "fr" },
+  # Ajoutée le 30/11/2026 : AGI — annonces des laboratoires et sûreté plutôt que spéculation
+  { q = '"frontier AI" OR "frontier model" OR "AI Safety Institute" OR "AI safety" OR "AGI" research', edition = "en" },
+]
+keywords = [
+  "AGI", "artificial general intelligence", "superintelligence", "AI agent", "AI agents", "agentic",
+  "humanoid*", "robot*", "embodied AI", "large language model", "LLM",
+  "OpenAI", "Anthropic", "DeepMind", "DeepSeek", "Qwen", "Mistral", "AI safety", "AI Act",
+  "artificial intelligence",
+  "intelligence artificielle", "IA", "agents IA", "robot humanoïde",
+  "الذكاء الاصطناعي",
+]
+exclude = ["best AI tools", "AI tools to"]
+instructions = """Niveau expert. Filtre strictement le battage médiatique : ignore les contenus promotionnels, les annonces sans démonstration et les prédictions non étayées sur l'arrivée de l'IA générale.
+Pour chaque nouveau modèle ou système, distingue les résultats annoncés par l'entreprise des évaluations indépendantes, et précise les limites connues.
+Pour l'IA agentique, privilégie les déploiements réels (entreprises, administrations), les échecs, les coûts et les enjeux de sécurité.
+Pour la robotique, suis les robots humanoïdes et industriels, la production en série, la concurrence Chine / États-Unis et les coûts.
+Suis aussi la régulation, la gouvernance et les débats sur la sécurité de l'IA, ainsi que la géopolitique des puces et du calcul.
+Angle Afrique : adoption, langues africaines, centres de données, emploi, start-up, talents et politiques publiques sur le continent."""
+
+# ------------------------------------------------------------------ 4
+[[briefing]]
+id = "sante"
+emoji = "🧬"
+title = "Santé & sciences du vivant"
+subtopics = "usages des neurosciences, nanobiologie, technologies de santé disruptives"
+topics = [
+  { name = "Applications des neurosciences", keywords = ["neuroscien*", "neurotechnolog*", "neuron*", "brain", "brain-computer interface", "brain implant", "EEG", "Neuralink", "cerveau", "neurosciences"] },
+  { name = "Nanobiologie", keywords = ["nanomedicine", "nanoparticle*", "nanobio*", "nanorobot*", "nanocarrier*", "nanotechnolog*", "nanomédecine", "nanoparticule*"] },
+  { name = "Technologies de santé disruptives", keywords = ["gene therapy", "gene editing", "CRISPR", "mRNA", "cell therapy", "medical AI", "AI & diagnos*", "drug discovery", "clinical trial", "organoid*", "biomarker*", "thérapie génique", "essai clinique"] },
+]
+feeds = [
+  "nature", "sciencedaily_neuro", "sciencedaily_nano", "stat_news",
+  "nature_medicine", "medrxiv", "biorxiv_neuro",
+  "down_to_earth_sitemap",
+]
+queries = [
+  { q = 'neuroscience OR neurotechnology OR "brain-computer interface" OR "brain implant"', edition = "en" },
+  { q = 'nanomedicine OR nanobiotechnology OR "nanoparticle therapy" OR nanorobots', edition = "en" },
+  { q = '"gene therapy" OR "gene editing" OR CRISPR OR "mRNA vaccine" OR "cell therapy"', edition = "en" },
+  { q = '"AI drug discovery" OR "AI diagnostics" OR "medical AI"', edition = "en" },
+  { q = 'Africa "health innovation" OR "malaria vaccine" OR "sickle cell" therapy', edition = "en" },
+  { q = 'neurosciences OR nanomédecine OR "thérapie génique" OR "innovation médicale"', edition = "fr" },
+  # Ajoutée le 30/11/2026 : nanobiologie
+  { q = '"nanoparticle" "drug delivery" OR "lipid nanoparticles" OR nanocarrier OR "DNA nanotechnology"', edition = "en" },
+]
+keywords = [
+  "neuroscience", "neurotechnology", "brain-computer interface", "brain implant", "neuron*", "brain",
+  "nanomedicine", "nanoparticle*", "nanobio*", "nanorobot*",
+  "gene therapy", "gene editing", "CRISPR", "mRNA", "cell therapy", "clinical trial", "drug discovery",
+  "FDA", "malaria", "sickle cell", "tuberculosis", "vaccin*",
+  "Alzheimer*", "Parkinson*", "ALS", "cancer", "tumor*", "tumour*", "Neuralink", "EEG",
+  "organoid*", "biomarker*", "diagnostic*", "Ebola", "HIV", "antibiotic*", "drug delivery",
+  "psychedelic*", "mental health", "stem cell*", "prosthe*",
+  "neurosciences", "nanomédecine", "thérapie génique", "essai clinique", "paludisme", "drépanocytose",
+  "implant cérébral", "cancer", "maladie d'Alzheimer",
+  "علم الأعصاب", "لقاح",
+]
+exclude = ["neuroscience says", "science says", "stocks", "summit opens", "raises Rs"]
+instructions = """Niveau expert en biologie et médecine. Pour chaque avancée, précise le type d'étude (in vitro, animal, essai clinique de phase I/II/III, étude observationnelle), la taille de l'échantillon, la revue, et si l'étude est relue par les pairs ou en prépublication.
+Distingue preuve de concept et application clinique, et indique le statut réglementaire quand il est connu (FDA, EMA, autres agences).
+Écarte les communiqués promotionnels et les promesses de « révolution » sans données.
+Usages des neurosciences : interfaces cerveau-machine, neurotechnologies, santé mentale, éducation et apprentissage, mais aussi neuromarketing et usages militaires, avec leurs enjeux éthiques.
+Angle Afrique : pertinence pour les maladies prioritaires sur le continent (paludisme, drépanocytose, tuberculose, VIH, maladies tropicales négligées), coût, accès, essais cliniques et production locale."""
+
+# ------------------------------------------------------------------ 5
+[[briefing]]
+id = "defense"
+emoji = "🛡️"
+title = "Défense & technologies militaires"
+subtopics = "drones, nouvelles technologies militaires"
+topics = [
+  { name = "Drones", keywords = ["drone*", "UAV", "loitering munition*", "Shahed", "Bayraktar", "unmanned", "drones militaires", "طائرة مسيرة", "مسيرات"] },
+  { name = "Nouvelles technologies militaires", keywords = ["hypersonic", "laser weapon*", "directed energy", "electronic warfare", "military AI", "autonomous weapon*", "counter-drone", "missile defen*", "air defen*", "railgun", "military satellite*", "armement"] },
+]
+feeds = [
+  "defense_news", "breaking_defense", "twz", "c4isrnet", "naval_news",
+  "war_on_the_rocks", "defenceweb", "military_africa",
+  "cgtn_sitemap", "indian_express_sitemap",
+]
+queries = [
+  { q = '"military drone" OR "drone warfare" OR "counter-drone" OR "loitering munition"', edition = "en" },
+  { q = 'hypersonic OR "directed energy weapon" OR "laser weapon" OR "military AI" OR "autonomous weapons"', edition = "en" },
+  { q = '"defense technology" OR "defence technology" OR "electronic warfare" OR "military satellite"', edition = "en" },
+  { q = 'drones Africa military OR Bayraktar Africa', edition = "en" },
+  { q = 'drones Sahel OR "drones militaires" OR armement Afrique', edition = "fr" },
+]
+keywords = [
+  "drone", "drones", "UAV", "loitering munition", "counter-drone", "hypersonic", "laser weapon",
+  "directed energy", "electronic warfare", "missile*", "military AI", "autonomous weapon*",
+  "defense", "defence", "military", "Bayraktar", "Shahed",
+  "drones militaires", "armement", "défense", "militaire",
+  "طائرة مسيرة", "مسيرات",
+]
+exclude = []
+instructions = """Niveau expert. Analyse les capacités réelles, la doctrine d'emploi, les retours d'expérience des conflits en cours et les budgets de défense.
+Les déclarations des belligérants et des industriels sont des revendications : présente-les comme telles et signale quand elles ne sont pas confirmées de façon indépendante. Écarte la propagande et les contenus promotionnels des fabricants.
+Suis la prolifération et les exportations d'armements (Turquie, Iran, Chine, Israël, États-Unis, Russie, Europe...), notamment vers l'Afrique.
+Angle Afrique : usage des drones par les armées et les groupes armés africains, sécurité au Sahel, dans la Corne de l'Afrique et dans les Grands Lacs, industries de défense africaines.
+Reste au niveau de l'analyse stratégique et technologique."""
+
+# ------------------------------------------------------------------ 6
+[[briefing]]
+id = "geopolitique"
+emoji = "🌍"
+title = "Géopolitique & crise Iran–Golfe"
+subtopics = "géopolitique mondiale, crise Iran et pays du Golfe"
+topics = [
+  { name = "Géopolitique mondiale", keywords = ["Ukraine", "Russia", "Taiwan", "NATO", "Gaza", "Israel", "BRICS", "G20", "Security Council", "summit", "Sahel", "African Union", "Kim Jong*", "geopolitic*", "géopolitique", "OTAN", "ONU"] },
+  { name = "Crise Iran – pays du Golfe", keywords = ["Iran", "Tehran", "Hormuz", "Gulf", "Saudi", "Qatar", "Emirates", "UAE", "Houthi*", "Téhéran", "Golfe", "إيران", "الخليج"] },
+]
+feeds = [
+  # Occidental
+  "bbc_world", "france24_fr", "rfi_afrique",
+  # Chinois
+  "scmp", "cgtn_world", "cgtn_sitemap",
+  # Arabe et Golfe (Qatar, Émirats, Arabie saoudite)
+  "aljazeera", "aljazeera_arabic", "the_national", "asharq_al_awsat", "aljazeera_sitemap",
+  # Iranien
+  "tehran_times", "irna_en", "mehr_en",
+  # Russe
+  "tass", "rt", "meduza_en",
+  # Indien
+  "the_hindu_intl", "hindustan_times_world", "indian_express_sitemap", "the_hindu_sitemap",
+  # Africain
+  "jeune_afrique", "allafrica", "daily_maverick", "premium_times", "seneweb",
+]
+queries = [
+  { q = 'Iran OR Tehran OR "Strait of Hormuz"', edition = "en" },
+  { q = '"Gulf states" OR "Saudi Arabia" OR "United Arab Emirates" OR Qatar OR "Persian Gulf"', edition = "en" },
+  { q = 'geopolitics OR "foreign policy" OR "UN Security Council" OR BRICS OR G20', edition = "en" },
+  { q = 'site:globaltimes.cn OR site:news.cgtn.com OR site:english.news.cn', edition = "en" },
+  { q = 'Iran OR "golfe Persique" OR géopolitique OR diplomatie', edition = "fr" },
+  { q = 'Sahel OR "Union africaine" OR "Alliance des États du Sahel"', edition = "fr" },
+  { q = 'إيران OR الخليج', edition = "ar" },
+]
+keywords = [
+  "Iran", "Tehran", "Hormuz", "Gulf", "Saudi", "Emirates", "UAE", "Qatar", "Oman", "Bahrain",
+  "Kuwait", "Red Sea", "Houthi", "sanctions", "nuclear", "IAEA", "BRICS", "G20", "Security Council",
+  "diplomacy", "summit", "ceasefire", "Sahel", "African Union", "geopolitic*", "foreign minister",
+  "foreign policy", "Ukraine", "Russia", "Kremlin", "Putin", "China", "Beijing", "Xi Jinping",
+  "Taiwan", "NATO", "Israel", "Gaza", "Lebanon", "Syria", "Yemen", "United Nations", "UN",
+  "tariff*", "trade war", "war", "invasion", "peace talks", "election*", "coup",
+  "Téhéran", "Golfe", "Arabie saoudite", "Émirats", "diplomatie", "Union africaine", "géopolitique",
+  "cessez-le-feu", "Russie", "Chine", "Pékin", "Taïwan", "OTAN", "Israël", "Liban", "Syrie",
+  "Yémen", "ONU", "guerre", "coup d'État",
+  "إيران", "طهران", "الخليج", "هرمز", "السعودية", "عقوبات", "أوكرانيا", "روسيا", "الصين",
+  "إسرائيل", "غزة",
+]
+exclude = []
+required_regions = ["western", "chinese", "arab_gulf", "iranian", "russian", "indian", "african"]
+# La géopolitique peut garder un sujet déjà traité par un autre thème (angle différent :
+# ex. Starlink en Iran = technologie dans « Espace », conflit dans « Géopolitique »).
+share_stories = true
+special_section = """## 🧭 Lecture croisée des points de vue
+Pour les 2 événements majeurs du jour, comparer comment les présentent les médias de chaque région, uniquement à partir des articles fournis (la région et l'affiliation de chaque média sont indiquées dans la liste). Pour chaque événement, une ligne par point de vue, dans cet ordre, sans en omettre aucun :
+- **Occidental :** …
+- **Chinois :** …
+- **Arabe et Golfe :** …
+- **Iranien :** …
+- **Russe :** …
+- **Indien :** …
+- **Africain :** …
+Si aucun article d'une région ne traite de l'événement, écris « absent des articles du jour » sur sa ligne au lieu de l'imaginer. Une seule phrase par point de vue : nomme le média, signale les médias d'État, et dis ce que son cadrage met en avant ou passe sous silence."""
+instructions = """Niveau expert en relations internationales. Le lecteur tient ABSOLUMENT à la pluralité des points de vue : la section « Lecture croisée » est obligatoire et doit être substantielle.
+Comme la lecture croisée occupe de la place, limite la section Analyse à 3 ou 4 sujets, pour rester sous la longueur maximale.
+Indique l'affiliation d'un média quand elle éclaire son point de vue (média d'État, média public, média proche du pouvoir).
+Distingue faits établis, déclarations officielles et accusations. Écarte les rumeurs, les spéculations et les fuites non vérifiées.
+Crise Iran–Golfe : diplomatie, nucléaire, sanctions, sécurité maritime (Ormuz, mer Rouge), pétrole et gaz, rôle des puissances extérieures (États-Unis, Chine, Russie, Europe, Inde, Turquie).
+Géopolitique mondiale : rapports de force entre grandes puissances, conflits, alliances, organisations internationales, BRICS.
+Angle Afrique : conséquences sur les prix de l'énergie, le commerce et le transport maritime, les diasporas africaines dans le Golfe, les investissements du Golfe et de la Chine en Afrique, et le positionnement diplomatique des pays africains."""
+
+# ------------------------------------------------------------------ 7
+[[briefing]]
+id = "developpement"
+emoji = "🌾"
+title = "Chine, Inde & développement"
+subtopics = "innovations agricoles en Chine, technologies hydrauliques, technologies et infrastructures chinoises, lutte contre la pauvreté en Chine et en Inde"
+topics = [
+  { name = "Innovation agricole en Chine", keywords = ["China & agricultur*", "Chinese & agricultur*", "China & farm*", "Chinese & farm*", "China & seed*", "China & crop*", "China & grain", "hybrid rice", "black soil", "grain output", "smart farming", "agricultural drone*", "Chine & agricole", "Chine & agriculture"] },
+  { name = "Technologies de l'eau et hydrauliques", keywords = ["irrigation", "hydropower", "desalination", "water conservancy", "water management", "water transfer", "water-saving", "dam & construction", "drinking water", "Jal Jeevan", "JJM", "Three Gorges", "Medog", "Yarlung Tsangpo", "South-to-North", "flood control", "barrage", "dessalement"] },
+  { name = "Infrastructures et technologies chinoises", keywords = ["Belt and Road", "BRI", "high-speed rail", "China & infrastructure", "Chinese & infrastructure", "China & railway", "China & port", "China & bridge", "FOCAC", "routes de la soie"] },
+  { name = "Lutte contre la pauvreté (Chine, Inde)", keywords = ["poverty & China", "poverty & India", "poverty & Chinese", "poverty & Indian", "rural revitalization", "poverty alleviation", "common prosperity", "MGNREGA", "PM-KISAN", "rural household*", "multidimensional poverty", "livelihood*", "self-help group*", "pauvreté & Chine", "pauvreté & Inde"] },
+]
+feeds = [
+  "cgtn_china", "the_hindu_national", "mint_economy", "mongabay", "water_power", "allafrica",
+  "ecns", "scmp_china", "businessline_agri", "h2o_global",
+  "cgtn_sitemap", "indian_express_sitemap", "the_hindu_sitemap", "down_to_earth_sitemap",
+]
+queries = [
+  { q = 'China agriculture technology OR "smart farming" China OR "hybrid rice" OR "seed industry" China', edition = "en" },
+  { q = 'China infrastructure OR "Belt and Road" OR "high-speed rail" China', edition = "en" },
+  { q = 'hydropower OR "water conservancy" OR desalination OR "irrigation technology"', edition = "en" },
+  { q = '"poverty alleviation" OR "rural revitalization" China OR "poverty reduction" India', edition = "en" },
+  { q = 'India rural development OR "poverty" India scheme OR "digital public infrastructure"', edition = "in" },
+  { q = 'Chine Afrique infrastructures OR barrage OR "Nouvelles routes de la soie"', edition = "fr" },
+  { q = 'pauvreté Inde OR pauvreté Chine OR irrigation Afrique OR "technologies hydrauliques"', edition = "fr" },
+  # Ajoutées le 30/11/2026 après test : les plus productives sur ce thème
+  { q = '"smart agriculture" OR "agricultural drones" OR "black soil" OR "grain output" China', edition = "en" },
+  { q = '"rural revitalization" OR "common prosperity" OR "poverty alleviation" China', edition = "en" },
+  { q = '"Yarlung Tsangpo" OR Medog OR "South-to-North Water Diversion" OR "Three Gorges" OR "water conservancy" China', edition = "en" },
+  { q = 'China Africa agriculture OR "agricultural technology demonstration" OR FOCAC OR railway', edition = "en" },
+  { q = 'MGNREGA OR "PM-KISAN" OR "Jal Jeevan Mission" OR "multidimensional poverty" OR "rural households"', edition = "in" },
+  { q = 'site:pib.gov.in rural OR poverty OR irrigation OR "drinking water" OR agriculture', edition = "in" },
+  { q = '"China" "high-speed rail" OR "Belt and Road" OR "mega bridge" OR "megaproject" OR "infrastructure technology"', edition = "en" },
+]
+keywords = [
+  # Agriculture chinoise (les deux mots doivent apparaître)
+  "China & agricultur*", "Chinese & agricultur*", "China & farm*", "Chinese & farm*",
+  "China & seed*", "China & crop*", "China & grain", "hybrid rice", "smart farming",
+  "agricultural drone*", "food security",
+  # Eau et hydraulique (partout dans le monde)
+  "irrigation", "hydropower", "desalination", "water conservancy", "water management",
+  "water transfer", "dam & construction", "flood control", "water-saving",
+  # Infrastructures et technologies chinoises
+  "China & infrastructure", "Chinese & infrastructure", "Belt and Road", "BRI",
+  "high-speed rail", "China & railway", "China & port", "FOCAC",
+  # Pauvreté Chine / Inde
+  "poverty & China", "poverty & India", "poverty & Chinese", "poverty & Indian",
+  "rural revitalization", "rural development", "poverty alleviation", "MGNREGA",
+  "digital public infrastructure", "UPI", "Aadhaar", "common prosperity",
+  # Inde : les articles indiens écrivent rarement « India », d'où ces termes propres
+  "Jal Jeevan", "JJM", "PM-KISAN", "rural household*", "drinking water", "tap water",
+  "livelihood*", "self-help group*", "multidimensional poverty",
+  # Grands projets hydrauliques et agricoles chinois
+  "Yarlung Tsangpo", "Medog", "Siang", "Three Gorges", "South-to-North", "black soil",
+  "grain output",
+  # Français / arabe
+  "Chine & agricole", "Chine & agriculture", "routes de la soie", "dessalement",
+  "barrage", "pauvreté & Chine", "pauvreté & Inde", "الزراعة & الصين",
+]
+exclude = []
+instructions = """Niveau expert en développement et politiques publiques. Donne les chiffres clés (budgets, rendements, surfaces, capacités, nombre de bénéficiaires) et précise d'où ils viennent.
+Distingue les chiffres officiels des évaluations indépendantes, en particulier pour la lutte contre la pauvreté (méthodes de mesure, seuils utilisés, critiques).
+Agriculture chinoise : semences, riz hybride, agriculture intelligente, drones agricoles, mécanisation, sécurité alimentaire.
+Hydraulique : barrages, irrigation, dessalement, transferts d'eau, gestion des crues, technologies d'économie d'eau, partout dans le monde.
+Infrastructures chinoises : transport, énergie, numérique, Nouvelles routes de la soie.
+Inde : programmes de lutte contre la pauvreté, infrastructures publiques numériques (Aadhaar, UPI), développement rural.
+Angle Afrique : ce qui est transposable sur le continent, projets sino-africains et indo-africains en cours (FOCAC, financements, dette), conditions de réussite et limites."""

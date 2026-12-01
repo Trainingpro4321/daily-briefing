@@ -1,0 +1,223 @@
+"""Chains the stations together. Each function here is one command's worth of work."""
+from __future__ import annotations
+
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+
+from .clean import CleanStats, OutletDirectory, dedupe, entries_to_articles
+from .collect import FetchResult, fetch_feeds, fetch_searches
+from .keywords import KeywordMatcher
+from .models import Article, Briefing, Config
+from .utils import log
+
+
+@dataclass
+class CollectResult:
+    articles: list[Article]
+    fetches: list[FetchResult]
+    stats: CleanStats
+    merged: int
+    started: datetime
+    briefing_ids: list[str] = field(default_factory=list)
+
+
+def collect_articles(cfg: Config, briefings: list[Briefing]) -> CollectResult:
+    started = datetime.now(timezone.utc)
+    log("1/3 Téléchargement des flux et recherches…")
+    fetches = fetch_feeds(cfg, briefings) + fetch_searches(cfg, briefings)
+    ok = sum(1 for f in fetches if f.ok)
+    log(f"    {ok}/{len(fetches)} sources ont répondu")
+    for f in fetches:
+        if not f.ok:
+            log(f"    ✗ {'[' + f.briefing_id + '] ' if f.briefing_id else ''}{f.label[:70]} — {f.error}")
+
+    log("2/3 Nettoyage, filtre de date, routage par thème…")
+    matchers = {b.id: KeywordMatcher(b.keywords) for b in cfg.briefings}
+    outlets = OutletDirectory(cfg.feeds, cfg.outlets)
+    wanted = {b.id for b in briefings}
+    total = CleanStats()
+    articles: list[Article] = []
+    for f in fetches:
+        if not f.ok:
+            continue
+        arts, st = entries_to_articles(f, cfg, matchers, outlets, now=started)
+        for a in arts:   # a feed may serve several briefings; keep only the requested ones
+            a.briefing_ids = [b for b in a.briefing_ids if b in wanted]
+        articles += [a for a in arts if a.briefing_ids]
+        total.add(st)
+
+    log("3/3 Suppression des doublons…")
+    unique, merged = dedupe(articles)
+    log(f"    {len(articles)} articles → {len(unique)} uniques ({merged} doublons fusionnés)")
+
+    # Keyword hits computed on the FINAL (merged) article, for each briefing it belongs to.
+    # A search result can be routed to a briefing yet contain none of its keywords: step 5
+    # uses these hits to score relevance.
+    for a in unique:
+        text = f"{a.title} {a.summary}"
+        a.keyword_hits = {bid: matchers[bid].hits(text) for bid in a.briefing_ids}
+    return CollectResult(unique, fetches, total, merged, started, [b.id for b in briefings])
+
+
+def rank_all(cfg: Config, briefings: list[Briefing], articles: list[Article]) -> list:
+    """Rank every briefing, then give each story shared by two briefings to the one it fits best."""
+    from .rank import rank_briefing, resolve_shared_stories
+    now = datetime.now(timezone.utc)
+    selections = [rank_briefing(articles, b, cfg, now) for b in briefings]
+    if len(selections) > 1:
+        selections = resolve_shared_stories(cfg, articles, selections, now, log)
+    return selections
+
+
+def fulltext_targets(cfg: Config, selections: list) -> list[Article]:
+    """Per briefing: the best-ranked chosen articles that have a downloadable URL."""
+    from .enrich import is_google_news
+    targets = []
+    for sel in selections:
+        downloadable = [s.article for s in sel.chosen if not is_google_news(s.article.url)]
+        targets += downloadable[: cfg.settings.fulltext_top_n]
+    return targets
+
+
+def resolve_selected(cfg: Config, selections: list, pool: list[Article] | None = None):
+    """Replace the Google News links of the chosen articles by real publisher URLs.
+    `pool` = all of today's collected articles (free lookup before any network call)."""
+    from itertools import chain, zip_longest
+    from .resolve import resolve_google_links
+    # Interleave by rank (#1 of every briefing, then every #2, …): if Google starts
+    # refusing requests midway, each briefing has its most important articles resolved.
+    ranked_lists = [[s.article for s in sel.chosen] for sel in selections]
+    chosen = [a for a in chain.from_iterable(zip_longest(*ranked_lists)) if a is not None]
+    n = len({a.id for a in chosen if "news.google.com" in a.url})
+    if not n:
+        return None
+    log(f"Recherche de l'adresse réelle de {n} articles Google Actualités…")
+    stats = resolve_google_links(chosen, cfg.settings, pool)
+    note = " (Google a limité les requêtes : décodage arrêté)" if stats.google_blocked else ""
+    log(f"    {stats.own_collection} déjà dans nos sources, {stats.decoded} décodés, "
+        f"{stats.publisher_rss} trouvés chez l'éditeur (sitemap/RSS), "
+        f"{stats.failed} restent en titre seul — {stats.elapsed_s:.0f} s{note}")
+    return stats
+
+
+def enrich_selected(cfg: Config, selections: list):
+    from .enrich import enrich_articles
+    targets = fulltext_targets(cfg, selections)
+    log(f"Téléchargement du texte complet de {len({a.id for a in targets})} articles…")
+    stats = enrich_articles(targets, cfg.settings)
+    log(f"    {stats.count('ok')} textes complets, {stats.count('short')} trop courts (paywall ?), "
+        f"{stats.count('http_error') + stats.count('error')} échecs — {stats.elapsed_s:.0f} s")
+    return stats
+
+
+def enrich_report(cfg: Config, selections: list, stats, resolve_stats=None) -> str:
+    from .enrich import is_google_news
+    L = ["# Texte complet des articles\n"]
+    if resolve_stats:
+        r = resolve_stats
+        L += ["## Liens Google Actualités\n",
+              f"- déjà présents dans nos sources (même titre, même média) : {r.own_collection}",
+              f"- décodés par Google : {r.decoded}",
+              f"- retrouvés chez l'éditeur (sitemap ou flux RSS) : {r.publisher_rss}",
+              f"- restés en titre seul : {r.failed}",
+              f"- durée : {r.elapsed_s:.0f} s"]
+        if r.google_blocked:
+            L.append("- ⚠️ Google a répondu « trop de requêtes » (429) : décodage arrêté pour ce passage")
+        for msg, n in sorted(r.errors.items(), key=lambda x: -x[1]):
+            L.append(f"- erreur « {msg} » × {n}")
+        L.append("\n## Texte complet\n")
+    L += [
+         f"Durée : {stats.elapsed_s:.0f} s · {stats.count('ok')} réussis · {stats.count('short')} trop courts · "
+         f"{stats.count('http_error')} erreurs HTTP · {stats.count('error')} autres erreurs\n",
+         "Ce que l'IA recevra pour chaque article retenu :\n",
+         "| Thème | Retenus | Texte complet | Résumé RSS | Titre seul (lien réel) | Titre seul (lien Google) |",
+         "|---|---:|---:|---:|---:|---:|"]
+    for sel in selections:
+        b = cfg.briefing(sel.briefing_id)
+        arts = [s.article for s in sel.chosen]
+        full = sum(1 for a in arts if a.full_text)
+        summary = sum(1 for a in arts if not a.full_text and a.summary)
+        title_google = sum(1 for a in arts if not a.full_text and not a.summary and is_google_news(a.url))
+        title_real = len(arts) - full - summary - title_google
+        L.append(f"| {b.emoji} {b.id} | {len(arts)} | {full} | {summary} | {title_real} | {title_google} |")
+    failed = [o for o in stats.outcomes if o.status not in ("ok",)]
+    if failed:
+        L.append("\n## Échecs\n")
+        L.append("| Média | Problème | Titre |")
+        L.append("|---|---|---|")
+        for o in sorted(failed, key=lambda o: o.source):
+            L.append(f"| {o.source} | {o.detail} | {o.title[:80]} |")
+    return "\n".join(L) + "\n"
+
+
+def collect_report(cfg: Config, res: CollectResult, sample: int = 12) -> str:
+    """Markdown summary to eyeball what each briefing will work with."""
+    s = res.stats
+    L = [f"# Collecte — {res.started:%Y-%m-%d %H:%M} UTC\n",
+         f"Fenêtre : {cfg.settings.lookback_hours} h · sources ayant répondu : "
+         f"{sum(1 for f in res.fetches if f.ok)}/{len(res.fetches)}\n",
+         "## Entonnoir\n",
+         "| Étape | Nombre |", "|---|---:|",
+         f"| Entrées lues | {s.entries} |",
+         f"| − sans date | {s.undated} |",
+         f"| − trop anciennes | {s.too_old} |",
+         f"| − sans titre ou lien | {s.no_title_or_link} |",
+         f"| − hors sujet (flux généralistes) | {s.off_topic} |",
+         f"| − médias bloqués (recherche) | {s.blocked} |",
+         f"| − au-delà du plafond par flux ({cfg.settings.max_items_per_feed}) | {s.capped} |",
+         f"| = gardées | {s.kept} |",
+         f"| − doublons fusionnés | {res.merged} |",
+         f"| **= articles uniques** | **{len(res.articles)}** |\n",
+         "## Par thème\n",
+         "| Thème | Articles | dont avec mot-clé | Flux | Recherche | Médias distincts | Couverts par ≥ 2 médias |",
+         "|---|---:|---:|---:|---:|---:|---:|"]
+    by_b = {bid: [a for a in res.articles if bid in a.briefing_ids] for bid in res.briefing_ids}
+    for bid, arts in by_b.items():
+        b = cfg.briefing(bid)
+        L.append(f"| {b.emoji} {bid} | {len(arts)} | {sum(1 for a in arts if a.keyword_hits.get(bid))} | "
+                 f"{sum(not a.from_search for a in arts)} | "
+                 f"{sum(a.from_search for a in arts)} | {len({a.source for a in arts})} | "
+                 f"{sum(1 for a in arts if a.also_covered_by)} |")
+
+    for bid, arts in by_b.items():
+        b = cfg.briefing(bid)
+        if b.required_regions:
+            on_topic = [a for a in arts if a.keyword_hits.get(bid)]
+            regions = Counter(a.region for a in on_topic)
+            L.append(f"\n## Points de vue — {bid} (articles avec mot-clé)\n")
+            L.append("| Région | Articles | Médias |")
+            L.append("|---|---:|---|")
+            for r in (*b.required_regions, "other"):
+                names = Counter(a.source for a in on_topic if a.region == r)
+                top = ", ".join(n for n, _ in names.most_common(4)) if r != "other" else "…"
+                L.append(f"| {r} | {regions.get(r, 0)} | {top} |")
+
+    failed = [f for f in res.fetches if not f.ok]
+    if failed:
+        L.append("\n## ⚠️ Sources qui n'ont pas répondu\n")
+        for f in failed:
+            who = f"recherche [{f.briefing_id}] {f.label}" if f.query else f"flux `{f.label}`"
+            L.append(f"- {who} — {f.error}")
+
+    if s.unknown_outlets:
+        L.append("\n## Médias inconnus les plus fréquents (recherche)\n")
+        L.append("_À ajouter dans [[outlet]] si utile pour les points de vue._\n")
+        for name, n in s.unknown_outlets.most_common(20):
+            L.append(f"- {name} ({n})")
+
+    L.append("\n## Échantillon par thème\n")
+    L.append("_Avec mot-clé d'abord, puis couverts par plusieurs médias, puis les plus récents. "
+             "Entre crochets : mots-clés trouvés. Le vrai classement arrive à l'étape 5._\n")
+    for bid, arts in by_b.items():
+        b = cfg.briefing(bid)
+        L.append(f"### {b.emoji} {b.title}\n")
+        top = sorted(arts, key=lambda a: (bool(a.keyword_hits.get(bid)), len(a.also_covered_by),
+                                          a.published), reverse=True)[:sample]
+        for a in top:
+            extra = f" (+{len(a.also_covered_by)})" if a.also_covered_by else ""
+            kws = ", ".join(a.keyword_hits.get(bid, [])[:4]) or "∅"
+            L.append(f"- **{a.source}**{extra} · {a.region} · {a.published:%d/%m %H:%M} — "
+                     f"{a.title}  `[{kws}]`")
+        L.append("")
+    return "\n".join(L) + "\n"

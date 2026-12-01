@@ -1,0 +1,185 @@
+"""Data shapes shared by every station of the pipeline.
+
+Each station reads and writes only these shapes, so any station can be
+rewritten without touching the others.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
+
+# Allowed values (validated when the config is loaded).
+REGIONS = ("western", "chinese", "arab_gulf", "iranian", "russian", "indian", "african", "other")
+AFFILIATIONS = ("independent", "public", "state", "state_aligned")
+EDITIONS = ("en", "fr", "ar", "in")
+FEED_KINDS = ("specialised", "general")
+FEED_TYPES = ("rss", "sitemap")   # rss = RSS/Atom feed ; sitemap = Google "news sitemap" (last 48 h)
+
+
+# --------------------------------------------------------------------------
+# Configuration (loaded from config.toml)
+# --------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Feed:
+    id: str
+    name: str                 # display name used in citations, e.g. "Reuters"
+    url: str
+    region: str               # one of REGIONS (viewpoint of the publisher)
+    language: str
+    affiliation: str          # one of AFFILIATIONS
+    tier: int                 # 1 = top quality, 3 = weak
+    kind: str                 # "specialised" (on-topic by nature) or "general" (must match keywords)
+    enabled: bool = True
+    type: str = "rss"         # one of FEED_TYPES
+
+
+@dataclass(frozen=True)
+class SearchQuery:
+    query: str
+    edition: str              # one of EDITIONS
+
+
+@dataclass(frozen=True)
+class Topic:
+    """One of the brief's 21 topics, inside a briefing (e.g. "Starlink" in Espace)."""
+    name: str
+    keywords: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Briefing:
+    id: str
+    emoji: str
+    title: str
+    subtopics: str
+    feeds: tuple[Feed, ...]
+    queries: tuple[SearchQuery, ...]
+    keywords: tuple[str, ...]
+    exclude: tuple[str, ...]
+    required_regions: tuple[str, ...]
+    instructions: str
+    special_section: str = ""
+    topics: tuple[Topic, ...] = ()
+    share_stories: bool = False   # may keep a story another briefing also covers (different angle)
+
+
+@dataclass(frozen=True)
+class ModelConfig:
+    id: str
+    provider: str
+    base_url: str             # OpenAI-compatible endpoint
+    model: str
+    api_key_env: str          # name of the environment variable holding the key
+    max_output_tokens: int
+    temperature: float
+    enabled: bool = True
+
+
+@dataclass(frozen=True)
+class Settings:
+    lookback_hours: int
+    max_items_per_feed: int
+    max_articles_per_briefing: int
+    max_per_source: int
+    fulltext_top_n: int
+    fulltext_max_words: int
+    snippet_max_chars: int
+    min_words: int
+    max_words: int
+    request_timeout_s: int
+    user_agent: str
+    exclude_keywords: tuple[str, ...]
+    google_news: bool
+    bing_fallback: bool
+    blocked_outlets: tuple[str, ...] = ()
+    decode_google_links: bool = False
+    publisher_rss_fallback: bool = True
+
+
+@dataclass(frozen=True)
+class Ranking:
+    """Scoring weights (see [ranking] in config.toml)."""
+    title_keyword_weight: float = 3.0
+    summary_keyword_weight: float = 1.0
+    max_keyword_hits: int = 4
+    specialised_feed_bonus: float = 2.0
+    no_keyword_factor: float = 0.15
+    junk_factor: float = 0.2
+    title_only_factor: float = 0.8
+    freshness_half_life_hours: float = 24.0
+    tier_weights: tuple[float, float, float] = (1.5, 1.0, 0.6)
+    min_score: float = 1.0
+    region_quota: int = 2
+    topic_quota: int = 2
+    similar_story_threshold: float = 0.3
+    cross_briefing_dedupe: bool = True
+
+
+@dataclass(frozen=True)
+class Outlet:
+    """A media outlet that appears in search results but has no feed of its own."""
+    name: str
+    region: str
+    affiliation: str
+    tier: int
+    aliases: tuple[str, ...] = ()
+    domains: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Config:
+    settings: Settings
+    system_prompt: str
+    models: tuple[ModelConfig, ...]
+    feeds: dict[str, Feed]
+    briefings: tuple[Briefing, ...]
+    source_path: Path
+    outlets: tuple[Outlet, ...] = ()
+    ranking: Ranking = Ranking()
+
+    def briefing(self, briefing_id: str) -> Briefing:
+        for b in self.briefings:
+            if b.id == briefing_id:
+                return b
+        raise KeyError(briefing_id)
+
+
+# --------------------------------------------------------------------------
+# Pipeline data
+# --------------------------------------------------------------------------
+@dataclass
+class Article:
+    id: str                   # short stable hash of the URL
+    title: str
+    url: str
+    source: str               # outlet name shown in citations
+    region: str
+    affiliation: str
+    language: str
+    tier: int
+    published: datetime | None
+    summary: str = ""
+    full_text: str = ""
+    publisher_url: str = ""   # outlet homepage, given by Google News for search results
+    original_url: str = ""    # the Google News link, when `url` was resolved from it
+    url_resolution: str = ""  # "" | "decoded" | "publisher_rss" | "failed"
+    feed_id: str = ""         # feed id, or "google_news" / "bing_news" for search results
+    from_search: bool = False
+    briefing_ids: list[str] = field(default_factory=list)   # briefings this article was routed to
+    also_covered_by: list[str] = field(default_factory=list)  # other outlets with the same story
+    keyword_hits: dict[str, list[str]] = field(default_factory=dict)  # briefing id → keywords found
+    score: float = 0.0
+
+
+@dataclass
+class BriefingResult:
+    briefing_id: str
+    date: str
+    status: str               # "ok" | "slow_day" | "failed"
+    text: str = ""            # AI text with [n] markers, validated
+    citations: dict[int, Article] = field(default_factory=dict)
+    model_used: str = ""
+    missing_viewpoints: list[str] = field(default_factory=list)
+    checks: dict[str, object] = field(default_factory=dict)
+    error: str = ""
