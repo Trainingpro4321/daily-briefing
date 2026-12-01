@@ -1305,6 +1305,10 @@ domains = ["science.org"]
 #                     Ses mots-clés s'ajoutent automatiquement à « keywords ».
 #   feeds             identifiants des flux ci-dessus
 #   queries           recherches Google Actualités ; edition = en, fr, ar ou in (Inde)
+#                     Attention : OR ne relie que les DEUX mots voisins. « pauvreté Inde OR
+#                     irrigation Afrique » = pauvreté + (Inde ou irrigation) + Afrique. Pour des
+#                     groupes de mots, utiliser des parenthèses ou des guillemets :
+#                     (pauvreté Inde) OR (irrigation Afrique)   ·   "développement rural" OR irrigation
 #   keywords          mots qui rendent un article pertinent (titre et résumé) ;
 #                     servent à trier et à filtrer les flux généralistes.
 #                     - majuscules/minuscules ignorées, mot entier : "robot" ne trouve pas "robotique"
@@ -1514,7 +1518,7 @@ queries = [
   { q = '"military drone" OR "drone warfare" OR "counter-drone" OR "loitering munition"', edition = "en" },
   { q = 'hypersonic OR "directed energy weapon" OR "laser weapon" OR "military AI" OR "autonomous weapons"', edition = "en" },
   { q = '"defense technology" OR "defence technology" OR "electronic warfare" OR "military satellite"', edition = "en" },
-  { q = 'drones Africa military OR Bayraktar Africa', edition = "en" },
+  { q = '(drones Africa military) OR (Bayraktar Africa)', edition = "en" },
   { q = 'drones Sahel OR "drones militaires" OR armement Afrique', edition = "fr" },
 ]
 keywords = [
@@ -1626,7 +1630,7 @@ queries = [
   { q = '"poverty alleviation" OR "rural revitalization" China OR "poverty reduction" India', edition = "en" },
   { q = 'India rural development OR "poverty" India scheme OR "digital public infrastructure"', edition = "in" },
   { q = 'Chine Afrique infrastructures OR barrage OR "Nouvelles routes de la soie"', edition = "fr" },
-  { q = 'pauvreté Inde OR pauvreté Chine OR irrigation Afrique OR "technologies hydrauliques"', edition = "fr" },
+  { q = 'irrigation OR "pauvreté rurale" OR "développement rural" OR "sécurité alimentaire" Afrique', edition = "fr" },
   # Ajoutées le 30/11/2026 après test : les plus productives sur ce thème
   { q = '"smart agriculture" OR "agricultural drones" OR "black soil" OR "grain output" China', edition = "en" },
   { q = '"rural revitalization" OR "common prosperity" OR "poverty alleviation" China', edition = "en" },

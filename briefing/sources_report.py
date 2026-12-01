@@ -36,7 +36,17 @@ def _status(result: FetchResult, recent: int) -> str:
 def _age(hours: float | None) -> str:
     if hours is None:
         return "?"
+    hours = max(hours, 0.0)          # dates a few minutes in the future showed as « -0 h »
     return f"{hours:.0f} h" if hours < 72 else f"{hours / 24:.0f} j"
+
+
+PLAN_B = {"fallback_url": "autre adresse", "google_site": "Google site:"}
+
+
+def _problem(r) -> str:
+    if r.ok and r.via != "primary":
+        return f"🛟 sauvé par plan B ({PLAN_B.get(r.via, r.via)}) — adresse principale : {r.primary_error}"
+    return r.error
 
 
 def build_report(cfg: Config, briefings: list[Briefing]) -> tuple[str, bool]:
@@ -60,7 +70,7 @@ def build_report(cfg: Config, briefings: list[Briefing]) -> tuple[str, bool]:
         recent, undated, newest = _freshness(r, cutoff)
         feed_stats[r.feed.id] = recent
         L.append(f"| {_status(r, recent)} | `{r.feed.id}` | {r.feed.region} | {len(r.entries)} | "
-                 f"{recent} | {undated} | {_age(newest)} | {r.elapsed_s:.1f} s | {r.error} |")
+                 f"{recent} | {undated} | {_age(newest)} | {r.elapsed_s:.1f} s | {_problem(r)} |")
     dead = [r for r in feed_results if not r.ok]
     stale = [r for r in feed_results if r.ok and feed_stats[r.feed.id] == 0]
     L.append(f"\n**{len(feed_results) - len(dead) - len(stale)} actifs, {len(stale)} sans article récent, "

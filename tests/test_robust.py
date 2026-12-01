@@ -121,6 +121,25 @@ def test_google_site_fallback_keeps_the_source_identity(net, cfg):
     assert a.briefing_ids == ["geopolitique"]
 
 
+def test_plan_b_of_a_sitemap_source_is_read_as_rss(net, cfg):
+    # seen on GitHub: Indian Express (a sitemap source) blocked → Google answered with RSS, which
+    # was parsed as a sitemap and gave « aucun article »
+    routes, _ = net
+    feed = cfg.feeds["indian_express_sitemap"]
+    assert feed.type == "sitemap"
+    routes["//indianexpress.com"] = [R(403)]
+    routes["news.google.com"] = [R(200, rss("India and Iran sign port deal - The Indian Express",
+                                            "https://news.google.com/rss/articles/CBMi2"))]
+    r = fetch_feed(feed, cfg.settings)
+    assert r.ok and r.via == "google_site" and len(r.entries) == 1
+
+    routes.clear()
+    routes["//indianexpress.com/section/world"] = [R(200, rss())]     # an RSS fallback url
+    routes["//indianexpress.com"] = [R(403)]
+    r = fetch_feed(feed, cfg.settings)
+    assert r.via == "fallback_url" and len(r.entries) == 1
+
+
 def test_no_google_fallback_for_preprints_and_errors_are_reported(net, cfg):
     routes, calls = net
     feed = replace(cfg.feeds["medrxiv"], url="https://connect.medrxiv.org/dead")

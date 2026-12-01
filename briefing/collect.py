@@ -173,7 +173,9 @@ def fetch(result: FetchResult, settings: Settings, retries: int = 0) -> FetchRes
 def _fetch_once(result: FetchResult, settings: Settings) -> float | None:
     """One attempt. Returns None if the failure is not worth retrying, else the seconds to wait
     (0 = default backoff)."""
-    declared_sitemap = bool(result.feed and result.feed.type == "sitemap")
+    # Only the source's MAIN url is declared a sitemap: its plan-B urls (RSS fallbacks, Google)
+    # are recognised by their content below
+    declared_sitemap = bool(result.feed and result.feed.type == "sitemap" and result.url == result.feed.url)
     try:
         resp = download(result.url, settings,
                         "application/xml, text/xml, */*" if declared_sitemap else
