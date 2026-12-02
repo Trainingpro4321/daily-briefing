@@ -1,0 +1,63 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-02T05:37:58.068703+00:00",
+ "articles": 25,
+ "article_ids": [
+  "2164a249d45e",
+  "37e544984a95",
+  "4329d57c9dff",
+  "75c40897a868",
+  "4f8f4bece6ca",
+  "e6b558ee13af",
+  "5de5abce3117",
+  "c625cbd4d4f7",
+  "c7a16705221b",
+  "9a5a97bdcfa0",
+  "86d9b1f416f1",
+  "ebcb8e59f4b8",
+  "46a54b00d011",
+  "3a3fc3215402",
+  "9243b7c2dcaa",
+  "61665c60eadf",
+  "02e1402a5f80",
+  "59d2017ba759",
+  "872349efb663",
+  "4564ecb66259",
+  "3fa7e0f0967c",
+  "dfd1aac01656",
+  "37d7ee11c815",
+  "afde339ecaa0",
+  "47a3075e2582"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 8,
+  "RÉSUMÉ": 8,
+  "TITRE SEUL": 9
+ },
+ "estimated_prompt_tokens": 11600,
+ "regenerated_after_failed_checks": true,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok"
+ },
+ "status": "ok",
+ "model": "ernie-flash",
+ "elapsed_s": 478.7,
+ "prompt_tokens": 10518,
+ "completion_tokens": 11228,
+ "words": 1413,
+ "attempts": [
+  {
+   "model_id": "ernie-flash",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 43.48697430099992
+  }
+ ]
+}
