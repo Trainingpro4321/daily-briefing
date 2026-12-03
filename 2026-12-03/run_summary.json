@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-03",
+ "started": "2026-12-03T05:37:44+00:00",
+ "mode": "normal",
+ "briefings": [
+  {
+   "id": "quantique",
+   "title": "🔬 Quantique",
+   "status": "failed",
+   "model": "",
+   "words": null,
+   "elapsed_s": null,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "QualityError: contrôles qualité échoués : citations (numéros inexistants : [30])",
+   "delivered": "notice"
+  },
+  {
+   "id": "espace",
+   "title": "🚀 Espace",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1487,
+   "elapsed_s": 81.2,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "ia",
+   "title": "🤖 IA & robotique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1393,
+   "elapsed_s": 100.4,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "sante",
+   "title": "🧬 Santé & sciences du vivant",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1435,
+   "elapsed_s": 143.9,
+   "warnings": [
+    "angle africain"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "defense",
+   "title": "🛡️ Défense & technologies militaires",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1252,
+   "elapsed_s": 100.5,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "geopolitique",
+   "title": "🌍 Géopolitique & crise Iran–Golfe",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1433,
+   "elapsed_s": 139.1,
+   "warnings": [
+    "titres seuls"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "developpement",
+   "title": "🌾 Chine, Inde & développement",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1168,
+   "elapsed_s": 87.0,
+   "warnings": [
+    "chiffres sourcés"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  }
+ ],
+ "sources_ok": 138,
+ "sources_total": 138,
+ "sources_failed": [],
+ "sources_rescued": [
+  "indian_express_sitemap (via Google site: ; principal : HTTP 403)"
+ ],
+ "sources_to_fix": [],
+ "unique_articles": 1610,
+ "google_links": {
+  "decoded": 72,
+  "publisher": 0,
+  "own_collection": 0,
+  "title_only": 0,
+  "google_blocked": false
+ },
+ "fulltext": {
+  "ok": 66,
+  "short": 10,
+  "errors": 8
+ },
+ "empty_topics": [],
+ "duration_s": 992.2,
+ "fatal": "",
+ "index": "/home/runner/work/daily-briefing/daily-briefing/output/2026-12-03/index.html",
+ "exit_code": 1
+}

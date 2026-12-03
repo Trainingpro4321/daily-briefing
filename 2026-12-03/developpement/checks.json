@@ -1,0 +1,56 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1168 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "10 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "5 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 470 000 » — En Inde, la mission Jal Jeevan a raccordé plus de 470 000 foyers à l’eau du robinet dans le district de Prayag [1]",
+   "« 500 » — L’Inde célèbre le fait d’avoir sorti 50 crore (500 millions) de citoyens de la pauvreté en 12 ans sous la dire [6, 12]",
+   "« 30 » — Au 30 juin 2026, 10,74 millions de personnes handicapées recevaient des allocations minimales de subsistance e [7]",
+   "« 470 096 » — Dans le district de Prayagraj (Uttar Pradesh), la mission Jal Jeevan a fourni des connexions d’eau du robinet  [1, 1]",
+   "« 630 390 » — Dans le district de Prayagraj (Uttar Pradesh), la mission Jal Jeevan a fourni des connexions d’eau du robinet  [1, 1]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ }
+]

@@ -1,0 +1,42 @@
+{
+ "briefing_id": "quantique",
+ "date": "2026-12-03T05:38:45.195916+00:00",
+ "articles": 25,
+ "article_ids": [
+  "99114893ed32",
+  "f6246ee93a28",
+  "01b872b1f1d1",
+  "3f08e5e878ab",
+  "cd5e7e4342a0",
+  "9a853a2470af",
+  "8eb91e59b06d",
+  "235f6f0c27ca",
+  "0ff8489ee563",
+  "7754b10c5588",
+  "45e61eaddef9",
+  "82ea72651908",
+  "524da494a9da",
+  "94b9b08b2a10",
+  "c2d58f82915b",
+  "02fcd6e06339",
+  "c150c3f8cf21",
+  "40eb27490d6c",
+  "5a9d9c814349",
+  "feba4c06f6bd",
+  "90468e7af841",
+  "eea46e0ce881",
+  "911bcc87822c",
+  "57faff019060",
+  "c41fb5cca889"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 3,
+  "TITRE SEUL": 11
+ },
+ "estimated_prompt_tokens": 12334,
+ "status": "failed",
+ "error": "contrôles qualité échoués : citations (numéros inexistants : [30])",
+ "elapsed_s": 248.3,
+ "quality_failed": true
+}

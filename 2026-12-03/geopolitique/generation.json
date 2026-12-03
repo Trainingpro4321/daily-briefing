@@ -1,0 +1,63 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-03T05:49:59.521261+00:00",
+ "articles": 25,
+ "article_ids": [
+  "36990acada5e",
+  "971d10c53e3c",
+  "a98d8529e015",
+  "d5cf67d31a45",
+  "39dcd0def1b5",
+  "63068ae448ea",
+  "80db28100b68",
+  "10089fd574fa",
+  "566e70d407d6",
+  "69fca3ff412e",
+  "e4a4433a7fc1",
+  "1ae924a45e10",
+  "3f183ddf6aea",
+  "0caf392c626b",
+  "43f3eba27e5a",
+  "5506d6eb6c3a",
+  "d1f32bfd7998",
+  "e8d3c3ec5d7d",
+  "02a55d3b3be7",
+  "3a8e92b097ac",
+  "354e0fd2b4ce",
+  "09979a27bbb4",
+  "7f0b3982c265",
+  "225a9cde8a92",
+  "4cb689f3c187"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 9,
+  "RÉSUMÉ": 9,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 9507,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok"
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 139.1,
+ "prompt_tokens": 8973,
+ "completion_tokens": 14412,
+ "words": 1433,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 139.04300229599994
+  }
+ ]
+}
