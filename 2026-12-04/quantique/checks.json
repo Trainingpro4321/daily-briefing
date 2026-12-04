@@ -1,0 +1,61 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "29% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1380 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "11 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 3 999 671,31 » — Parallèlement, ParityQC, Pasqal et Thales Nederland lancent CoPaNA, un projet de 36 mois financé à hauteur de  [10]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "warn",
+  "detail": "2 mention(s) interne(s) visible(s) par le lecteur",
+  "items": [
+   "- Quantinuum revendique une première computation quantique tolérante aux fautes avec décodage GPU en temps réel (titre seul, détails non dis",
+   "- La Turquie mise sur un supercalculateur de 54 qubits pour sa souveraineté technologique (titre seul, détails non disponibles) [22] : à sui"
+  ]
+ },
+ {
+  "name": "angle africain",
+  "status": "warn",
+  "detail": "« aucun article/fait africain » répété 2 fois (une fois suffit)",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ }
+]

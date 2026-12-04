@@ -1,0 +1,58 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "33% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1147 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "12 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 500 » — En Inde, un média d'État annonce 500 millions de personnes sorties de la pauvreté sans en préciser la méthode, [9, 11]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "warn",
+  "detail": "0 chiffre(s) et 5 nom(s) absents des titres cités seuls",
+  "items": [
+   "« 500 » conversion probable — Le Bureau d'information de la Presse (PIB, média d'État indien) annonce que 50 crore (500 millions) de personn [11]",
+   "« Bureau » absent du titre — Le Bureau d'information de la Presse (PIB, média d'État indien) annonce que 50 crore (500 millions) de personn [11]",
+   "« Presse » absent du titre — Le Bureau d'information de la Presse (PIB, média d'État indien) annonce que 50 crore (500 millions) de personn [11]",
+   "« Nord-Kalimantan » absent du titre — Le Nord-Kalimantan (Indonésie) planifie 6,5 GW de solaire et d'hydroélectricité pour les industries vertes . [18]",
+   "« Indonésie » absent du titre — Le Nord-Kalimantan (Indonésie) planifie 6,5 GW de solaire et d'hydroélectricité pour les industries vertes . [18]"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ }
+]

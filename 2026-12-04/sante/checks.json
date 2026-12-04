@@ -1,0 +1,60 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "29% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "warn",
+  "detail": "5 sujet(s) sans Faits/Analyse/Monde-Afrique",
+  "items": [
+   "▶ Nanobiologie : nMOF et camptothécine, preuve de concept in",
+   "▶ Interfaces cerveau-machine : essai pivotal Neuralink et dé",
+   "▶ CAR-T anti-GPC3 : réponses dans le carcinome hépatocellula",
+   "▶ Exercice physique et mémoire : première observation direct",
+   "▶ Exosomes anti-âge : marché en expansion sans preuve scient"
+  ]
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1241 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "11 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "warn",
+  "detail": "0 chiffre(s) et 1 nom(s) absents des titres cités seuls",
+  "items": [
+   "« University » absent du titre — Le vice-chancelier de Bingham University souligne l'importance de l'éducation en neurosciences pour comprendre [21]"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "warn",
+  "detail": "1 mention(s) interne(s) visible(s) par le lecteur",
+  "items": [
+   "- La FDA s'aligne sur le design d'un essai pivotal de phase 3 pour la thérapie génique VG801 (dual-AAV) dans la maladie de Stargardt [23], s"
+  ]
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ }
+]
