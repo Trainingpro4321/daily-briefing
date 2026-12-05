@@ -150,8 +150,10 @@ def enrich_selected(cfg: Config, selections: list, pool: list[Article] | None = 
     targets = fulltext_targets(cfg, selections)
     log(f"Téléchargement du texte complet de {len({a.id for a in targets})} articles…")
     stats = enrich_articles(targets, cfg.settings)
-    log(f"    {stats.count('ok') + stats.count('rss') + stats.count('twin')} textes complets "
-        f"(dont {stats.count('rss')} lus dans le flux RSS, {stats.count('twin')} chez un autre média "
+    log(f"    {stats.count('ok') + stats.count('rss') + stats.count('disguise') + stats.count('archive') + stats.count('twin')} textes complets "
+        f"(dont {stats.count('rss')} lus dans le flux RSS, {stats.count('disguise')} déguisés, "
+        f"{stats.count('archive')} via une archive, "
+        f"{stats.count('twin')} chez un autre média "
         f"du même sujet), {stats.count('short')} trop courts (paywall ?), "
         f"{stats.count('http_error') + stats.count('error')} échecs — {stats.elapsed_s:.0f} s")
     return stats
@@ -176,7 +178,9 @@ def enrich_report(cfg: Config, selections: list, stats, resolve_stats=None) -> s
         L.append("\n## Texte complet\n")
     L += [
          f"Durée : {stats.elapsed_s:.0f} s · {stats.count('ok')} pages lues · {stats.count('rss')} textes "
-         f"pris dans le flux RSS · {stats.count('twin')} remplacés par le même sujet chez un média lisible "
+         f"pris dans le flux RSS · {stats.count('disguise')} lus sous un déguisement (Googlebot…) · "
+         f"{stats.count('archive')} lus dans une archive (Wayback, archive.today) · "
+         f"{stats.count('twin')} remplacés par le même sujet chez un média lisible "
          f"(même région en géopolitique) · {stats.count('short')} trop courts · "
          f"{stats.count('http_error')} erreurs HTTP · {stats.count('error')} autres erreurs\n",
          "Ce que l'IA recevra pour chaque article retenu :\n",
@@ -194,7 +198,7 @@ def enrich_report(cfg: Config, selections: list, stats, resolve_stats=None) -> s
     if twins:
         L.append("\n## Remplacés par un média lisible (même sujet ; même région en géopolitique)\n")
         L += [f"- {o.detail} — « {o.title[:70]} »" for o in twins]
-    failed = [o for o in stats.outcomes if o.status not in ("ok", "rss", "twin")]
+    failed = [o for o in stats.outcomes if o.status not in ("ok", "rss", "disguise", "archive", "twin")]
     if failed:
         L.append("\n## Échecs\n")
         L.append("| Média | Problème | Titre |")

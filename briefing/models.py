@@ -100,6 +100,8 @@ class Settings:
     decode_google_links: bool = False
     publisher_rss_fallback: bool = True
     bing_title_lookup: bool = True       # look up unresolved Google links on Bing News by headline
+    paywall_tricks: bool = False         # paywalled page → retry as Googlebot etc., read JSON-LD
+    archive_fallback: bool = False       # paywalled page → Wayback Machine, then archive.today
     delivery_hour_utc: int = 5          # the briefings are sent at HH:20 UTC (0 to 12)
 
 

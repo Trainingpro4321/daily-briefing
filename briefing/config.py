@@ -114,7 +114,8 @@ def load_config(path: str | Path | None = None) -> Config:
     })
     s = _Checker(errors, "[search]", raw.get("search", {}),
                  {"google_news", "bing_fallback", "blocked_outlets",
-                  "decode_google_links", "publisher_rss_fallback", "bing_title_lookup"})
+                  "decode_google_links", "publisher_rss_fallback", "bing_title_lookup",
+                  "paywall_tricks", "archive_fallback"})
     settings = Settings(
         lookback_hours=g.get("lookback_hours", int, min_value=1),
         max_items_per_feed=g.get("max_items_per_feed", int, min_value=1),
@@ -134,6 +135,8 @@ def load_config(path: str | Path | None = None) -> Config:
         decode_google_links=s.get("decode_google_links", bool, False),
         publisher_rss_fallback=s.get("publisher_rss_fallback", bool, True),
         bing_title_lookup=s.get("bing_title_lookup", bool, True),
+        paywall_tricks=s.get("paywall_tricks", bool, False),
+        archive_fallback=s.get("archive_fallback", bool, False),
         delivery_hour_utc=_Checker(errors, "[delivery]", raw.get("delivery", {}), {"hour_utc"}).get(
             "hour_utc", int, 5, choices=tuple(range(0, 13))),
     )

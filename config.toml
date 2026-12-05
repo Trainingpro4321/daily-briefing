@@ -73,6 +73,15 @@ google_news = true      # interroger Google Actualités avec les « queries » d
 decode_google_links = true
 publisher_rss_fallback = true
 bing_title_lookup = true
+# Article payant (page trop courte, ou refus HTTP 401/403) : deux contournements, essayés avant
+# de chercher le même sujet chez un autre média. Usages non prévus par les conditions des éditeurs.
+#  paywall_tricks   : retélécharger la page en se faisant passer pour Googlebot, Bingbot, l'aperçu
+#                     de liens Facebook, puis un navigateur venant de Google (sans cookies), et lire
+#                     le texte caché dans les données JSON-LD de la page.
+#  archive_fallback : la dernière copie de la page sur la Wayback Machine (archive.org), puis sur
+#                     archive.today (souvent bloqué : CAPTCHA). Aucune nouvelle copie n'est demandée.
+paywall_tricks = true
+archive_fallback = true
 
 bing_fallback = false   # si Google ne renvoie rien, essayer Bing Actualités
                         # (désactivé : Bing ne renvoyait aucun résultat RSS le 30/11/2026 ; de nouveau OK le 05/12)
@@ -1420,6 +1429,285 @@ tier = 1
 kind = "general"
 note = "Payant en partie"
 
+
+# ---- Actualité générale et régions peu couvertes (ajoutés le 05/12/2026) -------
+#  Flux testés le 05/12/2026. Tous servent au thème Géopolitique.
+
+[[feed]]
+id = "guardian_world"
+name = "The Guardian"
+url = "https://www.theguardian.com/world/rss"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 1
+kind = "general"
+
+[[feed]]
+id = "nyt_world"
+name = "The New York Times"
+url = "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+site = "nytimes.com"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Payant"
+
+[[feed]]
+id = "wapo_world"
+name = "The Washington Post"
+url = "https://feeds.washingtonpost.com/rss/world"
+site = "washingtonpost.com"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Payant"
+
+[[feed]]
+id = "npr_world"
+name = "NPR"
+url = "https://feeds.npr.org/1004/rss.xml"
+site = "npr.org"
+region = "western"
+language = "en"
+affiliation = "public"
+tier = 1
+kind = "general"
+note = "Radio publique américaine"
+
+[[feed]]
+id = "dw_world"
+name = "DW"
+url = "https://rss.dw.com/rdf/rss-en-world"
+site = "dw.com"
+region = "western"
+language = "en"
+affiliation = "public"
+tier = 1
+kind = "general"
+note = "Deutsche Welle, audiovisuel public allemand"
+
+[[feed]]
+id = "euronews"
+name = "Euronews"
+url = "https://www.euronews.com/rss?level=theme&name=news"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "sky_news_world"
+name = "Sky News"
+url = "https://feeds.skynews.com/feeds/rss/world.xml"
+site = "news.sky.com"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "foreign_policy"
+name = "Foreign Policy"
+url = "https://foreignpolicy.com/feed/"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Analyses de politique étrangère (Washington). Payant en partie"
+
+[[feed]]
+id = "foreign_affairs"
+name = "Foreign Affairs"
+url = "https://www.foreignaffairs.com/rss.xml"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Revue du Council on Foreign Relations (New York). Payant en partie"
+
+[[feed]]
+id = "the_diplomat"
+name = "The Diplomat"
+url = "https://thediplomat.com/feed/"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Analyses sur l'Asie-Pacifique"
+
+[[feed]]
+id = "economist_latest"
+name = "The Economist"
+url = "https://www.economist.com/latest/rss.xml"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Toutes rubriques (la rubrique International seule publie trop peu). Payant"
+
+[[feed]]
+id = "politico_europe"
+name = "Politico Europe"
+url = "https://www.politico.eu/feed/"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Texte complet dans le flux"
+
+[[feed]]
+id = "le_grand_continent"
+name = "Le Grand Continent"
+url = "https://legrandcontinent.eu/fr/feed/"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Revue de géopolitique (Paris). Texte complet dans le flux"
+
+[[feed]]
+id = "middle_east_eye"
+name = "Middle East Eye"
+url = "https://www.middleeasteye.net/rss"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Basé à Londres, spécialisé Moyen-Orient"
+
+[[feed]]
+id = "al_monitor"
+name = "Al-Monitor"
+url = "https://www.al-monitor.com/rss"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Basé à Washington, spécialisé Moyen-Orient"
+
+[[feed]]
+id = "middle_east_monitor"
+name = "Middle East Monitor"
+url = "https://www.middleeastmonitor.com/feed/"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 3
+kind = "general"
+note = "Basé à Londres, ligne militante pro-palestinienne"
+
+[[feed]]
+id = "gulf_news"
+name = "Gulf News"
+url = "https://gulfnews.com/feed"
+region = "arab_gulf"
+language = "en"
+affiliation = "state_aligned"
+tier = 2
+kind = "general"
+note = "Dubaï (Émirats)"
+
+[[feed]]
+id = "saudi_gazette"
+name = "Saudi Gazette"
+url = "https://saudigazette.com.sa/rssFeed/74"
+region = "arab_gulf"
+language = "en"
+affiliation = "state_aligned"
+tier = 2
+kind = "general"
+note = "Djeddah (Arabie saoudite)"
+
+[[feed]]
+id = "iran_international"
+name = "Iran International"
+url = "https://www.iranintl.com/en/feed"
+region = "iranian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Chaîne d'opposition en exil (Londres) : contrepoint aux médias d'État iraniens"
+
+[[feed]]
+id = "moscow_times"
+name = "The Moscow Times"
+url = "https://www.themoscowtimes.com/rss/news"
+region = "russian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Média russe indépendant en exil (Amsterdam)"
+
+[[feed]]
+id = "novaya_gazeta_europe"
+name = "Novaya Gazeta Europe"
+url = "https://novayagazeta.eu/feed/rss/en"
+region = "russian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Média russe indépendant en exil (Riga)"
+
+[[feed]]
+id = "the_insider"
+name = "The Insider"
+url = "https://theins.ru/en/feed"
+region = "russian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Média d'enquête russe en exil. Texte complet dans le flux"
+
+[[feed]]
+id = "toi_world"
+name = "The Times of India"
+url = "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms"
+region = "indian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "ndtv_world"
+name = "NDTV"
+url = "https://feeds.feedburner.com/ndtvnews-world-news"
+site = "ndtv.com"
+region = "indian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "economic_times"
+name = "The Economic Times"
+url = "https://economictimes.indiatimes.com/rssfeedsdefault.cms"
+region = "indian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
 # =============================================================================
 #  MÉDIAS CONNUS (trouvés par la recherche Google Actualités)
 # =============================================================================
@@ -1891,16 +2179,22 @@ feeds = [
   "lemonde_international", "franceinfo_monde", "rfi_monde", "lefigaro_international",
   "liberation_international", "courrier_international", "iris_france",
   "lemonde_afrique", "france24_afrique", "bbc_afrique",
+  "guardian_world", "nyt_world", "wapo_world", "npr_world", "dw_world", "euronews", "sky_news_world",
+  "foreign_policy", "foreign_affairs", "the_diplomat", "economist_latest", "politico_europe",
+  "le_grand_continent", "middle_east_eye", "al_monitor", "middle_east_monitor",
   # Chinois
   "scmp", "cgtn_world", "cgtn_sitemap",
   # Arabe et Golfe (Qatar, Émirats, Arabie saoudite)
   "aljazeera", "aljazeera_arabic", "the_national", "asharq_al_awsat", "aljazeera_sitemap",
+  "gulf_news", "saudi_gazette",
   # Iranien
-  "tehran_times", "irna_en", "mehr_en",
+  "tehran_times", "irna_en", "mehr_en", "iran_international",
   # Russe
   "tass", "rt", "meduza_en", "sputnik_afrique",
+  "moscow_times", "novaya_gazeta_europe", "the_insider",
   # Indien
   "the_hindu_intl", "hindustan_times_world", "indian_express_sitemap", "the_hindu_sitemap",
+  "toi_world", "ndtv_world", "economic_times",
   # Africain
   "jeune_afrique", "allafrica", "daily_maverick", "premium_times", "seneweb",
   "africanews_fr", "lesoleil_sn",

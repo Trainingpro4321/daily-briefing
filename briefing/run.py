@@ -101,7 +101,8 @@ def run_daily(cfg: Config, briefings: list[Briefing], deliver: bool = False, log
                                 "own_collection": r.own_collection, "title_only": r.failed,
                                 "google_blocked": r.google_blocked}
         e = prep.enrich_stats
-        rep.fulltext = {"ok": e.count("ok") + e.count("rss") + e.count("twin"), "rss": e.count("rss"),
+        rep.fulltext = {"ok": e.count("ok") + e.count("rss") + e.count("disguise") + e.count("archive") + e.count("twin"),
+                        "rss": e.count("rss"), "disguise": e.count("disguise"), "archive": e.count("archive"),
                         "twin": e.count("twin"), "short": e.count("short"),
                         "errors": e.count("http_error") + e.count("error")}
         rep.empty_topics = [f"{s.briefing_id} › {t}" for s in prep.selections for t in s.empty_topics]
@@ -188,6 +189,7 @@ def summary_markdown(rep: RunReport) -> str:
     if rep.fulltext:
         f = rep.fulltext
         L.append(f"Texte complet : {f['ok']} réussis (dont {f.get('rss', 0)} pris dans le flux RSS, "
+                 f"{f.get('disguise', 0)} déguisés, {f.get('archive', 0)} via une archive, "
                  f"{f.get('twin', 0)} chez un autre média du même sujet), {f['short']} trop courts, "
                  f"{f['errors']} échecs")
     if rep.sources_rescued:
