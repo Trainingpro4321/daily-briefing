@@ -16,7 +16,12 @@ in a browser but cannot be downloaded by a program. Methods, tried in order:
                 for an item with the same title published at about the same time.
                 Switch: [search] publisher_rss_fallback.
 
-If both fail, the article keeps its Google link (title only). Nothing here raises.
+  3. bing      — search Bing News for the exact headline: Bing gives the real URL directly.
+                Kept only if Bing returns the SAME headline from the SAME outlet. Also used
+                when Google refuses decoding (429): a different service, so not affected.
+                Switch: [search] bing_title_lookup.
+
+If all fail, the article keeps its Google link (title only). Nothing here raises.
 """
 from __future__ import annotations
 
@@ -316,11 +321,49 @@ def match_in_pool(article: Article, pool: list[Article]) -> str | None:
     return best if best_score >= TITLE_MATCH else None
 
 
+BING_WORKERS = 2
+BING_DELAY_S = 0.5
+
+
+def _same_outlet(article: Article, name: str, url: str) -> bool:
+    from .clean import _norm_name
+    if name and _norm_name(name) == _norm_name(article.source):
+        return True
+    home = domain_of(article.publisher_url)
+    d = domain_of(url)
+    return bool(home) and (d == home or d.endswith("." + home))
+
+
+def find_on_bing(article: Article, settings: Settings) -> str | None:
+    """The real URL of `article` according to Bing News (same headline, same outlet), or None.
+    Raises requests.HTTPError on HTTP errors (429 = stop asking)."""
+    from .clean import bing_real_url
+    from .collect import bing_news_url
+    resp = requests.get(bing_news_url(f'"{article.title}"'), timeout=settings.request_timeout_s,
+                        headers={"User-Agent": settings.user_agent})
+    resp.raise_for_status()
+    best, best_score = None, 0.0
+    for e in feedparser.parse(resp.content).entries:
+        url = bing_real_url(e.get("link", ""))
+        if not url or "bing.com" in domain_of(url):
+            continue
+        published = entry_datetime(e)
+        if published and article.published and abs(published - article.published) > DATE_TOLERANCE:
+            continue
+        if not _same_outlet(article, (e.get("news_source") or "").strip(), url):
+            continue
+        score = title_match(article.title, html_to_text(e.get("title", "")))
+        if score > best_score:
+            best, best_score = url, score
+    return best if best_score >= TITLE_MATCH else None
+
+
 @dataclass
 class ResolveStats:
     own_collection: int = 0
     decoded: int = 0
     publisher_rss: int = 0
+    bing: int = 0
     failed: int = 0
     google_blocked: bool = False     # Google answered 429: decoding stopped for this run
     errors: dict[str, int] = field(default_factory=dict)
@@ -402,6 +445,34 @@ def resolve_google_links(articles: list[Article], settings: Settings,
             return a
         with ThreadPoolExecutor(PUBLISHER_WORKERS) as pool:
             remaining = [a for a in pool.map(lookup, remaining) if a is not None]
+
+    # 3. Bing News, by exact headline (real URLs, independent of Google's rate limit)
+    if settings.bing_title_lookup and remaining:
+        refused = threading.Event()
+        def on_bing(a: Article) -> Article | None:
+            if refused.is_set():
+                return a
+            try:
+                url = find_on_bing(a, settings)
+            except requests.HTTPError as e:
+                code = e.response.status_code if e.response is not None else 0
+                if code == 429:
+                    refused.set()
+                with lock:
+                    stats.note(f"Bing : HTTP {code}")
+                return a
+            except Exception as e:
+                with lock:
+                    stats.note(f"Bing : {type(e).__name__}")
+                return a
+            finally:
+                time.sleep(BING_DELAY_S)
+            if url:
+                done(a, url, "bing")
+                return None
+            return a
+        with ThreadPoolExecutor(BING_WORKERS) as pool:
+            remaining = [a for a in pool.map(on_bing, remaining) if a is not None]
 
     for a in remaining:
         a.url_resolution = "failed"

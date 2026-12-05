@@ -30,6 +30,28 @@ def html_to_text(raw: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+FEED_TEXT_MIN_WORDS = 80     # below this, the feed only carries a teaser
+SUMMARY_AS_TEXT_WORDS = 400  # a "summary" this long is the article itself (IEEE Spectrum…)
+POSTED_FOOTER = re.compile(r"\s*The post .{0,300} appeared first on .{0,120}$", re.S)
+
+
+def feed_text_of(entry, max_words: int) -> str:
+    """The article text the PUBLISHER gives in its feed (<content:encoded>, or a very long
+    summary). Free to use: it is what the outlet distributes. "" if only a teaser."""
+    from .enrich import truncate_words
+    candidates = []
+    for c in entry.get("content") or []:
+        candidates.append(html_to_text(c.get("value", "")))
+    summary = html_to_text(entry.get("summary", "") or "")
+    if len(summary.split()) >= SUMMARY_AS_TEXT_WORDS:
+        candidates.append(summary)
+    best = max(candidates, key=lambda t: len(t.split()), default="")
+    best = POSTED_FOOTER.sub("", best).strip()
+    if len(best.split()) < FEED_TEXT_MIN_WORDS:
+        return ""
+    return truncate_words(best, max_words)
+
+
 def truncate(text: str, max_chars: int) -> str:
     if len(text) <= max_chars:
         return text
@@ -241,6 +263,7 @@ def entries_to_articles(
             summary=truncate(summary, s.snippet_max_chars), publisher_url=href,
             feed_id=result.feed.id if result.feed else result.engine,
             from_search=is_search, briefing_ids=routed,
+            feed_text="" if is_search else feed_text_of(entry, s.fulltext_max_words),
         )
         # Sort key: searches keep Google's relevance order; feeds prefer keyword hits, then recency
         candidates.append((-position if is_search else hits, published, art))
@@ -284,7 +307,27 @@ def _mergeable(a: Article, b: Article) -> bool:
     return a.region == b.region or "other" in (a.region, b.region)
 
 
+MAX_ALTERNATES = 5
+
+
+def _readable(a: Article) -> bool:
+    return bool(a.feed_text) or "news.google.com" not in a.url
+
+
+def as_alternate(a: Article) -> dict:
+    return {"url": a.url, "source": a.source, "title": a.title, "region": a.region, "affiliation": a.affiliation,
+            "tier": a.tier, "language": a.language, "summary": a.summary, "feed_text": a.feed_text}
+
+
 def _merge(keep: Article, other: Article) -> None:
+    # A same-region copy can stand in for `keep` if `keep` turns out unreadable (paywall…).
+    # Only SAME region: replacing it must never change the viewpoint.
+    if other.region == keep.region:
+        seen = {keep.url} | {x["url"] for x in keep.alternates}
+        for alt in ([as_alternate(other)] if _readable(other) else []) + other.alternates:
+            if alt["url"] not in seen and len(keep.alternates) < MAX_ALTERNATES:
+                keep.alternates.append(alt)
+                seen.add(alt["url"])
     for bid in other.briefing_ids:
         if bid not in keep.briefing_ids:
             keep.briefing_ids.append(bid)

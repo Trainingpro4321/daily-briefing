@@ -1,10 +1,15 @@
 """Station 5 — give the AI real material: full article text.
 
-For the top `fulltext_top_n` articles of each briefing:
-  1. download the publisher's page and extract the article text with trafilatura
-  2. keep at most `fulltext_max_words` words
-If extraction fails or is too short (paywall, cookie wall, bot block), the AI simply
-gets the RSS summary instead. Nothing here may crash the run.
+For the top `fulltext_top_n` articles of each briefing, in this order:
+  1. the text the publisher already puts in its RSS feed (no download at all)
+  2. else download the publisher's page and extract the article text with trafilatura
+  3. if that fails (paywall, cookie wall, bot block): the SAME story from another outlet that is
+     freely readable (« free twin », found in today's pool; SAME region in viewpoint briefings). The article then
+     becomes that outlet's: its name, link and text — so the citation shows where the facts
+     were read; the paywalled outlet stays in « also covered by ».
+Keep at most `fulltext_max_words` words. If all fails, the AI gets the RSS summary instead.
+Only what publishers serve to any reader is used: no paywall circumvention (no fake crawler
+identity, no archive sites, no cookie tricks). Nothing here may crash the run.
 
 Google News links are NOT decoded: the only way to do it is an undocumented internal
 Google endpoint (terms-of-service risk). Those articles keep their Google link, which
@@ -53,7 +58,7 @@ class EnrichOutcome:
     article_id: str
     source: str
     title: str
-    status: str = ""        # "ok", "short", "http_error", "error", "google_link"
+    status: str = ""        # "ok", "rss", "twin", "short", "http_error", "error", "google_link"
     words: int = 0
     detail: str = ""
 
@@ -67,29 +72,75 @@ class EnrichStats:
         return sum(1 for o in self.outcomes if o.status == status)
 
 
-def _download(article: Article, settings: Settings, outcome: EnrichOutcome) -> None:
-    if is_google_news(article.url):
-        outcome.status, outcome.detail = "google_link", "lien Google Actualités (titre seulement)"
-        return
+def _fetch_text(url: str, settings: Settings) -> tuple[str, str]:
+    """(text, "") on success, ("", problem) otherwise."""
     try:
-        resp = requests.get(article.url, timeout=settings.request_timeout_s, headers={
+        resp = requests.get(url, timeout=settings.request_timeout_s, headers={
             "User-Agent": settings.user_agent,
             "Accept": "text/html,application/xhtml+xml",
             "Accept-Language": "en,fr;q=0.8,ar;q=0.6",
         })
         if resp.status_code >= 400:
-            outcome.status, outcome.detail = "http_error", f"HTTP {resp.status_code}"
-            return
-        text = extract_text(resp.content, resp.url or article.url)
-        outcome.words = len(text.split())
-        if outcome.words < MIN_WORDS:
-            outcome.status, outcome.detail = "short", f"{outcome.words} mots extraits (paywall ?)"
-            return
-        article.full_text = truncate_words(text, settings.fulltext_max_words)
-        outcome.status = "ok"
+            return "", f"HTTP {resp.status_code}"
+        text = extract_text(resp.content, resp.url or url)
+        n = len(text.split())
+        if n < MIN_WORDS:
+            return "", f"{n} mots extraits (paywall ?)"
+        return text, ""
     except requests.Timeout:
-        outcome.status, outcome.detail = "error", "délai dépassé"
+        return "", "délai dépassé"
     except Exception as e:
+        return "", f"{type(e).__name__}: {e}"[:160]
+
+
+def _become(article: Article, alt: dict, text: str) -> None:
+    """The article is now the free twin's: its outlet, link and text."""
+    old_source = article.source
+    for k in ("url", "source", "title", "region", "affiliation", "tier", "language", "summary"):
+        if alt.get(k) not in (None, ""):
+            setattr(article, k, alt[k])
+    article.full_text = text
+    article.feed_text = alt.get("feed_text", "")
+    article.publisher_url = ""
+    covered = [s for s in article.also_covered_by if s != article.source]
+    if old_source not in covered and old_source != article.source:
+        covered.insert(0, old_source)
+    article.also_covered_by = covered
+
+
+def _download(article: Article, settings: Settings, outcome: EnrichOutcome) -> None:
+    try:
+        max_w = settings.fulltext_max_words
+        if article.feed_text:                                   # 1. the publisher's own feed
+            article.full_text = truncate_words(article.feed_text, max_w)
+            outcome.status, outcome.words, outcome.detail = "rss", len(article.feed_text.split()), "texte du flux RSS"
+            return
+        problem = "lien Google Actualités (titre seulement)"
+        if not is_google_news(article.url):                     # 2. the publisher's page
+            text, problem = _fetch_text(article.url, settings)
+            if text:
+                article.full_text = truncate_words(text, max_w)
+                outcome.status, outcome.words = "ok", len(text.split())
+                return
+        for alt in article.alternates:                          # 3. a free twin, same region
+            text = alt.get("feed_text", "")
+            if not text and not is_google_news(alt["url"]):
+                text, _ = _fetch_text(alt["url"], settings)
+            if text:
+                original = article.source
+                _become(article, alt, truncate_words(text, max_w))
+                outcome.status, outcome.words = "twin", len(text.split())
+                outcome.detail = f"{original} illisible ({problem}) → même sujet chez {article.source}"
+                return
+        if is_google_news(article.url):
+            outcome.status, outcome.detail = "google_link", problem
+        elif problem.startswith("HTTP"):
+            outcome.status, outcome.detail = "http_error", problem
+        elif "paywall" in problem:
+            outcome.status, outcome.detail = "short", problem
+        else:
+            outcome.status, outcome.detail = "error", problem
+    except Exception as e:      # never let one article crash the run
         outcome.status, outcome.detail = "error", f"{type(e).__name__}: {e}"[:160]
 
 

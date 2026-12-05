@@ -99,6 +99,7 @@ class Settings:
     blocked_outlets: tuple[str, ...] = ()
     decode_google_links: bool = False
     publisher_rss_fallback: bool = True
+    bing_title_lookup: bool = True       # look up unresolved Google links on Bing News by headline
     delivery_hour_utc: int = 5          # the briefings are sent at HH:20 UTC (0 to 12)
 
 
@@ -175,6 +176,11 @@ class Article:
     also_covered_by: list[str] = field(default_factory=list)  # other outlets with the same story
     keyword_hits: dict[str, list[str]] = field(default_factory=dict)  # briefing id → keywords found
     score: float = 0.0
+    feed_text: str = ""       # the article text the publisher puts in its own RSS feed, if any
+    # Other copies of the SAME story from outlets of the SAME region (merged by dedupe): used when
+    # this one cannot be read (paywall, bot block). dicts: url, source, title, affiliation, tier,
+    # language, summary, feed_text
+    alternates: list[dict] = field(default_factory=list)
 
 
 @dataclass

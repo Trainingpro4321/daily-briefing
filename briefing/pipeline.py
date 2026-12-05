@@ -75,7 +75,8 @@ def fulltext_targets(cfg: Config, selections: list) -> list[Article]:
     from .enrich import is_google_news
     targets = []
     for sel in selections:
-        downloadable = [s.article for s in sel.chosen if not is_google_news(s.article.url)]
+        downloadable = [s.article for s in sel.chosen
+                        if not is_google_news(s.article.url) or s.article.feed_text or s.article.alternates]
         targets += downloadable[: cfg.settings.fulltext_top_n]
     return targets
 
@@ -96,17 +97,62 @@ def resolve_selected(cfg: Config, selections: list, pool: list[Article] | None =
     stats = resolve_google_links(chosen, cfg.settings, pool)
     note = " (Google a limité les requêtes : décodage arrêté)" if stats.google_blocked else ""
     log(f"    {stats.own_collection} déjà dans nos sources, {stats.decoded} décodés, "
-        f"{stats.publisher_rss} trouvés chez l'éditeur (sitemap/RSS), "
+        f"{stats.publisher_rss} trouvés chez l'éditeur (sitemap/RSS), {stats.bing} trouvés via Bing, "
         f"{stats.failed} restent en titre seul — {stats.elapsed_s:.0f} s{note}")
     return stats
 
 
-def enrich_selected(cfg: Config, selections: list):
+TWIN_SIMILARITY = 0.55     # StoryIndex similarity for « the same story »
+TWIN_MIN_SHARED = 3        # …and at least 3 shared title words (short titles match too easily)
+
+
+def add_pool_twins(cfg: Config, selections: list, pool: list[Article]) -> int:
+    """Give each chosen article the other readable copies of its story found in today's pool,
+    to be used only if it cannot be read itself (paywall, bot block, Google link).
+    Viewpoint briefings (geopolitics) only accept a twin from the SAME region."""
+    from .clean import _readable, as_alternate
+    from .rank import StoryIndex
+    if not pool:
+        return 0
+    index = StoryIndex([a.title for a in pool])
+    pos = {a.id: i for i, a in enumerate(pool)}
+    chosen_ids = {s.article.id for sel in selections for s in sel.chosen}
+    strict = {sel.briefing_id for sel in selections if cfg.briefing(sel.briefing_id).required_regions}
+    in_strict = {s.article.id for sel in selections if sel.briefing_id in strict for s in sel.chosen}
+    added = 0
+    for sel in selections:
+        for s in sel.chosen:
+            a = s.article
+            if a.feed_text or a.id not in pos:
+                continue
+            ta = index.tokens[pos[a.id]]
+            seen = {a.url} | {x["url"] for x in a.alternates}
+            found = []
+            for j, b in enumerate(pool):
+                if b.id in chosen_ids or b.source == a.source or b.url in seen or not _readable(b):
+                    continue
+                if a.id in in_strict and b.region != a.region:
+                    continue
+                tb = index.tokens[j]
+                if len(ta & tb) >= TWIN_MIN_SHARED and index.similarity(ta, tb) >= TWIN_SIMILARITY:
+                    # prefer the publisher's own feed text, then quality, then closeness
+                    found.append((bool(b.feed_text), -b.tier, index.similarity(ta, tb), j))
+            for *_, j in sorted(found, reverse=True)[:3]:
+                a.alternates.append(as_alternate(pool[j]))
+                seen.add(pool[j].url)
+                added += 1
+    return added
+
+
+def enrich_selected(cfg: Config, selections: list, pool: list[Article] | None = None):
     from .enrich import enrich_articles
+    add_pool_twins(cfg, selections, pool or [])
     targets = fulltext_targets(cfg, selections)
     log(f"Téléchargement du texte complet de {len({a.id for a in targets})} articles…")
     stats = enrich_articles(targets, cfg.settings)
-    log(f"    {stats.count('ok')} textes complets, {stats.count('short')} trop courts (paywall ?), "
+    log(f"    {stats.count('ok') + stats.count('rss') + stats.count('twin')} textes complets "
+        f"(dont {stats.count('rss')} lus dans le flux RSS, {stats.count('twin')} chez un autre média "
+        f"du même sujet), {stats.count('short')} trop courts (paywall ?), "
         f"{stats.count('http_error') + stats.count('error')} échecs — {stats.elapsed_s:.0f} s")
     return stats
 
@@ -120,6 +166,7 @@ def enrich_report(cfg: Config, selections: list, stats, resolve_stats=None) -> s
               f"- déjà présents dans nos sources (même titre, même média) : {r.own_collection}",
               f"- décodés par Google : {r.decoded}",
               f"- retrouvés chez l'éditeur (sitemap ou flux RSS) : {r.publisher_rss}",
+              f"- retrouvés via Bing Actualités (même titre, même média) : {r.bing}",
               f"- restés en titre seul : {r.failed}",
               f"- durée : {r.elapsed_s:.0f} s"]
         if r.google_blocked:
@@ -128,7 +175,9 @@ def enrich_report(cfg: Config, selections: list, stats, resolve_stats=None) -> s
             L.append(f"- erreur « {msg} » × {n}")
         L.append("\n## Texte complet\n")
     L += [
-         f"Durée : {stats.elapsed_s:.0f} s · {stats.count('ok')} réussis · {stats.count('short')} trop courts · "
+         f"Durée : {stats.elapsed_s:.0f} s · {stats.count('ok')} pages lues · {stats.count('rss')} textes "
+         f"pris dans le flux RSS · {stats.count('twin')} remplacés par le même sujet chez un média lisible "
+         f"(même région en géopolitique) · {stats.count('short')} trop courts · "
          f"{stats.count('http_error')} erreurs HTTP · {stats.count('error')} autres erreurs\n",
          "Ce que l'IA recevra pour chaque article retenu :\n",
          "| Thème | Retenus | Texte complet | Résumé RSS | Titre seul (lien réel) | Titre seul (lien Google) |",
@@ -141,7 +190,11 @@ def enrich_report(cfg: Config, selections: list, stats, resolve_stats=None) -> s
         title_google = sum(1 for a in arts if not a.full_text and not a.summary and is_google_news(a.url))
         title_real = len(arts) - full - summary - title_google
         L.append(f"| {b.emoji} {b.id} | {len(arts)} | {full} | {summary} | {title_real} | {title_google} |")
-    failed = [o for o in stats.outcomes if o.status not in ("ok",)]
+    twins = [o for o in stats.outcomes if o.status == "twin"]
+    if twins:
+        L.append("\n## Remplacés par un média lisible (même sujet ; même région en géopolitique)\n")
+        L += [f"- {o.detail} — « {o.title[:70]} »" for o in twins]
+    failed = [o for o in stats.outcomes if o.status not in ("ok", "rss", "twin")]
     if failed:
         L.append("\n## Échecs\n")
         L.append("| Média | Problème | Titre |")
@@ -271,7 +324,7 @@ def prepare_day(cfg: Config, briefings: list[Briefing], partial: bool = False, l
     log("")
     selections = rank_all(cfg, briefings, res.articles)
     resolved = resolve_selected(cfg, selections, res.articles)
-    stats = enrich_selected(cfg, selections)
+    stats = enrich_selected(cfg, selections, res.articles)
     to_save = res.articles
     if partial:
         try:

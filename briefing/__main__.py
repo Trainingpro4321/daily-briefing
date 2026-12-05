@@ -107,7 +107,7 @@ def cmd_enrich(args) -> int:
         return 1
     selections = rank_all(cfg, select_briefings(cfg, args.only), articles)
     resolved = resolve_selected(cfg, selections, articles)
-    stats = enrich_selected(cfg, selections)
+    stats = enrich_selected(cfg, selections, articles)
     save_articles(articles)
     save_selections(cfg, selections)
     report = enrich_report(cfg, selections, stats, resolved)

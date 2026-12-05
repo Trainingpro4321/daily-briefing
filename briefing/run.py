@@ -97,11 +97,12 @@ def run_daily(cfg: Config, briefings: list[Briefing], deliver: bool = False, log
         rep.unique_articles = len(c.articles)
         if prep.resolve_stats:
             r = prep.resolve_stats
-            rep.google_links = {"decoded": r.decoded, "publisher": r.publisher_rss,
+            rep.google_links = {"decoded": r.decoded, "publisher": r.publisher_rss, "bing": r.bing,
                                 "own_collection": r.own_collection, "title_only": r.failed,
                                 "google_blocked": r.google_blocked}
         e = prep.enrich_stats
-        rep.fulltext = {"ok": e.count("ok"), "short": e.count("short"),
+        rep.fulltext = {"ok": e.count("ok") + e.count("rss") + e.count("twin"), "rss": e.count("rss"),
+                        "twin": e.count("twin"), "short": e.count("short"),
                         "errors": e.count("http_error") + e.count("error")}
         rep.empty_topics = [f"{s.briefing_id} › {t}" for s in prep.selections for t in s.empty_topics]
     except Exception as e:                       # network down, disk full, bug…
@@ -181,11 +182,14 @@ def summary_markdown(rep: RunReport) -> str:
     if rep.google_links:
         g = rep.google_links
         L += ["", f"Liens Google : {g['decoded']} décodés, {g['publisher']} retrouvés chez l'éditeur, "
+                  f"{g.get('bing', 0)} via Bing, "
                   f"{g['title_only']} restés en titre seul"
               + (" — ⚠️ Google a limité les requêtes" if g.get("google_blocked") else "")]
     if rep.fulltext:
         f = rep.fulltext
-        L.append(f"Texte complet : {f['ok']} réussis, {f['short']} trop courts, {f['errors']} échecs")
+        L.append(f"Texte complet : {f['ok']} réussis (dont {f.get('rss', 0)} pris dans le flux RSS, "
+                 f"{f.get('twin', 0)} chez un autre média du même sujet), {f['short']} trop courts, "
+                 f"{f['errors']} échecs")
     if rep.sources_rescued:
         L += ["", f"Sources sauvées par leur plan B ({len(rep.sources_rescued)}) : "
               + " ; ".join(rep.sources_rescued[:10])]

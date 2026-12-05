@@ -68,11 +68,14 @@ google_news = true      # interroger Google Actualités avec les « queries » d
 #                           d'un usage non prévu par les conditions de Google.
 #                           Mettre false pour ne jamais l'utiliser.
 #  publisher_rss_fallback : sinon, cherche le même titre dans le flux RSS public de l'éditeur.
+#  bing_title_lookup      : sinon, cherche le titre exact dans Bing Actualités, qui donne
+#                           l'adresse réelle ; gardé seulement si même titre ET même média.
 decode_google_links = true
 publisher_rss_fallback = true
+bing_title_lookup = true
 
 bing_fallback = false   # si Google ne renvoie rien, essayer Bing Actualités
-                        # (désactivé : Bing ne renvoie plus aucun résultat RSS, testé le 30/11/2026)
+                        # (désactivé : Bing ne renvoyait aucun résultat RSS le 30/11/2026 ; de nouveau OK le 05/12)
 
 # Médias ignorés dans les résultats de recherche (finance, crypto, études de marché,
 # agrégateurs, sites hors sujet). Nom tel qu'affiché par Google, ou adresse du site.
@@ -1090,6 +1093,333 @@ tier = 1
 kind = "general"
 
 
+# ---- Médias francophones (ajoutés le 05/12/2026) ----------------------------
+# Le Monde et Le Figaro sont payants en partie : souvent titre + résumé seulement.
+
+[[feed]]
+id = "lemonde_international"
+name = "Le Monde"
+url = "https://www.lemonde.fr/international/rss_full.xml"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Payant en partie : souvent titre + résumé seulement"
+
+[[feed]]
+id = "lemonde_afrique"
+name = "Le Monde Afrique"
+url = "https://www.lemonde.fr/afrique/rss_full.xml"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Payant en partie"
+
+[[feed]]
+id = "franceinfo_monde"
+name = "franceinfo"
+url = "https://www.francetvinfo.fr/monde.rss"
+region = "western"
+language = "fr"
+affiliation = "public"
+tier = 1
+kind = "general"
+
+[[feed]]
+id = "rfi_monde"
+name = "RFI"
+url = "https://www.rfi.fr/fr/monde/rss"
+region = "western"
+language = "fr"
+affiliation = "public"
+tier = 1
+kind = "general"
+
+[[feed]]
+id = "lefigaro_international"
+name = "Le Figaro"
+url = "https://www.lefigaro.fr/rss/figaro_international.xml"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Payant en partie"
+
+[[feed]]
+id = "liberation_international"
+name = "Libération"
+url = "https://www.liberation.fr/arc/outboundfeeds/rss/category/international/?outputType=xml"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "courrier_international"
+name = "Courrier international"
+url = "https://www.courrierinternational.com/feed/all/rss.xml"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Traductions de la presse mondiale : vérifier le média d'origine cité"
+
+[[feed]]
+id = "iris_france"
+name = "IRIS (institut de relations internationales)"
+url = "https://www.iris-france.org/feed/"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "specialised"
+note = "Think tank : analyses et entretiens"
+
+[[feed]]
+id = "france24_afrique"
+name = "France 24 Afrique"
+url = "https://www.france24.com/fr/afrique/rss"
+region = "western"
+language = "fr"
+affiliation = "public"
+tier = 1
+kind = "general"
+
+[[feed]]
+id = "bbc_afrique"
+name = "BBC Afrique"
+url = "https://www.bbc.com/afrique/index.xml"
+region = "western"
+language = "fr"
+affiliation = "public"
+tier = 1
+kind = "general"
+
+[[feed]]
+id = "africanews_fr"
+name = "Africanews"
+url = "https://fr.africanews.com/feed/rss"
+region = "african"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "lesoleil_sn"
+name = "Le Soleil (Sénégal)"
+url = "https://lesoleil.sn/feed/"
+region = "african"
+language = "fr"
+affiliation = "state"
+tier = 2
+kind = "general"
+note = "Quotidien public sénégalais"
+
+[[feed]]
+id = "sputnik_afrique"
+name = "Sputnik Afrique"
+url = "https://fr.sputniknews.africa/export/rss2/archive/index.xml"
+region = "russian"
+language = "fr"
+affiliation = "state"
+tier = 3
+kind = "general"
+note = "Média d'État russe"
+
+[[feed]]
+id = "lemonde_sciences"
+name = "Le Monde Sciences"
+url = "https://www.lemonde.fr/sciences/rss_full.xml"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Payant en partie"
+
+[[feed]]
+id = "lefigaro_sciences"
+name = "Le Figaro Sciences"
+url = "https://www.lefigaro.fr/rss/figaro_sciences.xml"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "futura"
+name = "Futura"
+url = "https://www.futura-sciences.com/rss/actualites.xml"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "sciences_avenir"
+name = "Sciences et Avenir"
+url = "https://www.sciencesetavenir.fr/rss.xml"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "pour_la_science"
+name = "Pour la Science"
+url = "https://www.pourlascience.fr/rss.xml"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 1
+kind = "general"
+
+[[feed]]
+id = "cnrs_journal"
+name = "CNRS Le Journal"
+url = "https://lejournal.cnrs.fr/rss"
+region = "western"
+language = "fr"
+affiliation = "public"
+tier = 1
+kind = "general"
+note = "Recherche publique française"
+
+[[feed]]
+id = "inserm"
+name = "Inserm (salle de presse)"
+url = "https://presse.inserm.fr/feed/"
+region = "western"
+language = "fr"
+affiliation = "public"
+tier = 1
+kind = "specialised"
+note = "Communiqués de la recherche médicale française"
+
+[[feed]]
+id = "theconversation_fr"
+name = "The Conversation France"
+url = "https://theconversation.com/fr/articles.atom"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Articles de chercheurs"
+
+[[feed]]
+id = "ciel_espace"
+name = "Ciel & Espace"
+url = "https://www.cieletespace.fr/rss"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "lemonde_pixels"
+name = "Le Monde Pixels"
+url = "https://www.lemonde.fr/pixels/rss_full.xml"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Payant en partie"
+
+[[feed]]
+id = "numerama"
+name = "Numerama"
+url = "https://www.numerama.com/feed/"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "usine_digitale"
+name = "L'Usine Digitale"
+url = "https://www.usine-digitale.fr/rss"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "siecle_digital"
+name = "Siècle Digital"
+url = "https://siecledigital.fr/feed/"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "actuia"
+name = "ActuIA"
+url = "https://www.actuia.com/feed/"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "opex360"
+name = "Zone Militaire (Opex360)"
+url = "https://www.opex360.com/feed/"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "forces_operations"
+name = "Forces Operations Blog"
+url = "https://www.forcesoperations.com/feed/"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "specialised"
+
+[[feed]]
+id = "lemonde_planete"
+name = "Le Monde Planète"
+url = "https://www.lemonde.fr/planete/rss_full.xml"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Payant en partie"
+
+[[feed]]
+id = "lemonde_economie"
+name = "Le Monde Économie"
+url = "https://www.lemonde.fr/economie/rss_full.xml"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Payant en partie"
+
 # =============================================================================
 #  MÉDIAS CONNUS (trouvés par la recherche Google Actualités)
 # =============================================================================
@@ -1329,12 +1659,14 @@ emoji = "🔬"
 title = "Quantique"
 subtopics = "usages des technologies quantiques, physique quantique"
 topics = [
-  { name = "Usages des technologies quantiques", keywords = ["quantum comput*", "quantum computer*", "quantum sens*", "quantum communic*", "quantum network*", "post-quantum", "quantum cryptograph*", "quantum key", "qubit*", "quantum advantage", "informatique quantique", "ordinateur quantique", "capteur* quantique*"] },
-  { name = "Physique quantique", keywords = ["quantum physic*", "entanglement", "quantum material*", "quantum optic*", "quantum state*", "superposition", "quantum gravity", "physique quantique", "intrication"] },
+  { name = "Usages des technologies quantiques", keywords = ["quantum comput*", "quantum computer*", "quantum sens*", "quantum communic*", "quantum network*", "post-quantum", "quantum cryptograph*", "quantum key", "qubit*", "quantum advantage", "informatique quantique", "ordinateur quantique", "capteur* & quantique*", "technologies quantiques", "ordinateurs quantiques", "calcul quantique", "communication* & quantique*", "cryptographie quantique", "post-quantique", "avantage quantique"] },
+  { name = "Physique quantique", keywords = ["quantum physic*", "entanglement", "quantum material*", "quantum optic*", "quantum state*", "superposition", "quantum gravity", "physique quantique", "intrication", "quantique*", "matériau* & quantique*", "optique quantique", "gravité quantique", "état* & quantique*"] },
 ]
 feeds = [
   "arxiv_quant_ph", "phys_org_quantum", "quanta", "quantum_insider",
   "physics_world", "quantum_computing_report",
+  # Francophones
+  "futura", "sciences_avenir", "lemonde_sciences", "pour_la_science", "cnrs_journal",
 ]
 queries = [
   { q = '"quantum computing" OR "quantum computer" OR qubits', edition = "en" },
@@ -1367,17 +1699,19 @@ emoji = "🚀"
 title = "Espace"
 subtopics = "télescope James Webb, astronomie, SpaceX, Starlink, satellites Internet en orbite basse (LEO), projets spatiaux chinois"
 topics = [
-  { name = "Télescope James Webb", keywords = ["James Webb", "JWST", "Webb telescope", "télescope Webb"] },
-  { name = "Astronomie", keywords = ["astronom*", "galax*", "exoplanet*", "black hole*", "supernova*", "neutron star*", "quasar*", "pulsar*", "telescope*", "trou noir", "exoplanète*"] },
+  { name = "Télescope James Webb", keywords = ["James Webb", "JWST", "Webb telescope", "télescope Webb", "télescope spatial James Webb"] },
+  { name = "Astronomie", keywords = ["astronom*", "galax*", "exoplanet*", "black hole*", "supernova*", "neutron star*", "quasar*", "pulsar*", "telescope*", "trou noir", "exoplanète*", "trous noirs", "astrophysi*", "étoile* à neutrons", "comète*", "astéroïde*", "télescope*", "nébuleuse*"] },
   { name = "SpaceX", keywords = ["SpaceX", "Starship", "Falcon 9", "Falcon Heavy", "Crew Dragon"] },
   { name = "Starlink", keywords = ["Starlink", "Starshield"] },
-  { name = "Internet par satellites en orbite basse (hors Starlink)", keywords = ["Amazon Leo", "Kuiper", "OneWeb", "Eutelsat", "AST SpaceMobile", "Telesat", "Lightspeed", "IRIS²", "IRIS2", "Guowang", "Qianfan", "SpaceSail", "Thousand Sails", "satellite internet", "direct-to-device", "LEO constellation", "low Earth orbit", "megaconstellation*", "internet par satellite"] },
-  { name = "Programmes spatiaux chinois", keywords = ["Shenzhou", "Tiangong", "Chang'e", "Tianwen", "Long March", "CNSA", "taikonaut*", "China & space", "Chinese & space", "China & rocket*", "Chine & spatial"] },
+  { name = "Internet par satellites en orbite basse (hors Starlink)", keywords = ["Amazon Leo", "Kuiper", "OneWeb", "Eutelsat", "AST SpaceMobile", "Telesat", "Lightspeed", "IRIS²", "IRIS2", "Guowang", "Qianfan", "SpaceSail", "Thousand Sails", "satellite internet", "direct-to-device", "LEO constellation", "low Earth orbit", "megaconstellation*", "internet par satellite", "orbite basse", "constellation* & satellite*", "internet par satellites", "internet satellitaire"] },
+  { name = "Programmes spatiaux chinois", keywords = ["Shenzhou", "Tiangong", "Chang'e", "Tianwen", "Long March", "CNSA", "taikonaut*", "China & space", "Chinese & space", "China & rocket*", "Chine & spatial", "Longue Marche", "taïkonaute*", "Chine & fusée*", "Chine & lunaire", "chinois* & spatial*", "chinoise* & spatiale*", "Chine & Lune"] },
 ]
 feeds = [
   "spacenews", "space_com", "phys_org_astronomy", "nasa",
   "spaceflight_now", "nasaspaceflight", "universe_today", "space_in_africa",
   "cgtn_sitemap", "the_hindu_sitemap", "advanced_tv_satellite", "esa_webb",
+  # Francophones
+  "ciel_espace", "futura", "sciences_avenir", "lemonde_sciences", "numerama", "pour_la_science",
 ]
 queries = [
   { q = '"James Webb" OR JWST', edition = "en" },
@@ -1417,15 +1751,17 @@ emoji = "🤖"
 title = "IA & robotique"
 subtopics = "intelligence artificielle générale (AGI), IA agentique, robots dotés d'IA"
 topics = [
-  { name = "Intelligence artificielle générale (AGI)", keywords = ["AGI", "artificial general intelligence", "superintelligence", "frontier model*", "IA générale"] },
-  { name = "IA agentique", keywords = ["agentic", "AI agent", "AI agents", "agents IA", "agent IA", "autonomous agent*"] },
-  { name = "Robots dotés d'IA", keywords = ["humanoid*", "robot*", "embodied AI", "robotique", "robot* humanoïde*"] },
+  { name = "Intelligence artificielle générale (AGI)", keywords = ["AGI", "artificial general intelligence", "superintelligence", "frontier model*", "IA générale", "intelligence artificielle générale", "modèle* de frontière"] },
+  { name = "IA agentique", keywords = ["agentic", "AI agent", "AI agents", "agents IA", "agent IA", "autonomous agent*", "agentique", "agents d'IA", "agent* autonome*"] },
+  { name = "Robots dotés d'IA", keywords = ["humanoid*", "robot*", "embodied AI", "robotique", "humanoïde*"] },
 ]
 feeds = [
   "mit_tech_review", "ieee_spectrum_robotics", "robot_report", "arxiv_cs_ai",
   "arxiv_cs_ro", "ieee_spectrum_ai", "the_decoder", "techcrunch_ai",
   "scmp_tech", "pandaily", "technode", "interesting_engineering", "siliconangle_ai", "wired_ai",
   "cgtn_sitemap",
+  # Francophones
+  "actuia", "lemonde_pixels", "numerama", "usine_digitale", "siecle_digital", "futura",
 ]
 queries = [
   { q = '"artificial general intelligence" OR AGI OR superintelligence', edition = "en" },
@@ -1461,14 +1797,16 @@ emoji = "🧬"
 title = "Santé & sciences du vivant"
 subtopics = "usages des neurosciences, nanobiologie, technologies de santé disruptives"
 topics = [
-  { name = "Applications des neurosciences", keywords = ["neuroscien*", "neurotechnolog*", "neuron*", "brain", "brain-computer interface", "brain implant", "EEG", "Neuralink", "cerveau", "neurosciences"] },
-  { name = "Nanobiologie", keywords = ["nanomedicine", "nanoparticle*", "nanobio*", "nanorobot*", "nanocarrier*", "nanotechnolog*", "nanomédecine", "nanoparticule*"] },
-  { name = "Technologies de santé disruptives", keywords = ["gene therapy", "gene editing", "CRISPR", "mRNA", "cell therapy", "medical AI", "AI & diagnos*", "drug discovery", "clinical trial", "organoid*", "biomarker*", "thérapie génique", "essai clinique"] },
+  { name = "Applications des neurosciences", keywords = ["neuroscien*", "neurotechnolog*", "neuron*", "brain", "brain-computer interface", "brain implant", "EEG", "Neuralink", "cerveau", "neurosciences", "neurone*", "cérébra*", "interface* cerveau-machine", "implant* & cerveau", "neurodégénérati*", "Alzheimer", "Parkinson", "maladie de Charcot"] },
+  { name = "Nanobiologie", keywords = ["nanomedicine", "nanoparticle*", "nanobio*", "nanorobot*", "nanocarrier*", "nanotechnolog*", "nanomédecine", "nanoparticule*", "nanotechnologie*", "nanomédicament*"] },
+  { name = "Technologies de santé disruptives", keywords = ["gene therapy", "gene editing", "CRISPR", "mRNA", "cell therapy", "medical AI", "AI & diagnos*", "drug discovery", "clinical trial", "organoid*", "biomarker*", "thérapie génique", "essai clinique", "thérapies géniques", "thérapie* cellulaire*", "édition du génome", "édition génomique", "ARN messager", "ARNm", "essais cliniques", "IA & médic*", "IA & diagnostic*", "organoïde*", "biomarqueur*", "découverte de médicaments"] },
 ]
 feeds = [
   "nature", "sciencedaily_neuro", "sciencedaily_nano", "stat_news",
   "nature_medicine", "medrxiv", "biorxiv_neuro",
   "down_to_earth_sitemap",
+  # Francophones
+  "inserm", "futura", "sciences_avenir", "lemonde_sciences", "lefigaro_sciences", "pour_la_science", "theconversation_fr",
 ]
 queries = [
   { q = 'neuroscience OR neurotechnology OR "brain-computer interface" OR "brain implant"', edition = "en" },
@@ -1507,12 +1845,14 @@ title = "Défense & technologies militaires"
 subtopics = "drones, nouvelles technologies militaires"
 topics = [
   { name = "Drones", keywords = ["drone*", "UAV", "loitering munition*", "Shahed", "Bayraktar", "unmanned", "drones militaires", "طائرة مسيرة", "مسيرات"] },
-  { name = "Nouvelles technologies militaires", keywords = ["hypersonic", "laser weapon*", "directed energy", "electronic warfare", "military AI", "autonomous weapon*", "counter-drone", "missile defen*", "air defen*", "railgun", "military satellite*", "armement"] },
+  { name = "Nouvelles technologies militaires", keywords = ["hypersonic", "laser weapon*", "directed energy", "electronic warfare", "military AI", "autonomous weapon*", "counter-drone", "missile defen*", "air defen*", "railgun", "military satellite*", "armement", "hypersonique*", "arme* laser", "énergie dirigée", "guerre électronique", "IA militaire", "arme* autonome*", "anti-drone*", "lutte anti-drones", "défense antimissile", "défense aérienne", "défense sol-air", "satellite* militaire*", "missile* balistique*", "missile* de croisière"] },
 ]
 feeds = [
   "defense_news", "breaking_defense", "twz", "c4isrnet", "naval_news",
   "war_on_the_rocks", "defenceweb", "military_africa",
   "cgtn_sitemap", "indian_express_sitemap",
+  # Francophones
+  "opex360", "forces_operations",
 ]
 queries = [
   { q = '"military drone" OR "drone warfare" OR "counter-drone" OR "loitering munition"', edition = "en" },
@@ -1548,6 +1888,9 @@ topics = [
 feeds = [
   # Occidental
   "bbc_world", "france24_fr", "rfi_afrique",
+  "lemonde_international", "franceinfo_monde", "rfi_monde", "lefigaro_international",
+  "liberation_international", "courrier_international", "iris_france",
+  "lemonde_afrique", "france24_afrique", "bbc_afrique",
   # Chinois
   "scmp", "cgtn_world", "cgtn_sitemap",
   # Arabe et Golfe (Qatar, Émirats, Arabie saoudite)
@@ -1555,11 +1898,12 @@ feeds = [
   # Iranien
   "tehran_times", "irna_en", "mehr_en",
   # Russe
-  "tass", "rt", "meduza_en",
+  "tass", "rt", "meduza_en", "sputnik_afrique",
   # Indien
   "the_hindu_intl", "hindustan_times_world", "indian_express_sitemap", "the_hindu_sitemap",
   # Africain
   "jeune_afrique", "allafrica", "daily_maverick", "premium_times", "seneweb",
+  "africanews_fr", "lesoleil_sn",
 ]
 queries = [
   { q = 'Iran OR Tehran OR "Strait of Hormuz"', edition = "en" },
@@ -1613,15 +1957,17 @@ emoji = "🌾"
 title = "Chine, Inde & développement"
 subtopics = "innovations agricoles en Chine, technologies hydrauliques, technologies et infrastructures chinoises, lutte contre la pauvreté en Chine et en Inde"
 topics = [
-  { name = "Innovation agricole en Chine", keywords = ["China & agricultur*", "Chinese & agricultur*", "China & farm*", "Chinese & farm*", "China & seed*", "China & crop*", "China & grain", "hybrid rice", "black soil", "grain output", "smart farming", "agricultural drone*", "Chine & agricole", "Chine & agriculture"] },
-  { name = "Technologies de l'eau et hydrauliques", keywords = ["irrigation", "hydropower", "desalination", "water conservancy", "water management", "water transfer", "water-saving", "dam & construction", "drinking water", "Jal Jeevan", "JJM", "Three Gorges", "Medog", "Yarlung Tsangpo", "South-to-North", "flood control", "barrage", "dessalement"] },
-  { name = "Infrastructures et technologies chinoises", keywords = ["Belt and Road", "BRI", "high-speed rail", "China & infrastructure", "Chinese & infrastructure", "China & railway", "China & port", "China & bridge", "FOCAC", "routes de la soie"] },
-  { name = "Lutte contre la pauvreté (Chine, Inde)", keywords = ["poverty & China", "poverty & India", "poverty & Chinese", "poverty & Indian", "rural revitalization", "poverty alleviation", "common prosperity", "MGNREGA", "PM-KISAN", "rural household*", "multidimensional poverty", "livelihood*", "self-help group*", "pauvreté & Chine", "pauvreté & Inde"] },
+  { name = "Innovation agricole en Chine", keywords = ["China & agricultur*", "Chinese & agricultur*", "China & farm*", "Chinese & farm*", "China & seed*", "China & crop*", "China & grain", "hybrid rice", "black soil", "grain output", "smart farming", "agricultural drone*", "Chine & agricole", "Chine & agriculture", "chinois* & agricole*", "Chine & semence*", "Chine & céréale*", "riz hybride", "drone* agricole*", "agriculture intelligente"] },
+  { name = "Technologies de l'eau et hydrauliques", keywords = ["irrigation", "hydropower", "desalination", "water conservancy", "water management", "water transfer", "water-saving", "dam & construction", "drinking water", "Jal Jeevan", "JJM", "Three Gorges", "Medog", "Yarlung Tsangpo", "South-to-North", "flood control", "barrage", "dessalement", "hydroélectri*", "eau potable", "gestion de l'eau", "transfert d'eau", "Trois-Gorges", "Trois Gorges", "barrages", "usine* de dessalement", "lutte contre les inondations"] },
+  { name = "Infrastructures et technologies chinoises", keywords = ["Belt and Road", "BRI", "high-speed rail", "China & infrastructure", "Chinese & infrastructure", "China & railway", "China & port", "China & bridge", "FOCAC", "routes de la soie", "Nouvelles routes de la soie", "Chine & infrastructure*", "chinois* & infrastructure*", "Chine & grande vitesse", "Chine & chemin de fer", "Chine & port", "Chine & pont"] },
+  { name = "Lutte contre la pauvreté (Chine, Inde)", keywords = ["poverty & China", "poverty & India", "poverty & Chinese", "poverty & Indian", "rural revitalization", "poverty alleviation", "common prosperity", "MGNREGA", "PM-KISAN", "rural household*", "multidimensional poverty", "livelihood*", "self-help group*", "pauvreté & Chine", "pauvreté & Inde", "revitalisation rurale", "prospérité commune", "pauvreté multidimensionnelle", "réduction de la pauvreté & Chine", "réduction de la pauvreté & Inde", "chinois* & pauvreté", "indien* & pauvreté"] },
 ]
 feeds = [
   "cgtn_china", "the_hindu_national", "mint_economy", "mongabay", "water_power", "allafrica",
   "ecns", "scmp_china", "businessline_agri", "h2o_global",
   "cgtn_sitemap", "indian_express_sitemap", "the_hindu_sitemap", "down_to_earth_sitemap",
+  # Francophones
+  "lemonde_afrique", "lemonde_planete", "lemonde_economie", "africanews_fr", "lesoleil_sn", "theconversation_fr",
 ]
 queries = [
   { q = 'China agriculture technology OR "smart farming" China OR "hybrid rice" OR "seed industry" China', edition = "en" },

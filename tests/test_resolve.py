@@ -19,8 +19,9 @@ NOW = datetime(2026, 11, 30, 12, tzinfo=timezone.utc)
 
 @pytest.fixture()
 def settings():
+    from dataclasses import replace
     s = load_config(Path(__file__).resolve().parent.parent / "config.toml").settings
-    return s
+    return replace(s, bing_title_lookup=False)     # tests never reach the real Bing
 
 
 def google_art(title="UBTech unveils Walker S3 humanoid with eight-hour battery",
@@ -263,3 +264,38 @@ def test_decoding_disabled_in_config(monkeypatch, settings):
                         lambda *a: (_ for _ in ()).throw(AssertionError("must not be called")))
     stats = resolve_google_links([google_art()], s)
     assert stats.failed == 1 and stats.decoded == 0
+
+
+# ---- 3. Bing News lookup by headline ---------------------------------------------------
+def bing_rss(items):
+    pub = NOW.strftime("%a, %d %b %Y %H:%M:%S GMT")
+    body = "".join(f"<item><title>{t}</title><link>https://www.bing.com/news/apiclick.aspx?ref=x&amp;url={u}</link>"
+                   f"<pubDate>{pub}</pubDate><News:Source>{src}</News:Source></item>" for t, u, src in items)
+    return ('<?xml version="1.0"?><rss xmlns:News="https://www.bing.com/news/search?q=x&amp;format=rss">'
+            f"<channel>{body}</channel></rss>")
+
+
+def test_bing_finds_the_same_article_from_the_same_outlet(monkeypatch, settings):
+    from dataclasses import replace
+    s = replace(settings, decode_google_links=False, publisher_rss_fallback=False, bing_title_lookup=True)
+    monkeypatch.setattr(resolve.time, "sleep", lambda x: None)
+    monkeypatch.setattr(resolve.requests, "get", lambda url, **k: Resp(bing_rss([
+        ("UBTech unveils Walker S3 humanoid robot", "https://other.com/copy", "Other Site"),   # other outlet
+        ("UBTech unveils Walker S3 humanoid with eight-hour battery", "https://technode.com/2026/12/05/walker/", "TechNode"),
+    ])))
+    a = google_art()
+    stats = resolve_google_links([a], s)
+    assert stats.bing == 1 and a.url == "https://technode.com/2026/12/05/walker/" and a.url_resolution == "bing"
+
+
+def test_bing_rejects_other_outlets_and_other_headlines(monkeypatch, settings):
+    from dataclasses import replace
+    s = replace(settings, decode_google_links=False, publisher_rss_fallback=False, bing_title_lookup=True)
+    monkeypatch.setattr(resolve.time, "sleep", lambda x: None)
+    monkeypatch.setattr(resolve.requests, "get", lambda url, **k: Resp(bing_rss([
+        ("UBTech unveils Walker S3 humanoid with eight-hour battery", "https://copycat.com/x", "Copycat News"),
+        ("UBTech denies Walker S3 humanoid has eight-hour battery", "https://technode.com/y", "TechNode"),
+    ])))
+    a = google_art()
+    stats = resolve_google_links([a], s)
+    assert stats.bing == 0 and stats.failed == 1 and "news.google.com" in a.url
