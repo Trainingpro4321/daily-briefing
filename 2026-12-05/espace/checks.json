@@ -1,0 +1,54 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1364 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "11 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "warn",
+  "detail": "3 mention(s) interne(s) visible(s) par le lecteur",
+  "items": [
+   "- Starlink Mobile annonce le lancement d’un service de téléphonie par satellite en 2026 (titre seul, détails non disponibles) [18]",
+   "- La constellation russe présentée comme une réponse à Starlink est en orbite, mais ses premiers satellites rencontrent déjà des difficultés",
+   "- Un test d’arme spatiale chinois déclenche un nouvel avertissement américain sur la sécurité des satellites (titre seul) [5]"
+  ]
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ }
+]

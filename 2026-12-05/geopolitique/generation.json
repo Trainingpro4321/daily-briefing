@@ -1,0 +1,42 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-05T05:32:29.775946+00:00",
+ "articles": 25,
+ "article_ids": [
+  "604f388eca34",
+  "dcc946b99429",
+  "d320d1c8c055",
+  "24c80a5fdb51",
+  "347d3690d848",
+  "1fa70a10ed94",
+  "61a1516bfda6",
+  "07b0e8686277",
+  "82c6cc27611f",
+  "e322a83c65e8",
+  "86a8e5a4d002",
+  "4b4c840e9e51",
+  "29986dc10987",
+  "7900908f6f0e",
+  "387df0a98e2d",
+  "49d851ff94e8",
+  "be62b4ed3a9e",
+  "8c696729e965",
+  "abaa63629582",
+  "57584ea1654e",
+  "b266fdcc1f40",
+  "30e69dba1e40",
+  "8d2c88fa5790",
+  "a8d9ce42b0d4",
+  "cf3cff77f052"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 8,
+  "RÉSUMÉ": 12,
+  "TITRE SEUL": 5
+ },
+ "estimated_prompt_tokens": 8771,
+ "status": "failed",
+ "error": "contrôles qualité échoués : attribution (1 média(s) mal attribué(s))",
+ "elapsed_s": 153.2,
+ "quality_failed": true
+}
