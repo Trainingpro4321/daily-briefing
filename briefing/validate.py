@@ -179,6 +179,106 @@ def split_sentences(text: str) -> list[str]:
     return out
 
 
+# ---- automatic repairs (run before the checks) ------------------------------------------
+# Small, mechanical errors used to reject a whole briefing (3 Dec: a citation [30] out of 25
+# articles; 5 Dec: one outlet name not matching its number). They are fixed here instead,
+# only by removing text or by putting back the outlet the citation really points to, and every
+# fix is listed in the « réparations » check so it can be reviewed.
+
+# The AI's own « titre seul » remark, inside parentheses or as an aside. The prompt asks it to
+# write « détails non disponibles » when details are missing: that part is kept.
+_TITLE_ONLY_PAREN = re.compile(
+    r"\s*\(\s*(?:titres? seuls?|résumé seul)\s*(?:[,;:–-]\s*(détails non disponibles)\s*)?\)", re.I)
+_TITLE_ONLY_ASIDE = re.compile(r",\s*(?:dans|d['’]après|selon) (?:un|le|son|ce) (?:simple )?titre(?: seul)?\s*,\s*", re.I)
+_SENTENCE_END = re.compile(r"(?<=[.!?…])\s+(?=[A-ZÀ-Ý«\"“*(\[])")
+_LABEL = re.compile(r"^\s*(?:[-•*]\s+)?(?:\*\*[^*\n]{1,40}\*\*\s*)?")
+_ONLY_MARKUP = re.compile(r"[\s\-–•*_:>]*(?:\*\*[^*\n]{0,40}\*\*)?[\s\-–•*_:]*")
+
+
+def _strip_title_only_remarks(text: str) -> tuple[str, int]:
+    n = 0
+    def paren(m):
+        return f" ({m.group(1)})" if m.group(1) else ""
+    text, k = _TITLE_ONLY_PAREN.subn(paren, text); n += k
+    text, k = _TITLE_ONLY_ASIDE.subn(" ", text); n += k
+    return text, n
+
+
+def _drop_invalid_citations(text: str, n_articles: int) -> tuple[str, list[str]]:
+    """[a, b] with b out of range → [a]. A citation with NO valid number: its whole sentence is
+    removed (an unsourced claim must not reach the reader), and the line if nothing is left."""
+    notes, out_lines = [], []
+    for line in text.splitlines():
+        if not any(not 1 <= n <= n_articles for g in CITATION.findall(line) for n in cited_numbers(g)):
+            out_lines.append(line)
+            continue
+        kept = []
+        for sent in _SENTENCE_END.split(line):
+            groups = CITATION.findall(sent)
+            if any(groups) and not any(1 <= n <= n_articles for g in groups for n in cited_numbers(g)):
+                notes.append(f"phrase retirée (citation inexistante) : {CITATION.sub('', sent).strip()[:100]}")
+                label = _LABEL.match(sent).group(0) if not kept else ""
+                if label.strip():
+                    kept.append(label.rstrip())       # keep « - **Russe :** » / « **Faits :** »
+                continue
+            def fix(m):
+                nums = cited_numbers(m.group(1))
+                good = [n for n in nums if 1 <= n <= n_articles]
+                if len(good) == len(nums):
+                    return m.group(0)
+                notes.append(f"numéro(s) inexistant(s) retiré(s) de {m.group(0)}")
+                return "[" + ", ".join(str(n) for n in dict.fromkeys(good)) + "]"
+            kept.append(CITATION.sub(fix, sent))
+        new = " ".join(kept)
+        if kept and not _ONLY_MARKUP.fullmatch(new):
+            out_lines.append(new)
+        elif re.fullmatch(r"\s*[-•*]\s+\*\*[^*\n]{1,40}\*\*", new):
+            # a viewpoint line of the « Lecture croisée » left empty: the prompt's own wording
+            out_lines.append(f"{new} absent des articles du jour.")
+            notes.append(f"{new.strip()} → « absent des articles du jour »")
+        else:
+            notes.append("ligne vidée retirée")
+    return "\n".join(out_lines), notes
+
+
+def _fix_attribution(text: str, articles: list[Article]) -> tuple[str, list[str]]:
+    """« Outlet [n] » where article n is from another outlet: write article n's real outlet.
+    Same window as the attribution check (45 characters before the citation)."""
+    names = sorted({a.source for a in articles}, key=len, reverse=True)
+    edits, notes = [], []
+    for m in CITATION.finditer(text):
+        refs = [n for n in cited_numbers(m.group(1)) if 1 <= n <= len(articles)]
+        start = max(0, m.start() - 45)
+        before = text[start:m.start()]
+        named = [(before.rfind(nm), nm) for nm in names if nm in before]
+        if not named or not refs:
+            continue
+        pos, name = max(named)
+        actual = {articles[n - 1].source for n in refs}
+        if name in actual or len(actual) != 1:
+            continue                         # correct, or ambiguous: left to the check
+        real = actual.pop()
+        edits.append((start + pos, start + pos + len(name), real))
+        notes.append(f"« {name} » remplacé par « {real} » devant {m.group(0)}")
+    for a, b, real in sorted(edits, reverse=True):
+        text = text[:a] + real + text[b:]
+    return text, notes
+
+
+def repair(text: str, articles: list[Article]) -> tuple[str, CheckResult | None]:
+    """Fix what can be fixed mechanically. Returns the text and a « réparations » warning
+    listing every change (None when nothing was changed)."""
+    text, n_remarks = _strip_title_only_remarks(text)
+    text, cite_notes = _drop_invalid_citations(text, len(articles))
+    text, attr_notes = _fix_attribution(text, articles)
+    text = re.sub(r"(?<=\S)[ \t]{2,}(?=\S)", " ", text)     # inner spaces only (keeps indentation)
+    text = re.sub(r"(?<=\S) +([.,)])", r"\1", text)         # « mot . » → « mot. » (keeps French « : »)
+    notes = ([f"{n_remarks} mention(s) « titre seul » retirée(s)"] if n_remarks else []) + cite_notes + attr_notes
+    if not notes:
+        return text, None
+    return text, CheckResult("réparations", "warn", f"{len(notes)} correction(s) automatique(s)", notes)
+
+
 def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article]) -> list[CheckResult]:
     s = cfg.settings
     results: list[CheckResult] = []

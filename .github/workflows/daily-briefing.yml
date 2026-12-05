@@ -163,7 +163,9 @@ jobs:
           done
           for b in output/$day/*/; do
             id=$(basename "$b"); mkdir -p "$dest/$id"
-            for f in briefing.md checks.json generation.json; do
+            # + the drafts a check rejected or the repair step changed, to understand failures
+            for f in briefing.md checks.json generation.json raw_response_rejected_1.txt \
+                     raw_response_rejected_2.txt raw_response_before_repair.txt; do
               [ -f "$b$f" ] && cp "$b$f" "$dest/$id/"
             done
           done

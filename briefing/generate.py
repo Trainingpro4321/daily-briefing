@@ -86,7 +86,8 @@ class QualityError(LLMError):
 BLOCKING_CHECKS = {"français", "structure", "longueur", "citations", "titres seuls", "attribution",
                    "points de vue"}
 MIN_STORIES = 3
-RESULT_FILES = ("raw_response.txt", "raw_response_long.txt", "raw_response_rejected_1.txt",
+RESULT_FILES = ("raw_response.txt", "raw_response_long.txt", "raw_response_before_repair.txt",
+                "raw_response_rejected_1.txt",
                 "raw_response_rejected_2.txt", "briefing.md", "checks.json")
 
 
@@ -127,7 +128,7 @@ def produce(cfg: Config, briefing: Briefing, chosen: list[Article], messages: li
     """Generate → condense if too long → check. On a blocking failure, one more try with the
     next model; if that fails too, raise QualityError (the bad text is kept for review).
     Returns (text, LLMResult, checks, condensed_from_words, retried)."""
-    from .validate import validate
+    from .validate import repair, validate
 
     models, retried, last_bad = list(cfg.models), False, None
     for attempt in (1, 2):
@@ -144,7 +145,12 @@ def produce(cfg: Config, briefing: Briefing, chosen: list[Article], messages: li
                 log(f"  ✂️  encore {len(text.split())} mots : derniers sujets retirés → {len(trimmed.split())} mots")
                 condensed_from = condensed_from or len(text.split())
                 text = trimmed
-        checks = validate(text, cfg, briefing, chosen)
+        repaired, fixes = repair(text, chosen)
+        if fixes:
+            (out / "raw_response_before_repair.txt").write_text(text, encoding="utf-8")
+            log(f"  🔧 {fixes.detail} : " + " ; ".join(fixes.items[:4]))
+            text = repaired
+        checks = validate(text, cfg, briefing, chosen) + ([fixes] if fixes else [])
         bad = blocking_failures(checks)
         if not bad:
             return text, res, checks, condensed_from, retried
@@ -205,6 +211,7 @@ def generate_briefing(cfg: Config, briefing: Briefing, articles: list[Article], 
     if retried:
         meta["regenerated_after_failed_checks"] = True
     meta["checks"] = {c.name: c.status for c in checks}
+    meta["repairs"] = next((c.items for c in checks if c.name == "réparations"), [])
 
     meta.update(status="ok", model=res.model_id, elapsed_s=round(time.monotonic() - start, 1),
                 prompt_tokens=res.prompt_tokens, completion_tokens=res.completion_tokens,
@@ -260,7 +267,7 @@ def render_outputs(cfg: Config, briefings: list[Briefing], articles: list[Articl
     """For every briefing: briefing.md (links) + checks.json; then index.html with all of them.
     No AI call — can be re-run at any time."""
     from .render import PageSection, render_html_body, render_index, render_markdown
-    from .validate import validate
+    from .validate import CheckResult, validate
 
     sections = []
     for b in briefings:
@@ -282,6 +289,9 @@ def render_outputs(cfg: Config, briefings: list[Briefing], articles: list[Articl
         (d / "briefing.md").write_text(md + f"\n## Sources\n\n{sources}\n", encoding="utf-8")
         body, _ = render_html_body(text, chosen)
         checks = validate(text, cfg, b, chosen)
+        if meta.get("repairs"):     # done before the checks, at generation time
+            checks.append(CheckResult("réparations", "warn",
+                                      f"{len(meta['repairs'])} correction(s) automatique(s)", meta["repairs"]))
         (d / "checks.json").write_text(json.dumps([asdict(c) for c in checks], ensure_ascii=False, indent=1),
                                        encoding="utf-8")
         if stats.dropped_invalid or stats.removed_urls:
