@@ -1,0 +1,139 @@
+{
+ "date": "2026-12-06",
+ "started": "2026-12-06T06:13:57+00:00",
+ "mode": "normal",
+ "briefings": [
+  {
+   "id": "quantique",
+   "title": "🔬 Quantique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 988,
+   "elapsed_s": 77.8,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "espace",
+   "title": "🚀 Espace",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1279,
+   "elapsed_s": 53.2,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "ia",
+   "title": "🤖 IA & robotique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1075,
+   "elapsed_s": 83.3,
+   "warnings": [
+    "jargon interne"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "sante",
+   "title": "🧬 Santé & sciences du vivant",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1260,
+   "elapsed_s": 112.1,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "defense",
+   "title": "🛡️ Défense & technologies militaires",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1321,
+   "elapsed_s": 155.4,
+   "warnings": [
+    "titres seuls"
+   ],
+   "regenerated": false,
+   "condensed_from": 1589,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "geopolitique",
+   "title": "🌍 Géopolitique & crise Iran–Golfe",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1431,
+   "elapsed_s": 77.1,
+   "warnings": [
+    "titres seuls",
+    "jargon interne"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "developpement",
+   "title": "🌾 Chine, Inde & développement",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1155,
+   "elapsed_s": 134.9,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": 1663,
+   "error": "",
+   "delivered": "sent"
+  }
+ ],
+ "sources_ok": 169,
+ "sources_total": 169,
+ "sources_failed": [],
+ "sources_rescued": [
+  "arxiv_quant_ph (via autre adresse ; principal : flux vide)",
+  "arxiv_cs_ai (via autre adresse ; principal : flux vide)",
+  "arxiv_cs_ro (via autre adresse ; principal : flux vide)",
+  "usine_digitale (via Google site: ; principal : HTTP 403)",
+  "indian_express_sitemap (via Google site: ; principal : HTTP 403)"
+ ],
+ "sources_to_fix": [],
+ "unique_articles": 1273,
+ "google_links": {
+  "decoded": 102,
+  "publisher": 0,
+  "bing": 0,
+  "own_collection": 0,
+  "title_only": 0,
+  "google_blocked": false
+ },
+ "fulltext": {
+  "ok": 64,
+  "rss": 10,
+  "twin": 0,
+  "short": 10,
+  "errors": 9
+ },
+ "empty_topics": [
+  "espace › Télescope James Webb"
+ ],
+ "duration_s": 800.9,
+ "fatal": "",
+ "index": "/home/runner/work/daily-briefing/daily-briefing/output/2026-12-06/index.html",
+ "exit_code": 0
+}

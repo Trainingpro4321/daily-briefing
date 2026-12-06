@@ -1,0 +1,61 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1431 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "15 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "warn",
+  "detail": "0 chiffre(s) et 2 nom(s) absents des titres cités seuls",
+  "items": [
+   "« D’ÉTAT » absent du titre — **Chinois :** CGTN  (MÉDIA D’ÉTAT, titre seul) mentionne la volonté d’Araghchi de médier entre l’Arabie saoudi [14]",
+   "« Doha » absent du titre — **Chinois :** CGTN  (MÉDIA D’ÉTAT, titre seul) mentionne la volonté d’Araghchi de médier entre l’Arabie saoudi [14]"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "warn",
+  "detail": "1 mention(s) interne(s) visible(s) par le lecteur",
+  "items": [
+   "- **Chinois :** CGTN [14] (MÉDIA D’ÉTAT, titre seul) mentionne la volonté d’Araghchi de médier entre l’Arabie saoudite et le Yémen, sans abo"
+  ]
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "6 points de vue : african, arab_gulf, chinese, indian, iranian, western",
+  "items": []
+ }
+]
