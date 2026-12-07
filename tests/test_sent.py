@@ -62,7 +62,7 @@ def test_same_story_from_another_outlet_is_marked_not_removed():
             art(3, "Japan and India sign semiconductor supply deal")]
     keep, removed, marked = sent.apply(pool, rows)
     assert removed == 0 and marked == 1
-    assert keep[0].told_before.startswith("06/12") and keep[1].told_before == ""
+    assert keep[0].told_before.startswith("le 06/12") and keep[1].told_before == ""
     assert "DÉJÀ ENVOYÉ le 06/12" in article_block(1, keep[0])
 
 

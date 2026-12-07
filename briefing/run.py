@@ -1,6 +1,8 @@
 """`run` — the whole daily chain in one command (this is what the scheduler will call).
 
+    0. editions  per theme: full briefing, or short update since the last edition sent today
     1. prepare   collect → clean → rank → real links → full text   (pipeline.prepare_day)
+                 an update with too few new articles stops here (« rien de nouveau », not sent)
     2. write     the briefings, EACH ISOLATED: an error in one (even a bug) never stops the others
     3. render    briefing.md, checks.json, index.html
     4. deliver   Telegram, only with --send (a failed briefing → short notice)
@@ -26,7 +28,7 @@ from .utils import log as default_log
 class BriefingOutcome:
     id: str
     title: str
-    status: str = "pending"            # "ok" | "failed"
+    status: str = "pending"            # "ok" | "failed" | "skipped" (update with nothing new)
     model: str = ""
     words: int | None = None
     elapsed_s: float | None = None
@@ -35,6 +37,8 @@ class BriefingOutcome:
     condensed_from: int | None = None
     error: str = ""
     delivered: str = "skipped"         # "skipped" | "sent" | "notice" | "failed"
+    edition_hour: int | None = None    # scheduled hour (UTC) of this edition
+    update: bool = False               # a short update (an earlier edition was sent today)
 
 
 @dataclass
@@ -58,7 +62,7 @@ class RunReport:
 
     @property
     def failed(self) -> list[BriefingOutcome]:
-        return [b for b in self.briefings if b.status != "ok" or b.delivered == "failed"]
+        return [b for b in self.briefings if b.status not in ("ok", "skipped") or b.delivered == "failed"]
 
     @property
     def exit_code(self) -> int:
@@ -69,21 +73,38 @@ def _short(e: BaseException) -> str:
     return f"{type(e).__name__}: {e}"[:300]
 
 
-def run_daily(cfg: Config, briefings: list[Briefing], deliver: bool = False, log=default_log) -> RunReport:
+def run_daily(cfg: Config, briefings: list[Briefing], deliver: bool = False, log=default_log,
+              slots: dict | None = None) -> RunReport:
+    from . import sent as sent_memory
+    from .editions import plan
     from .generate import generate_briefing, render_outputs
     from .pipeline import prepare_day
-    from .storage import load_articles
+    from .storage import OUTPUT, load_articles
 
     start = time.monotonic()
     rep = RunReport(date=today(), started=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                     mode="normal" if deliver else "test",
                     briefings=[BriefingOutcome(b.id, f"{b.emoji} {b.title}") for b in briefings])
-    partial = len(briefings) < len(cfg.briefings)
+    # 0. editions — full briefing, or update since what was already sent today
+    editions = plan(cfg, briefings, slots or {}, datetime.now(timezone.utc),
+                    sent_memory.load(OUTPUT / sent_memory.FILE), rep.date)
+    for out in rep.briefings:
+        ed = editions[out.id]
+        out.edition_hour, out.update = ed.slot.hour, ed.update
+    # an update run must not count as the day's full collection (source health, topic history)
+    partial = len(briefings) < len(cfg.briefings) or any(e.update for e in editions.values())
 
     # 1. prepare — if this fails, nothing can be written today: every briefing is a failure
     log(f"══ Veille du {rep.date} — {len(briefings)} thème(s) — mode {rep.mode}")
+    for b in briefings:
+        ed = editions[b.id]
+        log(f"   {b.id} : édition de {ed.slot.hour:02d}h ({ed.slot.number}/{ed.slot.total}) — "
+            + (f"mise à jour depuis {ed.since_label} UTC" if ed.update else "synthèse complète"))
     try:
-        prep = prepare_day(cfg, briefings, partial=partial, log=log)
+        prep = prepare_day(cfg, briefings, partial=partial, log=log, editions=editions)
+        for out in rep.briefings:
+            if out.id in prep.skipped:
+                out.status, out.error = "skipped", prep.skipped[out.id]
         c = prep.collect
         rep.sources_ok = sum(1 for f in c.fetches if f.ok)
         rep.sources_total = len(c.fetches)
@@ -116,10 +137,14 @@ def run_daily(cfg: Config, briefings: list[Briefing], deliver: bool = False, log
     if not rep.fatal:
         articles = load_articles()
         for b, out in zip(briefings, rep.briefings):
-            log(f"\n=== {b.emoji} {b.title}")
+            if out.status == "skipped":
+                continue
+            log(f"\n=== {b.emoji} {b.title}" + (f" — {editions[b.id].label}" if editions[b.id].update else ""))
             try:
-                meta = generate_briefing(cfg, b, articles, log=log)
+                meta = generate_briefing(cfg, b, articles, log=log, edition=editions[b.id])
                 out.status, out.model, out.words = "ok", meta.get("model", ""), meta.get("words")
+                if editions[b.id].update and meta.get("quiet"):
+                    out.status, out.error = "skipped", "rien de nouveau selon l'IA (avis de journée calme)"
                 out.elapsed_s = meta.get("elapsed_s")
                 out.regenerated = bool(meta.get("regenerated_after_failed_checks"))
                 out.condensed_from = meta.get("condensed_from_words")
@@ -138,9 +163,15 @@ def run_daily(cfg: Config, briefings: list[Briefing], deliver: bool = False, log
     if deliver:
         from .deliver import TelegramError, deliver_day
         log("\n══ Envoi Telegram")
+        # a failed UPDATE sends nothing (the reader has the day's briefing; no « indisponible » notice)
+        quiet_fail = {o.id for o in rep.briefings if o.update and o.status == "failed"}
+        to_send = [b for b, out in zip(briefings, rep.briefings)
+                   if out.status != "skipped" and out.id not in quiet_fail]
         try:
-            sent = {r.briefing_id: r for r in deliver_day(cfg, briefings, load_articles(), log=log)}
+            sent = {r.briefing_id: r for r in deliver_day(cfg, to_send, load_articles_safe(), log=log)}
             for b in rep.briefings:
+                if b.status == "skipped" or b.id in quiet_fail:
+                    continue
                 r = sent.get(b.id)
                 b.delivered = r.status if r else "failed"
                 if r and r.errors:
@@ -148,6 +179,8 @@ def run_daily(cfg: Config, briefings: list[Briefing], deliver: bool = False, log
         except TelegramError as e:
             log(f"❌ envoi impossible : {e}")
             for b in rep.briefings:
+                if b.status == "skipped" or b.id in quiet_fail:
+                    continue
                 b.delivered = "failed"
                 b.error = (b.error + " ; " if b.error else "") + f"envoi : {e}"
 
@@ -173,7 +206,8 @@ def _remember_sent(cfg: Config, briefings: list[Briefing], rep: RunReport, log) 
             if out.delivered != "sent" or not raw.exists():
                 continue
             used = sent.cited_articles(raw.read_text(encoding="utf-8"), generation_articles(b.id, articles))
-            total += sent.record(OUTPUT / sent.FILE, rep.date, b.id, used)
+            edition = f"{out.edition_hour:02d}" if out.edition_hour is not None else ""
+            total += sent.record(OUTPUT / sent.FILE, rep.date, b.id, used, edition, rep.started)
         log(f"Mémoire des envois : {total} article(s) cité(s) enregistré(s) (ne seront pas resservis)")
     except Exception as e:
         log(f"⚠️ mémoire des envois non mise à jour : {_short(e)}")
@@ -188,7 +222,7 @@ def load_articles_safe():
 
 
 def summary_markdown(rep: RunReport) -> str:
-    icon = lambda b: "✅" if b.status == "ok" and b.delivered != "failed" else "❌"
+    icon = lambda b: "⏸" if b.status == "skipped" else ("✅" if b.status == "ok" and b.delivered != "failed" else "❌")
     L = [f"## Veille du {rep.date} — {'✅ tout est passé' if not rep.exit_code else '❌ échec(s)'}", "",
          f"Mode : **{rep.mode}** · durée : {rep.duration_s / 60:.1f} min · sources : "
          f"{rep.sources_ok}/{rep.sources_total} · articles uniques : {rep.unique_articles}", ""]
@@ -208,7 +242,8 @@ def summary_markdown(rep: RunReport) -> str:
         if b.condensed_from:
             extra.append(f"raccourcie ({b.condensed_from} →)")
         warn = ", ".join(b.warnings + extra) or "—"
-        L.append(f"| {icon(b)} | {b.title} | {b.model or '—'} | {b.words or '—'} | {warn} | "
+        name = b.title + (f" — maj {b.edition_hour:02d}h" if b.update else "")
+        L.append(f"| {icon(b)} | {name} | {b.model or '—'} | {b.words or '—'} | {warn} | "
                  f"{b.delivered} | {b.error[:120] if b.error else ''} |")
     if rep.google_links:
         g = rep.google_links

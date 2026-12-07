@@ -487,7 +487,10 @@ def repair(text: str, articles: list[Article]) -> tuple[str, CheckResult | None]
     return text, CheckResult("réparations", "warn", f"{len(notes)} correction(s) automatique(s)", notes)
 
 
-def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article]) -> list[CheckResult]:
+def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article],
+             update: bool = False) -> list[CheckResult]:
+    """update=True: a short update of the day (editions.py) — 1 to 3 stories with **Faits :**,
+    no L'essentiel / Signaux faibles / viewpoints section. `cfg` carries its word limits."""
     s = cfg.settings
     results: list[CheckResult] = []
     words = re.findall(r"[A-Za-zÀ-ÿ’']+", text.lower())
@@ -521,7 +524,17 @@ def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article]
         problems.append(f"{len(incomplete)} sujet(s) sans Faits/Analyse/Monde-Afrique")
     if weak and not 1 <= n_weak <= 3:
         problems.append(f"{n_weak} signaux faibles (attendu 1 à 3)")
-    if quiet_notice:
+    if update and not quiet_notice:
+        stories = re.split(r"^###\s*", text, flags=re.M)[1:]
+        incomplete = [st.splitlines()[0][:60] for st in stories if not re.search(r"faits\s*:", st, re.I)]
+        problems = []
+        if not 1 <= len(stories) <= 3:
+            problems.append(f"{len(stories)} sujets (attendu 1 à 3 dans une mise à jour)")
+        if incomplete:
+            problems.append(f"{len(incomplete)} sujet(s) sans Faits")
+        results.append(CheckResult("structure", "fail" if not stories else ("warn" if problems else "ok"),
+                                   "; ".join(problems) or f"mise à jour : {len(stories)} sujet(s)", incomplete))
+    elif quiet_notice:
         results.append(CheckResult("structure", "ok", f"avis de journée calme ({n_words} mots)"))
     else:
         results.append(CheckResult("structure", "fail" if missing else ("warn" if problems else "ok"),
@@ -654,7 +667,7 @@ def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article]
                                f"{len(wrong)} média(s) mal attribué(s)", wrong))
 
     # ---- viewpoints
-    if briefing.required_regions and not quiet_notice:
+    if briefing.required_regions and not quiet_notice and not update:
         key = _find(secs, "lecture") or _find(secs, "points de vue")
         if not key:
             results.append(CheckResult("points de vue", "fail", "section « Lecture croisée » absente"))

@@ -17,6 +17,7 @@ from .models import (
 )
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config.toml"
+HOURS = tuple(range(24))            # UTC hours a briefing can be sent at (the workflow wakes every hour)
 
 
 class ConfigError(Exception):
@@ -116,6 +117,8 @@ def load_config(path: str | Path | None = None) -> Config:
                  {"google_news", "bing_fallback", "blocked_outlets",
                   "decode_google_links", "publisher_rss_fallback", "bing_title_lookup",
                   "paywall_tricks", "archive_fallback", "web_twin_search"})
+    dl = _Checker(errors, "[delivery]", raw.get("delivery", {}),
+                  {"hour_utc", "update_min_words", "update_max_words", "min_new_articles", "ai_requests_per_day"})
     settings = Settings(
         lookback_hours=g.get("lookback_hours", int, min_value=1),
         max_items_per_feed=g.get("max_items_per_feed", int, min_value=1),
@@ -140,9 +143,15 @@ def load_config(path: str | Path | None = None) -> Config:
         paywall_tricks=s.get("paywall_tricks", bool, False),
         archive_fallback=s.get("archive_fallback", bool, False),
         web_twin_search=s.get("web_twin_search", bool, False),
-        delivery_hour_utc=_Checker(errors, "[delivery]", raw.get("delivery", {}), {"hour_utc"}).get(
-            "hour_utc", int, 5, choices=tuple(range(0, 13))),
+        delivery_hour_utc=dl.get("hour_utc", int, 5, choices=HOURS),
+        update_min_words=dl.get("update_min_words", int, 120, min_value=1),
+        update_max_words=dl.get("update_max_words", int, 700, min_value=1),
+        min_new_articles=dl.get("min_new_articles", int, 5, min_value=0),
+        ai_requests_per_day=dl.get("ai_requests_per_day", int, 50, min_value=1),
     )
+    if isinstance(settings.update_min_words, int) and isinstance(settings.update_max_words, int) \
+            and settings.update_min_words >= settings.update_max_words:
+        errors.append("[delivery] : « update_min_words » doit être plus petit que « update_max_words »")
     if isinstance(settings.min_words, int) and isinstance(settings.max_words, int) \
             and settings.min_words >= settings.max_words:
         errors.append("[general] : « min_words » doit être plus petit que « max_words »")
@@ -261,7 +270,8 @@ def load_config(path: str | Path | None = None) -> Config:
     for i, b in enumerate(top.get("briefing", list, []) or []):
         c = _Checker(errors, f"[[briefing]] n°{i + 1}", b, {
             "id", "emoji", "title", "subtopics", "feeds", "queries", "keywords", "exclude",
-            "required_regions", "instructions", "special_section", "topics", "share_stories"})
+            "required_regions", "instructions", "special_section", "topics", "share_stories",
+            "send_hours_utc"})
         c.where = f"[[briefing]] « {c.table.get('id', i + 1)} »"
 
         feed_refs = []
@@ -296,6 +306,12 @@ def load_config(path: str | Path | None = None) -> Config:
         if not keywords:
             c.err("aucun mot-clé : ajoutez « keywords » ou des « topics » (servent à trier les articles)")
 
+        hours = c.get("send_hours_utc", list, []) or []
+        if not all(isinstance(h, int) and not isinstance(h, bool) and h in HOURS for h in hours):
+            c.err("« send_hours_utc » : liste d'heures UTC entières de 0 à 23, ex. [5, 11, 17]")
+            hours = []
+        elif len(set(hours)) != len(hours):
+            c.err("« send_hours_utc » : une heure apparaît deux fois")
         briefings.append(Briefing(
             id=c.get("id", str), emoji=c.get("emoji", str, ""), title=c.get("title", str),
             subtopics=c.get("subtopics", str), feeds=tuple(feed_refs), queries=tuple(queries),
@@ -303,6 +319,7 @@ def load_config(path: str | Path | None = None) -> Config:
             required_regions=c.str_list("required_regions", [], choices=REGIONS),
             instructions=c.get("instructions", str), special_section=c.get("special_section", str, ""),
             topics=tuple(topics), share_stories=c.get("share_stories", bool, False),
+            send_hours_utc=tuple(sorted(set(hours))),
         ))
         if not feed_refs and not queries:
             c.err("aucune source : ajoutez au moins un flux (feeds) ou une recherche (queries)")

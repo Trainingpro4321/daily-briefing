@@ -51,17 +51,29 @@ exclude_keywords = [
 
 
 # -----------------------------------------------------------------------------
-#  HEURE D'ENVOI
+#  HEURES D'ENVOI
 # -----------------------------------------------------------------------------
-#  Les 7 synthèses sont envoyées chaque matin vers HH:20, heure UTC (heure universelle).
-#  Valeurs possibles : 0 à 12. Exemples :
+#  hour_utc : heure d'envoi des thèmes qui n'ont pas leur propre « send_hours_utc », vers HH:20,
+#  heure UTC (heure universelle). Valeurs possibles : 0 à 23. Exemples :
 #    hour_utc = 5  → envoi vers 05:20 UTC = 06:20 à Paris (hiver), 07:20 (été) ; 05:20 à Dakar ;
 #                     06:20 à Lagos et Kinshasa ; 07:20 au Caire et à Johannesburg ; 08:20 à Nairobi
-#    hour_utc = 4  → une heure plus tôt partout
 #  La rédaction prend environ 20 minutes : les messages arrivent vers HH:40.
-#  GitHub démarre parfois avec du retard (jusqu'à une heure) ; l'envoi n'a lieu qu'une fois par jour.
+#  GitHub démarre parfois avec du retard (jusqu'à une heure) ; chaque édition n'est envoyée qu'une fois.
+#
+#  PLUSIEURS ÉDITIONS PAR JOUR — dans un thème [[briefing]] : send_hours_utc = [5, 11, 17]
+#    - la 1re édition envoyée dans la journée est la synthèse complète ;
+#    - les suivantes sont de courtes MISES À JOUR : seulement les articles publiés depuis l'édition
+#      précédente, jamais un article déjà envoyé, 1 à 3 sujets ;
+#    - s'il y a moins de « min_new_articles » articles nouveaux, rien n'est envoyé (« rien de nouveau »).
+#  Coût : ~2,5 requêtes IA par édition (rédaction + vérification). Le compte OpenRouter gratuit
+#  permet 50 requêtes/jour (1000 après un achat unique de 10 $ de crédit) : « python -m briefing
+#  check-config » calcule le budget et prévient s'il y a trop d'éditions.
 [delivery]
 hour_utc = 5
+update_min_words = 120      # longueur d'une mise à jour
+update_max_words = 700
+min_new_articles = 5        # en dessous, la mise à jour n'est pas envoyée
+ai_requests_per_day = 50    # limite du compte IA (50 gratuit ; 1000 après 10 $ de crédit OpenRouter)
 
 
 # -----------------------------------------------------------------------------
@@ -185,6 +197,9 @@ model = "baidu/ernie-5.5-flash-preview:free"
 api_key_env = "OPENROUTER_API_KEY"
 max_output_tokens = 16000
 temperature = 0.3
+# 7 déc. 2026 : OpenRouter répond « unavailable for free » (HTTP 404). Désactivé : chaque essai
+# raté compte dans la limite de 50 requêtes/jour.
+enabled = false
 
 [[model]]
 id = "nemotron-ultra"
@@ -2072,6 +2087,7 @@ id = "ia"
 emoji = "🤖"
 title = "IA & robotique"
 subtopics = "intelligence artificielle générale (AGI), IA agentique, robots dotés d'IA"
+send_hours_utc = [5, 11, 17]   # synthèse à 05:20 UTC, mises à jour à 11:20 et 17:20
 topics = [
   { name = "Intelligence artificielle générale (AGI)", keywords = ["AGI", "artificial general intelligence", "superintelligence", "frontier model*", "IA générale", "intelligence artificielle générale", "modèle* de frontière"] },
   { name = "IA agentique", keywords = ["agentic", "AI agent", "AI agents", "agents IA", "agent IA", "autonomous agent*", "agentique", "agents d'IA", "agent* autonome*"] },
@@ -2165,6 +2181,7 @@ id = "defense"
 emoji = "🛡️"
 title = "Défense & technologies militaires"
 subtopics = "drones, nouvelles technologies militaires"
+send_hours_utc = [5, 14]   # synthèse à 05:20 UTC, mise à jour à 14:20
 topics = [
   { name = "Drones", keywords = ["drone*", "UAV", "loitering munition*", "Shahed", "Bayraktar", "unmanned", "drones militaires", "طائرة مسيرة", "مسيرات"] },
   { name = "Nouvelles technologies militaires", keywords = ["hypersonic", "laser weapon*", "directed energy", "electronic warfare", "military AI", "autonomous weapon*", "counter-drone", "missile defen*", "air defen*", "railgun", "military satellite*", "armement", "hypersonique*", "arme* laser", "énergie dirigée", "guerre électronique", "IA militaire", "arme* autonome*", "anti-drone*", "lutte anti-drones", "défense antimissile", "défense aérienne", "défense sol-air", "satellite* militaire*", "missile* balistique*", "missile* de croisière"] },
@@ -2203,6 +2220,7 @@ id = "geopolitique"
 emoji = "🌍"
 title = "Géopolitique & crise Iran–Golfe"
 subtopics = "géopolitique mondiale, crise Iran et pays du Golfe"
+send_hours_utc = [5, 11, 17]   # synthèse à 05:20 UTC, mises à jour à 11:20 et 17:20
 topics = [
   { name = "Géopolitique mondiale", keywords = ["Ukraine", "Russia", "Taiwan", "NATO", "Gaza", "Israel", "BRICS", "G20", "Security Council", "summit", "Sahel", "African Union", "Kim Jong*", "geopolitic*", "géopolitique", "OTAN", "ONU"] },
   { name = "Crise Iran – pays du Golfe", keywords = ["Iran", "Tehran", "Hormuz", "Gulf", "Saudi", "Qatar", "Emirates", "UAE", "Houthi*", "Téhéran", "Golfe", "إيران", "الخليج"] },

@@ -66,6 +66,7 @@ class Briefing:
     special_section: str = ""
     topics: tuple[Topic, ...] = ()
     share_stories: bool = False   # may keep a story another briefing also covers (different angle)
+    send_hours_utc: tuple[int, ...] = ()   # editions per day (UTC hours); () = [delivery] hour_utc
 
 
 @dataclass(frozen=True)
@@ -103,7 +104,11 @@ class Settings:
     paywall_tricks: bool = False         # paywalled page → retry as Googlebot etc., read JSON-LD
     archive_fallback: bool = False       # paywalled page → Wayback Machine, then archive.today
     web_twin_search: bool = False        # unreadable article → search Bing News for a free copy of the story
-    delivery_hour_utc: int = 5          # the briefings are sent at HH:20 UTC (0 to 12)
+    delivery_hour_utc: int = 5          # the briefings are sent at HH:20 UTC (0 to 23)
+    update_min_words: int = 120          # later editions of the day (short updates): length
+    update_max_words: int = 700
+    min_new_articles: int = 5            # an update with fewer new relevant articles is not sent
+    ai_requests_per_day: int = 50        # the AI account's daily limit (check-config warns above it)
     max_title_only: int = 8              # headline-only articles sent to the AI, at most
     fact_check: bool = False             # a second AI checks every fact sentence against its sources
 
@@ -194,7 +199,7 @@ class Article:
     # this one cannot be read (paywall, bot block). dicts: url, source, title, affiliation, tier,
     # language, summary, feed_text
     alternates: list[dict] = field(default_factory=list)
-    # « 05/12 — « headline » » when this story was already sent on a previous day (sent.py)
+    # « le 05/12 — « headline » » when this story was already sent (sent.py)
     told_before: str = ""
 
 

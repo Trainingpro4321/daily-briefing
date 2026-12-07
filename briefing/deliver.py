@@ -208,7 +208,7 @@ def deliver_day(cfg: Config, briefings: list[Briefing], articles: list[Article],
     A briefing that failed (or was not generated) → short notice instead."""
     from datetime import datetime, timezone
 
-    from .generate import generation_articles
+    from .generate import edition_label, generation_articles
     from .prompts import french_date
     from .storage import day_dir
 
@@ -220,7 +220,7 @@ def deliver_day(cfg: Config, briefings: list[Briefing], articles: list[Article],
         d = day_dir(date) / b.id
         meta = json.loads((d / "generation.json").read_text(encoding="utf-8")) if (d / "generation.json").exists() else {}
         when = datetime.fromisoformat(meta["date"]) if meta.get("date") else datetime.now(timezone.utc)
-        label = french_date(when)
+        label = french_date(when) + edition_label(meta)
         res = Delivery(b.id)
         if meta.get("status") == "ok" and (d / "raw_response.txt").exists():
             msgs = build_messages(b, label, (d / "raw_response.txt").read_text(encoding="utf-8"),

@@ -1,13 +1,14 @@
-"""Is it time to send today's briefings?  (called every hour by the GitHub workflow)
+"""Which editions are due now?  (called every hour by the GitHub workflow)
 
-    python3 -m briefing.schedule [--done-today]
+    python3 -m briefing.schedule [--done FILE] [--legacy-sent]
 
-Due when: the configured hour ([delivery] hour_utc in config.toml) has come — with a grace of
-GRACE_HOURS, because GitHub sometimes starts scheduled runs late — and the briefings have not
-been sent yet today (--done-today, set by the workflow from the « sent » marker).
+Each theme is sent at its hours ([[briefing]] send_hours_utc, default [delivery] hour_utc), with
+a grace of GRACE_HOURS because GitHub sometimes starts scheduled runs late (see editions.py).
+--done FILE   the markers already on the history branch today, one per line (« ia@05 »)
+--legacy-sent today's single « sent » marker of the old workflow exists: first editions are done
 
 Standard library only (no `pip install` needed): the hourly check costs a few seconds.
-Writes `due=true|false` to $GITHUB_OUTPUT when run inside GitHub Actions.
+Writes `due=true|false` and `editions=<theme>@<HH> …` to $GITHUB_OUTPUT inside GitHub Actions.
 """
 from __future__ import annotations
 
@@ -17,40 +18,40 @@ import sys
 from datetime import datetime, timezone
 
 from .config import ConfigError, load_config
-
-GRACE_HOURS = 2      # hour_utc = 5 → still sent if GitHub only wakes us at 06:20 or 07:20
-
-
-def is_due(hour_utc: int, now: datetime, done_today: bool) -> tuple[bool, str]:
-    if done_today:
-        return False, "déjà envoyé aujourd'hui"
-    if now.hour < hour_utc:
-        return False, f"trop tôt ({now:%H:%M} UTC, envoi prévu à {hour_utc:02d}:20 UTC)"
-    if now.hour > hour_utc + GRACE_HOURS:
-        return False, (f"heure d'envoi dépassée ({now:%H:%M} UTC, prévu à {hour_utc:02d}:20 UTC) — "
-                       "lancez le workflow à la main si besoin")
-    return True, f"heure d'envoi ({hour_utc:02d}:20 UTC) atteinte"
+from .editions import GRACE_HOURS, due, slots_of  # noqa: F401  (GRACE_HOURS: documentation)
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, now: datetime | None = None) -> int:
     ap = argparse.ArgumentParser(prog="briefing.schedule")
-    ap.add_argument("--done-today", action="store_true", help="les synthèses du jour ont déjà été envoyées")
+    ap.add_argument("--done", help="fichier des éditions déjà faites aujourd'hui (une par ligne)")
+    ap.add_argument("--legacy-sent", action="store_true", help="ancien marqueur « sent » présent aujourd'hui")
     ap.add_argument("--config", help="chemin de config.toml")
     args = ap.parse_args(argv)
+    now = now or datetime.now(timezone.utc)
+    editions = ""
     try:
-        hour = load_config(args.config).settings.delivery_hour_utc
+        cfg = load_config(args.config)
     except ConfigError as e:
         # A broken config must not stay silent: run anyway so that the main job fails loudly
-        # (and GitHub sends its failure e-mail) instead of skipping every morning.
+        # (and GitHub sends its failure e-mail) instead of skipping every edition.
         print("❌ config.toml invalide :\n  - " + "\n  - ".join(e.errors))
-        due, reason = True, "configuration invalide : lancement pour signaler l'erreur"
+        is_due, lines = True, ["configuration invalide : lancement pour signaler l'erreur"]
     else:
-        due, reason = is_due(hour, datetime.now(timezone.utc), args.done_today)
-    print(f"{'▶ envoi' if due else '⏸ rien à faire'} : {reason}")
+        done = set()
+        if args.done and os.path.exists(args.done):
+            done = {l.strip() for l in open(args.done, encoding="utf-8") if l.strip()}
+        if args.legacy_sent:
+            done |= {slots_of(cfg, b)[0].marker for b in cfg.briefings}
+        slots, lines = due(cfg, now, done)
+        is_due = bool(slots)
+        editions = " ".join(s.marker for s in slots)
+    print(f"{now:%H:%M} UTC — {'▶ envoi' if is_due else '⏸ rien à faire'}")
+    for line in lines:
+        print("  " + line)
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a", encoding="utf-8") as f:
-            f.write(f"due={'true' if due else 'false'}\n")
+            f.write(f"due={'true' if is_due else 'false'}\neditions={editions}\n")
     return 0
 
 

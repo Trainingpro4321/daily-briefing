@@ -33,6 +33,26 @@ def cmd_check_config(args) -> int:
         regions = ", ".join(b.required_regions) or "-"
         log(f"{b.emoji} {b.id:<14}{len(b.feeds):>5}{len(b.queries):>12}{len(b.keywords):>11}  {regions}")
 
+    # Editions per day and the AI budget they need
+    from .editions import hours_of, requests_per_day
+    log("\nÉditions par jour (UTC) :")
+    for b in cfg.briefings:
+        hs = hours_of(cfg, b)
+        log(f"  {b.emoji} {b.id:<14} {len(hs)} × " + ", ".join(f"{h:02d}:20" for h in hs)
+            + ("  (1re = synthèse complète, suivantes = mises à jour)" if len(hs) > 1 else ""))
+    n, avg = requests_per_day(cfg)
+    limit = cfg.settings.ai_requests_per_day
+    worst = n * (2 * (2 if cfg.settings.fact_check else 1) + 1)   # rewrite + condense on every edition
+    log(f"Budget IA : {n} édition(s)/jour ≈ {avg:.0f} requêtes un jour normal, jusqu'à ~{worst} un mauvais jour "
+        f"(limite du compte : {limit}/jour ; les mises à jour sans nouveauté ne coûtent rien)")
+    if avg > limit:
+        log(f"⚠ trop d'éditions pour la limite de {limit} requêtes/jour : des synthèses échoueront chaque jour. "
+            "Réduisez send_hours_utc, ou achetez une fois 10 $ de crédit OpenRouter (limite portée à 1000/jour) "
+            "puis mettez ai_requests_per_day = 1000 dans [delivery].")
+    elif worst > limit:
+        log(f"⚠ les jours difficiles (réécritures, raccourcissements), {worst} requêtes peuvent dépasser la limite "
+            f"de {limit} : les dernières éditions de la journée risquent d'échouer.")
+
     # Coverage of required viewpoints by curated feeds (not counting Google News)
     for b in cfg.briefings:
         if not b.required_regions:
@@ -185,6 +205,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--only", help="identifiant d'un seul thème")
     p.add_argument("--send", action="store_true",
                    help="envoyer sur Telegram (sinon : mode test, rien n'est envoyé)")
+    p.add_argument("--editions", help="éditions à produire, ex. « geopolitique@05 ia@11 » (donné par "
+                                      "la vérification horaire) ; sinon l'édition dont l'heure est venue")
     p = sub.add_parser("send", help="envoyer sur Telegram les synthèses déjà rédigées aujourd'hui")
     p.add_argument("--only", help="identifiant d'un seul thème")
     sub.add_parser("telegram-setup", help="trouver le chat ID des personnes qui ont écrit au bot")
@@ -216,7 +238,13 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "run":
             from .run import run_daily
             cfg = load_config(args.config)
-            return run_daily(cfg, select_briefings(cfg, args.only), deliver=args.send, log=log).exit_code
+            if args.editions:          # from the hourly check: « geopolitique@05 ia@11 »
+                from .editions import parse_slots
+                slots = parse_slots(args.editions, cfg)
+                briefings = [b for b in cfg.briefings if b.id in slots]
+            else:                      # by hand: the edition whose hour has come
+                slots, briefings = {}, select_briefings(cfg, args.only)
+            return run_daily(cfg, briefings, deliver=args.send, log=log, slots=slots).exit_code
         if args.command == "send":
             from .deliver import TelegramError, deliver_day
             cfg = load_config(args.config)

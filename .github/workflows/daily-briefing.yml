@@ -1,8 +1,10 @@
-# Daily Intelligence Briefing — runs every morning on GitHub's servers.
+# Daily Intelligence Briefing — runs on GitHub's servers.
 #
-# The DELIVERY TIME is set in config.toml ([delivery] hour_utc), not here: this workflow wakes up
-# every hour at :20 from 00:20 to 12:20 UTC, and a quick check (a few seconds) decides whether it
-# is time to send — at most once a day.
+# The DELIVERY TIMES are set in config.toml ([delivery] hour_utc, and per theme send_hours_utc),
+# not here: this workflow wakes up every hour at :20, and a quick check (a few seconds, no
+# install) decides which theme editions are due — each edition at most once a day. Only the due
+# themes are then collected and written. Free on a public repository (unlimited minutes):
+# 24 checks/day × ~10 s, plus one real run per distinct send hour (~5–25 min each).
 #
 # Manual run: Actions tab → « Daily briefing » → Run workflow, with a mode:
 #   normal  = write and SEND the briefings now (even if already sent today)
@@ -20,7 +22,7 @@ name: Daily briefing
 
 on:
   schedule:
-    - cron: "20 0-12 * * *"
+    - cron: "20 * * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -47,30 +49,45 @@ jobs:
     timeout-minutes: 3
     outputs:
       due: ${{ steps.decide.outputs.due }}
+      editions: ${{ steps.decide.outputs.editions }}
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             briefing
             config.toml
-      - name: Déjà envoyé aujourd'hui ?
+      - name: Éditions déjà faites aujourd'hui ?
         id: marker
+        # one marker file per edition on the history branch: <day>/editions/<theme>@<HH>
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           day=$(date -u +%F)
-          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" \
-            "https://api.github.com/repos/${{ github.repository }}/contents/$day/sent?ref=history")
-          echo "done=$([ "$code" = 200 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          api="https://api.github.com/repos/${{ github.repository }}/contents/$day"
+          code=$(curl -s -o list.json -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "$api/editions?ref=history")
+          if [ "$code" = 200 ]; then
+            python3 -c "import json; print('\n'.join(x['name'] for x in json.load(open('list.json'))))" > done.txt
+          elif [ "$code" = 404 ]; then
+            : > done.txt
+          else
+            # unknown state: better skip this hour than send an edition twice
+            echo "::warning::GitHub API HTTP $code : vérification reportée à l'heure suivante"
+            echo "unknown=true" >> "$GITHUB_OUTPUT"
+          fi
+          legacy=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "$api/sent?ref=history")
+          echo "legacy=$([ "$legacy" = 200 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          cat done.txt 2>/dev/null || true
       - name: Décision
         id: decide
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "▶ lancement manuel"; echo "due=true" >> "$GITHUB_OUTPUT"
-          elif [ "${{ steps.marker.outputs.done }}" = "true" ]; then
-            python3 -m briefing.schedule --done-today
+          elif [ "${{ steps.marker.outputs.unknown }}" = "true" ]; then
+            echo "due=false" >> "$GITHUB_OUTPUT"
+          elif [ "${{ steps.marker.outputs.legacy }}" = "true" ]; then
+            python3 -m briefing.schedule --done done.txt --legacy-sent
           else
-            python3 -m briefing.schedule
+            python3 -m briefing.schedule --done done.txt
           fi
 
   briefing:
@@ -82,6 +99,7 @@ jobs:
     env:
       MODE: ${{ github.event.inputs.mode || 'normal' }}
       ONLY: ${{ github.event.inputs.only }}
+      EDITIONS: ${{ needs.check.outputs.editions }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
@@ -119,8 +137,11 @@ jobs:
         run: |
           set +e
           only=""; [ -n "$ONLY" ] && only="--only $ONLY"
+          # scheduled: exactly the editions the check found due; by hand: the edition whose hour has come
+          editions=""; [ -n "$EDITIONS" ] && [ -z "$ONLY" ] && editions="--editions"
           case "$MODE" in
-            normal)  python -m briefing run --send $only ;;
+            normal)  if [ -n "$editions" ]; then python -m briefing run --send --editions "$EDITIONS"
+                     else python -m briefing run --send $only; fi ;;
             test)    python -m briefing run $only ;;
             sources) python -m briefing sources $only ;;
             models)  python -m briefing models ;;
@@ -159,27 +180,36 @@ jobs:
             git worktree add --orphan -b history /tmp/hist
           fi
           dest="/tmp/hist/$day"; mkdir -p "$dest"
+          # the day's first run keeps its summary at the top; later runs (updates) under runs/HHMM/
+          sdir="$dest"; [ -f "$dest/run_summary.json" ] && sdir="$dest/runs/$(date -u +%H%M)"
+          mkdir -p "$sdir"
           for f in run_summary.md run_summary.json topics.md assessment.md spotcheck.md; do
-            [ -f "output/$day/$f" ] && cp "output/$day/$f" "$dest/"
+            [ -f "output/$day/$f" ] && cp "output/$day/$f" "$sdir/"
           done
-          for b in output/$day/*/; do
-            id=$(basename "$b"); mkdir -p "$dest/$id"
-            # + the drafts a check rejected or the repair step changed, to understand failures
-            for f in briefing.md checks.json generation.json raw_response_rejected_1.txt \
-                     raw_response_rejected_2.txt raw_response_before_repair.txt \
-                     raw_response_before_factcheck.txt; do
-              [ -f "$b$f" ] && cp "$b$f" "$dest/$id/"
-            done
-          done
+          # per theme: <theme>/ (full briefing) or <theme>/maj-HHh/ (update), and the edition marker
+          python3 -m briefing.editions plan "output/$day/run_summary.json" > /tmp/plan.txt
+          while read -r src to mark; do
+            b="output/$day/$src/"
+            if [ -d "$b" ]; then
+              mkdir -p "$dest/$to"
+              # + the drafts a check rejected or the repair step changed, to understand failures
+              for f in briefing.md checks.json generation.json raw_response_rejected_1.txt \
+                       raw_response_rejected_2.txt raw_response_before_repair.txt \
+                       raw_response_before_factcheck.txt; do
+                [ -f "$b$f" ] && cp "$b$f" "$dest/$to/"
+              done
+            fi
+            # marker (normal mode only): sent, notice sent, or « rien de nouveau » → the hourly
+            # check will not run this edition again. Nothing delivered (network, Telegram down…)
+            # → no marker: the next hourly check retries (within the grace period).
+            if [ "$mark" != "-" ]; then
+              mkdir -p "$dest/editions"
+              echo "$(date -u +%FT%TZ) run ${{ github.run_id }}" > "$dest/editions/$mark"
+            fi
+          done < /tmp/plan.txt
           for f in topic_history.csv source_health.csv sent_history.csv; do
             [ -f "output/$f" ] && cp "output/$f" /tmp/hist/
           done
-          # « sent » marker — only if something actually reached Telegram: then the hourly check
-          # will not send a second time today. If nothing was delivered (network, Telegram down…),
-          # no marker: the next hourly check retries (within the grace period).
-          if [ "$MODE" = "normal" ] && python3 -c "import json,sys; d=json.load(open('output/$day/run_summary.json')); sys.exit(0 if any(b['delivered'] in ('sent','notice') for b in d['briefings']) else 1)" 2>/dev/null; then
-            echo "$(date -u +%FT%TZ) run ${{ github.run_id }}" > "$dest/sent"
-          fi
           cd /tmp/hist
           git add -A
           git commit -q -m "Veille du $day ($MODE, run ${{ github.run_id }})" || { echo "rien de nouveau"; exit 0; }

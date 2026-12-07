@@ -24,7 +24,7 @@ def env(monkeypatch, tmp_path):
         collect=SimpleNamespace(fetches=[SimpleNamespace(ok=True, label="a", error="", via="primary", primary_error=""),
                                          SimpleNamespace(ok=False, label="dead feed", error="HTTP 404", via="primary", primary_error="")],
                                 articles=[1, 2, 3]),
-        resolve_stats=None, selections=[],
+        resolve_stats=None, selections=[], skipped={},
         enrich_stats=SimpleNamespace(count=lambda s: 0))
     monkeypatch.setattr(pipeline, "prepare_day", lambda *a, **kw: prep)
     monkeypatch.setattr(generate, "render_outputs", lambda *a, **kw: tmp_path / "index.html")
@@ -36,7 +36,7 @@ def quiet(*a, **kw):
 
 
 def test_one_crashing_briefing_does_not_stop_the_others(cfg, env, monkeypatch):
-    def gen(cfg, b, articles, log=None):
+    def gen(cfg, b, articles, log=None, edition=None):
         if b.id == "ia":
             raise KeyError("unexpected bug")            # not an LLMError: a real crash
         if b.id == "sante":
@@ -83,7 +83,7 @@ def test_send_without_telegram_configuration_is_a_failure(cfg, env, monkeypatch)
 
 def test_send_failed_briefing_gets_notice_and_run_still_fails(cfg, env, monkeypatch):
     from briefing import deliver
-    def gen(cfg, b, articles, log=None):
+    def gen(cfg, b, articles, log=None, edition=None):
         if b.id == "ia":
             raise LLMError("aucun modèle")
         return {"model": "m", "words": 1000}

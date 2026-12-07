@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import json
 import time
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import datetime, timezone
 
 from .llm import LLMError, generate
@@ -48,7 +48,7 @@ CONDENSE_ABOVE = 1.0      # condense whenever longer than max_words (the brief: 
 CONDENSE_PROMPT = """Tu es secrétaire de rédaction. Raccourcis la synthèse ci-dessous à environ {target} mots (jamais plus de {max_words}).
 
 Règles impératives :
-- Garde exactement la même structure : mêmes titres (## et ###), et dans chaque sujet les rubriques **Faits :**, **Analyse :**, **Monde / Afrique :**, ainsi que les sections spéciales éventuelles.
+- Garde exactement la même structure : mêmes titres (## et ###), et dans chaque sujet les mêmes rubriques en gras (**Faits :**, **Analyse :**, **Monde / Afrique :** quand elles y sont), ainsi que les sections spéciales éventuelles.
 - Supprime d'abord les répétitions, les détails secondaires et les phrases générales ; tu peux supprimer un sujet entier s'il est mineur.
 - N'ajoute AUCUN fait, chiffre, nom ou citation. Garde les citations [n] telles quelles sur les phrases conservées.
 - Réponds uniquement par la synthèse raccourcie.
@@ -98,19 +98,40 @@ RESULT_FILES = ("raw_response.txt", "raw_response_long.txt", "raw_response_befor
                 "raw_response_rejected_2.txt", "briefing.md", "checks.json")
 
 
-def trim_to_max(text: str, max_words: int) -> str:
+def edition_label(meta: dict) -> str:
+    """« · mise à jour de 11h » for an update (from generation.json), else ""."""
+    ed = meta.get("edition") or {}
+    return f" · mise à jour de {ed['hour']:02d}h" if ed.get("update") else ""
+
+
+def is_update(meta: dict) -> bool:
+    return bool((meta.get("edition") or {}).get("update"))
+
+
+def edition_config(cfg: Config, update: bool) -> Config:
+    """An update (later edition of the day) has its own, shorter word limits."""
+    if not update:
+        return cfg
+    s = cfg.settings
+    return replace(cfg, settings=replace(s, min_words=s.update_min_words, max_words=s.update_max_words))
+
+
+def trim_to_max(text: str, max_words: int, min_stories: int | None = None) -> str:
     """Last resort when condensing failed: drop whole stories from the END of the Analysis
     section (stories are ordered by importance) until the text fits — never below 3 stories.
     Only removes text, never rewrites it, so it cannot introduce an error.
     A closing « Sans actualité notable… » line of the Analysis section is kept."""
     import re
+    min_stories = MIN_STORIES if min_stories is None else min_stories
     lines = text.splitlines()
     start = next((i for i, l in enumerate(lines) if l.startswith("## ") and "nalyse" in l), None)
+    if start is None:      # an update: its stories sit under its one « ## » heading
+        start = next((i for i, l in enumerate(lines) if l.startswith("## ")), None)
     if start is None:
         return text
     end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
     stories = [i for i in range(start + 1, end) if lines[i].startswith("### ")]
-    while len(" ".join(lines).split()) > max_words and len(stories) > MIN_STORIES:
+    while len(" ".join(lines).split()) > max_words and len(stories) > min_stories:
         first = stories.pop()
         block = lines[first:end]
         keep = [l for l in block if re.match(r"\s*\**sans actualité notable", l, re.I)]
@@ -131,7 +152,7 @@ def models_after(models, used_id: str) -> list:
 
 
 def produce(cfg: Config, briefing: Briefing, chosen: list[Article], messages: list[dict],
-            out, log=print):
+            out, log=print, update: bool = False):
     """Generate → condense if too long → check. On a blocking failure, one more try with the
     next model; if that fails too, raise QualityError (the bad text is kept for review).
     Returns (text, LLMResult, checks, condensed_from_words, retried)."""
@@ -147,7 +168,7 @@ def produce(cfg: Config, briefing: Briefing, chosen: list[Article], messages: li
             if shorter:
                 condensed_from, text = len(text.split()), shorter
         if len(text.split()) > cfg.settings.max_words:
-            trimmed = trim_to_max(text, cfg.settings.max_words)
+            trimmed = trim_to_max(text, cfg.settings.max_words, 1 if update else None)
             if trimmed != text:
                 log(f"  ✂️  encore {len(text.split())} mots : derniers sujets retirés → {len(trimmed.split())} mots")
                 condensed_from = condensed_from or len(text.split())
@@ -165,7 +186,7 @@ def produce(cfg: Config, briefing: Briefing, chosen: list[Article], messages: li
             if checked != text:
                 (out / "raw_response_before_factcheck.txt").write_text(text, encoding="utf-8")
                 text = checked
-        checks = (validate(text, cfg, briefing, chosen) + ([fixes] if fixes else [])
+        checks = (validate(text, cfg, briefing, chosen, update=update) + ([fixes] if fixes else [])
                   + ([verified] if verified else []))
         bad = blocking_failures(checks)
         if not bad:
@@ -189,7 +210,10 @@ def load_empty_topics(briefing_id: str, date: str | None = None) -> list[str]:
 
 
 def generate_briefing(cfg: Config, briefing: Briefing, articles: list[Article], log=print,
-                      date: str | None = None) -> dict:
+                      date: str | None = None, edition=None) -> dict:
+    """`edition` (editions.Edition): an update gets the short format and its own word limits."""
+    update = bool(edition and edition.update)
+    cfg = edition_config(cfg, update)
     chosen, missing = load_selection(briefing.id, articles, date)
     # Guardrail 1: articles with text first, few headline-only ones (the order is the numbering)
     chosen, dropped_titles = arrange_articles(chosen, cfg.settings.max_title_only, briefing)
@@ -197,7 +221,8 @@ def generate_briefing(cfg: Config, briefing: Briefing, articles: list[Article], 
         log(f"  {dropped_titles} article(s) dont on n'a que le titre écarté(s) (max {cfg.settings.max_title_only})")
     now = datetime.now(timezone.utc)
     empty = load_empty_topics(briefing.id, date)
-    messages = build_messages(cfg, briefing, chosen, missing, now, empty_topics=empty)
+    messages = build_messages(cfg, briefing, chosen, missing, now, empty_topics=empty,
+                              update=edition if update else None)
     out = day_dir(date) / briefing.id
     (out / "prompt.txt").write_text(
         f"===== SYSTEM =====\n{messages[0]['content']}\n\n===== USER =====\n{messages[1]['content']}",
@@ -216,12 +241,16 @@ def generate_briefing(cfg: Config, briefing: Briefing, articles: list[Article], 
             "article_ids": [a.id for a in chosen],
             "content_levels": levels, "estimated_prompt_tokens": estimate_tokens(messages),
             "title_only_dropped": dropped_titles}
+    if edition:
+        meta["edition"] = {"hour": edition.slot.hour, "number": edition.slot.number,
+                           "total": edition.slot.total, "update": update,
+                           "since": edition.since.isoformat() if edition.since else None}
     # Never leave a previous run's results next to a new attempt: if this one fails, nobody must
     # open an old briefing.md / checks.json that looks valid.
     for stale in RESULT_FILES:
         (out / stale).unlink(missing_ok=True)
     try:
-        text, res, checks, condensed_from, retried = produce(cfg, briefing, chosen, messages, out, log)
+        text, res, checks, condensed_from, retried = produce(cfg, briefing, chosen, messages, out, log, update)
     except LLMError as e:
         meta.update(status="failed", error=str(e), elapsed_s=round(time.monotonic() - start, 1),
                     quality_failed=isinstance(e, QualityError))
@@ -240,6 +269,8 @@ def generate_briefing(cfg: Config, briefing: Briefing, articles: list[Article], 
     meta.update(status="ok", model=res.model_id, elapsed_s=round(time.monotonic() - start, 1),
                 prompt_tokens=res.prompt_tokens, completion_tokens=res.completion_tokens,
                 words=len(text.split()), attempts=[asdict(a) for a in res.attempts])
+    from .validate import SLOW_DAY
+    meta["quiet"] = bool(SLOW_DAY.search(text)) and len(text.split()) < cfg.settings.min_words
     (out / "raw_response.txt").write_text(text, encoding="utf-8")
     (out / "generation.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -307,12 +338,12 @@ def render_outputs(cfg: Config, briefings: list[Briefing], articles: list[Articl
             continue
         text = raw.read_text(encoding="utf-8")
         when = datetime.fromisoformat(meta["date"]) if meta.get("date") else datetime.now(timezone.utc)
-        md, stats = render_markdown(f"{b.emoji} {b.title}", french_date(when), text, chosen)
+        md, stats = render_markdown(f"{b.emoji} {b.title}", french_date(when) + edition_label(meta), text, chosen)
         sources = "\n".join(f"{n}. **{a.source}** ({a.region}, {a.affiliation}) — {content_level(a)} — "
                             + (f"[{a.title}]({a.url})" if a.url else a.title) for n, a in enumerate(chosen, 1))
         (d / "briefing.md").write_text(md + f"\n## Sources\n\n{sources}\n", encoding="utf-8")
         body, _ = render_html_body(text, chosen)
-        checks = validate(text, cfg, b, chosen)
+        checks = validate(text, edition_config(cfg, is_update(meta)), b, chosen, update=is_update(meta))
         if meta.get("repairs"):     # done before the checks, at generation time
             checks.append(CheckResult("réparations", "warn",
                                       f"{len(meta['repairs'])} correction(s) automatique(s)", meta["repairs"]))
@@ -323,7 +354,7 @@ def render_outputs(cfg: Config, briefings: list[Briefing], articles: list[Articl
         if stats.dropped_invalid or stats.removed_urls:
             log(f"  {b.id} : {stats.dropped_invalid} citation(s) invalide(s) retirée(s), "
                 f"{stats.removed_urls} URL retirée(s)")
-        sections.append(PageSection(b.id, b.emoji, b.title, body, chosen, meta, checks))
+        sections.append(PageSection(b.id, b.emoji, b.title + edition_label(meta), body, chosen, meta, checks))
 
     label = french_date(datetime.now(timezone.utc) if not date else datetime.fromisoformat(date))
     index = day_dir(date) / "index.html"

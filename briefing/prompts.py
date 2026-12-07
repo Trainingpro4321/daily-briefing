@@ -46,7 +46,28 @@ RÈGLES TECHNIQUES (impératives)
 - Un article marqué « DÉJÀ ENVOYÉ » traite un sujet déjà présenté au lecteur un jour précédent : ne répète ni les faits ni le contexte déjà donnés ; n'en parle que s'il apporte un fait nouveau, et dis ce qui est nouveau (« nouveau développement : … »).
 - Réponds directement par la synthèse, sans phrase d'introduction ni de conclusion sur ta démarche.
 - Les mentions TEXTE COMPLET / RÉSUMÉ / TITRE SEUL et la liste numérotée sont des informations INTERNES : n'écris jamais « titre seul », « résumé », « texte fourni », « l'article [n] » ni de commentaire sur la liste (« quatre articles convergent »). Désigne une source par le nom de son média ; si des détails manquent, écris « détails non disponibles ».
-- Longueur : vise environ {target_words} mots ; jamais plus de {max_words}, jamais moins de {min_words} (sauf journée calme). Budget : L'essentiel 60 à 100 mots ; chaque sujet de l'Analyse 150 à 230 mots ; 3 à 5 sujets (7 au maximum, seulement s'ils restent courts) ; signaux faibles 3 au maximum, une phrase chacun. Si l'actualité est riche, choisis les sujets les plus importants plutôt que d'allonger.
+- Longueur : vise environ {target_words} mots ; jamais plus de {max_words}, jamais moins de {min_words} (sauf journée calme). {budget}
+""".strip()
+
+BUDGET_FULL = ("Budget : L'essentiel 60 à 100 mots ; chaque sujet de l'Analyse 150 à 230 mots ; 3 à 5 sujets "
+               "(7 au maximum, seulement s'ils restent courts) ; signaux faibles 3 au maximum, une phrase chacun. "
+               "Si l'actualité est riche, choisis les sujets les plus importants plutôt que d'allonger.")
+BUDGET_UPDATE = "Budget : 1 à 3 sujets, 100 à 200 mots chacun."
+
+# Later editions of the day (editions.py): only what is new since the last edition sent.
+UPDATE_FORMAT = """
+FORMAT DE CETTE ÉDITION : MISE À JOUR (remplace le FORMAT décrit plus haut)
+La synthèse du jour a déjà été envoyée au lecteur. Les articles ci-dessous ont été publiés depuis {since} UTC, et aucun n'a déjà été envoyé ; ceux marqués « DÉJÀ ENVOYÉ » prolongent un sujet déjà présenté : ne donne que le fait nouveau.
+Écris seulement ce qui est NOUVEAU et important, dans cette structure exacte :
+
+## 🔄 Mise à jour de {hour:02d}h
+### ▶ Titre court du sujet
+**Faits :** ce qui est nouveau, avec les chiffres clés et les acteurs [n].
+**Analyse :** une ou deux phrases : pourquoi cela compte, ce que cela change.
+
+1 à 3 sujets, du plus important au moins important. Pas de « L'essentiel », pas de « Signaux faibles », pas de « Lecture croisée ». Ajoute une ligne **Monde / Afrique :** seulement si un article apporte un fait africain nouveau.
+Les consignes du thème sur la STRUCTURE (sections obligatoires, nombre de sujets, lecture croisée) ne s'appliquent pas à une mise à jour ; garde leur esprit (niveau, angle, pluralité) : quand des médias de régions différentes rapportent un sujet, nomme chacun avec sa région dans les Faits.
+Si rien d'important n'est nouveau, écris seulement : « Aucune actualité notable depuis {since} UTC. »
 """.strip()
 
 
@@ -74,7 +95,7 @@ def article_block(n: int, a: Article, topics: list[str] | None = None) -> str:
     if a.coverage >= 3:
         lines.append(f"Couverture : sujet traité aujourd'hui par {a.coverage} médias différents")
     if a.told_before:
-        lines.append(f"DÉJÀ ENVOYÉ le {a.told_before} : ne reprends que ce qui est NOUVEAU depuis ; "
+        lines.append(f"DÉJÀ ENVOYÉ {a.told_before} : ne reprends que ce qui est NOUVEAU depuis ; "
                      "s'il n'y a rien de nouveau, n'utilise pas cet article")
     if a.also_covered_by:
         lines.append(f"Même sujet également couvert par : {', '.join(a.also_covered_by[:8])}")
@@ -88,10 +109,13 @@ def article_block(n: int, a: Article, topics: list[str] | None = None) -> str:
 def build_messages(cfg: Config, briefing: Briefing, articles: list[Article],
                    missing_regions: list[str] | None = None,
                    now: datetime | None = None,
-                   empty_topics: list[str] | None = None) -> list[dict]:
+                   empty_topics: list[str] | None = None,
+                   update=None) -> list[dict]:
+    """`update` (editions.Edition with update=True): a short update of the day's briefing;
+    `cfg` must then carry the update word limits (generate.edition_config)."""
     now = now or datetime.now(timezone.utc)
     special = briefing.special_section.strip()
-    system = cfg.system_prompt.replace("{special_section}", special if special else "").strip()
+    system = cfg.system_prompt.replace("{special_section}", special if special and not update else "").strip()
     # collapse the blank lines left when there is no special section
     while "\n\n\n" in system:
         system = system.replace("\n\n\n", "\n\n")
@@ -99,18 +123,23 @@ def build_messages(cfg: Config, briefing: Briefing, articles: list[Article],
     # Models tend to overshoot: aim ~200 words under the maximum
     target = max(s.min_words, s.max_words - 200)
     system += "\n\n" + TECHNICAL_RULES.format(min_words=s.min_words, max_words=s.max_words,
-                                              target_words=target)
+                                              target_words=target,
+                                              budget=BUDGET_UPDATE if update else BUDGET_FULL)
+    if update:
+        system += "\n\n" + UPDATE_FORMAT.format(since=update.since_label, hour=update.slot.hour)
+        window = f"MISE À JOUR de {update.slot.hour:02d}h : articles publiés depuis {update.since_label} UTC"
+    else:
+        window = f"articles publiés au cours des {cfg.settings.lookback_hours} dernières heures"
 
     parts = [
         f"THÈME : {briefing.title}",
         f"Sous-thèmes : {briefing.subtopics}",
-        f"Date de la synthèse : {french_date(now)} "
-        f"(articles publiés au cours des {cfg.settings.lookback_hours} dernières heures)",
+        f"Date de la synthèse : {french_date(now)} ({window})",
         "",
         "CONSIGNES SPÉCIFIQUES À CE THÈME",
         briefing.instructions.strip(),
     ]
-    if briefing.topics:
+    if briefing.topics and not update:
         parts += ["", "SUJETS SUIVIS DANS CE THÈME : " + " ; ".join(t.name for t in briefing.topics)
                   + ". Chaque article indique le ou les sujets qu'il concerne. Il n'est pas nécessaire de "
                   "consacrer une partie de l'Analyse à chaque sujet suivi : regroupe les sujets proches "
@@ -119,7 +148,7 @@ def build_messages(cfg: Config, briefing: Briefing, articles: list[Article],
             parts += [f"SUJETS SANS ARTICLE PERTINENT AUJOURD'HUI : {' ; '.join(empty_topics)}. "
                       "Termine la section Analyse par une ligne « Sans actualité notable aujourd'hui : … » "
                       "qui les nomme, sans rien inventer à leur sujet."]
-    if briefing.required_regions:
+    if briefing.required_regions and not update:
         if missing_regions:
             names = ", ".join(REGION_FR.get(r, r) for r in missing_regions)
             parts += ["", f"POINTS DE VUE ABSENTS DES ARTICLES DU JOUR : {names}. "
