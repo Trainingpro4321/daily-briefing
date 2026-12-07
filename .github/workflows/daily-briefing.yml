@@ -99,11 +99,12 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Historique des jours précédents
-        # topic_history.csv and source_health.csv carry over from day to day
+        # topic_history.csv, source_health.csv and sent_history.csv (what was already sent:
+        # never sent twice) carry over from day to day
         run: |
           mkdir -p output
           if git fetch --depth=1 origin history 2>/dev/null; then
-            for f in topic_history.csv source_health.csv; do
+            for f in topic_history.csv source_health.csv sent_history.csv; do
               git show "origin/history:$f" > "output/$f" 2>/dev/null && echo "$f restauré" || rm -f "output/$f"
             done
           else
@@ -170,7 +171,7 @@ jobs:
               [ -f "$b$f" ] && cp "$b$f" "$dest/$id/"
             done
           done
-          for f in topic_history.csv source_health.csv; do
+          for f in topic_history.csv source_health.csv sent_history.csv; do
             [ -f "output/$f" ] && cp "output/$f" /tmp/hist/
           done
           # « sent » marker — only if something actually reached Telegram: then the hourly check

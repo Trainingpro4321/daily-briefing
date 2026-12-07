@@ -43,11 +43,12 @@ class ScoreDetail:
     similar_articles: int        # other articles in the pool telling a similar story
     junk_words: list[str]
     outlets: int = 1             # different outlets telling this story (this one included)
+    repeat: float = 1.0          # < 1 when this story was already sent on a previous day
 
     @property
     def total(self) -> float:
         return (self.relevance * self.importance * self.quality * self.freshness
-                * self.junk * self.access)
+                * self.junk * self.access * self.repeat)
 
 
 @dataclass
@@ -182,6 +183,7 @@ def score_pool(articles: list[Article], briefing: Briefing, cfg: Config,
             access=rk.title_only_factor if title_only else 1.0, title_hits=title_hits,
             summary_hits=summary_hits, similar_articles=len(similar_idx), junk_words=junk_words,
             outlets=len(outlets),
+            repeat=rk.already_sent_factor if a.told_before else 1.0,
         )))
     out.sort(key=lambda s: s.score, reverse=True)
     return out
@@ -230,7 +232,8 @@ def select(scored: list[Scored], briefing: Briefing, cfg: Config,
     #    (one copy each: the best-scored readable one; same-story rule applies)
     if rk.top_stories:
         eligible = [s for s in scored if s.detail.outlets >= rk.top_story_min_outlets
-                    and s.detail.relevance >= rk.title_keyword_weight and not s.detail.junk_words]
+                    and s.detail.relevance >= rk.title_keyword_weight and not s.detail.junk_words
+                    and s.detail.repeat == 1.0]            # a story sent yesterday is not « à la une »
         top_tokens: list[frozenset] = []          # stories already "à la une" (any region)
         for s in sorted(eligible, key=lambda s: (s.detail.outlets, s.score), reverse=True):
             if len(top_tokens) >= rk.top_stories or len(chosen) >= max_n:

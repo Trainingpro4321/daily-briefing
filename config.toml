@@ -149,6 +149,14 @@ big_story_outlets = 5             # un sujet traité par 5 médias ou plus n'est
                                   # bitcoin chute à cause d'une alerte quantique) ; les mots exclus
                                   # généraux (publicité, promo…) s'appliquent toujours
 
+# Pas de doublon d'un jour à l'autre (ajouté le 07/12/2026). Les articles CITÉS dans une synthèse
+# envoyée sont mémorisés (sent_history.csv, branche history). Les jours suivants :
+#  - le même article (même lien ou même titre) n'est plus jamais proposé à l'IA ;
+#  - le même sujet raconté par un autre article est pénalisé, et l'IA est prévenue qu'il a déjà
+#    été envoyé : elle ne doit en parler que s'il y a un fait nouveau.
+repeat_window_days = 3            # nombre de jours précédents pris en compte (0 = désactivé)
+already_sent_factor = 0.35        # score × 0,35 pour un sujet déjà envoyé
+
 
 # -----------------------------------------------------------------------------
 #  MODÈLES D'IA (essayés dans l'ordre ; si l'un échoue, on passe au suivant)

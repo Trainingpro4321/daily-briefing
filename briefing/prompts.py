@@ -43,6 +43,7 @@ RÈGLES TECHNIQUES (impératives)
 - Quand tu nommes un média, utilise EXACTEMENT le nom indiqué en tête de l'article cité, et sa région telle qu'indiquée : « South China Morning Post [3] » si l'article [3] vient de ce média. Ne déduis jamais le média ou sa région d'après le sujet de l'article.
 - Région et affiliation des médias : servent à la lecture des points de vue. Signale les MÉDIAS D'ÉTAT quand tu rapportes leur version.
 - Si plusieurs articles se contredisent, dis-le et cite chacun.
+- Un article marqué « DÉJÀ ENVOYÉ » traite un sujet déjà présenté au lecteur un jour précédent : ne répète ni les faits ni le contexte déjà donnés ; n'en parle que s'il apporte un fait nouveau, et dis ce qui est nouveau (« nouveau développement : … »).
 - Réponds directement par la synthèse, sans phrase d'introduction ni de conclusion sur ta démarche.
 - Les mentions TEXTE COMPLET / RÉSUMÉ / TITRE SEUL et la liste numérotée sont des informations INTERNES : n'écris jamais « titre seul », « résumé », « texte fourni », « l'article [n] » ni de commentaire sur la liste (« quatre articles convergent »). Désigne une source par le nom de son média ; si des détails manquent, écris « détails non disponibles ».
 - Longueur : vise environ {target_words} mots ; jamais plus de {max_words}, jamais moins de {min_words} (sauf journée calme). Budget : L'essentiel 60 à 100 mots ; chaque sujet de l'Analyse 150 à 230 mots ; 3 à 5 sujets (7 au maximum, seulement s'ils restent courts) ; signaux faibles 3 au maximum, une phrase chacun. Si l'actualité est riche, choisis les sujets les plus importants plutôt que d'allonger.
@@ -72,6 +73,9 @@ def article_block(n: int, a: Article, topics: list[str] | None = None) -> str:
         lines.append(f"Sujet(s) : {', '.join(topics)}")
     if a.coverage >= 3:
         lines.append(f"Couverture : sujet traité aujourd'hui par {a.coverage} médias différents")
+    if a.told_before:
+        lines.append(f"DÉJÀ ENVOYÉ le {a.told_before} : ne reprends que ce qui est NOUVEAU depuis ; "
+                     "s'il n'y a rien de nouveau, n'utilise pas cet article")
     if a.also_covered_by:
         lines.append(f"Même sujet également couvert par : {', '.join(a.also_covered_by[:8])}")
     if a.full_text:

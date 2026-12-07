@@ -63,7 +63,16 @@ def collect_articles(cfg: Config, briefings: list[Briefing]) -> CollectResult:
 def rank_all(cfg: Config, briefings: list[Briefing], articles: list[Article]) -> list:
     """Rank every briefing, then give each story shared by two briefings to the one it fits best."""
     from .rank import rank_briefing, resolve_shared_stories
+    from . import sent
+    from .storage import OUTPUT, today
     now = datetime.now(timezone.utc)
+    # Never serve again what was already sent on a previous day (sent_history.csv)
+    days = cfg.ranking.repeat_window_days
+    rows = sent.recent(sent.load(OUTPUT / sent.FILE), today(), days) if days else []
+    articles, removed, marked = sent.apply(articles, rows)
+    if rows:
+        log(f"Déjà envoyés ({days} derniers jours) : {removed} article(s) écarté(s), "
+            f"{marked} sujet(s) déjà traité(s) pénalisé(s)")
     selections = [rank_briefing(articles, b, cfg, now) for b in briefings]
     if len(selections) > 1:
         selections = resolve_shared_stories(cfg, articles, selections, now, log)

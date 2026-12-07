@@ -151,10 +151,40 @@ def run_daily(cfg: Config, briefings: list[Briefing], deliver: bool = False, log
                 b.delivered = "failed"
                 b.error = (b.error + " ; " if b.error else "") + f"envoi : {e}"
 
+        _remember_sent(cfg, briefings, rep, log)
+
     rep.duration_s = round(time.monotonic() - start, 1)
     _save(rep)
     log("\n" + summary_markdown(rep))
     return rep
+
+
+def _remember_sent(cfg: Config, briefings: list[Briefing], rep: RunReport, log) -> None:
+    """Record the articles CITED by every briefing that reached Telegram (sent_history.csv), so
+    that the next days do not serve them again. Never stops the run."""
+    from . import sent
+    from .generate import generation_articles
+    from .storage import OUTPUT, day_dir
+    try:
+        articles = load_articles_safe()
+        total = 0
+        for b, out in zip(briefings, rep.briefings):
+            raw = day_dir() / b.id / "raw_response.txt"
+            if out.delivered != "sent" or not raw.exists():
+                continue
+            used = sent.cited_articles(raw.read_text(encoding="utf-8"), generation_articles(b.id, articles))
+            total += sent.record(OUTPUT / sent.FILE, rep.date, b.id, used)
+        log(f"Mémoire des envois : {total} article(s) cité(s) enregistré(s) (ne seront pas resservis)")
+    except Exception as e:
+        log(f"⚠️ mémoire des envois non mise à jour : {_short(e)}")
+
+
+def load_articles_safe():
+    from .storage import load_articles
+    try:
+        return load_articles()
+    except FileNotFoundError:
+        return []
 
 
 def summary_markdown(rep: RunReport) -> str:

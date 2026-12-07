@@ -180,6 +180,8 @@ def load_config(path: str | Path | None = None) -> Config:
         top_stories=r.get("top_stories", int, d.top_stories, min_value=0),
         top_story_min_outlets=r.get("top_story_min_outlets", int, d.top_story_min_outlets, min_value=2),
         big_story_outlets=r.get("big_story_outlets", int, d.big_story_outlets, min_value=2),
+        already_sent_factor=r.get("already_sent_factor", num, d.already_sent_factor, min_value=0),
+        repeat_window_days=r.get("repeat_window_days", int, d.repeat_window_days, min_value=0),
     )
 
     # ---- [prompt] ---------------------------------------------------------

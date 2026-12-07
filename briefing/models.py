@@ -130,6 +130,8 @@ class Ranking:
     top_stories: int = 2                # most-covered stories guaranteed a place in each briefing
     top_story_min_outlets: int = 3      # ...if told by at least this many outlets
     big_story_outlets: int = 5          # a briefing's own exclude words are ignored from this coverage
+    already_sent_factor: float = 0.35   # score × this for a story already sent on a previous day
+    repeat_window_days: int = 3         # how many previous days count as « already sent »
 
 
 @dataclass(frozen=True)
@@ -192,6 +194,8 @@ class Article:
     # this one cannot be read (paywall, bot block). dicts: url, source, title, affiliation, tier,
     # language, summary, feed_text
     alternates: list[dict] = field(default_factory=list)
+    # « 05/12 — « headline » » when this story was already sent on a previous day (sent.py)
+    told_before: str = ""
 
 
 @dataclass
