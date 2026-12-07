@@ -150,6 +150,8 @@ def enrich_selected(cfg: Config, selections: list, pool: list[Article] | None = 
     targets = fulltext_targets(cfg, selections)
     log(f"Téléchargement du texte complet de {len({a.id for a in targets})} articles…")
     stats = enrich_articles(targets, cfg.settings)
+    if cfg.settings.web_twin_search:
+        web_twins(cfg, selections, targets, stats)
     log(f"    {stats.count('ok') + stats.count('rss') + stats.count('disguise') + stats.count('archive') + stats.count('twin')} textes complets "
         f"(dont {stats.count('rss')} lus dans le flux RSS, {stats.count('disguise')} déguisés, "
         f"{stats.count('archive')} via une archive, "
@@ -157,6 +159,29 @@ def enrich_selected(cfg: Config, selections: list, pool: list[Article] | None = 
         f"du même sujet), {stats.count('short')} trop courts (paywall ?), "
         f"{stats.count('http_error') + stats.count('error')} échecs — {stats.elapsed_s:.0f} s")
     return stats
+
+
+def web_twins(cfg: Config, selections: list, targets: list[Article], stats) -> int:
+    """Still unreadable after every other step (paywall not bypassed, Google headline only):
+    search the web for the same story at a free outlet. Covers the downloaded targets that
+    failed AND the best-ranked headline-only Google links, which were never downloadable."""
+    from .clean import OutletDirectory
+    from .enrich import EnrichOutcome
+    from .twins import search_web_twins
+    n = cfg.settings.fulltext_top_n
+    unread = [a for a in targets if not a.full_text]
+    target_ids = {a.id for a in targets}
+    headlines = [s.article for sel in selections for s in sel.chosen[:n]
+                 if s.article.id not in target_ids and not s.article.full_text and not s.article.summary]
+    strict = {s.article.id for sel in selections if cfg.briefing(sel.briefing_id).required_regions
+              for s in sel.chosen}
+    outcomes = {o.article_id: o for o in stats.outcomes}
+    rescued = search_web_twins(unread + headlines, cfg.settings, OutletDirectory(cfg.feeds, cfg.outlets),
+                               strict, outcomes, log,
+                               taken={s.article.url for sel in selections for s in sel.chosen})
+    known = {o.article_id for o in stats.outcomes}
+    stats.outcomes += [o for i, o in outcomes.items() if i not in known]
+    return rescued
 
 
 def enrich_report(cfg: Config, selections: list, stats, resolve_stats=None) -> str:

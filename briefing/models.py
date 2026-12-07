@@ -102,7 +102,10 @@ class Settings:
     bing_title_lookup: bool = True       # look up unresolved Google links on Bing News by headline
     paywall_tricks: bool = False         # paywalled page → retry as Googlebot etc., read JSON-LD
     archive_fallback: bool = False       # paywalled page → Wayback Machine, then archive.today
+    web_twin_search: bool = False        # unreadable article → search Bing News for a free copy of the story
     delivery_hour_utc: int = 5          # the briefings are sent at HH:20 UTC (0 to 12)
+    max_title_only: int = 8              # headline-only articles sent to the AI, at most
+    fact_check: bool = False             # a second AI checks every fact sentence against its sources
 
 
 @dataclass(frozen=True)
@@ -122,6 +125,11 @@ class Ranking:
     topic_quota: int = 2
     similar_story_threshold: float = 0.3
     cross_briefing_dedupe: bool = True
+    relevance_cap: float = 9.0          # keyword points above this do not count (on topic is enough)
+    coverage_weight: float = 1.5        # weight of "how many outlets tell this story"
+    top_stories: int = 2                # most-covered stories guaranteed a place in each briefing
+    top_story_min_outlets: int = 3      # ...if told by at least this many outlets
+    big_story_outlets: int = 5          # a briefing's own exclude words are ignored from this coverage
 
 
 @dataclass(frozen=True)
@@ -178,6 +186,7 @@ class Article:
     also_covered_by: list[str] = field(default_factory=list)  # other outlets with the same story
     keyword_hits: dict[str, list[str]] = field(default_factory=dict)  # briefing id → keywords found
     score: float = 0.0
+    coverage: int = 0         # outlets telling this story today (set when the article is chosen)
     feed_text: str = ""       # the article text the publisher puts in its own RSS feed, if any
     # Other copies of the SAME story from outlets of the SAME region (merged by dedupe): used when
     # this one cannot be read (paywall, bot block). dicts: url, source, title, affiliation, tier,

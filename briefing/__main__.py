@@ -120,7 +120,7 @@ def cmd_generate(args) -> int:
     """AI step only, from the saved selection. One briefing failing never stops the others."""
     from .generate import generate_briefing, load_empty_topics, load_selection
     from .llm import LLMError
-    from .prompts import build_messages
+    from .prompts import arrange_articles, build_messages
     from .storage import day_dir
     cfg = load_config(args.config)
     articles = _load_cache()
@@ -132,6 +132,7 @@ def cmd_generate(args) -> int:
         try:
             if args.prompt_only:
                 chosen, missing = load_selection(b.id, articles)
+                chosen, _ = arrange_articles(chosen, cfg.settings.max_title_only, b)
                 msgs = build_messages(cfg, b, chosen, missing, empty_topics=load_empty_topics(b.id))
                 path = day_dir() / b.id / "prompt.txt"
                 path.write_text(f"===== SYSTEM =====\n{msgs[0]['content']}\n\n===== USER =====\n"

@@ -11,6 +11,10 @@ Checks
   numbers         every number in a cited sentence appears in one of the cited articles
                   (catches invented figures; conversions/calculations show up as warnings to review)
   title_only      numbers supported only by "title only" articles
+  details         names absent from the cited articles, figures with no source (warning)
+
+Guardrails (repair, before the checks): a sentence that adds a figure, a name or a guess to a
+headline, or a fact sentence whose details are in no cited article, is REMOVED — never rewritten.
   viewpoints      (briefings with required_regions) cross-viewpoint section, ≥3 regions cited, state media flagged
 """
 from __future__ import annotations
@@ -113,7 +117,7 @@ def _number_in_text(num: str, text: str) -> bool:
 FRENCH_CAPITALISED = set("""le la les un une des du de au aux en et ou mais selon pour dans sur avec par
 ce cet cette ces son sa ses leur leurs il elle ils elles on nous vous si quand alors ainsi après avant
 depuis lors pendant parallèlement enfin cependant toutefois aucun aucune faits analyse monde afrique
-piste détails sans""".split())
+piste détails sans etat d’etat d'etat media medias""".split())
 
 
 def _fold(s: str) -> str:
@@ -139,12 +143,66 @@ def proper_nouns(sentence: str) -> list[str]:
     return out
 
 
-# French names whose English form shares neither stem nor consonants (Inde/India, mer Noire/Black Sea…)
-FR_EN = {"inde": "india", "indien": "india", "pekin": "beijing", "coree": "korea", "etats": "us",
-         "royaume": "uk", "allemagne": "germany", "noire": "black", "rouge": "red", "japon": "japan",
-         "arabie": "saudi", "egypte": "egypt", "emirats": "uae", "mediterranee": "mediterranean",
-         "golfe": "gulf", "detroit": "strait", "nations": "un", "unies": "un", "ouest": "west",
-         "nord": "north", "sud": "south", "est": "east", "maroc": "morocco", "algerie": "algeria"}
+# French names whose English form shares neither stem nor consonants (Inde/India, mer Noire/Black
+# Sea…). Without them a faithful translation of a headline would look like an invented name.
+# Each French word (folded: no accents, lower case) → English forms; a form longer than 3 letters
+# also matches as the start of a word (« brit » → British, Britain).
+ALIASES = {
+    "inde": ("india",), "indien": ("india",), "indienne": ("india",), "pekin": ("beijing",),
+    "coree": ("korea",), "etats": ("us", "usa", "america", "american", "washington"),
+    "unis": ("us", "usa", "america", "american", "united"), "americain": ("us", "america"),
+    "americaine": ("us", "america"), "royaume": ("uk", "britain", "british", "england"),
+    "uni": ("uk", "britain", "british", "united"), "britannique": ("uk", "brit"),
+    "allemagne": ("germany", "german"), "allemand": ("german",), "noire": ("black",),
+    "rouge": ("red",), "japon": ("japan",), "japonais": ("japan",), "arabie": ("saudi",),
+    "saoudite": ("saudi",), "egypte": ("egypt",), "emirats": ("uae", "emirat"),
+    "mediterranee": ("mediterranean",), "golfe": ("gulf",), "detroit": ("strait",),
+    "nations": ("un", "united"), "unies": ("un", "united"), "ouest": ("west",), "nord": ("north",),
+    "sud": ("south",), "est": ("east",), "maroc": ("morocco", "moroccan"), "algerie": ("algeria",),
+    "turquie": ("turk",), "turc": ("turk",), "espagne": ("spain", "spanish"),
+    "grece": ("greece", "greek"), "chypre": ("cyprus",), "suede": ("sweden", "swedish"),
+    "norvege": ("norway", "norwegian"), "danemark": ("denmark", "danish"),
+    "finlande": ("finland", "finnish"), "pays": ("netherlands", "dutch", "country", "countries"),
+    "bas": ("netherlands", "dutch"), "belgique": ("belgium", "belgian"), "suisse": ("swiss", "switzerland"),
+    "autriche": ("austria",), "pologne": ("poland", "polish"), "hongrie": ("hungary", "hungarian"),
+    "roumanie": ("romania",), "bielorussie": ("belarus",), "georgie": ("georgia",),
+    "armenie": ("armenia",), "azerbaidjan": ("azerbaijan", "azeri"), "ouzbekistan": ("uzbek",),
+    "thailande": ("thai",), "nouvelle": ("new",), "zelande": ("zealand",), "bresil": ("brazil",),
+    "mexique": ("mexico", "mexican"), "perou": ("peru",), "ouganda": ("uganda",),
+    "soudan": ("sudan",), "libye": ("libya",), "syrie": ("syria",), "liban": ("lebanon", "lebanese"),
+    "irak": ("iraq",), "jordanie": ("jordan",), "yemen": ("yemen", "houthi"), "koweit": ("kuwait",),
+    "bahrein": ("bahrain",), "nepal": ("nepal",), "birmanie": ("myanmar", "burma"),
+    "londres": ("london",), "bruxelles": ("brussels",), "geneve": ("geneva",), "moscou": ("moscow",),
+    "europe": ("eu", "europe", "european"), "europeenne": ("eu", "europe", "european"),
+    "union": ("eu", "union"), "noel": ("christmas", "xmas"), "gardiens": ("guards", "irgc"),
+    "pasdarans": ("guards", "irgc"), "otan": ("nato",), "onu": ("un", "united nations"),
+    "ue": ("eu",), "oms": ("who",), "afrique": ("africa",), "africain": ("africa",),
+    "asie": ("asia",), "asiatique": ("asia",), "amerique": ("america",), "latine": ("latin",),
+    "ocean": ("ocean",), "pacifique": ("pacific",), "atlantique": ("atlantic",),
+    "chinois": ("china", "chinese", "beijing"), "russe": ("russia", "moscow", "kremlin"),
+    "iranien": ("iran", "tehran"), "israelien": ("israel",), "ukrainien": ("ukrain", "kyiv", "kiev"),
+    "kirghizistan": ("kyrgyz",), "tadjikistan": ("tajik",), "turkmenistan": ("turkmen",),
+    "cisjordanie": ("west bank",), "gaza": ("gaza",), "caire": ("cairo",), "riyad": ("riyadh",),
+    "banque": ("bank",), "mondiale": ("world", "global"), "mondial": ("world", "global"),
+    "monde": ("world", "global"), "nouvelles": ("new",), "nouveau": ("new",), "routes": ("road", "route"),
+    "soie": ("silk",), "centrale": ("central",), "central": ("central",), "federale": ("federal",),
+    "reserve": ("reserve", "fed"), "commission": ("commission",), "agence": ("agency",),
+    "spatiale": ("space",), "sante": ("health",), "organisation": ("organization", "organisation"),
+    "ministere": ("ministry",), "ministre": ("minister",), "premier": ("prime", "first"),
+    "president": ("president",), "conseil": ("council",), "securite": ("security",),
+    "defense": ("defence", "defense"), "armee": ("army", "military"), "marine": ("navy", "naval"),
+    "universite": ("university",), "institut": ("institute",),
+    "mecque": ("mecca", "makkah"), "grande": ("greater", "great", "big"), "petite": ("lesser", "little", "small"),
+    "affaires": ("affairs",), "etrangeres": ("foreign",), "terre": ("earth",), "soleil": ("sun", "solar"),
+    "lune": ("moon", "lunar"), "bureau": ("office", "bureau"), "maison": ("house",), "blanche": ("white",),
+    "station": ("station",), "internationale": ("international",),
+}
+
+
+def _alias_in(alias: str, words: list[str], joined: str) -> bool:
+    if " " in alias:
+        return alias in joined
+    return alias in words if len(alias) <= 3 else any(alias in w for w in words)   # east ~ northeast
 
 
 def parenthetical_numbers(sentence: str) -> set[str]:
@@ -158,16 +216,27 @@ def parenthetical_numbers(sentence: str) -> set[str]:
 
 def name_in_titles(name: str, titles: str) -> bool:
     """Accent- and language-tolerant: 'Chine' ~ 'China' (same 4-letter stem),
-    'Téhéran' ~ 'Tehran' (same consonant skeleton t-h-r-n), 'Inde' ~ 'India' (small table)."""
-    n, t = _fold(name), _fold(titles)
-    if n in t or (n in FR_EN and FR_EN[n] in t):
-        return True
+    'Téhéran' ~ 'Tehran' (same consonant skeleton t-h-r-n), 'Inde' ~ 'India' (ALIASES).
+    A hyphenated name (« Royaume-Uni », « Inde-Tanzanie ») must have every part in the titles.
+    Words are matched from their start: « Inde » is not found in « independent »."""
+    t = _fold(titles).replace(".", "")
+    words = re.findall(r"\w+", t)
+    joined = " ".join(words)
+    parts = [p for p in re.split(r"[-’']", _fold(name)) if len(p) >= 2] or [_fold(name)]
     skeleton = lambda w: re.sub(r"[aeiouy]", "", w)
-    stem, sk = n[:4], skeleton(n)
-    for w in re.findall(r"\w+", t):
-        if (len(stem) == 4 and w.startswith(stem)) or (len(sk) >= 3 and skeleton(w) == sk):
+
+    def found(n: str) -> bool:
+        # same word, or with a short ending (« Iran » ~ « Iranian »), never « Inde » in « independent »
+        if any(w.startswith(n) and len(w) - len(n) <= 3 for w in words) or (len(n) >= 5 and n in joined):
+            return True                                              # « Ormuz » ~ « Hormuz »
+        if any(_alias_in(a, words, joined) for a in ALIASES.get(n, ())):
             return True
-    return False
+        stem, sk = n[:4], skeleton(n)
+        return any((len(n) >= 5 and w.startswith(stem) and abs(len(w) - len(n)) <= 3)   # Chine ~ China
+                   or (len(sk) >= 3 and skeleton(w) == sk) for w in words)
+    # « d' » / « l' » prefixes and 2-letter link words (« du », « de ») are not names
+    parts = [p for p in parts if p not in {"d", "l", "de", "du", "la", "le", "et"}]
+    return all(found(p) for p in parts)
 
 
 def split_sentences(text: str) -> list[str]:
@@ -265,15 +334,154 @@ def _fix_attribution(text: str, articles: list[Article]) -> tuple[str, list[str]
     return text, notes
 
 
+# ---- guardrails against invented details (sentences are removed, never rewritten) ---------
+# What the reader must be able to trust: every FACT comes from the articles. Facts live in
+# « L'essentiel », « Faits : », the cross-reading and « Signaux faibles ». General knowledge is
+# allowed only in the « Analyse : » and « Monde / Afrique : » lines (context, never a new fact).
+
+_RUBRIC = re.compile(r"^\s*(?:[-•*]\s+)?\*\*\s*([^*\n]{1,40}?)\s*\*\*")
+_ANALYSIS_RUBRICS = ("analyse", "monde", "piste", "afrique", "pourquoi", "enjeu")
+# guesses built on a headline (« si elle se concrétise, pourrait… »)
+_SPECULATION = re.compile(
+    r"\b(?:pourrai(?:t|ent)|devrai(?:t|ent)|laisse(?:nt)? (?:présager|penser|entrevoir|supposer)|"
+    r"semble(?:nt)? (?:indiquer|montrer|confirmer|marquer)|probablement|vraisemblablement|sans doute|"
+    r"signal(?:e|ent|ant) (?:un|une) (?:virage|tournant|extension|montée|volonté|accélération)|"
+    r"si (?:elle|il|elles|ils|cela|ce \w+|cette \w+) (?:se )?(?:concrétis|confirm)\w*)", re.I)
+# the headline itself is hedged (« could », « may »…): a French « pourrait » is then a translation
+_HEDGED_TITLE = re.compile(r"\b(?:could|may|might|would|likely|expected|set to|poised|plans?|aims?|"
+                           r"pourrai(?:t|ent)|devrai(?:t|ent)|vers|risque|\?)", re.I)
+
+
+def line_kinds(text: str):
+    """(line, kind) for every line. kind: heading | fact | analysis | other.
+    A line without a rubric of its own belongs to the rubric above it in the same story."""
+    current = "fact"
+    for line in text.splitlines():
+        if line.startswith("#"):
+            current = "fact"
+            yield line, "heading"
+            continue
+        if re.match(r"\s*\**\s*sans actualit[ée] notable", line, re.I) or SLOW_DAY.search(line):
+            yield line, "other"
+            continue
+        m = _RUBRIC.match(line)
+        if m:
+            current = "analysis" if _fold(m.group(1)).startswith(_ANALYSIS_RUBRICS) else "fact"
+        yield line, current
+
+
+def filter_sentences(text: str, decide) -> tuple[str, list[str]]:
+    """Remove every sentence for which decide(sentence, kind, line) returns a reason.
+    The rubric label (« **Faits :** », « - **Russe :** ») stays; a rubric left empty says so."""
+    notes, out = [], []
+    for line, kind in line_kinds(text):
+        if kind in ("heading", "other") or not line.strip():
+            out.append(line)
+            continue
+        kept, removed = [], False
+        for sent in _SENTENCE_END.split(line):
+            reason = decide(sent, kind, line)
+            if not reason:
+                kept.append(sent)
+                continue
+            removed = True
+            body = CITATION.sub("", sent[_LABEL.match(sent).end():]).strip()
+            notes.append(f"phrase retirée ({reason}) : {body[:110]}")
+            label = _LABEL.match(sent).group(0) if not kept else ""
+            if label.strip():
+                kept.append(label.rstrip())
+        if not removed:
+            out.append(line)
+            continue
+        new = " ".join(kept)
+        if kept and not _ONLY_MARKUP.fullmatch(new):
+            out.append(new)
+        elif re.fullmatch(r"\s*[-•*]\s+\*\*[^*\n]{1,40}\*\*", new):
+            out.append(f"{new} absent des articles du jour.")       # a viewpoint of the cross-reading
+        elif re.fullmatch(r"\s*\*\*[^*\n]{1,40}\*\*", new):
+            out.append(f"{new} détails non disponibles.")           # « **Faits :** »
+        # anything else left empty is dropped
+    return "\n".join(out), notes
+
+
+def _body(sent: str) -> str:
+    """The sentence without its rubric label and citations."""
+    return CITATION.sub(" ", sent[_LABEL.match(sent).end():])
+
+
+def _corpus(arts: list[Article]) -> str:
+    return " ".join(f"{a.title} {a.summary} {a.full_text}" for a in arts)
+
+
+def unsupported_detail(articles: list[Article]):
+    """The decide() function of filter_sentences for the two mechanical guardrails:
+      1. a sentence backed ONLY by headlines may not add a figure, a name, or (in a fact line) a
+         guess: everything must be in the headline;
+      2. a fact sentence with no citation, carrying a figure or a name, is removed unless that
+         figure/name is in an article cited elsewhere in the same line."""
+    outlet_names = tuple(sorted({a.source for a in articles if re.search(r"\d", a.source)}, key=len, reverse=True))
+    outlets = {_fold(w) for a in articles for w in re.findall(r"[\w’'-]+", a.source)}
+
+    def details(sent: str):
+        body = _body(sent)
+        return numbers_in(body, outlet_names), [n for n in proper_nouns(body) if _fold(n) not in outlets]
+
+    def missing(sent: str, source_text: str) -> str | None:
+        nums, names = details(sent)
+        conversions = parenthetical_numbers(sent)
+        for num in nums:
+            if not _number_in_text(num, source_text) and re.sub(r"[\s  .,]", "", num) not in conversions:
+                return f"chiffre « {num} »"
+        for name in names:
+            if not name_in_titles(name, source_text):
+                return f"nom « {name} »"
+        return None
+
+    def decide(sent: str, kind: str, line: str) -> str | None:
+        refs = [n for g in CITATION.findall(sent) for n in cited_numbers(g) if 1 <= n <= len(articles)]
+        if refs:
+            srcs = [articles[n - 1] for n in refs]
+            if not all(content_level(a) == "TITRE SEUL" for a in srcs):
+                return None
+            titles = " ".join(a.title for a in srcs)
+            what = missing(sent, titles)
+            if what:
+                return f"{what} absent du titre cité"
+            spec = _SPECULATION.search(_body(sent)) if kind == "fact" else None
+            if spec and not _HEDGED_TITLE.search(titles):
+                return f"supposition « {spec.group(0)} » sur un simple titre"
+            return None
+        if kind != "fact" or CITATION.search(sent):
+            return None
+        nums, names = details(sent)
+        if not nums and not names:
+            return None                      # a sentence with no checkable detail (a transition)
+        line_refs = [n for g in CITATION.findall(line) for n in cited_numbers(g) if 1 <= n <= len(articles)]
+        if line_refs and not missing(sent, _corpus([articles[n - 1] for n in line_refs])):
+            return None                      # the line's citation covers it
+        # « L'essentiel » sums up facts cited further down: every detail must be in a cited article
+        if cited_anywhere and not missing(sent, cited_anywhere):
+            return None
+        return "détail sans source"
+    cited_anywhere = ""
+    def decide_text(text: str):
+        nonlocal cited_anywhere
+        refs = sorted({n for g in CITATION.findall(text) for n in cited_numbers(g) if 1 <= n <= len(articles)})
+        cited_anywhere = _corpus([articles[n - 1] for n in refs])
+        return decide
+    return decide_text
+
+
 def repair(text: str, articles: list[Article]) -> tuple[str, CheckResult | None]:
     """Fix what can be fixed mechanically. Returns the text and a « réparations » warning
     listing every change (None when nothing was changed)."""
     text, n_remarks = _strip_title_only_remarks(text)
     text, cite_notes = _drop_invalid_citations(text, len(articles))
     text, attr_notes = _fix_attribution(text, articles)
+    text, guard_notes = filter_sentences(text, unsupported_detail(articles)(text))
     text = re.sub(r"(?<=\S)[ \t]{2,}(?=\S)", " ", text)     # inner spaces only (keeps indentation)
     text = re.sub(r"(?<=\S) +([.,)])", r"\1", text)         # « mot . » → « mot. » (keeps French « : »)
-    notes = ([f"{n_remarks} mention(s) « titre seul » retirée(s)"] if n_remarks else []) + cite_notes + attr_notes
+    notes = ([f"{n_remarks} mention(s) « titre seul » retirée(s)"] if n_remarks else []) + cite_notes + attr_notes + guard_notes
     if not notes:
         return text, None
     return text, CheckResult("réparations", "warn", f"{len(notes)} correction(s) automatique(s)", notes)
@@ -391,6 +599,29 @@ def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article]
         "aucun détail ajouté à un titre seul" if status == "ok" else
         f"{len(title_only)} chiffre(s) et {len(title_names)} nom(s) absents des titres cités seuls",
         title_only + title_names))
+
+    # ---- names and figures from outside the articles (warning while we measure how often)
+    outlets = {_fold(w) for a in articles for w in re.findall(r"[\w’'-]+", a.source)}
+    foreign, bare_figures = [], []
+    for line, kind in line_kinds(text):
+        if kind not in ("fact", "analysis"):
+            continue
+        for sent in _SENTENCE_END.split(line):
+            refs = [n for g in CITATION.findall(sent) for n in cited_numbers(g) if 1 <= n <= len(articles)]
+            short = _body(sent).strip()[:110]
+            if kind == "fact" and refs:
+                corpus = _corpus([articles[n - 1] for n in refs])
+                for name in proper_nouns(_body(sent)):
+                    if _fold(name) not in outlets and not name_in_titles(name, corpus):
+                        foreign.append(f"« {name} » absent des articles cités — {short} {refs}")
+            elif kind == "analysis" and not refs:
+                for num in numbers_in(_body(sent), outlet_names):
+                    bare_figures.append(f"« {num} » sans source (ligne d'analyse) — {short}")
+    results.append(CheckResult(
+        "détails sourcés", "ok" if not foreign and not bare_figures else "warn",
+        "noms et chiffres présents dans les articles cités" if not foreign and not bare_figures else
+        f"{len(foreign)} nom(s) absent(s) des articles cités, {len(bare_figures)} chiffre(s) sans source",
+        foreign + bare_figures))
 
     # ---- internal jargon visible to the reader
     jargon = re.findall(r"[^.\n]*\b(?:titres? seuls?|texte fourni|résumé seul|dans le titre|"

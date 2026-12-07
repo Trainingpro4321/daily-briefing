@@ -2,10 +2,15 @@
 
     score = relevance × importance × quality × freshness × junk × access
 
+  relevance is capped (`relevance_cap`): once an article is clearly on topic, more keywords
+  do not make it more important. importance grows with the number of DIFFERENT outlets
+  telling the same story today: that is what makes a story "top news".
+
   access < 1 for "title only" articles (Google News links with no summary): we cannot
   read them, so the same story from a readable source should win.
 
 Selection, in order:
+  0. top stories: the `top_stories` on-topic stories told by the most outlets
   1. viewpoint quotas (briefings with required_regions): the best `region_quota`
      articles of each required region
   2. topic quotas: the best `topic_quota` articles of each topic of the brief
@@ -37,6 +42,7 @@ class ScoreDetail:
     summary_hits: list[str]
     similar_articles: int        # other articles in the pool telling a similar story
     junk_words: list[str]
+    outlets: int = 1             # different outlets telling this story (this one included)
 
     @property
     def total(self) -> float:
@@ -132,7 +138,8 @@ def score_pool(articles: list[Article], briefing: Briefing, cfg: Config,
     rk = cfg.ranking
     now = now or datetime.now(timezone.utc)
     matcher = KeywordMatcher(briefing.keywords)
-    junk = KeywordMatcher(cfg.settings.exclude_keywords + briefing.exclude)
+    junk_always = KeywordMatcher(cfg.settings.exclude_keywords)   # ads, promos: always penalised
+    junk_topic = KeywordMatcher(briefing.exclude)                 # off-topic words of this briefing
     own_feeds = {f.id: f for f in briefing.feeds}
     stories = StoryIndex([a.title for a in articles])
     tokens = stories.tokens
@@ -149,22 +156,32 @@ def score_pool(articles: list[Article], briefing: Briefing, cfg: Config,
             relevance += rk.specialised_feed_bonus
         if relevance == 0:
             relevance = rk.no_keyword_factor
+        relevance = min(relevance, rk.relevance_cap) if rk.relevance_cap else relevance
 
-        # Importance: outlets merged at dedupe + other similar stories in this pool
-        similar = sum(1 for j, t in enumerate(tokens)
-                      if j != i and stories.similarity(tokens[i], t) >= rk.similar_story_threshold)
-        importance = 1 + math.log1p(len(a.also_covered_by) + similar)
+        # Importance: how many different outlets tell this story today (merged at dedupe,
+        # plus similar articles in this pool). One outlet's 5 articles count once.
+        similar_idx = [j for j, t in enumerate(tokens)
+                       if j != i and stories.similarity(tokens[i], t) >= rk.similar_story_threshold]
+        outlets = {a.source.casefold(), *(o.casefold() for o in a.also_covered_by)}
+        for j in similar_idx:
+            outlets.add(articles[j].source.casefold())
+            outlets.update(o.casefold() for o in articles[j].also_covered_by)
+        importance = 1 + rk.coverage_weight * math.log(len(outlets))
 
         quality = rk.tier_weights[a.tier - 1]
         hours = max(0.0, (now - a.published).total_seconds() / 3600) if a.published else 48
         freshness = 0.5 + 0.5 * 0.5 ** (hours / rk.freshness_half_life_hours)
-        junk_words = junk.hits(f"{a.title} {a.summary}")
+        text = f"{a.title} {a.summary}"
+        junk_words = junk_always.hits(text)
+        if len(outlets) < rk.big_story_outlets:     # a huge story is never hidden by a topic exclude
+            junk_words += [k for k in junk_topic.hits(text) if k not in junk_words]
         title_only = is_title_only(a)
         out.append(Scored(a, ScoreDetail(
             relevance=relevance, importance=importance, quality=quality, freshness=freshness,
             junk=rk.junk_factor if junk_words else 1.0,
             access=rk.title_only_factor if title_only else 1.0, title_hits=title_hits,
-            summary_hits=summary_hits, similar_articles=similar, junk_words=junk_words,
+            summary_hits=summary_hits, similar_articles=len(similar_idx), junk_words=junk_words,
+            outlets=len(outlets),
         )))
     out.sort(key=lambda s: s.score, reverse=True)
     return out
@@ -209,6 +226,26 @@ def select(scored: list[Scored], briefing: Briefing, cfg: Config,
         per_source[a.source] = per_source.get(a.source, 0) + 1
         return True
 
+    # 0. Top stories — the on-topic stories told by the most outlets always get a place
+    #    (one copy each: the best-scored readable one; same-story rule applies)
+    if rk.top_stories:
+        eligible = [s for s in scored if s.detail.outlets >= rk.top_story_min_outlets
+                    and s.detail.relevance >= rk.title_keyword_weight and not s.detail.junk_words]
+        top_tokens: list[frozenset] = []          # stories already "à la une" (any region)
+        for s in sorted(eligible, key=lambda s: (s.detail.outlets, s.score), reverse=True):
+            if len(top_tokens) >= rk.top_stories or len(chosen) >= max_n:
+                break
+            toks = tokens_of[id(s)]
+            if any(stories.similarity(toks, t) >= rk.similar_story_threshold for t in top_tokens):
+                continue
+            # this story is big: send its best copy (scored is sorted best first)
+            copies = [c for c in eligible
+                      if c is s or stories.similarity(toks, tokens_of[id(c)]) >= rk.similar_story_threshold]
+            for c in copies:
+                if id(c) not in chosen_ids and try_add(c, f"à la une ({s.detail.outlets} médias)"):
+                    top_tokens.append(toks)
+                    break
+
     # 1. Viewpoint quotas — only articles that actually match the topic
     for region in briefing.required_regions:
         taken = 0
@@ -242,8 +279,10 @@ def select(scored: list[Scored], briefing: Briefing, cfg: Config,
             if len(rejected) < 15 and s.score >= rk.min_score:
                 rejected.append(s)
 
-    # Order for the AI: best score first
-    chosen.sort(key=lambda s: s.score, reverse=True)
+    # Order for the AI: top stories first, then best score
+    chosen.sort(key=lambda s: (s.reason.startswith("à la une"), s.score), reverse=True)
+    for s in chosen:
+        s.article.coverage = s.detail.outlets
     present = {s.article.region for s in chosen}
     counts = {name: (sum(1 for s in scored if name in tags[id(s)] and s.score >= rk.min_score),
                      sum(1 for s in chosen if name in tags[id(s)]))
@@ -330,6 +369,7 @@ def selection_to_json(sel: Selection) -> dict:
             "affiliation": a.affiliation, "tier": a.tier, "url": a.url,
             "published": a.published.isoformat() if a.published else None,
             "also_covered_by": a.also_covered_by, "from_search": a.from_search,
+            "coverage": s.detail.outlets,
             "full_text_words": len(a.full_text.split()),
         }
     return {
@@ -381,7 +421,9 @@ def selection_report(cfg: Config, selections: list[Selection]) -> str:
         L.append(f"| {b.emoji} {b.id} | {sel.pool_size} | {sel.on_topic} | {len(sel.chosen)} | {missing} |")
     L.append("")
     L.append("Score = pertinence × importance × qualité × fraîcheur × pénalité (mot exclu) × accès "
-             "(titre seulement). Mots-clés du titre en **gras**. 📰 = titre seulement (Google).\n")
+             "(titre seulement). Importance = nombre de médias qui traitent le sujet. "
+             "Mots-clés du titre en **gras**. 📰 = titre seulement (Google). 🔥 = à la une. "
+             "🎯 = quota.\n")
     for sel in selections:
         b = cfg.briefing(sel.briefing_id)
         L.append(f"## {b.emoji} {b.title}\n")
@@ -393,10 +435,10 @@ def selection_report(cfg: Config, selections: list[Selection]) -> str:
                      f" × {d.junk:g} × {d.access:g}")
             if d.access < 1:
                 parts += " 📰"
-            cov = f" (+{len(a.also_covered_by)})" if a.also_covered_by else ""
+            cov = f" ({d.outlets} médias)" if d.outlets > 1 else ""
             kws = ", ".join([f"**{k}**" for k in d.title_hits] + d.summary_hits[:2])
             title = a.title.replace("|", "\\|")
-            quota = " 🎯" if s.reason.startswith("quota") else ""
+            quota = " 🎯" if s.reason.startswith("quota") else " 🔥" if s.reason.startswith("à la une") else ""
             L.append(f"| {n} | {s.score:.1f} | {parts} | {a.source}{cov} | {a.region}{quota} | "
                      f"{title} <br>_{kws or '∅'}_ |")
         if sel.given_away:

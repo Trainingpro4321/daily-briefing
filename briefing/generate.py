@@ -22,7 +22,8 @@ from datetime import datetime, timezone
 
 from .llm import LLMError, generate
 from .models import Article, Briefing, Config
-from .prompts import build_messages, content_level, estimate_tokens, french_date
+from . import factcheck
+from .prompts import arrange_articles, build_messages, content_level, estimate_tokens, french_date
 from .storage import day_dir, load_snapshot, save_snapshot
 
 
@@ -33,7 +34,12 @@ def load_selection(briefing_id: str, articles: list[Article], date: str | None =
         raise FileNotFoundError(f"Pas de sélection pour « {briefing_id} » : lancez d'abord « collect ».")
     sel = json.loads(path.read_text(encoding="utf-8"))
     by_id = {a.id: a for a in articles}
-    chosen = [by_id[r["id"]] for r in sel["chosen"] if r["id"] in by_id]
+    chosen = []
+    for r in sel["chosen"]:
+        if r["id"] in by_id:
+            a = by_id[r["id"]]
+            a.coverage = r.get("coverage", a.coverage)
+            chosen.append(a)
     return chosen, sel.get("missing_regions", [])
 
 
@@ -87,6 +93,7 @@ BLOCKING_CHECKS = {"français", "structure", "longueur", "citations", "titres se
                    "points de vue"}
 MIN_STORIES = 3
 RESULT_FILES = ("raw_response.txt", "raw_response_long.txt", "raw_response_before_repair.txt",
+                "raw_response_before_factcheck.txt",
                 "raw_response_rejected_1.txt",
                 "raw_response_rejected_2.txt", "briefing.md", "checks.json")
 
@@ -150,7 +157,16 @@ def produce(cfg: Config, briefing: Briefing, chosen: list[Article], messages: li
             (out / "raw_response_before_repair.txt").write_text(text, encoding="utf-8")
             log(f"  🔧 {fixes.detail} : " + " ; ".join(fixes.items[:4]))
             text = repaired
-        checks = validate(text, cfg, briefing, chosen) + ([fixes] if fixes else [])
+        verified = None
+        if cfg.settings.fact_check:
+            # an independent reader: the model after the writer (or the list again if it is alone)
+            checker = models_after(cfg.models, res.model_id) or list(cfg.models)
+            checked, verified = factcheck.fact_check(cfg, text, chosen, checker, log)
+            if checked != text:
+                (out / "raw_response_before_factcheck.txt").write_text(text, encoding="utf-8")
+                text = checked
+        checks = (validate(text, cfg, briefing, chosen) + ([fixes] if fixes else [])
+                  + ([verified] if verified else []))
         bad = blocking_failures(checks)
         if not bad:
             return text, res, checks, condensed_from, retried
@@ -175,6 +191,10 @@ def load_empty_topics(briefing_id: str, date: str | None = None) -> list[str]:
 def generate_briefing(cfg: Config, briefing: Briefing, articles: list[Article], log=print,
                       date: str | None = None) -> dict:
     chosen, missing = load_selection(briefing.id, articles, date)
+    # Guardrail 1: articles with text first, few headline-only ones (the order is the numbering)
+    chosen, dropped_titles = arrange_articles(chosen, cfg.settings.max_title_only, briefing)
+    if dropped_titles:
+        log(f"  {dropped_titles} article(s) dont on n'a que le titre écarté(s) (max {cfg.settings.max_title_only})")
     now = datetime.now(timezone.utc)
     empty = load_empty_topics(briefing.id, date)
     messages = build_messages(cfg, briefing, chosen, missing, now, empty_topics=empty)
@@ -194,7 +214,8 @@ def generate_briefing(cfg: Config, briefing: Briefing, articles: list[Article], 
     start = time.monotonic()
     meta = {"briefing_id": briefing.id, "date": now.isoformat(), "articles": len(chosen),
             "article_ids": [a.id for a in chosen],
-            "content_levels": levels, "estimated_prompt_tokens": estimate_tokens(messages)}
+            "content_levels": levels, "estimated_prompt_tokens": estimate_tokens(messages),
+            "title_only_dropped": dropped_titles}
     # Never leave a previous run's results next to a new attempt: if this one fails, nobody must
     # open an old briefing.md / checks.json that looks valid.
     for stale in RESULT_FILES:
@@ -212,6 +233,9 @@ def generate_briefing(cfg: Config, briefing: Briefing, articles: list[Article], 
         meta["regenerated_after_failed_checks"] = True
     meta["checks"] = {c.name: c.status for c in checks}
     meta["repairs"] = next((c.items for c in checks if c.name == "réparations"), [])
+    fc = next((c for c in checks if c.name == "vérification IA"), None)
+    if fc:
+        meta["fact_check"] = asdict(fc)
 
     meta.update(status="ok", model=res.model_id, elapsed_s=round(time.monotonic() - start, 1),
                 prompt_tokens=res.prompt_tokens, completion_tokens=res.completion_tokens,
@@ -292,6 +316,8 @@ def render_outputs(cfg: Config, briefings: list[Briefing], articles: list[Articl
         if meta.get("repairs"):     # done before the checks, at generation time
             checks.append(CheckResult("réparations", "warn",
                                       f"{len(meta['repairs'])} correction(s) automatique(s)", meta["repairs"]))
+        if meta.get("fact_check"):
+            checks.append(CheckResult(**meta["fact_check"]))
         (d / "checks.json").write_text(json.dumps([asdict(c) for c in checks], ensure_ascii=False, indent=1),
                                        encoding="utf-8")
         if stats.dropped_invalid or stats.removed_urls:

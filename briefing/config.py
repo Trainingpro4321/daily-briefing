@@ -110,12 +110,12 @@ def load_config(path: str | Path | None = None) -> Config:
     g = _Checker(errors, "[general]", raw.get("general", {}), {
         "lookback_hours", "max_items_per_feed", "max_articles_per_briefing", "max_per_source",
         "fulltext_top_n", "fulltext_max_words", "snippet_max_chars", "min_words", "max_words",
-        "request_timeout_s", "user_agent", "exclude_keywords",
+        "request_timeout_s", "user_agent", "exclude_keywords", "max_title_only", "fact_check",
     })
     s = _Checker(errors, "[search]", raw.get("search", {}),
                  {"google_news", "bing_fallback", "blocked_outlets",
                   "decode_google_links", "publisher_rss_fallback", "bing_title_lookup",
-                  "paywall_tricks", "archive_fallback"})
+                  "paywall_tricks", "archive_fallback", "web_twin_search"})
     settings = Settings(
         lookback_hours=g.get("lookback_hours", int, min_value=1),
         max_items_per_feed=g.get("max_items_per_feed", int, min_value=1),
@@ -129,6 +129,8 @@ def load_config(path: str | Path | None = None) -> Config:
         request_timeout_s=g.get("request_timeout_s", int, min_value=1),
         user_agent=g.get("user_agent", str),
         exclude_keywords=g.str_list("exclude_keywords", []),
+        max_title_only=g.get("max_title_only", int, 8, min_value=0),
+        fact_check=g.get("fact_check", bool, False),
         google_news=s.get("google_news", bool, True),
         bing_fallback=s.get("bing_fallback", bool, False),
         blocked_outlets=s.str_list("blocked_outlets", []),
@@ -137,6 +139,7 @@ def load_config(path: str | Path | None = None) -> Config:
         bing_title_lookup=s.get("bing_title_lookup", bool, True),
         paywall_tricks=s.get("paywall_tricks", bool, False),
         archive_fallback=s.get("archive_fallback", bool, False),
+        web_twin_search=s.get("web_twin_search", bool, False),
         delivery_hour_utc=_Checker(errors, "[delivery]", raw.get("delivery", {}), {"hour_utc"}).get(
             "hour_utc", int, 5, choices=tuple(range(0, 13))),
     )
@@ -172,6 +175,11 @@ def load_config(path: str | Path | None = None) -> Config:
         topic_quota=r.get("topic_quota", int, d.topic_quota, min_value=0),
         cross_briefing_dedupe=r.get("cross_briefing_dedupe", bool, d.cross_briefing_dedupe),
         similar_story_threshold=threshold if threshold is not None else d.similar_story_threshold,
+        relevance_cap=r.get("relevance_cap", num, d.relevance_cap, min_value=0),
+        coverage_weight=r.get("coverage_weight", num, d.coverage_weight, min_value=0),
+        top_stories=r.get("top_stories", int, d.top_stories, min_value=0),
+        top_story_min_outlets=r.get("top_story_min_outlets", int, d.top_story_min_outlets, min_value=2),
+        big_story_outlets=r.get("big_story_outlets", int, d.big_story_outlets, min_value=2),
     )
 
     # ---- [prompt] ---------------------------------------------------------

@@ -14,6 +14,8 @@ For the top `fulltext_top_n` articles of each briefing, in this order:
      freely readable (« free twin », found in today's pool; SAME region in viewpoint briefings). The article then
      becomes that outlet's: its name, link and text — so the citation shows where the facts
      were read; the paywalled outlet stays in « also covered by ».
+  4. (pipeline, after this module) `web_twin_search = true`: still unreadable — or only a Google
+     headline — search Bing News for the same story at a free outlet (see twins.py).
 Keep at most `fulltext_max_words` words. If all fails, the AI gets the RSS summary instead.
 Both workarounds are off by default. Nothing here may crash the run.
 

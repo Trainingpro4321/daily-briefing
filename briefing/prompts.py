@@ -32,7 +32,12 @@ RÈGLES TECHNIQUES (impératives)
 - Chaque article indique ce dont tu disposes :
   · TEXTE COMPLET : tu peux en tirer faits et chiffres ;
   · RÉSUMÉ : seulement ce que dit le résumé ;
-  · TITRE SEUL : tu ne connais que le titre. N'ajoute AUCUN détail (chiffre, lieu, nom, date) qui n'est pas dans le titre. Utilise ces articles surtout pour signaler qu'un sujet existe ou pour croiser d'autres sources.
+  · TITRE SEUL (bloc « TITRES À SIGNALER ») : tu ne connais que le titre. Tu peux seulement redire ce que dit le titre, en une phrase, en nommant le média, et ajouter « détails non disponibles ». N'ajoute AUCUN chiffre, lieu, pays, nom, date, cause, conséquence ni supposition (« pourrait », « ce qui signale… ») qui n'est pas écrit dans le titre — même si tu crois le savoir.
+- NE RIEN INVENTER. Les phrases de « L'essentiel », des lignes **Faits :**, de la lecture croisée et des « Signaux faibles » ne contiennent QUE ce que disent les articles cités. Tes connaissances générales ne sont admises que dans les lignes **Analyse :** et **Monde / Afrique :**, pour expliquer un contexte, jamais pour apporter un fait, un chiffre, une date ou un nom nouveau sur l'actualité. Si une information manque, écris « détails non disponibles » : ne devine pas, ne complète pas.
+- Contrôle automatique : toute phrase qui contient un détail absent des articles cités est supprimée avant l'envoi. Une phrase prudente et courte vaut mieux qu'une phrase supprimée.
+- EXEMPLE (fictif, ne pas reprendre) — titre seul : « Port authority announces new container terminal » (Média X)
+  ✔ « Média X annonce un nouveau terminal à conteneurs [n] ; détails non disponibles. »
+  ✘ Y ajouter le pays, le coût, la capacité, la date d'ouverture, l'investisseur, ou « ce qui pourrait renforcer le commerce régional ».
 - La date indiquée est la date de PUBLICATION de l'article, pas forcément celle de l'événement. Ne date un événement que si le texte le dit (« dimanche », « le 28 novembre »…). Dans le doute, n'écris pas de date.
 - Les chiffres doivent être repris tels qu'ils figurent dans l'article (unité comprise). Une conversion est permise si l'original est donné : « 11 000 livres (environ 5 tonnes) ».
 - Quand tu nommes un média, utilise EXACTEMENT le nom indiqué en tête de l'article cité, et sa région telle qu'indiquée : « South China Morning Post [3] » si l'article [3] vient de ce média. Ne déduis jamais le média ou sa région d'après le sujet de l'article.
@@ -65,6 +70,8 @@ def article_block(n: int, a: Article, topics: list[str] | None = None) -> str:
     ]
     if topics:
         lines.append(f"Sujet(s) : {', '.join(topics)}")
+    if a.coverage >= 3:
+        lines.append(f"Couverture : sujet traité aujourd'hui par {a.coverage} médias différents")
     if a.also_covered_by:
         lines.append(f"Même sujet également couvert par : {', '.join(a.also_covered_by[:8])}")
     if a.full_text:
@@ -121,10 +128,45 @@ def build_messages(cfg: Config, briefing: Briefing, articles: list[Article],
     else:
         from .rank import topic_matchers, topics_of
         matchers = topic_matchers(briefing)
-        parts += ["", f"ARTICLES ({len(articles)}, du plus important au moins important)", ""]
-        parts.append("\n\n---\n\n".join(article_block(n, a, topics_of(a, matchers))
-                                        for n, a in enumerate(articles, 1)))
+        # Numbers stay those of the list (= sources.json); only the presentation is split.
+        with_text = [(n, a) for n, a in enumerate(articles, 1) if content_level(a) != "TITRE SEUL"]
+        titles = [(n, a) for n, a in enumerate(articles, 1) if content_level(a) == "TITRE SEUL"]
+        if with_text:
+            parts += ["", f"ARTICLES AVEC TEXTE ({len(with_text)}, du plus important au moins important) — "
+                          "seule base des faits, chiffres et noms", ""]
+            parts.append("\n\n---\n\n".join(article_block(n, a, topics_of(a, matchers)) for n, a in with_text))
+        if titles:
+            parts += ["", "", f"TITRES À SIGNALER ({len(titles)}) — on ne connaît QUE le titre : "
+                              "une phrase au plus par titre, qui redit le titre et rien d'autre "
+                              "(« détails non disponibles »)", ""]
+            parts.append("\n\n".join(article_block(n, a, topics_of(a, matchers)) for n, a in titles))
     return [{"role": "system", "content": system}, {"role": "user", "content": "\n".join(parts)}]
+
+
+def arrange_articles(articles: list[Article], max_title_only: int, briefing: Briefing | None = None
+                     ) -> tuple[list[Article], int]:
+    """Articles with text first, then at most `max_title_only` headline-only articles (in rank
+    order). A headline beyond the cap is still kept when it is the only article of a required
+    viewpoint or of a followed topic: dropping it would hide that the subject exists.
+    Returns (articles, number of headlines dropped). The order returned IS the numbering [n]."""
+    texts = [a for a in articles if content_level(a) != "TITRE SEUL"]
+    heads = [a for a in articles if content_level(a) == "TITRE SEUL"]
+    keep = heads[:max_title_only]
+    matchers = None
+    if briefing is not None and briefing.topics:
+        from .rank import topic_matchers, topics_of
+        matchers = topic_matchers(briefing)
+    regions = {a.region for a in texts + keep}
+    topics = {t for a in texts + keep for t in (topics_of(a, matchers) if matchers else [])}
+    required = set(briefing.required_regions) if briefing is not None else set()
+    for a in heads[max_title_only:]:
+        own = set(topics_of(a, matchers)) if matchers else set()
+        if (a.region in required and a.region not in regions) or (own - topics):
+            keep.append(a)
+            regions.add(a.region)
+            topics |= own
+    kept = set(map(id, keep))
+    return texts + [a for a in heads if id(a) in kept], len(heads) - len(keep)
 
 
 def estimate_tokens(messages: list[dict]) -> int:

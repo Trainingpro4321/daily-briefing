@@ -197,3 +197,69 @@ def test_min_score_leaves_slow_day_short(cfg):
     arts = [art("Horoscope for Monday"), art("Celebrity news roundup")]
     sel = rank_briefing(arts, cfg.briefing("espace"), cfg)
     assert sel.chosen == []
+
+
+# ---- top news ------------------------------------------------------------------
+OUTLETS = ["Reuters", "AP", "BBC", "Le Monde", "Al Jazeera", "The Hindu", "CGTN", "Daily Maverick"]
+
+
+def big_story(n, briefing="espace", title="Starlink cleared to launch service in India",
+              tier=3):
+    return [art(f"{title} {w}", source=OUTLETS[i], tier=tier, briefing=briefing)
+            for i, w in zip(range(n), ["today", "officially", "now", "finally", "says", "report",
+                                       "sources", "update"])]
+
+
+def test_story_told_by_many_outlets_beats_keyword_stuffed_niche(cfg):
+    niche = art("SpaceX Starship Starlink Falcon rocket launch satellite orbit update", tier=2,
+                source="Niche Blog")
+    big = big_story(6)
+    ranked = score_pool([niche] + big, cfg.briefing("espace"), cfg, now=NOW)
+    assert ranked[0].article.source != "Niche Blog"
+    assert ranked[0].detail.outlets == 6
+    assert next(s for s in ranked if s.article is niche).detail.relevance <= cfg.ranking.relevance_cap
+
+
+def test_top_stories_get_a_place_first_with_their_best_copy(cfg):
+    weak = big_story(5, tier=3)
+    weak[2].tier = 1                                    # BBC copy: the best of the story
+    other = big_story(4, title="Blue Origin New Glenn wins Amazon Kuiper launch contract")
+    words = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india",
+             "juliet", "kilo", "lima", "mike", "november", "oscar", "papa", "quebec", "romeo",
+             "sierra", "tango", "uniform", "victor", "whiskey", "xray", "yankee", "zulu"]
+    filler = [art(f"Starship {w} {words[-i - 1]}{i}", source=f"Blog {w}", tier=1)   # 26 small stories
+              for i, w in enumerate(words)]
+    sel = rank_briefing(weak + other + filler, cfg.briefing("espace"), cfg, now=NOW)
+    first = sel.chosen[:2]
+    assert all(s.reason.startswith("à la une") for s in first)
+    assert first[0].article.source == "BBC" and first[0].article.coverage == 5
+    assert "Blue Origin" in first[1].article.title                 # two DIFFERENT stories
+    assert sum("Starlink cleared" in s.article.title for s in sel.chosen) == 1
+
+
+def test_top_stories_need_enough_outlets(cfg):
+    small = big_story(2)
+    sel = rank_briefing(small, cfg.briefing("espace"), cfg, now=NOW)
+    assert not any(s.reason.startswith("à la une") for s in sel.chosen)
+
+
+def test_topic_exclude_waived_for_a_huge_story_but_not_ads(cfg):
+    b = cfg.briefing("quantique")
+    crash = [art(f"Bitcoin falls on quantum computing fears {w}", source=OUTLETS[i], briefing="quantique")
+             for i, w in zip(range(6), ["a", "b", "c", "d", "e", "f"])]
+    lone = art("Bitcoin quantum wallet guide", briefing="quantique")
+    ad = [art(f"Quantum stocks to buy now as bitcoin falls on quantum fears {w}", source=OUTLETS[i],
+              briefing="quantique") for i, w in zip(range(6), ["g", "h", "i", "j", "k", "l"])]
+    ranked = {s.article.id: s for s in score_pool(crash + [lone] + ad, b, cfg, now=NOW)}
+    assert ranked[crash[0].id].detail.junk == 1.0                      # 6 outlets: not penalised
+    assert ranked[lone.id].detail.junk == cfg.ranking.junk_factor      # alone: still off-topic
+    assert ranked[ad[0].id].detail.junk == cfg.ranking.junk_factor     # "stocks to buy": always
+
+
+def test_prompt_tells_the_ai_how_many_outlets_cover_a_story(cfg):
+    from briefing.prompts import article_block
+    a = art("Starlink cleared in India")
+    a.coverage = 7
+    assert "traité aujourd'hui par 7 médias" in article_block(1, a)
+    a.coverage = 1
+    assert "Couverture" not in article_block(1, a)

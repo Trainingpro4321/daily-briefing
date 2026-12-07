@@ -32,6 +32,13 @@ max_words = 1500
 request_timeout_s = 20           # secondes avant d'abandonner un site qui ne répond pas
 user_agent = "Mozilla/5.0 (compatible; VeilleBot/1.0)"
 
+# Garde-fous contre les inventions (ajoutés le 07/12/2026)
+max_title_only = 8               # articles dont on n'a que le TITRE envoyés à l'IA, au maximum
+                                 # (au-delà, gardés seulement s'ils sont le seul article d'un point de
+                                 # vue requis ou d'un sujet suivi)
+fact_check = true                # une 2e IA relit chaque phrase de faits avec ses sources et retire
+                                 # ce qu'elles ne disent pas (≈ 1 appel gratuit de plus par synthèse)
+
 # Mots qui signalent un contenu promotionnel ou une rumeur : ces articles sont fortement pénalisés.
 exclude_keywords = [
   "sponsored", "partner content", "advertorial", "price prediction", "stocks to buy",
@@ -82,6 +89,11 @@ bing_title_lookup = true
 #                     archive.today (souvent bloqué : CAPTCHA). Aucune nouvelle copie n'est demandée.
 paywall_tricks = true
 archive_fallback = true
+# Dernier recours, si l'article reste illisible (paywall non contourné, ou seulement un titre
+# Google) : chercher le MÊME sujet sur Bing Actualités chez un autre média gratuit, vérifier que
+# c'est bien la même histoire, et utiliser ce texte. La synthèse cite alors ce média-là.
+# Pour la géopolitique, seulement un média de la MÊME région (le point de vue ne change pas).
+web_twin_search = true
 
 bing_fallback = false   # si Google ne renvoie rien, essayer Bing Actualités
                         # (désactivé : Bing ne renvoyait aucun résultat RSS le 30/11/2026 ; de nouveau OK le 05/12)
@@ -122,6 +134,20 @@ cross_briefing_dedupe = true      # un même sujet n'apparaît que dans le thèm
                                   # (sauf thèmes avec share_stories = true)
 similar_story_threshold = 0.3     # 0 à 1 : au-delà, deux titres racontent le même événement
                                   # (mesuré sur les mots rares communs aux deux titres)
+
+#  « À LA UNE » : un sujet repris par beaucoup de médias différents est en principe l'actualité
+#  majeure du jour. Ces réglages font passer les grands sujets devant les articles de niche.
+relevance_cap = 9                 # plafond de pertinence : au-delà de ~3 mots-clés, un article n'est
+                                  # pas plus important (évite qu'un communiqué bourré de mots-clés
+                                  # passe devant un grand sujet)
+coverage_weight = 1.5             # poids du nombre de médias qui traitent le sujet (0 = ignoré)
+top_stories = 2                   # par thème, les 2 sujets les plus repris sont toujours retenus
+                                  # et placés en tête de la liste envoyée à l'IA
+top_story_min_outlets = 3         # ... s'ils sont traités par au moins 3 médias différents
+big_story_outlets = 5             # un sujet traité par 5 médias ou plus n'est plus pénalisé par les
+                                  # mots exclus DU THÈME (ex. « Bitcoin » en quantique, quand le
+                                  # bitcoin chute à cause d'une alerte quantique) ; les mots exclus
+                                  # généraux (publicité, promo…) s'appliquent toujours
 
 
 # -----------------------------------------------------------------------------
@@ -226,11 +252,11 @@ Tu reçois une liste numérotée d'articles publiés ces dernières 24 à 30 heu
 RÈGLES DE FOND
 - Tout fait d'actualité doit venir des articles fournis et être cité avec son numéro entre crochets, par exemple [3] ou [3, 12]. N'utilise que des numéros qui existent dans la liste. N'écris jamais d'URL.
 - Tout chiffre (montant, pourcentage, quantité, date) doit figurer dans un article cité. Si un chiffre n'est pas dans les articles, ne le donne pas.
-- Tu peux t'appuyer sur tes connaissances générales pour le contexte et l'analyse, mais jamais pour un fait récent.
+- Tu peux t'appuyer sur tes connaissances générales uniquement dans les rubriques Analyse et Monde / Afrique, pour le contexte : jamais pour un fait, un chiffre, une date ou un nom sur l'actualité. Si une information manque, écris « détails non disponibles » plutôt que de deviner.
 - Écarte les rumeurs, les spéculations, les fuites non vérifiées, les contenus promotionnels ou publicitaires, et les articles hors sujet.
 - Distingue toujours ce qui est réalisé, annoncé, revendiqué ou démontré.
 - Fusionne les articles qui parlent du même événement et croise leurs informations.
-- Hiérarchise : commence par ce qui a le plus d'impact.
+- Hiérarchise : ouvre (dans L'essentiel puis dans l'Analyse) par l'information la plus importante et la plus disruptive du jour, celle qui change la donne : rupture scientifique ou technologique, première mondiale, décision politique ou réglementaire majeure, choc de marché, escalade ou désescalade d'un conflit, basculement d'alliance. La ligne « Couverture » d'un article indique combien de médias traitent le sujet : un sujet très repris est en principe majeur ; ne l'écarte pas sans raison. Les annonces de routine (communiqués, contrats mineurs, nominations, nouveaux produits sans portée) passent après, dans les signaux faibles, ou sont écartées.
 - Si l'actualité du jour est pauvre sur ce thème, dis-le en une ou deux phrases au lieu de remplir avec des sujets mineurs.
 
 FORMAT (Markdown simple)
