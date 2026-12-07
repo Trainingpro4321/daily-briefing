@@ -1,0 +1,63 @@
+{
+ "briefing_id": "defense",
+ "date": "2026-12-07T05:49:44.551366+00:00",
+ "articles": 25,
+ "article_ids": [
+  "ea82870f55ad",
+  "6ea33077bb7f",
+  "0fbed74ec4a0",
+  "417ad313fd63",
+  "ddae74fd8a34",
+  "0f0efe98e183",
+  "e06b19efd8f8",
+  "20130df1de09",
+  "dc123a726af9",
+  "9ae5d928fe18",
+  "db3b45e55031",
+  "b5ec88d748c0",
+  "1d12fe013b07",
+  "611d0d2a0967",
+  "df1bb9739dac",
+  "95d4ca4abc86",
+  "d4c08850ab7b",
+  "593431e06e8a",
+  "1c6dfe97142f",
+  "ed2d8a549e3a",
+  "3a400281e082",
+  "9c841cf92ec0",
+  "b53260e29e9c",
+  "d695cda07c24",
+  "2bd2611c260a"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 3,
+  "TITRE SEUL": 12
+ },
+ "estimated_prompt_tokens": 8539,
+ "condensed_from_words": 1537,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok"
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 153.7,
+ "prompt_tokens": 8379,
+ "completion_tokens": 10236,
+ "words": 1340,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 92.86463245000004
+  }
+ ]
+}

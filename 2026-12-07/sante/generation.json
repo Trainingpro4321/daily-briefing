@@ -1,0 +1,70 @@
+{
+ "briefing_id": "sante",
+ "date": "2026-12-07T05:45:41.162339+00:00",
+ "articles": 25,
+ "article_ids": [
+  "0a76f0a979ba",
+  "8a068bf298bb",
+  "bf44ad0eccde",
+  "ac6d08f47bd1",
+  "623d471bbf3e",
+  "16d4c60f03d3",
+  "a0694d2bd6c0",
+  "a9f012c6b6f7",
+  "7cd3a1ae7ab1",
+  "a9c3e3229b80",
+  "93d80743632b",
+  "7a97da7e5d4a",
+  "dbb00b605425",
+  "de1b869631b8",
+  "447bdfb7fc2c",
+  "29bc5966c4cf",
+  "3dd64cd1ea68",
+  "48c67ffb1cce",
+  "a09ff331e8b0",
+  "f61b42d620dd",
+  "0067b68441fb",
+  "893d51ee9ed0",
+  "f60a0f793b0c",
+  "d5b289b867ba",
+  "772701cfe9ec"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 3,
+  "TITRE SEUL": 11
+ },
+ "estimated_prompt_tokens": 14106,
+ "condensed_from_words": 1788,
+ "regenerated_after_failed_checks": true,
+ "checks": {
+  "français": "ok",
+  "structure": "warn",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok"
+ },
+ "status": "ok",
+ "model": "nemotron-ultra",
+ "elapsed_s": 243.4,
+ "prompt_tokens": 12720,
+ "completion_tokens": 4995,
+ "words": 1421,
+ "attempts": [
+  {
+   "model_id": "ernie-flash",
+   "ok": false,
+   "detail": "HTTPError: HTTP 404 : This model is unavailable for free. The paid version is available now - use this slug instead: baidu/ernie-5.5-flash-preview",
+   "elapsed_s": 0.25257100599992555
+  },
+  {
+   "model_id": "nemotron-ultra",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 125.30512352400001
+  }
+ ]
+}

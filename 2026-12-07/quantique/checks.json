@@ -1,0 +1,54 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "31% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1436 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "16 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "warn",
+  "detail": "0 chiffre(s) et 1 nom(s) absents des titres cités seuls",
+  "items": [
+   "« Sud » absent du titre — Aucun article ne fournit de fait concret sur les déploiements ou régulations africains en la matière ; le titr [22]"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "warn",
+  "detail": "1 mention(s) interne(s) visible(s) par le lecteur",
+  "items": [
+   "2 publiée dans Science par l'USTC et Tsinghua [19] ; les détails techniques ne sont pas disponibles dans le titre seul"
+  ]
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ }
+]

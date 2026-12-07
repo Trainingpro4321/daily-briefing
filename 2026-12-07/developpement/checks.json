@@ -1,0 +1,55 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "29% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "969 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "7 articles cités sur 23",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 21 000 » — L'industrie chinoise des pompes agricoles domine mondialement mais voit ses ventes stagner depuis deux ans , t [8, 4]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "warn",
+  "detail": "0 chiffre(s) et 2 nom(s) absents des titres cités seuls",
+  "items": [
+   "« Inde » absent du titre — Vartha Bharati  rapporte une demande indienne de 200 jours de travail et un salaire journalier de 700 roupies  [16]",
+   "« Asie » absent du titre — Times of Oman  indique qu'une délégation omanaise examine l'expérience chinoise en centrales de pompage-turbin [19]"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ }
+]

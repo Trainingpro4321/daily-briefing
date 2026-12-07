@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-07",
+ "started": "2026-12-07T05:36:37+00:00",
+ "mode": "normal",
+ "briefings": [
+  {
+   "id": "quantique",
+   "title": "🔬 Quantique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1436,
+   "elapsed_s": 135.3,
+   "warnings": [
+    "titres seuls",
+    "jargon interne"
+   ],
+   "regenerated": false,
+   "condensed_from": 1519,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "espace",
+   "title": "🚀 Espace",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1251,
+   "elapsed_s": 65.9,
+   "warnings": [
+    "jargon interne",
+    "angle africain"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "ia",
+   "title": "🤖 IA & robotique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1299,
+   "elapsed_s": 73.4,
+   "warnings": [
+    "angle africain"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "sante",
+   "title": "🧬 Santé & sciences du vivant",
+   "status": "ok",
+   "model": "nemotron-ultra",
+   "words": 1421,
+   "elapsed_s": 243.4,
+   "warnings": [
+    "structure",
+    "chiffres sourcés"
+   ],
+   "regenerated": true,
+   "condensed_from": 1788,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "defense",
+   "title": "🛡️ Défense & technologies militaires",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1340,
+   "elapsed_s": 153.7,
+   "warnings": [
+    "titres seuls"
+   ],
+   "regenerated": false,
+   "condensed_from": 1537,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "geopolitique",
+   "title": "🌍 Géopolitique & crise Iran–Golfe",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1183,
+   "elapsed_s": 96.1,
+   "warnings": [
+    "titres seuls"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  },
+  {
+   "id": "developpement",
+   "title": "🌾 Chine, Inde & développement",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 969,
+   "elapsed_s": 65.9,
+   "warnings": [
+    "chiffres sourcés",
+    "titres seuls"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent"
+  }
+ ],
+ "sources_ok": 169,
+ "sources_total": 169,
+ "sources_failed": [],
+ "sources_rescued": [
+  "usine_digitale (via Google site: ; principal : HTTP 403)",
+  "indian_express_sitemap (via Google site: ; principal : HTTP 403)",
+  "lesoleil_sn (via Google site: ; principal : délai dépassé (20 s))"
+ ],
+ "sources_to_fix": [],
+ "unique_articles": 1368,
+ "google_links": {
+  "decoded": 81,
+  "publisher": 8,
+  "bing": 1,
+  "own_collection": 0,
+  "title_only": 15,
+  "google_blocked": true
+ },
+ "fulltext": {
+  "ok": 74,
+  "rss": 3,
+  "twin": 1,
+  "short": 4,
+  "errors": 5
+ },
+ "empty_topics": [],
+ "duration_s": 1131.7,
+ "fatal": "",
+ "index": "/home/runner/work/daily-briefing/daily-briefing/output/2026-12-07/index.html",
+ "exit_code": 0
+}

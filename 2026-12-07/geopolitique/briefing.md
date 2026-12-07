@@ -1,0 +1,90 @@
+# 🌍 Géopolitique & crise Iran–Golfe — lundi 7 décembre 2026
+
+## 📌 L'essentiel
+
+Une attaque de drone houthi a touché dimanche la tour Faisaliah à Riyadh, marquant le cinquième strike sur une tour de bureaux de la capitale saoudienne depuis novembre, sans faire de blessé selon la coalition [[The Hindu](https://www.thehindu.com/news/international/skyscraper-in-saudi-arabias-capital-hit-by-yemens-houthi-rebels/article71784649.ece), [South China Morning Post](https://www.scmp.com/news/world/middle-east/article/3377049/houthis-strike-landmark-saudi-skyscraper-power-plant-yemen-conflict-escalates), [Al Jazeera](https://www.aljazeera.com/news/2026/12/6/houthi-drone-strikes-iconic-riyadh-tower)]. Parallèlement, le directeur de la CIA John Ratcliffe a confirmé le maintien des sanctions et du blocus naval américain contre le pétrole et les ports iraniens, tandis que Téhéran conditionne la réouverture du détroit d'Ormuz à des gestes concrets de Washington [[The Hindu](https://www.thehindu.com/news/international/cia-chief-says-russia-wont-end-ukraine-war-this-winter-touts-trumps-strategic-patience-on-iran/article71783033.ece), [Asharq Al-Awsat](https://english.aawsat.com/node/5349579), [Mehr News](https://en.mehrnews.com/news/249956/Iran-ready-to-reopen-Strait-of-Hormuz-if-US-meets-demands)]. Un F-16 américain a par ailleurs été abattu près d'Hormuz par un autre appareil américain, selon l'armée US [[Al Jazeera](https://www.aljazeera.com/news/liveblog/2026/12/7/iran-war-live-us-says-f-16-downed-near-hormuz-hit-by-another-us-aircraft?traffic_source=rss)]. Aucun article du jour ne traite directement des conséquences africaines de ces événements.
+
+## 🔎 Analyse
+
+### ▶ Attaque Houthi sur Riyadh et escalade dans le Golfe
+
+**Faits :** Un drone a frappé dimanche 6 décembre la tour Faisaliah à Riyadh, premier hit confirmé sur ce gratte-ciel, sans blessé selon la coalition saoudienne [[The Hindu](https://www.thehindu.com/news/international/skyscraper-in-saudi-arabias-capital-hit-by-yemens-houthi-rebels/article71784649.ece), [Al Jazeera](https://www.aljazeera.com/news/2026/12/6/houthi-drone-strikes-iconic-riyadh-tower)]. Il s'agit du cinquième strike sur une tour de bureaux de la capitale depuis novembre [[South China Morning Post](https://www.scmp.com/news/world/middle-east/article/3377049/houthis-strike-landmark-saudi-skyscraper-power-plant-yemen-conflict-escalates)]. Les Houthis, présentés comme soutenus par l'Iran, avaient menacé la veille de viser la tour et le siège d'Aramco [[The Hindu](https://www.thehindu.com/news/international/skyscraper-in-saudi-arabias-capital-hit-by-yemens-houthi-rebels/article71784649.ece)]. Une centrale électrique sur l'île de Farasan, en mer Rouge, a également été touchée [[South China Morning Post](https://www.scmp.com/news/world/middle-east/article/3377049/houthis-strike-landmark-saudi-skyscraper-power-plant-yemen-conflict-escalates)]. Le porte-parole houthi Yahya Saree a présenté l'attaque comme une réponse aux menaces contre Sanaa ; la coalition a prévenu qu'elle pourrait mener une réponse militaire au Yémen [[Al Jazeera](https://www.aljazeera.com/news/2026/12/6/houthi-drone-strikes-iconic-riyadh-tower)]. Le secrétaire général du Conseil de coopération du Golfe et Bahreïn ont condamné l'acte [[Al Jazeera](https://www.aljazeera.com/news/2026/12/6/houthi-drone-strikes-iconic-riyadh-tower)].
+
+**Analyse :** L'escalade confirme que les centres urbains et économiques saoudiens sont désormais dans le périmètre direct du conflit yéménite, et que l'image de sécurité du royaume est ébranlée [[South China Morning Post](https://www.scmp.com/news/world/middle-east/article/3377049/houthis-strike-landmark-saudi-skyscraper-power-plant-yemen-conflict-escalates)]. La répétition des strikes depuis l'été, combinée aux menaces contre Aramco, signale une stratégie de pression sur les infrastructures pétrolières et financières du Golfe.
+
+**Monde / Afrique :** Piste : une prolongation de cette campagne pourrait renchérir les assurances et les frais de fret pour les navires reliant l'Afrique à l'Asie via la mer Rouge et le détroit d'Ormuz, pénalisant les exportateurs de matières premières africains. À condition que les attaques se multiplient et que les assureurs retirent leur couverture.
+
+### ▶ Pression américaine maximale sur l'Iran : sanctions, blocus naval et nucléaire
+
+**Faits :** Le directeur de la CIA John Ratcliffe a déclaré que l'administration Trump exerce une « strategic patience » contre l'Iran par la pression économique, et que les sanctions ainsi que le blocus naval américain du pétrole et des ports iraniens se poursuivront pour « user » la République islamique [[The Hindu](https://www.thehindu.com/news/international/cia-chief-says-russia-wont-end-ukraine-war-this-winter-touts-trumps-strategic-patience-on-iran/article71783033.ece), [Asharq Al-Awsat](https://english.aawsat.com/node/5349579)]. Il a affirmé que les États-Unis savent exactement ce que l'Iran fait de son programme nucléaire et des activités chimiques, biologiques, radiologiques et nucléaires, tout en maintenant l'option militaire ouverte [[The Hindu](https://www.thehindu.com/news/international/cia-chief-says-russia-wont-end-ukraine-war-this-winter-touts-trumps-strategic-patience-on-iran/article71783033.ece), [Asharq Al-Awsat](https://english.aawsat.com/node/5349579)]. De son côté, le ministre iranien des Affaires étrangères Abbas Araghchi a déclaré, selon Mehr News, que l'Iran est prêt à rouvrir le détroit d'Ormuz si Washington prend des mesures concrètes pour restaurer la confiance de Téhéran ; le ballon est dans le camp américain [[Mehr News](https://en.mehrnews.com/news/249956/Iran-ready-to-reopen-Strait-of-Hormuz-if-US-meets-demands)].
+
+**Analyse :** Cette séquence illustre une impasse : pression maximale américaine d'un côté, conditionnalité iranienne de l'autre. Le blocus naval, s'il est mis en œuvre, toucherait directement la liberté de navigation dans l'un des détroits les plus stratégiques au monde.
+
+**Monde / Afrique :** Piste : une réduction de l'offre iranienne pourrait faire monter les cours du pétrole, profitant aux exportateurs africains tels que le Nigeria, l'Angola et le Gabon, tout en alourdissant la facture énergétique des importateurs nets du continent. À condition que l'OPEP+ ne compense pas la perte et que le blocus réduise effectivement les exportations iraniennes.
+
+### ▶ Risque d'escalade accidentelle près d'Hormuz (F-16 et tankers)
+
+**Faits :** L'armée américaine indique, selon un résumé d'Al Jazeera, qu'un F-16 a été abattu près d'Hormuz en raison d'un « ciblage incorrect » par un autre appareil américain [[Al Jazeera](https://www.aljazeera.com/news/liveblog/2026/12/7/iran-war-live-us-says-f-16-downed-near-hormuz-hit-by-another-us-aircraft?traffic_source=rss)]. Al Jazeera signale par un titre que la responsabilité de la chute du F-16 fait débat entre l'Iran et le feu ami [[Al Jazeera](https://www.aljazeera.com/news/2026/12/6/what-brought-down-the-us-f-16-over-hormuz-iran-or-friendly-fire)]. The Indian Express signale par un titre que les États-Unis et l'Iran rapportent des attaques séparées de tankers autour d'Hormuz [[The Indian Express](https://indianexpress.com/article/world/us-iran-war-live-updates-israel-coalition-eisenkot-netanyahu-goverment-hormuz-attack-india-oil-prices-today-10994471/lite/)].
+
+**Analyse :** Le fait qu'un appareil américain ait été abattu par un autre appareil américain révèle une tension opérationnelle élevée dans le détroit. Dans un environnement où des tankers sont déjà signalés attaqués, le risque d'erreur d'identification ou de riposte mal calibrée est réel.
+
+**Monde / Afrique :** Piste : tout incident impliquant des tankers dans le détroit d'Ormuz ferait grimper les primes d'assurance maritime et les frais de fret pour les navires africains exportant vers l'Asie ou l'Europe. À condition que les attaques de tankers se confirment au-delà des seuls titres.
+
+## 🧭 Lecture croisée des points de vue
+
+**Événement 1 : Attaque Houthi sur la tour Faisaliah à Riyadh et escalade dans le Golfe**
+
+- Occidental : absent des articles du jour.
+- Chinois : South China Morning Post (indépendant) met en avant le cinquième strike sur une tour de bureaux à Riyadh depuis novembre et l'érosion de l'image de sécurité du royaume, sans attribuer directement la responsabilité à Téhéran dans son titre [[South China Morning Post](https://www.scmp.com/news/world/middle-east/article/3377049/houthis-strike-landmark-saudi-skyscraper-power-plant-yemen-conflict-escalates)].
+- Arabe et Golfe : Al Jazeera (média d'État) rapporte les condamnations du Conseil de coopération du Golfe et de Bahreïn, cite le porte-parole houthi et la coalition saoudienne, et présente l'attaque comme une réponse aux menaces contre Sanaa [[Al Jazeera](https://www.aljazeera.com/news/2026/12/6/houthi-drone-strikes-iconic-riyadh-tower)].
+- Iranien : absent des articles du jour.
+- Russe : absent des articles du jour.
+- Indien : The Hindu (indépendant) cite un officiel régional et des résidents anonymes, évoque un probable drone et le premier hit confirmé sur ce gratte-ciel ; The Indian Express (indépendant) signale l'événement par un titre sans détail [[The Hindu](https://www.thehindu.com/news/international/skyscraper-in-saudi-arabias-capital-hit-by-yemens-houthi-rebels/article71784649.ece), [The Indian Express](https://indianexpress.com/article/world/drone-strikes-riyadh-faisaliah-tower-saudi-arabia-houthi-warning-10994274/)].
+- Africain : absent des articles du jour.
+
+**Événement 2 : Position américaine sur l'Iran (Ratcliffe) et réponse iranienne sur le détroit d'Ormuz**
+
+- Occidental : absent des articles du jour.
+- Chinois : absent des articles du jour.
+- Arabe et Golfe : Asharq Al-Awsat (proche du pouvoir) reprend les déclarations de Ratcliffe sur la « strategic patience », les sanctions et le blocus naval américain contre l'Iran [[Asharq Al-Awsat](https://english.aawsat.com/node/5349579)].
+- Iranien : Mehr News (proche du pouvoir) cite Abbas Araghchi selon qui l'Iran est prêt à rouvrir le détroit d'Ormuz si Washington prend des mesures concrètes, plaçant le ballon dans le camp américain [[Mehr News](https://en.mehrnews.com/news/249956/Iran-ready-to-reopen-Strait-of-Hormuz-if-US-meets-demands)].
+- Russe : absent des articles du jour.
+- Indien : The Hindu (indépendant) rapporte les propos de Ratcliffe sur le nucléaire iranien, le blocus des ports et du pétrole, et le maintien de l'option militaire [[The Hindu](https://www.thehindu.com/news/international/cia-chief-says-russia-wont-end-ukraine-war-this-winter-touts-trumps-strategic-patience-on-iran/article71783033.ece)].
+- Africain : absent des articles du jour.
+
+## 📡 Signaux faibles
+
+- Les Houthis ont menacé samedi de viser le siège d'Aramco à Riyadh ; une prochaine attaque sur cette cible toucherait directement le cœur pétrolier du royaume [[The Hindu](https://www.thehindu.com/news/international/skyscraper-in-saudi-arabias-capital-hit-by-yemens-houthi-rebels/article71784649.ece)].
+- Le blocus naval américain des ports et du pétrole iraniens annoncé par Ratcliffe pourrait, s'il est appliqué, perturber durablement le trafic dans le détroit d'Ormuz [[The Hindu](https://www.thehindu.com/news/international/cia-chief-says-russia-wont-end-ukraine-war-this-winter-touts-trumps-strategic-patience-on-iran/article71783033.ece), [Asharq Al-Awsat](https://english.aawsat.com/node/5349579)].
+- La condition posée par Téhéran pour rouvrir Ormuz laisse une porte diplomatique étroite, dépendante de gestes américains concrets [[Mehr News](https://en.mehrnews.com/news/249956/Iran-ready-to-reopen-Strait-of-Hormuz-if-US-meets-demands)].
+
+---
+_Synthèse générée automatiquement par une IA à partir des articles cités. Vérifiez les sources avant de citer un fait._
+
+## Sources
+
+1. **The Hindu** (indian, independent) — TEXTE COMPLET — [Skyscraper in Saudi Arabia's capital hit by Yemen's Houthi rebels](https://www.thehindu.com/news/international/skyscraper-in-saudi-arabias-capital-hit-by-yemens-houthi-rebels/article71784649.ece)
+2. **Al Jazeera** (arab_gulf, state) — RÉSUMÉ — [Iran war live: US says F-16 downed near Hormuz hit by another US aircraft](https://www.aljazeera.com/news/liveblog/2026/12/7/iran-war-live-us-says-f-16-downed-near-hormuz-hit-by-another-us-aircraft?traffic_source=rss)
+3. **The Hindu** (indian, independent) — TEXTE COMPLET — [CIA chief says Russia won’t end Ukraine war this winter, touts Trump’s ‘strategic patience’ on Iran](https://www.thehindu.com/news/international/cia-chief-says-russia-wont-end-ukraine-war-this-winter-touts-trumps-strategic-patience-on-iran/article71783033.ece)
+4. **South China Morning Post** (chinese, independent) — TEXTE COMPLET — [Houthis strike landmark Saudi skyscraper and power plant as conflict escalates](https://www.scmp.com/news/world/middle-east/article/3377049/houthis-strike-landmark-saudi-skyscraper-power-plant-yemen-conflict-escalates)
+5. **Asharq Al-Awsat** (arab_gulf, state_aligned) — TEXTE COMPLET — [CIA Chief Says Russia Won't End Ukraine War this Winter, Touts Trump’s ‘Strategic Patience’ on Iran](https://english.aawsat.com/node/5349579)
+6. **Al Jazeera** (arab_gulf, state) — TEXTE COMPLET — [Israel kills fifth Hamas commander, highlighting Gaza's 'ceasefire trap’](https://www.aljazeera.com/news/2026/12/6/israel-kills-fifth-hamas-chief-highlighting-gazas-ceasefire-trap-zone)
+7. **South China Morning Post** (chinese, independent) — TEXTE COMPLET — [Responding to G20 snub, Zelensky expresses doubt over Trump’s stance on Putin](https://www.scmp.com/news/world/europe/article/3377045/responding-g20-snub-zelensky-expresses-doubt-over-trumps-stance-putin)
+8. **The Indian Express** (indian, independent) — TITRE SEUL — [US-Iran War Live Updates: US and Iran report separate tanker attacks around Hormuz](https://indianexpress.com/article/world/us-iran-war-live-updates-israel-coalition-eisenkot-netanyahu-goverment-hormuz-attack-india-oil-prices-today-10994471/lite/)
+9. **Tehran Times** (iranian, state_aligned) — TEXTE COMPLET — [Israel kills al-Qassam chief Nafez Sabih in Gaza City during supposed ‘ceasefire’](https://www.tehrantimes.com/news/532893/Israel-kills-al-Qassam-chief-Nafez-Sabih-in-Gaza-City-during)
+10. **franceinfo** (western, public) — TEXTE COMPLET — [En Ukraine, le front "stabilisé", pas de raisons de faire de "concessions" à la Russie, selon le chef de l'armée](https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-le-front-stabilise-pas-de-raisons-de-faire-de-concessions-a-la-russie-selon-le-chef-de-l-armee_8317440.html#xtor=RSS-3-%5Bmonde%5D)
+11. **Al Jazeera** (arab_gulf, state) — TEXTE COMPLET — [Houthi drone strikes iconic Riyadh tower](https://www.aljazeera.com/news/2026/12/6/houthi-drone-strikes-iconic-riyadh-tower)
+12. **The Hindu** (indian, independent) — TEXTE COMPLET — [‘Who is boss?’ Zelenskyy questions Trump's resolve on Putin](https://www.thehindu.com/news/international/who-is-boss-zelenskyy-questions-trumps-resolve-on-putin/article71785630.ece)
+13. **Al Jazeera** (arab_gulf, state) — TITRE SEUL — [What brought down the US F-16 over Hormuz: Iran or friendly fire?](https://www.aljazeera.com/news/2026/12/6/what-brought-down-the-us-f-16-over-hormuz-iran-or-friendly-fire)
+14. **Mehr News** (iranian, state_aligned) — RÉSUMÉ — [Iran ready to reopen Strait of Hormuz if US meets demands](https://en.mehrnews.com/news/249956/Iran-ready-to-reopen-Strait-of-Hormuz-if-US-meets-demands)
+15. **The Hindu** (indian, independent) — RÉSUMÉ — [Power to Ukraine nuclear plant restored after truce: Russia](https://www.thehindu.com/news/international/power-to-ukraine-nuclear-plant-restored-after-truce-russia/article71784687.ece)
+16. **The Indian Express** (indian, independent) — TITRE SEUL — [Riyadh’s iconic Faisaliah Tower struck by drone a day after Houthi threat](https://indianexpress.com/article/world/drone-strikes-riyadh-faisaliah-tower-saudi-arabia-houthi-warning-10994274/)
+17. **Asharq Al-Awsat** (arab_gulf, state_aligned) — TITRE SEUL — [Power to Ukraine Nuclear Plant Restored After Truce, Says Russia](https://english.aawsat.com/node/5349626)
+18. **Reuters** (western, independent) — TITRE SEUL — [EU foreign policy chief says Trump's envoy Kushner 'takes in' Russia's narratives](https://www.reuters.com/world/eu-foreign-policy-chief-says-trumps-envoy-kushner-takes-in-russias-narratives-2026-12-06/)
+19. **Courrier international** (western, independent) — RÉSUMÉ — [Israël annonce la mort de Nafez Sabih, chef militaire du Hamas à Gaza](https://www.courrierinternational.com/article/moyen-orient-israel-annonce-la-mort-de-nafez-sabih-chef-militaire-du-hamas-a-gaza_293076)
+20. **The National** (arab_gulf, state_aligned) — TITRE SEUL — [MI6 chief warns Iran's actions could reignite war](https://www.thenationalnews.com/news/gulf/2026/12/06/mi6-chief-warns-irans-actions-could-reignite-war/)
+21. **Hindustan Times** (indian, independent) — RÉSUMÉ — [EU foreign policy chief says Trump's envoy Kushner 'takes in' Russia's narratives](https://www.hindustantimes.com/world-news/us-news/eu-foreign-policy-chief-says-trump-s-envoy-kushner-takes-in-russia-s-narratives-101796583674429.html)
+22. **TASS** (russian, state) — RÉSUMÉ — [EU foreign policy chief confirms EU-US differences on Russia, criticizes Kushner, Trump](https://tass.com/world/2230481)
+23. **Daily Maverick** (african, independent) — RÉSUMÉ — [Israel’s Eisenkot announces new government, set to unseat Netanyahu](https://www.dailymaverick.co.za/article/2026-12-07-israels-eisenkot-announces-new-government-set-to-unseat-netanyahu/)
+24. **TASS** (russian, state) — RÉSUMÉ — [Trump's advisor reminds Zelensky that Ukraine is not G20 member](https://tass.com/world/2230491)
+25. **Le Soleil (Sénégal)** (african, state) — TITRE SEUL — [Israël annonce avoir tué le chef militaire du Hamas à Gaza](https://news.google.com/rss/articles/CBMioAFBVV95cUxNeHpEal8wNU9sb0NFM183ZjhFdm5rQmpaazdPT0g3clFweVVrLXJ2T2R5eE9qcXQ1U3hYLTNzTmVaTnBOU3JDVzlQN2FYLUc2ZTBOcC1nYVBHMXBDZ21yaHFRdWVtSGZZdU5hUlFsYk1oWS1TejgzbGhtU2tQcDVkRTlzVzBVTmE5THhSWnBNVERncjNKVk15TXpaeVpUUFpB?oc=5)
