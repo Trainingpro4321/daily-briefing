@@ -289,3 +289,42 @@ def recent_chats() -> list[dict]:
                                 "name": chat.get("first_name") or chat.get("title") or "",
                                 "username": chat.get("username") or ""}
     return list(seen.values())
+
+
+def _masked(chat_id: str) -> str:
+    """Logs of a public repository are public: never print a whole chat ID."""
+    return f"…{chat_id[-4:]}" if len(chat_id) > 4 else "…"
+
+
+def send_test(log=print) -> bool:
+    """Check the Telegram integration only (no AI, no news): the token is valid (getMe), then one
+    short test message to each chat of TELEGRAM_CHAT_ID. Returns True when every chat received it."""
+    if not token():
+        log("❌ TELEGRAM_BOT_TOKEN manquant (secret GitHub ou fichier .env)")
+        return False
+    ids = chat_ids()
+    if not ids:
+        log("❌ TELEGRAM_CHAT_ID manquant (secret GitHub ou fichier .env)")
+        return False
+    me = _post("getMe", {})
+    if not me.get("ok"):
+        hint = " → token du bot incorrect" if me["_status"] == 401 else ""
+        log(f"❌ token refusé par Telegram : HTTP {me['_status']} {_hide(str(me.get('description', '')))}{hint}")
+        return False
+    bot = me["result"]
+    log(f"✅ token valide : bot « {bot.get('first_name', '')} » (@{bot.get('username', '?')})")
+    stamp = time.strftime("%d/%m/%Y %H:%M UTC", time.gmtime())
+    text = (f"✅ <b>Test de connexion — Veille quotidienne</b>\n\n"
+            f"Ce message confirme que le bot peut écrire dans cette conversation ({stamp}).\n"
+            f"Aucune synthèse n'est envoyée par ce test.")
+    ok = True
+    for i, cid in enumerate(ids):
+        if i:
+            time.sleep(GAP_S)
+        try:
+            send_text(cid, text, log)
+            log(f"✅ message de test envoyé au chat {_masked(cid)}")
+        except TelegramError as e:
+            ok = False
+            log(f"❌ chat {_masked(cid)} : {e}")
+    return ok

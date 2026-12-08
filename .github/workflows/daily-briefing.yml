@@ -11,6 +11,7 @@
 #   test    = write the briefings, send nothing (results in the run's summary and artifact)
 #   sources = only check that every news source answers
 #   models  = only check the AI key and models
+#   telegram = only check the configuration and Telegram: one short test message (no AI, no news)
 #
 # Secrets (Settings → Secrets and variables → Actions):
 #   OPENROUTER_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID   (optional: GEMINI_API_KEY, MISTRAL_API_KEY)
@@ -26,9 +27,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "normal = écrire et ENVOYER · test = écrire sans envoyer · sources · models"
+        description: "normal = écrire et ENVOYER · test = écrire sans envoyer · sources · models · telegram = message de test"
         type: choice
-        options: [normal, test, sources, models]
+        options: [normal, test, sources, models, telegram]
         default: test
       only:
         description: "Un seul thème (geopolitique, monde, espace, ia, defense, quantique, sante, developpement) — vide = tous"
@@ -145,6 +146,7 @@ jobs:
             test)    python -m briefing run $only ;;
             sources) python -m briefing sources $only ;;
             models)  python -m briefing models ;;
+            telegram) python -m briefing telegram-test ;;
           esac
           code=$?
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"

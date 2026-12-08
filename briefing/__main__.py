@@ -210,6 +210,7 @@ def main(argv: list[str] | None = None) -> int:
                                       "la vérification horaire) ; sinon l'édition dont l'heure est venue")
     p = sub.add_parser("send", help="envoyer sur Telegram les synthèses déjà rédigées aujourd'hui")
     p.add_argument("--only", help="identifiant d'un seul thème")
+    sub.add_parser("telegram-test", help="vérifier le token et envoyer un message de test (sans IA)")
     sub.add_parser("telegram-setup", help="trouver le chat ID des personnes qui ont écrit au bot")
     sub.add_parser("models", help="vérifier la clé, les modèles gratuits disponibles et les modèles configurés")
     p = sub.add_parser("generate", help="rédiger les synthèses à partir des articles déjà collectés")
@@ -256,6 +257,9 @@ def main(argv: list[str] | None = None) -> int:
                 log(f"❌ {e}")
                 return 1
             return 1 if any(r.status == "failed" for r in res) else 0
+        if args.command == "telegram-test":
+            from .deliver import send_test
+            return 0 if send_test(log) else 1
         if args.command == "telegram-setup":
             from .deliver import TelegramError, recent_chats
             try:
