@@ -1,0 +1,42 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-08T05:26:00.863179+00:00",
+ "articles": 25,
+ "article_ids": [
+  "204c9cbc94be",
+  "3c1c5a4947c1",
+  "cfcda21a6604",
+  "04bcacf63576",
+  "c37bf54fcf6f",
+  "8cb23db132a7",
+  "5bfcd4fbc879",
+  "c37373f95c95",
+  "955cdbbdb688",
+  "b2cdab455706",
+  "43b0dc023189",
+  "1ab2dc8b70c2",
+  "c76c5071b581",
+  "5f384bcfe491",
+  "501f9b4c9b2c",
+  "ffbb755b7b0a",
+  "232f46ec8436",
+  "3a3b4c49d9fc",
+  "123c46466695",
+  "2114d02183f5",
+  "13b01c837b95",
+  "e43c83f39d98",
+  "bdb6a364aa45",
+  "64be93abce6e",
+  "7d4cc169a99b"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 9,
+  "TITRE SEUL": 5
+ },
+ "estimated_prompt_tokens": 9526,
+ "status": "failed",
+ "error": "aucun modèle d'IA n'a répondu — nemotron-ultra: HTTPError: HTTP 401 : API key expired.; gemma-31b: HTTPError: HTTP 401 : API key expired.; openrouter-auto-free: HTTPError: HTTP 401 : API key expired.",
+ "elapsed_s": 0.4,
+ "quality_failed": false
+}

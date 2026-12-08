@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-08",
+ "started": "2026-12-08T05:24:42+00:00",
+ "mode": "normal",
+ "briefings": [
+  {
+   "id": "quantique",
+   "title": "🔬 Quantique",
+   "status": "failed",
+   "model": "",
+   "words": null,
+   "elapsed_s": null,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "LLMError: aucun modèle d'IA n'a répondu — nemotron-ultra: HTTPError: HTTP 401 : API key expired.; gemma-31b: HTTPError: HTTP 401 : API key expired.; openrouter-auto-free: HTTPError: HTTP 401 : API key expired.",
+   "delivered": "notice"
+  },
+  {
+   "id": "espace",
+   "title": "🚀 Espace",
+   "status": "failed",
+   "model": "",
+   "words": null,
+   "elapsed_s": null,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "LLMError: aucun modèle d'IA n'a répondu — nemotron-ultra: HTTPError: HTTP 401 : API key expired.; gemma-31b: HTTPError: HTTP 401 : API key expired.; openrouter-auto-free: HTTPError: HTTP 401 : API key expired.",
+   "delivered": "notice"
+  },
+  {
+   "id": "ia",
+   "title": "🤖 IA & robotique",
+   "status": "failed",
+   "model": "",
+   "words": null,
+   "elapsed_s": null,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "LLMError: aucun modèle d'IA n'a répondu — nemotron-ultra: HTTPError: HTTP 401 : API key expired.; gemma-31b: HTTPError: HTTP 401 : API key expired.; openrouter-auto-free: HTTPError: HTTP 401 : API key expired.",
+   "delivered": "notice"
+  },
+  {
+   "id": "sante",
+   "title": "🧬 Santé & sciences du vivant",
+   "status": "failed",
+   "model": "",
+   "words": null,
+   "elapsed_s": null,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "LLMError: aucun modèle d'IA n'a répondu — nemotron-ultra: HTTPError: HTTP 401 : API key expired.; gemma-31b: HTTPError: HTTP 401 : API key expired.; openrouter-auto-free: HTTPError: HTTP 401 : API key expired.",
+   "delivered": "notice"
+  },
+  {
+   "id": "defense",
+   "title": "🛡️ Défense & technologies militaires",
+   "status": "failed",
+   "model": "",
+   "words": null,
+   "elapsed_s": null,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "LLMError: aucun modèle d'IA n'a répondu — nemotron-ultra: HTTPError: HTTP 401 : API key expired.; gemma-31b: HTTPError: HTTP 401 : API key expired.; openrouter-auto-free: HTTPError: HTTP 401 : API key expired.",
+   "delivered": "notice"
+  },
+  {
+   "id": "geopolitique",
+   "title": "🌍 Géopolitique & crise Iran–Golfe",
+   "status": "failed",
+   "model": "",
+   "words": null,
+   "elapsed_s": null,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "LLMError: aucun modèle d'IA n'a répondu — nemotron-ultra: HTTPError: HTTP 401 : API key expired.; gemma-31b: HTTPError: HTTP 401 : API key expired.; openrouter-auto-free: HTTPError: HTTP 401 : API key expired.",
+   "delivered": "notice"
+  },
+  {
+   "id": "developpement",
+   "title": "🌾 Chine, Inde & développement",
+   "status": "failed",
+   "model": "",
+   "words": null,
+   "elapsed_s": null,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "LLMError: aucun modèle d'IA n'a répondu — nemotron-ultra: HTTPError: HTTP 401 : API key expired.; gemma-31b: HTTPError: HTTP 401 : API key expired.; openrouter-auto-free: HTTPError: HTTP 401 : API key expired.",
+   "delivered": "notice"
+  }
+ ],
+ "sources_ok": 169,
+ "sources_total": 169,
+ "sources_failed": [],
+ "sources_rescued": [
+  "arxiv_quant_ph (via autre adresse ; principal : flux vide)",
+  "arxiv_cs_ro (via autre adresse ; principal : flux vide)",
+  "usine_digitale (via Google site: ; principal : HTTP 403)",
+  "indian_express_sitemap (via Google site: ; principal : HTTP 403)"
+ ],
+ "sources_to_fix": [],
+ "unique_articles": 1596,
+ "google_links": {
+  "decoded": 5,
+  "publisher": 19,
+  "bing": 4,
+  "own_collection": 0,
+  "title_only": 42,
+  "google_blocked": true
+ },
+ "fulltext": {
+  "ok": 66,
+  "rss": 17,
+  "twin": 2,
+  "short": 9,
+  "errors": 8
+ },
+ "empty_topics": [],
+ "duration_s": 89.1,
+ "fatal": "",
+ "index": "/home/runner/work/daily-briefing/daily-briefing/output/2026-12-08/index.html",
+ "exit_code": 1
+}

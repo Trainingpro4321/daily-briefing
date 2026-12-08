@@ -1,0 +1,42 @@
+{
+ "briefing_id": "sante",
+ "date": "2026-12-08T05:26:00.274339+00:00",
+ "articles": 25,
+ "article_ids": [
+  "9c54e394a17d",
+  "2ab3d964bb46",
+  "bb3062e5d365",
+  "12af17b0ad10",
+  "0a76f0a979ba",
+  "81d02bd677b4",
+  "f2863183f682",
+  "e02785192323",
+  "8a8edab17fcd",
+  "fc6040464677",
+  "5930c2bc89ef",
+  "f9b299da9a8c",
+  "985ef63672c9",
+  "7f4fbccb83f8",
+  "746c2d4c4368",
+  "7b3dac697e4e",
+  "21c747a29203",
+  "86cfe0bd1581",
+  "6fbaf84cd79b",
+  "ca7ca8beb223",
+  "5bb60b07e81e",
+  "d0002adde236",
+  "369406316be7",
+  "6139e8ca6edb",
+  "7a505c05551f"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 9,
+  "RÉSUMÉ": 6,
+  "TITRE SEUL": 10
+ },
+ "estimated_prompt_tokens": 14365,
+ "status": "failed",
+ "error": "aucun modèle d'IA n'a répondu — nemotron-ultra: HTTPError: HTTP 401 : API key expired.; gemma-31b: HTTPError: HTTP 401 : API key expired.; openrouter-auto-free: HTTPError: HTTP 401 : API key expired.",
+ "elapsed_s": 0.3,
+ "quality_failed": false
+}
