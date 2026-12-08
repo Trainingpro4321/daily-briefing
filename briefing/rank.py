@@ -261,14 +261,21 @@ def select(scored: list[Scored], briefing: Briefing, cfg: Config,
                     taken += 1
 
     # 2. Topic quotas — each topic of the brief gets places if it has good articles
+    #    A topic with its own `quota` counts only articles of that topic ALONE: « Géopolitique
+    #    mondiale » must not be filled by Iran–Gulf stories that also mention Israel.
     matchers = topic_matchers(briefing)
     tags = {id(s): topics_of(s.article, matchers) for s in scored}
+    quotas = {t.name: t.quota for t in briefing.topics}
     for name, _ in matchers:
-        taken = sum(1 for s in chosen if name in tags[id(s)])
+        own = quotas.get(name)
+        fits = (lambda s, name=name: name in tags[id(s)]) if own is None else \
+               (lambda s, name=name: tags[id(s)] == [name])
+        limit = rk.topic_quota if own is None else own
+        taken = sum(1 for s in chosen if fits(s))
         for s in scored:
-            if taken >= rk.topic_quota or len(chosen) >= max_n:
+            if taken >= limit or len(chosen) >= max_n:
                 break
-            if id(s) not in chosen_ids and name in tags[id(s)]:
+            if id(s) not in chosen_ids and fits(s):
                 if try_add(s, f"quota sujet « {name} »"):
                     taken += 1
 
@@ -373,6 +380,7 @@ def selection_to_json(sel: Selection) -> dict:
             "published": a.published.isoformat() if a.published else None,
             "also_covered_by": a.also_covered_by, "from_search": a.from_search,
             "coverage": s.detail.outlets,
+            "major": s.reason.startswith("à la une"),
             "full_text_words": len(a.full_text.split()),
         }
     return {

@@ -116,7 +116,7 @@ def load_config(path: str | Path | None = None) -> Config:
     s = _Checker(errors, "[search]", raw.get("search", {}),
                  {"google_news", "bing_fallback", "blocked_outlets",
                   "decode_google_links", "publisher_rss_fallback", "bing_title_lookup",
-                  "paywall_tricks", "archive_fallback", "web_twin_search"})
+                  "paywall_tricks", "archive_fallback", "web_twin_search", "benchmark"})
     dl = _Checker(errors, "[delivery]", raw.get("delivery", {}),
                   {"hour_utc", "update_min_words", "update_max_words", "min_new_articles", "ai_requests_per_day"})
     settings = Settings(
@@ -143,6 +143,7 @@ def load_config(path: str | Path | None = None) -> Config:
         paywall_tricks=s.get("paywall_tricks", bool, False),
         archive_fallback=s.get("archive_fallback", bool, False),
         web_twin_search=s.get("web_twin_search", bool, False),
+        benchmark=s.get("benchmark", bool, False),
         delivery_hour_utc=dl.get("hour_utc", int, 5, choices=HOURS),
         update_min_words=dl.get("update_min_words", int, 120, min_value=1),
         update_max_words=dl.get("update_max_words", int, 700, min_value=1),
@@ -292,12 +293,13 @@ def load_config(path: str | Path | None = None) -> Config:
 
         topics = []
         for j, t in enumerate(c.get("topics", list, []) or []):
-            tc = _Checker(errors, f"{c.where} › topics n°{j + 1}", t, {"name", "keywords"})
+            tc = _Checker(errors, f"{c.where} › topics n°{j + 1}", t, {"name", "keywords", "quota"})
             name, kws = tc.get("name", str), tc.str_list("keywords")
+            quota = tc.get("quota", int, None, min_value=0)
             if name and not kws:
                 tc.err("« keywords » ne doit pas être vide")
             if name and kws:
-                topics.append(Topic(name, kws))
+                topics.append(Topic(name, kws, quota))
         _ids_unique(errors, f"{c.where} › topics", [t.name for t in topics])
 
         # The briefing's keywords = its own list + every topic's keywords (no duplicates)

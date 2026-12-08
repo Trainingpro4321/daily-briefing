@@ -636,6 +636,25 @@ def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article]
         f"{len(foreign)} nom(s) absent(s) des articles cités, {len(bare_figures)} chiffre(s) sans source",
         foreign + bare_figures))
 
+    # ---- the day's major stories (« à la une » in the ranking) must not be silently dropped
+    majors = [n for n, a in enumerate(articles, 1) if a.major]
+    if majors:
+        from .rank import StoryIndex
+        cited_set = {n for g in CITATION.findall(text) for n in cited_numbers(g) if 1 <= n <= len(articles)}
+        index = StoryIndex([a.title for a in articles])
+        missed = []
+        for n in majors:
+            same = [m for m in range(1, len(articles) + 1)
+                    if m == n or index.similarity(index.tokens[n - 1], index.tokens[m - 1])
+                    >= cfg.ranking.similar_story_threshold]
+            if not cited_set & set(same):
+                a = articles[n - 1]
+                missed.append(f"[{n}] « {a.title[:90]} » ({a.coverage} médias)")
+        results.append(CheckResult(
+            "sujets majeurs", "warn" if missed else "ok",
+            f"{len(missed)} sujet(s) majeur(s) du jour absent(s) de la synthèse" if missed else
+            f"{len(majors)} sujet(s) majeur(s) du jour traité(s)", missed))
+
     # ---- internal jargon visible to the reader
     jargon = re.findall(r"[^.\n]*\b(?:titres? seuls?|texte fourni|résumé seul|dans le titre|"
                         r"l['’]article \[\d+\]|articles? (?:convergent|fournis? ne))\b[^.\n]*", text, re.I)

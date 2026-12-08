@@ -183,7 +183,7 @@ jobs:
           # the day's first run keeps its summary at the top; later runs (updates) under runs/HHMM/
           sdir="$dest"; [ -f "$dest/run_summary.json" ] && sdir="$dest/runs/$(date -u +%H%M)"
           mkdir -p "$sdir"
-          for f in run_summary.md run_summary.json topics.md assessment.md spotcheck.md; do
+          for f in run_summary.md run_summary.json topics.md assessment.md spotcheck.md benchmark.md; do
             [ -f "output/$day/$f" ] && cp "output/$day/$f" "$sdir/"
           done
           # per theme: <theme>/ (full briefing) or <theme>/maj-HHh/ (update), and the edition marker

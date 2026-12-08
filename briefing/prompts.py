@@ -92,7 +92,11 @@ def article_block(n: int, a: Article, topics: list[str] | None = None) -> str:
     ]
     if topics:
         lines.append(f"Sujet(s) : {', '.join(topics)}")
-    if a.coverage >= 3:
+    if a.major:
+        lines.append(f"SUJET MAJEUR DU JOUR : raconté aujourd'hui par {a.coverage} médias différents. "
+                     "Traite-le dans la synthèse, parmi les premiers sujets, sauf s'il sort du thème "
+                     "(simple mouvement de Bourse, affaire sans lien réel avec le thème)")
+    elif a.coverage >= 3:
         lines.append(f"Couverture : sujet traité aujourd'hui par {a.coverage} médias différents")
     if a.told_before:
         lines.append(f"DÉJÀ ENVOYÉ {a.told_before} : ne reprends que ce qui est NOUVEAU depuis ; "

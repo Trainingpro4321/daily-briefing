@@ -47,6 +47,13 @@ exclude_keywords = [
   "deals", "Cyber Monday", "Black Friday", "best buys", "gift guide", "on this day",
   "bons plans", "promo", "should you buy", "buy or sell", "stock to watch", "stocks to watch",
   "trading advice", "price prediction",
+  # Mouvements de cours en Bourse : du bruit de marché, pas une avancée du thème.
+  # (Les chutes du Bitcoin liées à la menace quantique restent volontairement permises : un
+  # grand sujet très repris ; l'IA juge s'il apporte quelque chose.)
+  "stock price", "share price", "shares fall", "shares rise", "shares surge", "shares plunge",
+  "shares drop", "shares soar", "stock falls", "stock rises", "stock surges", "stock plunges",
+  "stock jumps", "stock soars", "stocks lower", "stocks higher", "is a buy", "buy rating",
+  "analyst upgrade*", "price action", "cours de l'action",
 ]
 
 
@@ -106,6 +113,11 @@ archive_fallback = true
 # c'est bien la même histoire, et utiliser ce texte. La synthèse cite alors ce média-là.
 # Pour la géopolitique, seulement un média de la MÊME région (le point de vue ne change pas).
 web_twin_search = true
+# Chaque matin, comparer chaque synthèse aux sujets « à la une » de Google Actualités (rubriques
+# Monde, Économie, Technologie, Sciences, Santé ; éditions US et France) et dire, pour chaque sujet
+# manqué, où il s'est perdu (absent de nos sources, mal classé, écarté par l'IA…). Mesure seulement :
+# ne change rien aux synthèses. ~10 téléchargements, aucun appel à l'IA. → benchmark.md
+benchmark = true
 
 bing_fallback = false   # si Google ne renvoie rien, essayer Bing Actualités
                         # (désactivé : Bing ne renvoyait aucun résultat RSS le 30/11/2026 ; de nouveau OK le 05/12)
@@ -1333,6 +1345,17 @@ tier = 2
 kind = "general"
 
 [[feed]]
+id = "science_et_vie"
+name = "Science et Vie"
+url = "https://www.science-et-vie.com/feed"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Ajouté le 8 déc. 2026 : 3 des 5 sujets santé « à la une » de Google ce jour-là venaient de ce magazine."
+
+[[feed]]
 id = "pour_la_science"
 name = "Pour la Science"
 url = "https://www.pourlascience.fr/rss.xml"
@@ -2003,7 +2026,7 @@ feeds = [
   "arxiv_quant_ph", "phys_org_quantum", "quanta", "quantum_insider",
   "physics_world", "quantum_computing_report",
   # Francophones
-  "futura", "sciences_avenir", "lemonde_sciences", "pour_la_science", "cnrs_journal",
+  "futura", "sciences_avenir", "science_et_vie", "lemonde_sciences", "pour_la_science", "cnrs_journal",
 ]
 queries = [
   { q = '"quantum computing" OR "quantum computer" OR qubits', edition = "en" },
@@ -2048,7 +2071,7 @@ feeds = [
   "spaceflight_now", "nasaspaceflight", "universe_today", "space_in_africa",
   "cgtn_sitemap", "the_hindu_sitemap", "advanced_tv_satellite", "esa_webb",
   # Francophones
-  "ciel_espace", "futura", "sciences_avenir", "lemonde_sciences", "numerama", "pour_la_science",
+  "ciel_espace", "futura", "sciences_avenir", "science_et_vie", "lemonde_sciences", "numerama", "pour_la_science",
 ]
 queries = [
   { q = '"James Webb" OR JWST', edition = "en" },
@@ -2144,7 +2167,7 @@ feeds = [
   "nature_medicine", "medrxiv", "biorxiv_neuro",
   "down_to_earth_sitemap",
   # Francophones
-  "inserm", "futura", "sciences_avenir", "lemonde_sciences", "lefigaro_sciences", "pour_la_science", "theconversation_fr",
+  "inserm", "futura", "sciences_avenir", "science_et_vie", "lemonde_sciences", "lefigaro_sciences", "pour_la_science", "theconversation_fr",
 ]
 queries = [
   { q = 'neuroscience OR neurotechnology OR "brain-computer interface" OR "brain implant"', edition = "en" },
@@ -2152,6 +2175,8 @@ queries = [
   { q = '"gene therapy" OR "gene editing" OR CRISPR OR "mRNA vaccine" OR "cell therapy"', edition = "en" },
   { q = '"AI drug discovery" OR "AI diagnostics" OR "medical AI"', edition = "en" },
   { q = 'Africa "health innovation" OR "malaria vaccine" OR "sickle cell" therapy', edition = "en" },
+  # Les Echos bloque les robots sur ses flux RSS (HTTP 403) : ses articles santé/science via Google
+  { q = 'site:lesechos.fr cerveau OR santé OR médecine OR maladie OR génétique OR neurosciences', edition = "fr" },
   { q = 'neurosciences OR nanomédecine OR "thérapie génique" OR "innovation médicale"', edition = "fr" },
   # Ajoutée le 30/11/2026 : nanobiologie
   { q = '"nanoparticle" "drug delivery" OR "lipid nanoparticles" OR nanocarrier OR "DNA nanotechnology"', edition = "en" },
@@ -2221,8 +2246,10 @@ emoji = "🌍"
 title = "Géopolitique & crise Iran–Golfe"
 subtopics = "géopolitique mondiale, crise Iran et pays du Golfe"
 send_hours_utc = [5, 11, 17]   # synthèse à 05:20 UTC, mises à jour à 11:20 et 17:20
+# quota = 6 : 6 places sur 25 garanties aux sujets de géopolitique mondiale SANS lien avec l'Iran
+# ou le Golfe (sinon la crise Iran–Golfe prend presque toutes les places : 20 sur 25 le 8 déc.)
 topics = [
-  { name = "Géopolitique mondiale", keywords = ["Ukraine", "Russia", "Taiwan", "NATO", "Gaza", "Israel", "BRICS", "G20", "Security Council", "summit", "Sahel", "African Union", "Kim Jong*", "geopolitic*", "géopolitique", "OTAN", "ONU"] },
+  { name = "Géopolitique mondiale", keywords = ["Ukraine", "Russia", "Taiwan", "NATO", "Gaza", "Israel", "BRICS", "G20", "Security Council", "summit", "Sahel", "African Union", "Kim Jong*", "geopolitic*", "géopolitique", "OTAN", "ONU"], quota = 6 },
   { name = "Crise Iran – pays du Golfe", keywords = ["Iran", "Tehran", "Hormuz", "Gulf", "Saudi", "Qatar", "Emirates", "UAE", "Houthi*", "Téhéran", "Golfe", "إيران", "الخليج"] },
 ]
 feeds = [
@@ -2357,7 +2384,11 @@ keywords = [
   "Chine & agricole", "Chine & agriculture", "routes de la soie", "dessalement",
   "barrage", "pauvreté & Chine", "pauvreté & Inde", "الزراعة & الصين",
 ]
-exclude = []
+# Avis locaux de service des eaux : pas des « technologies de l'eau » (5 déc. : « Drinking water
+# supply suspended till December 8 », « TG SAFE seizes packaged drinking water »)
+exclude = ["supply suspended", "water supply will be", "water cut", "no water supply",
+           "supply disrupted", "seizes", "suspends licences", "suspended licences", "boil water",
+           "pipeline burst", "pipe burst", "tanker supply", "water bill*", "coupure d'eau"]
 instructions = """Niveau expert en développement et politiques publiques. Donne les chiffres clés (budgets, rendements, surfaces, capacités, nombre de bénéficiaires) et précise d'où ils viennent.
 Distingue les chiffres officiels des évaluations indépendantes, en particulier pour la lutte contre la pauvreté (méthodes de mesure, seuils utilisés, critiques).
 Agriculture chinoise : semences, riz hybride, agriculture intelligente, drones agricoles, mécanisation, sécurité alimentaire.

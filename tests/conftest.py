@@ -13,3 +13,10 @@ def _no_live_fact_check(request, monkeypatch):
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "real_factcheck: run the real fact_check function (with a fake AI)")
+
+
+@pytest.fixture(autouse=True)
+def _no_live_benchmark(monkeypatch):
+    """The benchmark reads Google News: tests never go online (they give their own headlines)."""
+    from briefing import benchmark
+    monkeypatch.setattr(benchmark, "fetch_headlines", lambda settings, log=print: [])

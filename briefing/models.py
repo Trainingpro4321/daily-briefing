@@ -49,6 +49,9 @@ class Topic:
     """One of the brief's 21 topics, inside a briefing (e.g. "Starlink" in Espace)."""
     name: str
     keywords: tuple[str, ...]
+    # places guaranteed to articles of this topic ONLY (not also another topic of the theme);
+    # None = [ranking] topic_quota, counting every article of the topic
+    quota: int | None = None
 
 
 @dataclass(frozen=True)
@@ -104,6 +107,7 @@ class Settings:
     paywall_tricks: bool = False         # paywalled page → retry as Googlebot etc., read JSON-LD
     archive_fallback: bool = False       # paywalled page → Wayback Machine, then archive.today
     web_twin_search: bool = False        # unreadable article → search Bing News for a free copy of the story
+    benchmark: bool = False              # compare each briefing with Google News top stories (report only)
     delivery_hour_utc: int = 5          # the briefings are sent at HH:20 UTC (0 to 23)
     update_min_words: int = 120          # later editions of the day (short updates): length
     update_max_words: int = 700
@@ -201,6 +205,9 @@ class Article:
     alternates: list[dict] = field(default_factory=list)
     # « le 05/12 — « headline » » when this story was already sent (sent.py)
     told_before: str = ""
+    # one of the day's major stories (« à la une » in the ranking: told by many outlets) —
+    # set per briefing from selected.json when the briefing is written
+    major: bool = False
 
 
 @dataclass

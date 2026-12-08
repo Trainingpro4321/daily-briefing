@@ -37,6 +37,7 @@ class BriefingOutcome:
     condensed_from: int | None = None
     error: str = ""
     delivered: str = "skipped"         # "skipped" | "sent" | "notice" | "failed"
+    benchmark: str = ""                # « 3/5 »: Google News top stories of the theme in the briefing
     edition_hour: int | None = None    # scheduled hour (UTC) of this edition
     update: bool = False               # a short update (an earlier edition was sent today)
 
@@ -58,6 +59,7 @@ class RunReport:
     empty_topics: list[str] = field(default_factory=list)
     duration_s: float = 0.0
     fatal: str = ""                    # the run could not even prepare the articles
+    benchmark_notes: list[str] = field(default_factory=list)   # top stories we missed, and where
     index: str = ""
 
     @property
@@ -186,6 +188,10 @@ def run_daily(cfg: Config, briefings: list[Briefing], deliver: bool = False, log
 
         _remember_sent(cfg, briefings, rep, log)
 
+    # 5. benchmark — after delivery, so it never delays sending; full briefings only
+    if cfg.settings.benchmark and not rep.fatal:
+        _benchmark(cfg, briefings, rep, log)
+
     rep.duration_s = round(time.monotonic() - start, 1)
     _save(rep)
     log("\n" + summary_markdown(rep))
@@ -211,6 +217,29 @@ def _remember_sent(cfg: Config, briefings: list[Briefing], rep: RunReport, log) 
         log(f"Mémoire des envois : {total} article(s) cité(s) enregistré(s) (ne seront pas resservis)")
     except Exception as e:
         log(f"⚠️ mémoire des envois non mise à jour : {_short(e)}")
+
+
+def _benchmark(cfg: Config, briefings: list[Briefing], rep: RunReport, log) -> None:
+    """Compare each full briefing with Google News top stories (benchmark.md). Never stops the run."""
+    from .benchmark import STAGES, run_benchmark
+    todo = [b for b, out in zip(briefings, rep.briefings) if out.status == "ok" and not out.update]
+    if not todo:
+        return
+    log("\n══ Référence : sujets à la une de Google Actualités")
+    try:
+        results = {r.briefing_id: r for r in run_benchmark(cfg, todo, load_articles_safe(), log)}
+    except Exception as e:
+        log(f"⚠️ référence impossible : {_short(e)}")
+        return
+    for out in rep.briefings:
+        r = results.get(out.id)
+        if not r or not r.rows:
+            continue
+        out.benchmark = r.score
+        log(f"  {out.title} : {r.score} sujets à la une dans la synthèse")
+        for h, stage, _ in r.rows:
+            if stage != "written":
+                rep.benchmark_notes.append(f"{out.title} — {STAGES[stage]} : « {h.title[:90]} »")
 
 
 def load_articles_safe():
@@ -245,6 +274,12 @@ def summary_markdown(rep: RunReport) -> str:
         name = b.title + (f" — maj {b.edition_hour:02d}h" if b.update else "")
         L.append(f"| {icon(b)} | {name} | {b.model or '—'} | {b.words or '—'} | {warn} | "
                  f"{b.delivered} | {b.error[:120] if b.error else ''} |")
+    if any(b.benchmark for b in rep.briefings):
+        L += ["", "### 📏 Référence : sujets à la une de Google Actualités", "",
+              " · ".join(f"{b.title} {b.benchmark}" for b in rep.briefings if b.benchmark)]
+        if rep.benchmark_notes:
+            L += ["", "Manqués (et où) :"] + [f"- {n}" for n in rep.benchmark_notes[:25]]
+        L.append("Détail : benchmark.md")
     if rep.google_links:
         g = rep.google_links
         L += ["", f"Liens Google : {g['decoded']} décodés, {g['publisher']} retrouvés chez l'éditeur, "

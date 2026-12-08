@@ -39,6 +39,7 @@ def load_selection(briefing_id: str, articles: list[Article], date: str | None =
         if r["id"] in by_id:
             a = by_id[r["id"]]
             a.coverage = r.get("coverage", a.coverage)
+            a.major = bool(r.get("major"))      # per briefing: the same article may be shared
             chosen.append(a)
     return chosen, sel.get("missing_regions", [])
 
