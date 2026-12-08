@@ -49,6 +49,9 @@ class Topic:
     """One of the brief's 21 topics, inside a briefing (e.g. "Starlink" in Espace)."""
     name: str
     keywords: tuple[str, ...]
+    # places guaranteed to articles of this topic ONLY (not also another topic of the theme);
+    # None = [ranking] topic_quota, counting every article of the topic
+    quota: int | None = None
 
 
 @dataclass(frozen=True)
@@ -66,6 +69,12 @@ class Briefing:
     special_section: str = ""
     topics: tuple[Topic, ...] = ()
     share_stories: bool = False   # may keep a story another briefing also covers (different angle)
+    send_hours_utc: tuple[int, ...] = ()   # editions per day (UTC hours); () = [delivery] hour_utc
+    min_words: int | None = None   # this theme's length; None = [general] min_words / max_words
+    max_words: int | None = None
+    # an article containing one of these words NEVER goes to this theme, even a huge story
+    # (« Géopolitique – Mondiale » leaves everything Iran–Gulf to the other geopolitics theme)
+    exclude_strict: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -100,7 +109,17 @@ class Settings:
     decode_google_links: bool = False
     publisher_rss_fallback: bool = True
     bing_title_lookup: bool = True       # look up unresolved Google links on Bing News by headline
-    delivery_hour_utc: int = 5          # the briefings are sent at HH:20 UTC (0 to 12)
+    paywall_tricks: bool = False         # paywalled page → retry as Googlebot etc., read JSON-LD
+    archive_fallback: bool = False       # paywalled page → Wayback Machine, then archive.today
+    web_twin_search: bool = False        # unreadable article → search Bing News for a free copy of the story
+    benchmark: bool = False              # compare each briefing with Google News top stories (report only)
+    delivery_hour_utc: int = 5          # the briefings are sent at HH:20 UTC (0 to 23)
+    update_min_words: int = 120          # later editions of the day (short updates): length
+    update_max_words: int = 700
+    min_new_articles: int = 5            # an update with fewer new relevant articles is not sent
+    ai_requests_per_day: int = 50        # the AI account's daily limit (check-config warns above it)
+    max_title_only: int = 8              # headline-only articles sent to the AI, at most
+    fact_check: bool = False             # a second AI checks every fact sentence against its sources
 
 
 @dataclass(frozen=True)
@@ -120,6 +139,13 @@ class Ranking:
     topic_quota: int = 2
     similar_story_threshold: float = 0.3
     cross_briefing_dedupe: bool = True
+    relevance_cap: float = 9.0          # keyword points above this do not count (on topic is enough)
+    coverage_weight: float = 1.5        # weight of "how many outlets tell this story"
+    top_stories: int = 2                # most-covered stories guaranteed a place in each briefing
+    top_story_min_outlets: int = 3      # ...if told by at least this many outlets
+    big_story_outlets: int = 5          # a briefing's own exclude words are ignored from this coverage
+    already_sent_factor: float = 0.35   # score × this for a story already sent on a previous day
+    repeat_window_days: int = 3         # how many previous days count as « already sent »
 
 
 @dataclass(frozen=True)
@@ -176,11 +202,17 @@ class Article:
     also_covered_by: list[str] = field(default_factory=list)  # other outlets with the same story
     keyword_hits: dict[str, list[str]] = field(default_factory=dict)  # briefing id → keywords found
     score: float = 0.0
+    coverage: int = 0         # outlets telling this story today (set when the article is chosen)
     feed_text: str = ""       # the article text the publisher puts in its own RSS feed, if any
     # Other copies of the SAME story from outlets of the SAME region (merged by dedupe): used when
     # this one cannot be read (paywall, bot block). dicts: url, source, title, affiliation, tier,
     # language, summary, feed_text
     alternates: list[dict] = field(default_factory=list)
+    # « le 05/12 — « headline » » when this story was already sent (sent.py)
+    told_before: str = ""
+    # one of the day's major stories (« à la une » in the ranking: told by many outlets) —
+    # set per briefing from selected.json when the briefing is written
+    major: bool = False
 
 
 @dataclass

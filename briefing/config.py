@@ -17,6 +17,7 @@ from .models import (
 )
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config.toml"
+HOURS = tuple(range(24))            # UTC hours a briefing can be sent at (the workflow wakes every hour)
 
 
 class ConfigError(Exception):
@@ -110,11 +111,14 @@ def load_config(path: str | Path | None = None) -> Config:
     g = _Checker(errors, "[general]", raw.get("general", {}), {
         "lookback_hours", "max_items_per_feed", "max_articles_per_briefing", "max_per_source",
         "fulltext_top_n", "fulltext_max_words", "snippet_max_chars", "min_words", "max_words",
-        "request_timeout_s", "user_agent", "exclude_keywords",
+        "request_timeout_s", "user_agent", "exclude_keywords", "max_title_only", "fact_check",
     })
     s = _Checker(errors, "[search]", raw.get("search", {}),
                  {"google_news", "bing_fallback", "blocked_outlets",
-                  "decode_google_links", "publisher_rss_fallback", "bing_title_lookup"})
+                  "decode_google_links", "publisher_rss_fallback", "bing_title_lookup",
+                  "paywall_tricks", "archive_fallback", "web_twin_search", "benchmark"})
+    dl = _Checker(errors, "[delivery]", raw.get("delivery", {}),
+                  {"hour_utc", "update_min_words", "update_max_words", "min_new_articles", "ai_requests_per_day"})
     settings = Settings(
         lookback_hours=g.get("lookback_hours", int, min_value=1),
         max_items_per_feed=g.get("max_items_per_feed", int, min_value=1),
@@ -128,15 +132,27 @@ def load_config(path: str | Path | None = None) -> Config:
         request_timeout_s=g.get("request_timeout_s", int, min_value=1),
         user_agent=g.get("user_agent", str),
         exclude_keywords=g.str_list("exclude_keywords", []),
+        max_title_only=g.get("max_title_only", int, 8, min_value=0),
+        fact_check=g.get("fact_check", bool, False),
         google_news=s.get("google_news", bool, True),
         bing_fallback=s.get("bing_fallback", bool, False),
         blocked_outlets=s.str_list("blocked_outlets", []),
         decode_google_links=s.get("decode_google_links", bool, False),
         publisher_rss_fallback=s.get("publisher_rss_fallback", bool, True),
         bing_title_lookup=s.get("bing_title_lookup", bool, True),
-        delivery_hour_utc=_Checker(errors, "[delivery]", raw.get("delivery", {}), {"hour_utc"}).get(
-            "hour_utc", int, 5, choices=tuple(range(0, 13))),
+        paywall_tricks=s.get("paywall_tricks", bool, False),
+        archive_fallback=s.get("archive_fallback", bool, False),
+        web_twin_search=s.get("web_twin_search", bool, False),
+        benchmark=s.get("benchmark", bool, False),
+        delivery_hour_utc=dl.get("hour_utc", int, 5, choices=HOURS),
+        update_min_words=dl.get("update_min_words", int, 120, min_value=1),
+        update_max_words=dl.get("update_max_words", int, 700, min_value=1),
+        min_new_articles=dl.get("min_new_articles", int, 5, min_value=0),
+        ai_requests_per_day=dl.get("ai_requests_per_day", int, 50, min_value=1),
     )
+    if isinstance(settings.update_min_words, int) and isinstance(settings.update_max_words, int) \
+            and settings.update_min_words >= settings.update_max_words:
+        errors.append("[delivery] : « update_min_words » doit être plus petit que « update_max_words »")
     if isinstance(settings.min_words, int) and isinstance(settings.max_words, int) \
             and settings.min_words >= settings.max_words:
         errors.append("[general] : « min_words » doit être plus petit que « max_words »")
@@ -169,6 +185,13 @@ def load_config(path: str | Path | None = None) -> Config:
         topic_quota=r.get("topic_quota", int, d.topic_quota, min_value=0),
         cross_briefing_dedupe=r.get("cross_briefing_dedupe", bool, d.cross_briefing_dedupe),
         similar_story_threshold=threshold if threshold is not None else d.similar_story_threshold,
+        relevance_cap=r.get("relevance_cap", num, d.relevance_cap, min_value=0),
+        coverage_weight=r.get("coverage_weight", num, d.coverage_weight, min_value=0),
+        top_stories=r.get("top_stories", int, d.top_stories, min_value=0),
+        top_story_min_outlets=r.get("top_story_min_outlets", int, d.top_story_min_outlets, min_value=2),
+        big_story_outlets=r.get("big_story_outlets", int, d.big_story_outlets, min_value=2),
+        already_sent_factor=r.get("already_sent_factor", num, d.already_sent_factor, min_value=0),
+        repeat_window_days=r.get("repeat_window_days", int, d.repeat_window_days, min_value=0),
     )
 
     # ---- [prompt] ---------------------------------------------------------
@@ -248,7 +271,8 @@ def load_config(path: str | Path | None = None) -> Config:
     for i, b in enumerate(top.get("briefing", list, []) or []):
         c = _Checker(errors, f"[[briefing]] n°{i + 1}", b, {
             "id", "emoji", "title", "subtopics", "feeds", "queries", "keywords", "exclude",
-            "required_regions", "instructions", "special_section", "topics", "share_stories"})
+            "required_regions", "instructions", "special_section", "topics", "share_stories",
+            "send_hours_utc", "min_words", "max_words", "exclude_strict"})
         c.where = f"[[briefing]] « {c.table.get('id', i + 1)} »"
 
         feed_refs = []
@@ -269,12 +293,13 @@ def load_config(path: str | Path | None = None) -> Config:
 
         topics = []
         for j, t in enumerate(c.get("topics", list, []) or []):
-            tc = _Checker(errors, f"{c.where} › topics n°{j + 1}", t, {"name", "keywords"})
+            tc = _Checker(errors, f"{c.where} › topics n°{j + 1}", t, {"name", "keywords", "quota"})
             name, kws = tc.get("name", str), tc.str_list("keywords")
+            quota = tc.get("quota", int, None, min_value=0)
             if name and not kws:
                 tc.err("« keywords » ne doit pas être vide")
             if name and kws:
-                topics.append(Topic(name, kws))
+                topics.append(Topic(name, kws, quota))
         _ids_unique(errors, f"{c.where} › topics", [t.name for t in topics])
 
         # The briefing's keywords = its own list + every topic's keywords (no duplicates)
@@ -283,6 +308,12 @@ def load_config(path: str | Path | None = None) -> Config:
         if not keywords:
             c.err("aucun mot-clé : ajoutez « keywords » ou des « topics » (servent à trier les articles)")
 
+        hours = c.get("send_hours_utc", list, []) or []
+        if not all(isinstance(h, int) and not isinstance(h, bool) and h in HOURS for h in hours):
+            c.err("« send_hours_utc » : liste d'heures UTC entières de 0 à 23, ex. [5, 11, 17]")
+            hours = []
+        elif len(set(hours)) != len(hours):
+            c.err("« send_hours_utc » : une heure apparaît deux fois")
         briefings.append(Briefing(
             id=c.get("id", str), emoji=c.get("emoji", str, ""), title=c.get("title", str),
             subtopics=c.get("subtopics", str), feeds=tuple(feed_refs), queries=tuple(queries),
@@ -290,7 +321,15 @@ def load_config(path: str | Path | None = None) -> Config:
             required_regions=c.str_list("required_regions", [], choices=REGIONS),
             instructions=c.get("instructions", str), special_section=c.get("special_section", str, ""),
             topics=tuple(topics), share_stories=c.get("share_stories", bool, False),
+            send_hours_utc=tuple(sorted(set(hours))),
+            min_words=c.get("min_words", int, None, min_value=1),
+            max_words=c.get("max_words", int, None, min_value=1),
+            exclude_strict=c.str_list("exclude_strict", []),
         ))
+        bmin = briefings[-1].min_words or settings.min_words
+        bmax = briefings[-1].max_words or settings.max_words
+        if isinstance(bmin, int) and isinstance(bmax, int) and bmin >= bmax:
+            c.err(f"« min_words » ({bmin}) doit être plus petit que « max_words » ({bmax})")
         if not feed_refs and not queries:
             c.err("aucune source : ajoutez au moins un flux (feeds) ou une recherche (queries)")
     _ids_unique(errors, "[[briefing]]", [b.id for b in briefings if b.id])

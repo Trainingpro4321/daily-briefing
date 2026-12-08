@@ -156,3 +156,21 @@ def test_missing_configuration_is_an_error(cfg, monkeypatch):
     monkeypatch.setenv("TELEGRAM_CHAT_ID", "")
     with pytest.raises(TelegramError):
         deliver_day(cfg, [], [])
+
+
+# ---- story layout (client request: a clear separator and a number for each story) ----------------
+def test_each_story_is_numbered_with_a_separator_and_blank_lines(cfg):
+    m = build_messages(cfg.briefing("espace"), "mardi", long_briefing(3, 1), ARTS)[0]
+    assert m.count(deliver.SEPARATOR) == 4                       # 3 stories + before « Signaux faibles »
+    for k in (1, 2, 3):
+        assert f"{deliver.SEPARATOR}\n<b>📰 Sujet {k}/3 — Sujet {k}</b>" in m
+    assert "▶" not in m
+    assert "\n\n<b>Analyse :</b>" in m and "\n\n<b>Monde / Afrique :</b>" in m   # empty line between paragraphs
+
+
+def test_a_story_is_never_cut_between_two_messages(cfg):
+    msgs = build_messages(cfg.briefing("espace"), "mardi", long_briefing(8, 6), ARTS)
+    assert len(msgs) >= 2
+    for k in range(1, 9):
+        holder = [m for m in msgs if f"Sujet {k}/8 — " in m]
+        assert len(holder) == 1 and "Monde / Afrique" in holder[0].split(f"Sujet {k}/8 — ")[1]

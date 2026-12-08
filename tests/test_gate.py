@@ -31,7 +31,8 @@ Fait principal du jour [1].
 ## 📡 Signaux faibles
 - Un signal [1]."""
 
-BAD = GOOD.replace("Fait principal du jour [1].", "Fait principal du jour [9].")   # [9] does not exist
+# A URL written by the AI is blocking and NOT repaired automatically
+BAD = GOOD.replace("Fait principal du jour [1].", "Fait principal du jour [1] https://example.com/x.")
 
 
 @pytest.fixture(scope="module")
@@ -81,3 +82,47 @@ def test_warnings_never_block(monkeypatch, cfg, tmp_path):
     monkeypatch.setattr(gen, "condense", lambda *a, **kw: None)
     text, *_ = gen.produce(cfg, cfg.briefing("espace"), ARTS, [], tmp_path, log=lambda *a: None)
     assert text == long_good
+
+
+# ---- automatic repairs (3 Dec: citation [30] of 25; 5 Dec: one outlet misnamed) ----------
+def test_invalid_citation_is_repaired_not_rejected(monkeypatch, cfg, tmp_path):
+    draft = GOOD.replace("Un autre fait [1].", "Un autre fait [1]. Un fait inventé [9].")
+    calls = fake(monkeypatch, [draft])
+    text, res, checks, _, retried = gen.produce(cfg, cfg.briefing("espace"), ARTS, [], tmp_path, log=lambda *a: None)
+    assert not retried and len(calls) == 1
+    assert "[9]" not in text and "inventé" not in text and "Un autre fait [1]." in text
+    rep = next(c for c in checks if c.name == "réparations")
+    assert rep.status == "warn" and any("citation inexistante" in i for i in rep.items)
+    assert (tmp_path / "raw_response_before_repair.txt").read_text(encoding="utf-8") == draft
+
+
+def test_misnamed_outlet_is_corrected(monkeypatch, cfg, tmp_path):
+    two = ARTS + [Article(id="2", title="Other fact", url="https://y.com/2", source="BBC", region="western",
+                          affiliation="public", language="en", tier=1, published=NOW, full_text="Other fact " * 50)]
+    draft = GOOD.replace("Un fait [1].", "Selon BBC [1], un fait.")
+    fake(monkeypatch, [draft])
+    text, res, checks, _, retried = gen.produce(cfg, cfg.briefing("espace"), two, [], tmp_path, log=lambda *a: None)
+    assert not retried and "Selon S [1], un fait." in text
+    assert next(c for c in checks if c.name == "attribution").status == "ok"
+
+
+def test_title_only_remark_removed_but_missing_details_kept():
+    from briefing.validate import repair
+    text, rep = repair("- Un drone [1] (titre seul, détails non disponibles).\n"
+                       "- CGTN [1] attribue, dans un titre seul, les décès à une frappe.\n"
+                       "- Une annonce [1] (titre seul) : à suivre.", ARTS)
+    assert text == ("- Un drone [1] (détails non disponibles).\n"
+                    "- CGTN [1] attribue les décès à une frappe.\n"
+                    "- Une annonce [1] : à suivre.")
+    assert "titre seul" not in text and rep.items == ["3 mention(s) « titre seul » retirée(s)"]
+
+
+def test_viewpoint_line_left_empty_says_absent():
+    from briefing.validate import repair
+    text, _ = repair("- **Russe :** TASS [31] parle d'agression.\n- **Indien :** The Hindu [1] confirme.", ARTS)
+    assert text == "- **Russe :** absent des articles du jour.\n- **Indien :** The Hindu [1] confirme."
+
+
+def test_nothing_to_repair_returns_text_unchanged():
+    from briefing.validate import repair
+    assert repair(GOOD, ARTS) == (GOOD, None)

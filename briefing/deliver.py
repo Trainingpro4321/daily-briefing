@@ -2,6 +2,8 @@
 
 Format (the brief's "Delivery" section):
   - bold header with the briefing name and date; bold section titles
+  - each story opened by a separator line and a numbered title « 📰 Sujet 2/4 — … », an empty
+    line between paragraphs, and a story never cut between two messages when it fits in one
   - sources as clickable media names « [Reuters] », never raw URLs; link previews off
   - footer: AI-generated text, check the sources before quoting
   - > 4,096 characters → parts « (1/3) », « (suite 2/3) »… split only between paragraphs or
@@ -65,27 +67,42 @@ def to_plain(fragment: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", out))
 
 
-def blocks_html(text: str, articles: list[Article]) -> list[str]:
-    """AI text → Telegram HTML blocks (each block is balanced: tags open and close inside it)."""
+SEPARATOR = "━━━━━━━━━━━━━━━"
+
+
+def groups_html(text: str, articles: list[Article]) -> list[list[str]]:
+    """AI text → Telegram HTML, grouped: each story (### heading and its paragraphs) is one group,
+    opened by a separator line and a numbered title « 📰 Sujet 2/4 — … »; every other section
+    (## heading and its paragraphs) is a group too. Each block is balanced (tags open and close
+    inside it). Blocks are shown with an empty line between them."""
     stats = RenderStats()
-    out, n = [], 0
-    for b in parse_blocks(text):
+    blocks = parse_blocks(text)
+    n_stories = sum(1 for b in blocks if b.kind == "h3")
+    groups: list[list[str]] = []
+    k = n = 0
+    for b in blocks:
         body = render_inline(b.text, articles, "html", stats)
         body = re.sub(r' title="[^"]*"', "", body)      # Telegram accepts <a href> only
-        if b.kind == "h2":
-            out.append(f"\n<b>{body}</b>")
-        elif b.kind == "h3":
-            out.append(f"\n<b>{body}</b>")
-        elif b.kind == "li":
-            out.append(f"• {body}")
-        elif b.kind == "oli":
-            n += 1
-            out.append(f"{n}. {body}")
+        if b.kind == "h3":
+            k += 1
+            title = re.sub(r"^\s*[▶►▸•*-]+\s*", "", body)
+            groups.append([f"{SEPARATOR}\n<b>📰 Sujet {k}/{n_stories} — {title}</b>"])
+        elif b.kind == "h2":
+            # a section after the stories: close the last story with a separator too
+            groups.append([(f"{SEPARATOR}\n" if k else "") + f"<b>{body}</b>"])
         else:
-            out.append(body)
+            if not groups:
+                groups.append([])
+            if b.kind == "li":
+                groups[-1].append(f"• {body}")
+            elif b.kind == "oli":
+                n += 1
+                groups[-1].append(f"{n}. {body}")
+            else:
+                groups[-1].append(body)
         if b.kind != "oli":
             n = 0
-    return out
+    return [g for g in groups if g]
 
 
 def _split_block(block: str, limit: int) -> list[str]:
@@ -108,25 +125,37 @@ def _split_block(block: str, limit: int) -> list[str]:
     return pieces
 
 
-def split_messages(header_first: str, header_next, blocks: list[str], footer: str) -> list[str]:
-    """Pack blocks into messages under SAFE_LIMIT. header_next(k, n) → header of part k."""
+def split_messages(header_first: str, header_next, groups: list, footer: str) -> list[str]:
+    """Pack groups (stories, sections) into messages under SAFE_LIMIT, an empty line between
+    blocks. A story is never cut between two messages unless it is longer than a whole message
+    on its own. header_next(k, n) → header of part k. `groups` may also be a flat list of blocks."""
+    groups = [g if isinstance(g, list) else [g] for g in groups]
     budget = SAFE_LIMIT - max(visible_len(header_first), visible_len(header_next(9, 9))) - visible_len(footer)
-    units = []
-    for b in blocks:
-        units += _split_block(b, budget) if visible_len(b) > budget else [b]
+    gap = "\n\n"
     bodies, current = [], []
-    for u in units:
-        if current and visible_len("\n".join(current + [u])) > budget:
-            bodies.append("\n".join(current))
+
+    def add(unit: str) -> None:
+        nonlocal current
+        if current and visible_len(gap.join(current + [unit])) > budget:
+            bodies.append(gap.join(current))
             current = []
-        current.append(u)
+        current.append(unit)
+
+    for g in groups:
+        whole = gap.join(g)
+        if visible_len(whole) <= budget:
+            add(whole)                       # the story stays in one message
+            continue
+        for b in g:                          # longer than a message: split between paragraphs…
+            for u in (_split_block(b, budget) if visible_len(b) > budget else [b]):
+                add(u)                       # …and inside a paragraph only at sentence ends
     if current:
-        bodies.append("\n".join(current))
+        bodies.append(gap.join(current))
     n = len(bodies)
     msgs = []
     for k, body in enumerate(bodies, 1):
         head = header_first + (f" <i>(1/{n})</i>" if n > 1 else "") if k == 1 else header_next(k, n)
-        msgs.append(f"{head}\n{body.strip()}" + (f"\n\n{footer}" if k == n else ""))
+        msgs.append(f"{head}\n\n{body.strip()}" + (f"\n\n{footer}" if k == n else ""))
     return msgs
 
 
@@ -135,7 +164,7 @@ def build_messages(briefing: Briefing, date_label: str, text: str, articles: lis
     first = f"<b>{title}</b>\n<i>{html.escape(date_label)}</i>"
     nxt = lambda k, n: f"<b>{title}</b> <i>(suite {k}/{n})</i>"
     footer = f"<i>🤖 {html.escape(DISCLAIMER, quote=False)}</i>"
-    return split_messages(first, nxt, blocks_html(text, articles), footer)
+    return split_messages(first, nxt, groups_html(text, articles), footer)
 
 
 def failure_notice(briefing: Briefing, date_label: str) -> str:
@@ -208,7 +237,7 @@ def deliver_day(cfg: Config, briefings: list[Briefing], articles: list[Article],
     A briefing that failed (or was not generated) → short notice instead."""
     from datetime import datetime, timezone
 
-    from .generate import generation_articles
+    from .generate import edition_label, generation_articles
     from .prompts import french_date
     from .storage import day_dir
 
@@ -220,7 +249,7 @@ def deliver_day(cfg: Config, briefings: list[Briefing], articles: list[Article],
         d = day_dir(date) / b.id
         meta = json.loads((d / "generation.json").read_text(encoding="utf-8")) if (d / "generation.json").exists() else {}
         when = datetime.fromisoformat(meta["date"]) if meta.get("date") else datetime.now(timezone.utc)
-        label = french_date(when)
+        label = french_date(when) + edition_label(meta)
         res = Delivery(b.id)
         if meta.get("status") == "ok" and (d / "raw_response.txt").exists():
             msgs = build_messages(b, label, (d / "raw_response.txt").read_text(encoding="utf-8"),

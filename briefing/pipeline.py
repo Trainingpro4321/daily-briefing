@@ -60,10 +60,33 @@ def collect_articles(cfg: Config, briefings: list[Briefing]) -> CollectResult:
     return CollectResult(unique, fetches, total, merged, started, [b.id for b in briefings])
 
 
-def rank_all(cfg: Config, briefings: list[Briefing], articles: list[Article]) -> list:
-    """Rank every briefing, then give each story shared by two briefings to the one it fits best."""
+def rank_all(cfg: Config, briefings: list[Briefing], articles: list[Article], editions: dict | None = None) -> list:
+    """Rank every briefing, then give each story shared by two briefings to the one it fits best.
+    `editions` (briefing id → editions.Edition): an UPDATE only sees articles published since the
+    theme's last edition, and today's earlier editions count as already sent."""
     from .rank import rank_briefing, resolve_shared_stories
+    from . import sent
+    from .storage import OUTPUT, today
     now = datetime.now(timezone.utc)
+    editions = editions or {}
+    # Never serve again what was already sent on a previous day or in an earlier edition today
+    days = cfg.ranking.repeat_window_days
+    before = min((e.slot.hour for e in editions.values()), default=None)
+    rows = sent.recent(sent.load(OUTPUT / sent.FILE), today(), days, before, cfg.settings.delivery_hour_utc)
+    articles, removed, marked = sent.apply(articles, rows, today())
+    if rows:
+        log(f"Déjà envoyés ({days} derniers jours et éditions précédentes du jour) : {removed} article(s) "
+            f"écarté(s), {marked} sujet(s) déjà traité(s) pénalisé(s)")
+    for bid, ed in editions.items():
+        if ed.update and ed.since:
+            old = 0
+            for a in articles:
+                if bid in a.briefing_ids and (a.published is None or a.published < ed.since):
+                    a.briefing_ids = [x for x in a.briefing_ids if x != bid]
+                    old += 1
+            log(f"{bid} : mise à jour de {ed.slot.hour:02d}h — seulement les articles publiés depuis "
+                f"{ed.since_label} UTC ({old} plus ancien(s) écarté(s))")
+    articles = [a for a in articles if a.briefing_ids]
     selections = [rank_briefing(articles, b, cfg, now) for b in briefings]
     if len(selections) > 1:
         selections = resolve_shared_stories(cfg, articles, selections, now, log)
@@ -150,11 +173,38 @@ def enrich_selected(cfg: Config, selections: list, pool: list[Article] | None = 
     targets = fulltext_targets(cfg, selections)
     log(f"Téléchargement du texte complet de {len({a.id for a in targets})} articles…")
     stats = enrich_articles(targets, cfg.settings)
-    log(f"    {stats.count('ok') + stats.count('rss') + stats.count('twin')} textes complets "
-        f"(dont {stats.count('rss')} lus dans le flux RSS, {stats.count('twin')} chez un autre média "
+    if cfg.settings.web_twin_search:
+        web_twins(cfg, selections, targets, stats)
+    log(f"    {stats.count('ok') + stats.count('rss') + stats.count('disguise') + stats.count('archive') + stats.count('twin')} textes complets "
+        f"(dont {stats.count('rss')} lus dans le flux RSS, {stats.count('disguise')} déguisés, "
+        f"{stats.count('archive')} via une archive, "
+        f"{stats.count('twin')} chez un autre média "
         f"du même sujet), {stats.count('short')} trop courts (paywall ?), "
         f"{stats.count('http_error') + stats.count('error')} échecs — {stats.elapsed_s:.0f} s")
     return stats
+
+
+def web_twins(cfg: Config, selections: list, targets: list[Article], stats) -> int:
+    """Still unreadable after every other step (paywall not bypassed, Google headline only):
+    search the web for the same story at a free outlet. Covers the downloaded targets that
+    failed AND the best-ranked headline-only Google links, which were never downloadable."""
+    from .clean import OutletDirectory
+    from .enrich import EnrichOutcome
+    from .twins import search_web_twins
+    n = cfg.settings.fulltext_top_n
+    unread = [a for a in targets if not a.full_text]
+    target_ids = {a.id for a in targets}
+    headlines = [s.article for sel in selections for s in sel.chosen[:n]
+                 if s.article.id not in target_ids and not s.article.full_text and not s.article.summary]
+    strict = {s.article.id for sel in selections if cfg.briefing(sel.briefing_id).required_regions
+              for s in sel.chosen}
+    outcomes = {o.article_id: o for o in stats.outcomes}
+    rescued = search_web_twins(unread + headlines, cfg.settings, OutletDirectory(cfg.feeds, cfg.outlets),
+                               strict, outcomes, log,
+                               taken={s.article.url for sel in selections for s in sel.chosen})
+    known = {o.article_id for o in stats.outcomes}
+    stats.outcomes += [o for i, o in outcomes.items() if i not in known]
+    return rescued
 
 
 def enrich_report(cfg: Config, selections: list, stats, resolve_stats=None) -> str:
@@ -176,7 +226,9 @@ def enrich_report(cfg: Config, selections: list, stats, resolve_stats=None) -> s
         L.append("\n## Texte complet\n")
     L += [
          f"Durée : {stats.elapsed_s:.0f} s · {stats.count('ok')} pages lues · {stats.count('rss')} textes "
-         f"pris dans le flux RSS · {stats.count('twin')} remplacés par le même sujet chez un média lisible "
+         f"pris dans le flux RSS · {stats.count('disguise')} lus sous un déguisement (Googlebot…) · "
+         f"{stats.count('archive')} lus dans une archive (Wayback, archive.today) · "
+         f"{stats.count('twin')} remplacés par le même sujet chez un média lisible "
          f"(même région en géopolitique) · {stats.count('short')} trop courts · "
          f"{stats.count('http_error')} erreurs HTTP · {stats.count('error')} autres erreurs\n",
          "Ce que l'IA recevra pour chaque article retenu :\n",
@@ -194,7 +246,7 @@ def enrich_report(cfg: Config, selections: list, stats, resolve_stats=None) -> s
     if twins:
         L.append("\n## Remplacés par un média lisible (même sujet ; même région en géopolitique)\n")
         L += [f"- {o.detail} — « {o.title[:70]} »" for o in twins]
-    failed = [o for o in stats.outcomes if o.status not in ("ok", "rss", "twin")]
+    failed = [o for o in stats.outcomes if o.status not in ("ok", "rss", "disguise", "archive", "twin")]
     if failed:
         L.append("\n## Échecs\n")
         L.append("| Média | Problème | Titre |")
@@ -276,7 +328,7 @@ def collect_report(cfg: Config, res: CollectResult, sample: int = 12) -> str:
     return "\n".join(L) + "\n"
 
 
-def save_selections(cfg: Config, selections: list, log=log) -> None:
+def save_selections(cfg: Config, selections: list, log=log, record_history: bool = True) -> None:
     import json
     from .rank import selection_report, selection_to_json
     from .storage import day_dir, save_text
@@ -293,7 +345,7 @@ def save_selections(cfg: Config, selections: list, log=log) -> None:
     from .storage import OUTPUT, today
     topics = topic_report(cfg, selections)
     log(f"Sujets : {save_text('topics.md', topics)}")
-    if len(selections) == len(cfg.briefings):          # full runs only, so days are comparable
+    if record_history and len(selections) == len(cfg.briefings):   # full runs only, so days are comparable
         append_topic_history(OUTPUT / "topic_history.csv", today(), selections)
     empty = [(sel.briefing_id, t) for sel in selections for t in sel.empty_topics]
     if empty:
@@ -306,9 +358,20 @@ class PrepareResult:
     selections: list
     resolve_stats: object
     enrich_stats: object
+    skipped: dict = field(default_factory=dict)   # briefing id → why no update is sent
 
 
-def prepare_day(cfg: Config, briefings: list[Briefing], partial: bool = False, log=log) -> PrepareResult:
+def quiet_updates(cfg: Config, selections: list, editions: dict) -> dict:
+    """Updates with too few new relevant articles: not worth a message (« rien de nouveau »)."""
+    need = cfg.settings.min_new_articles
+    return {sel.briefing_id: f"rien de nouveau : {len(sel.chosen)} article(s) nouveau(x) depuis "
+                             f"{editions[sel.briefing_id].since_label} (minimum {need})"
+            for sel in selections
+            if sel.briefing_id in editions and editions[sel.briefing_id].update and len(sel.chosen) < need}
+
+
+def prepare_day(cfg: Config, briefings: list[Briefing], partial: bool = False, log=log,
+                editions: dict | None = None) -> PrepareResult:
     """Everything before the AI: fetch → clean → dedupe → rank → real links → full text → cache.
     partial=True (collect --only): the day's cache is UPDATED, never wiped."""
     from .storage import load_articles, merge_cache, save_articles, save_text
@@ -322,7 +385,11 @@ def prepare_day(cfg: Config, briefings: list[Briefing], partial: bool = False, l
     log(report.split("## Points de vue")[0].split("## Échantillon")[0])
     log(f"Rapport complet : {save_text('collect.md', report)}")
     log("")
-    selections = rank_all(cfg, briefings, res.articles)
+    selections = rank_all(cfg, briefings, res.articles, editions)
+    skipped = quiet_updates(cfg, selections, editions or {})
+    for bid, why in skipped.items():
+        log(f"⏸ {bid} : {why} — pas d'envoi")
+    selections = [sel for sel in selections if sel.briefing_id not in skipped]
     resolved = resolve_selected(cfg, selections, res.articles)
     stats = enrich_selected(cfg, selections, res.articles)
     to_save = res.articles
@@ -334,5 +401,5 @@ def prepare_day(cfg: Config, briefings: list[Briefing], partial: bool = False, l
     log(f"Articles enregistrés : {save_articles(to_save)}")
     save_text("enrich.md", enrich_report(cfg, selections, stats, resolved))
     log("")
-    save_selections(cfg, selections, log)
-    return PrepareResult(res, selections, resolved, stats)
+    save_selections(cfg, selections, log, record_history=not partial)
+    return PrepareResult(res, selections, resolved, stats, skipped)

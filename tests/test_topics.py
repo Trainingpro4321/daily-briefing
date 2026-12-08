@@ -32,7 +32,7 @@ def test_topics_loaded_and_keywords_merged(cfg):
     names = [t.name for t in espace.topics]
     assert "Télescope James Webb" in names and len(names) == 6
     assert "Amazon Leo" in espace.keywords          # topic keywords merged into briefing keywords
-    assert sum(len(b.topics) for b in cfg.briefings) == 22
+    assert sum(len(b.topics) for b in cfg.briefings) == 26   # 21 of the brief + Mondiale split in 5
 
 
 def test_dominant_topic_cannot_take_all_places(cfg, monkeypatch):

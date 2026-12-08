@@ -24,7 +24,7 @@ def env(monkeypatch, tmp_path):
         collect=SimpleNamespace(fetches=[SimpleNamespace(ok=True, label="a", error="", via="primary", primary_error=""),
                                          SimpleNamespace(ok=False, label="dead feed", error="HTTP 404", via="primary", primary_error="")],
                                 articles=[1, 2, 3]),
-        resolve_stats=None, selections=[],
+        resolve_stats=None, selections=[], skipped={},
         enrich_stats=SimpleNamespace(count=lambda s: 0))
     monkeypatch.setattr(pipeline, "prepare_day", lambda *a, **kw: prep)
     monkeypatch.setattr(generate, "render_outputs", lambda *a, **kw: tmp_path / "index.html")
@@ -36,7 +36,7 @@ def quiet(*a, **kw):
 
 
 def test_one_crashing_briefing_does_not_stop_the_others(cfg, env, monkeypatch):
-    def gen(cfg, b, articles, log=None):
+    def gen(cfg, b, articles, log=None, edition=None):
         if b.id == "ia":
             raise KeyError("unexpected bug")            # not an LLMError: a real crash
         if b.id == "sante":
@@ -46,7 +46,7 @@ def test_one_crashing_briefing_does_not_stop_the_others(cfg, env, monkeypatch):
     rep = run_mod.run_daily(cfg, list(cfg.briefings), log=quiet)
     status = {b.id: b.status for b in rep.briefings}
     assert status["ia"] == "failed" and status["sante"] == "failed"
-    assert sum(1 for s in status.values() if s == "ok") == 5          # the 5 others were produced
+    assert sum(1 for s in status.values() if s == "ok") == len(status) - 2   # all the others were produced
     assert rep.exit_code == 1
     ok = next(b for b in rep.briefings if b.id == "espace")
     assert ok.warnings == ["jargon interne"] and ok.words == 1200
@@ -83,7 +83,7 @@ def test_send_without_telegram_configuration_is_a_failure(cfg, env, monkeypatch)
 
 def test_send_failed_briefing_gets_notice_and_run_still_fails(cfg, env, monkeypatch):
     from briefing import deliver
-    def gen(cfg, b, articles, log=None):
+    def gen(cfg, b, articles, log=None, edition=None):
         if b.id == "ia":
             raise LLMError("aucun modèle")
         return {"model": "m", "words": 1000}

@@ -32,6 +32,13 @@ max_words = 1500
 request_timeout_s = 20           # secondes avant d'abandonner un site qui ne répond pas
 user_agent = "Mozilla/5.0 (compatible; VeilleBot/1.0)"
 
+# Garde-fous contre les inventions (ajoutés le 07/12/2026)
+max_title_only = 8               # articles dont on n'a que le TITRE envoyés à l'IA, au maximum
+                                 # (au-delà, gardés seulement s'ils sont le seul article d'un point de
+                                 # vue requis ou d'un sujet suivi)
+fact_check = true                # une 2e IA relit chaque phrase de faits avec ses sources et retire
+                                 # ce qu'elles ne disent pas (≈ 1 appel gratuit de plus par synthèse)
+
 # Mots qui signalent un contenu promotionnel ou une rumeur : ces articles sont fortement pénalisés.
 exclude_keywords = [
   "sponsored", "partner content", "advertorial", "price prediction", "stocks to buy",
@@ -40,21 +47,40 @@ exclude_keywords = [
   "deals", "Cyber Monday", "Black Friday", "best buys", "gift guide", "on this day",
   "bons plans", "promo", "should you buy", "buy or sell", "stock to watch", "stocks to watch",
   "trading advice", "price prediction",
+  # Mouvements de cours en Bourse : du bruit de marché, pas une avancée du thème.
+  # (Les chutes du Bitcoin liées à la menace quantique restent volontairement permises : un
+  # grand sujet très repris ; l'IA juge s'il apporte quelque chose.)
+  "stock price", "share price", "shares fall", "shares rise", "shares surge", "shares plunge",
+  "shares drop", "shares soar", "stock falls", "stock rises", "stock surges", "stock plunges",
+  "stock jumps", "stock soars", "stocks lower", "stocks higher", "is a buy", "buy rating",
+  "analyst upgrade*", "price action", "cours de l'action",
 ]
 
 
 # -----------------------------------------------------------------------------
-#  HEURE D'ENVOI
+#  HEURES D'ENVOI
 # -----------------------------------------------------------------------------
-#  Les 7 synthèses sont envoyées chaque matin vers HH:20, heure UTC (heure universelle).
-#  Valeurs possibles : 0 à 12. Exemples :
+#  hour_utc : heure d'envoi des thèmes qui n'ont pas leur propre « send_hours_utc », vers HH:20,
+#  heure UTC (heure universelle). Valeurs possibles : 0 à 23. Exemples :
 #    hour_utc = 5  → envoi vers 05:20 UTC = 06:20 à Paris (hiver), 07:20 (été) ; 05:20 à Dakar ;
 #                     06:20 à Lagos et Kinshasa ; 07:20 au Caire et à Johannesburg ; 08:20 à Nairobi
-#    hour_utc = 4  → une heure plus tôt partout
 #  La rédaction prend environ 20 minutes : les messages arrivent vers HH:40.
-#  GitHub démarre parfois avec du retard (jusqu'à une heure) ; l'envoi n'a lieu qu'une fois par jour.
+#  GitHub démarre parfois avec du retard (jusqu'à une heure) ; chaque édition n'est envoyée qu'une fois.
+#
+#  PLUSIEURS ÉDITIONS PAR JOUR — dans un thème [[briefing]] : send_hours_utc = [5, 11, 17]
+#    - la 1re édition envoyée dans la journée est la synthèse complète ;
+#    - les suivantes sont de courtes MISES À JOUR : seulement les articles publiés depuis l'édition
+#      précédente, jamais un article déjà envoyé, 1 à 3 sujets ;
+#    - s'il y a moins de « min_new_articles » articles nouveaux, rien n'est envoyé (« rien de nouveau »).
+#  Coût : ~2,5 requêtes IA par édition (rédaction + vérification). Le compte OpenRouter gratuit
+#  permet 50 requêtes/jour (1000 après un achat unique de 10 $ de crédit) : « python -m briefing
+#  check-config » calcule le budget et prévient s'il y a trop d'éditions.
 [delivery]
 hour_utc = 5
+update_min_words = 120      # longueur d'une mise à jour
+update_max_words = 700
+min_new_articles = 5        # en dessous, la mise à jour n'est pas envoyée
+ai_requests_per_day = 50    # limite du compte IA (50 gratuit ; 1000 après 10 $ de crédit OpenRouter)
 
 
 # -----------------------------------------------------------------------------
@@ -73,6 +99,25 @@ google_news = true      # interroger Google Actualités avec les « queries » d
 decode_google_links = true
 publisher_rss_fallback = true
 bing_title_lookup = true
+# Article payant (page trop courte, ou refus HTTP 401/403) : deux contournements, essayés avant
+# de chercher le même sujet chez un autre média. Usages non prévus par les conditions des éditeurs.
+#  paywall_tricks   : retélécharger la page en se faisant passer pour Googlebot, Bingbot, l'aperçu
+#                     de liens Facebook, puis un navigateur venant de Google (sans cookies), et lire
+#                     le texte caché dans les données JSON-LD de la page.
+#  archive_fallback : la dernière copie de la page sur la Wayback Machine (archive.org), puis sur
+#                     archive.today (souvent bloqué : CAPTCHA). Aucune nouvelle copie n'est demandée.
+paywall_tricks = true
+archive_fallback = true
+# Dernier recours, si l'article reste illisible (paywall non contourné, ou seulement un titre
+# Google) : chercher le MÊME sujet sur Bing Actualités chez un autre média gratuit, vérifier que
+# c'est bien la même histoire, et utiliser ce texte. La synthèse cite alors ce média-là.
+# Pour la géopolitique, seulement un média de la MÊME région (le point de vue ne change pas).
+web_twin_search = true
+# Chaque matin, comparer chaque synthèse aux sujets « à la une » de Google Actualités (rubriques
+# Monde, Économie, Technologie, Sciences, Santé ; éditions US et France) et dire, pour chaque sujet
+# manqué, où il s'est perdu (absent de nos sources, mal classé, écarté par l'IA…). Mesure seulement :
+# ne change rien aux synthèses. ~10 téléchargements, aucun appel à l'IA. → benchmark.md
+benchmark = true
 
 bing_fallback = false   # si Google ne renvoie rien, essayer Bing Actualités
                         # (désactivé : Bing ne renvoyait aucun résultat RSS le 30/11/2026 ; de nouveau OK le 05/12)
@@ -114,6 +159,28 @@ cross_briefing_dedupe = true      # un même sujet n'apparaît que dans le thèm
 similar_story_threshold = 0.3     # 0 à 1 : au-delà, deux titres racontent le même événement
                                   # (mesuré sur les mots rares communs aux deux titres)
 
+#  « À LA UNE » : un sujet repris par beaucoup de médias différents est en principe l'actualité
+#  majeure du jour. Ces réglages font passer les grands sujets devant les articles de niche.
+relevance_cap = 9                 # plafond de pertinence : au-delà de ~3 mots-clés, un article n'est
+                                  # pas plus important (évite qu'un communiqué bourré de mots-clés
+                                  # passe devant un grand sujet)
+coverage_weight = 1.5             # poids du nombre de médias qui traitent le sujet (0 = ignoré)
+top_stories = 2                   # par thème, les 2 sujets les plus repris sont toujours retenus
+                                  # et placés en tête de la liste envoyée à l'IA
+top_story_min_outlets = 3         # ... s'ils sont traités par au moins 3 médias différents
+big_story_outlets = 5             # un sujet traité par 5 médias ou plus n'est plus pénalisé par les
+                                  # mots exclus DU THÈME (ex. « Bitcoin » en quantique, quand le
+                                  # bitcoin chute à cause d'une alerte quantique) ; les mots exclus
+                                  # généraux (publicité, promo…) s'appliquent toujours
+
+# Pas de doublon d'un jour à l'autre (ajouté le 07/12/2026). Les articles CITÉS dans une synthèse
+# envoyée sont mémorisés (sent_history.csv, branche history). Les jours suivants :
+#  - le même article (même lien ou même titre) n'est plus jamais proposé à l'IA ;
+#  - le même sujet raconté par un autre article est pénalisé, et l'IA est prévenue qu'il a déjà
+#    été envoyé : elle ne doit en parler que s'il y a un fait nouveau.
+repeat_window_days = 3            # nombre de jours précédents pris en compte (0 = désactivé)
+already_sent_factor = 0.35        # score × 0,35 pour un sujet déjà envoyé
+
 
 # -----------------------------------------------------------------------------
 #  MODÈLES D'IA (essayés dans l'ordre ; si l'un échoue, on passe au suivant)
@@ -142,6 +209,9 @@ model = "baidu/ernie-5.5-flash-preview:free"
 api_key_env = "OPENROUTER_API_KEY"
 max_output_tokens = 16000
 temperature = 0.3
+# 7 déc. 2026 : OpenRouter répond « unavailable for free » (HTTP 404). Désactivé : chaque essai
+# raté compte dans la limite de 50 requêtes/jour.
+enabled = false
 
 [[model]]
 id = "nemotron-ultra"
@@ -217,11 +287,11 @@ Tu reçois une liste numérotée d'articles publiés ces dernières 24 à 30 heu
 RÈGLES DE FOND
 - Tout fait d'actualité doit venir des articles fournis et être cité avec son numéro entre crochets, par exemple [3] ou [3, 12]. N'utilise que des numéros qui existent dans la liste. N'écris jamais d'URL.
 - Tout chiffre (montant, pourcentage, quantité, date) doit figurer dans un article cité. Si un chiffre n'est pas dans les articles, ne le donne pas.
-- Tu peux t'appuyer sur tes connaissances générales pour le contexte et l'analyse, mais jamais pour un fait récent.
+- Tu peux t'appuyer sur tes connaissances générales uniquement dans les rubriques Analyse et Monde / Afrique, pour le contexte : jamais pour un fait, un chiffre, une date ou un nom sur l'actualité. Si une information manque, écris « détails non disponibles » plutôt que de deviner.
 - Écarte les rumeurs, les spéculations, les fuites non vérifiées, les contenus promotionnels ou publicitaires, et les articles hors sujet.
 - Distingue toujours ce qui est réalisé, annoncé, revendiqué ou démontré.
 - Fusionne les articles qui parlent du même événement et croise leurs informations.
-- Hiérarchise : commence par ce qui a le plus d'impact.
+- Hiérarchise : ouvre (dans L'essentiel puis dans l'Analyse) par l'information la plus importante et la plus disruptive du jour, celle qui change la donne : rupture scientifique ou technologique, première mondiale, décision politique ou réglementaire majeure, choc de marché, escalade ou désescalade d'un conflit, basculement d'alliance. La ligne « Couverture » d'un article indique combien de médias traitent le sujet : un sujet très repris est en principe majeur ; ne l'écarte pas sans raison. Les annonces de routine (communiqués, contrats mineurs, nominations, nouveaux produits sans portée) passent après, dans les signaux faibles, ou sont écartées.
 - Si l'actualité du jour est pauvre sur ce thème, dis-le en une ou deux phrases au lieu de remplir avec des sujets mineurs.
 
 FORMAT (Markdown simple)
@@ -231,7 +301,7 @@ Respecte exactement cette structure :
 2 à 4 phrases qui résument ce qu'il faut retenir aujourd'hui.
 
 ## 🔎 Analyse
-Pour chaque sujet important (3 à 7 sujets) :
+Pour chaque sujet important (nombre et longueur : voir les règles techniques ci-dessous) :
 
 ### ▶ Titre court du sujet
 **Faits :** ce qui s'est passé, avec les chiffres clés et les acteurs [n].
@@ -243,7 +313,7 @@ Pour chaque sujet important (3 à 7 sujets) :
 ## 📡 Signaux faibles
 1 à 3 éléments discrets à surveiller dans les semaines à venir [n].
 
-N'utilise pas de tableaux. Longueur : entre 600 et 1500 mots selon la richesse de l'actualité du jour."""
+N'utilise pas de tableaux. Longueur : fixée pour chaque thème (voir les règles techniques ci-dessous), selon la richesse de l'actualité du jour."""
 
 
 # =============================================================================
@@ -1275,6 +1345,17 @@ tier = 2
 kind = "general"
 
 [[feed]]
+id = "science_et_vie"
+name = "Science et Vie"
+url = "https://www.science-et-vie.com/feed"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Ajouté le 8 déc. 2026 : 3 des 5 sujets santé « à la une » de Google ce jour-là venaient de ce magazine."
+
+[[feed]]
 id = "pour_la_science"
 name = "Pour la Science"
 url = "https://www.pourlascience.fr/rss.xml"
@@ -1419,6 +1500,285 @@ affiliation = "independent"
 tier = 1
 kind = "general"
 note = "Payant en partie"
+
+
+# ---- Actualité générale et régions peu couvertes (ajoutés le 05/12/2026) -------
+#  Flux testés le 05/12/2026. Tous servent au thème Géopolitique.
+
+[[feed]]
+id = "guardian_world"
+name = "The Guardian"
+url = "https://www.theguardian.com/world/rss"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 1
+kind = "general"
+
+[[feed]]
+id = "nyt_world"
+name = "The New York Times"
+url = "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+site = "nytimes.com"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Payant"
+
+[[feed]]
+id = "wapo_world"
+name = "The Washington Post"
+url = "https://feeds.washingtonpost.com/rss/world"
+site = "washingtonpost.com"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Payant"
+
+[[feed]]
+id = "npr_world"
+name = "NPR"
+url = "https://feeds.npr.org/1004/rss.xml"
+site = "npr.org"
+region = "western"
+language = "en"
+affiliation = "public"
+tier = 1
+kind = "general"
+note = "Radio publique américaine"
+
+[[feed]]
+id = "dw_world"
+name = "DW"
+url = "https://rss.dw.com/rdf/rss-en-world"
+site = "dw.com"
+region = "western"
+language = "en"
+affiliation = "public"
+tier = 1
+kind = "general"
+note = "Deutsche Welle, audiovisuel public allemand"
+
+[[feed]]
+id = "euronews"
+name = "Euronews"
+url = "https://www.euronews.com/rss?level=theme&name=news"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "sky_news_world"
+name = "Sky News"
+url = "https://feeds.skynews.com/feeds/rss/world.xml"
+site = "news.sky.com"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "foreign_policy"
+name = "Foreign Policy"
+url = "https://foreignpolicy.com/feed/"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Analyses de politique étrangère (Washington). Payant en partie"
+
+[[feed]]
+id = "foreign_affairs"
+name = "Foreign Affairs"
+url = "https://www.foreignaffairs.com/rss.xml"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Revue du Council on Foreign Relations (New York). Payant en partie"
+
+[[feed]]
+id = "the_diplomat"
+name = "The Diplomat"
+url = "https://thediplomat.com/feed/"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Analyses sur l'Asie-Pacifique"
+
+[[feed]]
+id = "economist_latest"
+name = "The Economist"
+url = "https://www.economist.com/latest/rss.xml"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 1
+kind = "general"
+note = "Toutes rubriques (la rubrique International seule publie trop peu). Payant"
+
+[[feed]]
+id = "politico_europe"
+name = "Politico Europe"
+url = "https://www.politico.eu/feed/"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Texte complet dans le flux"
+
+[[feed]]
+id = "le_grand_continent"
+name = "Le Grand Continent"
+url = "https://legrandcontinent.eu/fr/feed/"
+region = "western"
+language = "fr"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Revue de géopolitique (Paris). Texte complet dans le flux"
+
+[[feed]]
+id = "middle_east_eye"
+name = "Middle East Eye"
+url = "https://www.middleeasteye.net/rss"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Basé à Londres, spécialisé Moyen-Orient"
+
+[[feed]]
+id = "al_monitor"
+name = "Al-Monitor"
+url = "https://www.al-monitor.com/rss"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Basé à Washington, spécialisé Moyen-Orient"
+
+[[feed]]
+id = "middle_east_monitor"
+name = "Middle East Monitor"
+url = "https://www.middleeastmonitor.com/feed/"
+region = "western"
+language = "en"
+affiliation = "independent"
+tier = 3
+kind = "general"
+note = "Basé à Londres, ligne militante pro-palestinienne"
+
+[[feed]]
+id = "gulf_news"
+name = "Gulf News"
+url = "https://gulfnews.com/feed"
+region = "arab_gulf"
+language = "en"
+affiliation = "state_aligned"
+tier = 2
+kind = "general"
+note = "Dubaï (Émirats)"
+
+[[feed]]
+id = "saudi_gazette"
+name = "Saudi Gazette"
+url = "https://saudigazette.com.sa/rssFeed/74"
+region = "arab_gulf"
+language = "en"
+affiliation = "state_aligned"
+tier = 2
+kind = "general"
+note = "Djeddah (Arabie saoudite)"
+
+[[feed]]
+id = "iran_international"
+name = "Iran International"
+url = "https://www.iranintl.com/en/feed"
+region = "iranian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Chaîne d'opposition en exil (Londres) : contrepoint aux médias d'État iraniens"
+
+[[feed]]
+id = "moscow_times"
+name = "The Moscow Times"
+url = "https://www.themoscowtimes.com/rss/news"
+region = "russian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Média russe indépendant en exil (Amsterdam)"
+
+[[feed]]
+id = "novaya_gazeta_europe"
+name = "Novaya Gazeta Europe"
+url = "https://novayagazeta.eu/feed/rss/en"
+region = "russian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Média russe indépendant en exil (Riga)"
+
+[[feed]]
+id = "the_insider"
+name = "The Insider"
+url = "https://theins.ru/en/feed"
+region = "russian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+note = "Média d'enquête russe en exil. Texte complet dans le flux"
+
+[[feed]]
+id = "toi_world"
+name = "The Times of India"
+url = "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms"
+region = "indian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "ndtv_world"
+name = "NDTV"
+url = "https://feeds.feedburner.com/ndtvnews-world-news"
+site = "ndtv.com"
+region = "indian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
+
+[[feed]]
+id = "economic_times"
+name = "The Economic Times"
+url = "https://economictimes.indiatimes.com/rssfeedsdefault.cms"
+region = "indian"
+language = "en"
+affiliation = "independent"
+tier = 2
+kind = "general"
 
 # =============================================================================
 #  MÉDIAS CONNUS (trouvés par la recherche Google Actualités)
@@ -1651,48 +2011,171 @@ domains = ["science.org"]
 #   instructions      consignes données à l'IA pour ce thème
 #   special_section   section supplémentaire insérée dans la structure (facultatif)
 #   share_stories     true = peut garder un sujet aussi traité par un autre thème (facultatif)
+#   min_words, max_words  longueur de CE thème (facultatif ; sinon [general] : 600 à 1500 mots).
+#                     Moins de 1000 mots : synthèse courte, 2 à 4 sujets.
+#   exclude_strict    un article qui contient un de ces mots ne va JAMAIS dans ce thème, même
+#                     un très grand sujet (facultatif ; ex. la géopolitique mondiale laisse tout
+#                     ce qui touche l'Iran et le Golfe au thème « Crise Iran–Golfe »)
+#   send_hours_utc    plusieurs éditions par jour, ex. [5, 11, 17] (facultatif ; voir [delivery])
 
 # ------------------------------------------------------------------ 1
 [[briefing]]
-id = "quantique"
-emoji = "🔬"
-title = "Quantique"
-subtopics = "usages des technologies quantiques, physique quantique"
+id = "geopolitique"
+emoji = "🌍"
+title = "Géopolitique – Crise Iran–Golfe"
+subtopics = "crise Iran et pays du Golfe : diplomatie, nucléaire, sanctions, sécurité maritime, énergie"
 topics = [
-  { name = "Usages des technologies quantiques", keywords = ["quantum comput*", "quantum computer*", "quantum sens*", "quantum communic*", "quantum network*", "post-quantum", "quantum cryptograph*", "quantum key", "qubit*", "quantum advantage", "informatique quantique", "ordinateur quantique", "capteur* & quantique*", "technologies quantiques", "ordinateurs quantiques", "calcul quantique", "communication* & quantique*", "cryptographie quantique", "post-quantique", "avantage quantique"] },
-  { name = "Physique quantique", keywords = ["quantum physic*", "entanglement", "quantum material*", "quantum optic*", "quantum state*", "superposition", "quantum gravity", "physique quantique", "intrication", "quantique*", "matériau* & quantique*", "optique quantique", "gravité quantique", "état* & quantique*"] },
+  { name = "Crise Iran – pays du Golfe", keywords = ["Iran", "Tehran", "Hormuz", "Gulf", "Saudi", "Qatar", "Emirates", "UAE", "Houthi*", "Téhéran", "Golfe", "إيران", "الخليج"] },
 ]
 feeds = [
-  "arxiv_quant_ph", "phys_org_quantum", "quanta", "quantum_insider",
-  "physics_world", "quantum_computing_report",
-  # Francophones
-  "futura", "sciences_avenir", "lemonde_sciences", "pour_la_science", "cnrs_journal",
+  # Occidental
+  "bbc_world", "france24_fr", "rfi_afrique",
+  "lemonde_international", "franceinfo_monde", "rfi_monde", "lefigaro_international",
+  "liberation_international", "courrier_international", "iris_france",
+  "lemonde_afrique", "france24_afrique", "bbc_afrique",
+  "guardian_world", "nyt_world", "wapo_world", "npr_world", "dw_world", "euronews", "sky_news_world",
+  "foreign_policy", "foreign_affairs", "the_diplomat", "economist_latest", "politico_europe",
+  "le_grand_continent", "middle_east_eye", "al_monitor", "middle_east_monitor",
+  # Chinois
+  "scmp", "cgtn_world", "cgtn_sitemap",
+  # Arabe et Golfe (Qatar, Émirats, Arabie saoudite)
+  "aljazeera", "aljazeera_arabic", "the_national", "asharq_al_awsat", "aljazeera_sitemap",
+  "gulf_news", "saudi_gazette",
+  # Iranien
+  "tehran_times", "irna_en", "mehr_en", "iran_international",
+  # Russe
+  "tass", "rt", "meduza_en", "sputnik_afrique",
+  "moscow_times", "novaya_gazeta_europe", "the_insider",
+  # Indien
+  "the_hindu_intl", "hindustan_times_world", "indian_express_sitemap", "the_hindu_sitemap",
+  "toi_world", "ndtv_world", "economic_times",
+  # Africain
+  "jeune_afrique", "allafrica", "daily_maverick", "premium_times", "seneweb",
+  "africanews_fr", "lesoleil_sn",
 ]
 queries = [
-  { q = '"quantum computing" OR "quantum computer" OR qubits', edition = "en" },
-  { q = '"quantum sensing" OR "quantum communication" OR "quantum network" OR "post-quantum"', edition = "en" },
-  { q = '"quantum physics" OR "quantum entanglement" OR "quantum materials"', edition = "en" },
-  { q = 'quantum China OR "quantum satellite" OR Zuchongzhi OR Jiuzhang', edition = "en" },
-  { q = '"informatique quantique" OR "physique quantique" OR "technologies quantiques"', edition = "fr" },
+  { q = 'Iran OR Tehran OR "Strait of Hormuz"', edition = "en" },
+  { q = '"Gulf states" OR "Saudi Arabia" OR "United Arab Emirates" OR Qatar OR "Persian Gulf"', edition = "en" },
+  { q = 'site:globaltimes.cn OR site:news.cgtn.com OR site:english.news.cn', edition = "en" },
+  { q = 'Iran OR "golfe Persique" OR Ormuz OR Houthis', edition = "fr" },
+  { q = 'إيران OR الخليج', edition = "ar" },
 ]
 keywords = [
-  "quantum", "qubit", "qubits", "entanglement", "superconducting", "trapped ion", "photonic",
-  "post-quantum", "Zuchongzhi", "Jiuzhang",
-  "quantique", "intrication", "cryptographie post-quantique",
-  "كمومي", "الحوسبة الكمومية",
+  "Iran", "Iranian", "Tehran", "Hormuz", "Persian Gulf", "Gulf", "Saudi", "Emirates", "UAE", "Qatar",
+  "Oman", "Bahrain", "Kuwait", "Red Sea", "Houthi*", "Yemen", "IAEA", "Khamenei", "IRGC",
+  "Revolutionary Guard*", "Iran & nuclear", "Iran & sanctions", "Iran & ceasefire",
+  "Téhéran", "iranien*", "Golfe", "Arabie saoudite", "Émirats", "Yémen", "mer Rouge", "AIEA",
+  "Gardiens de la révolution",
+  "إيران", "طهران", "الخليج", "هرمز", "السعودية", "الحوثي", "اليمن",
 ]
-exclude = [
-  "quantum stock*", "Bitcoin", "Ethereum", "blockchain", "crypto", "cryptocurrenc*", "crypto market*",
-  "token", "tokens", "DeFi",  # pas « crypto* » : bloquerait « cryptography » (sujet central)
-  "LayerZero", "Aptos", "Solana", "Zcash", "wallet*",
-]
-instructions = """Lecteur de niveau expert en physique : utilise le vocabulaire technique (qubits physiques et logiques, taux d'erreur, fidélité, temps de cohérence, correction d'erreurs, architectures : supraconducteurs, ions piégés, photonique, atomes neutres, spins).
-Distingue clairement un résultat de laboratoire, un prototype, un produit commercial et une annonce marketing. Sois critique sur les revendications d'« avantage quantique » : précise si elles sont contestées ou vérifiées indépendamment.
-Les articles arXiv sont des prépublications non relues par les pairs : signale-le, et ne retiens que les travaux réellement marquants.
-Suis la course entre États-Unis, Chine, Europe et autres pays, les financements publics et privés, et les applications concrètes (chimie, matériaux, finance, cybersécurité, capteurs, navigation, imagerie).
-Angle Afrique : formation et recherche quantiques sur le continent, coopérations internationales, enjeux de la cryptographie post-quantique pour les banques, opérateurs télécoms et États africains."""
+exclude = []
+required_regions = ["western", "chinese", "arab_gulf", "iranian", "russian", "indian", "african"]
+# La géopolitique peut garder un sujet déjà traité par un autre thème (angle différent :
+# ex. Starlink en Iran = technologie dans « Espace », conflit dans « Géopolitique »).
+share_stories = true
+special_section = """## 🧭 Lecture croisée des points de vue
+Pour les 2 événements majeurs du jour, comparer comment les présentent les médias de chaque région, uniquement à partir des articles fournis (la région et l'affiliation de chaque média sont indiquées dans la liste). Pour chaque événement, une ligne par point de vue, dans cet ordre, sans en omettre aucun :
+- **Occidental :** …
+- **Chinois :** …
+- **Arabe et Golfe :** …
+- **Iranien :** …
+- **Russe :** …
+- **Indien :** …
+- **Africain :** …
+Si aucun article d'une région ne traite de l'événement, écris « absent des articles du jour » sur sa ligne au lieu de l'imaginer. Une seule phrase par point de vue : nomme le média, signale les médias d'État, et dis ce que son cadrage met en avant ou passe sous silence."""
+instructions = """Niveau expert en relations internationales. Le lecteur tient ABSOLUMENT à la pluralité des points de vue : la section « Lecture croisée » est obligatoire et doit être substantielle.
+Comme la lecture croisée occupe de la place, limite la section Analyse à 3 ou 4 sujets, pour rester sous la longueur maximale.
+Indique l'affiliation d'un média quand elle éclaire son point de vue (média d'État, média public, média proche du pouvoir).
+Distingue faits établis, déclarations officielles et accusations. Écarte les rumeurs, les spéculations et les fuites non vérifiées.
+Crise Iran–Golfe : diplomatie, nucléaire, sanctions, sécurité maritime (Ormuz, mer Rouge), pétrole et gaz, rôle des puissances extérieures (États-Unis, Chine, Russie, Europe, Inde, Turquie). Le reste de la géopolitique mondiale a son propre thème : ne le traite pas ici.
+Angle Afrique : conséquences sur les prix de l'énergie, le commerce et le transport maritime, les diasporas africaines dans le Golfe, les investissements du Golfe et de la Chine en Afrique, et le positionnement diplomatique des pays africains."""
 
 # ------------------------------------------------------------------ 2
+[[briefing]]
+id = "monde"
+emoji = "🌍"
+title = "Géopolitique – Mondiale"
+subtopics = "géopolitique mondiale hors crise Iran–Golfe : grandes puissances, conflits, alliances, organisations internationales"
+topics = [
+  { name = "Ukraine – Russie", keywords = ["Ukraine", "Ukrainian", "Kyiv", "Zelensk*", "Russia", "Kremlin", "Putin", "Ukraine & Russie", "Kiev", "Poutine", "أوكرانيا", "روسيا"] },
+  { name = "Proche-Orient (Israël, Gaza, Liban, Syrie)", keywords = ["Israel", "Gaza", "West Bank", "Lebanon", "Hezbollah", "Syria", "Netanyahu", "Eisenkot", "Israël", "Cisjordanie", "Liban", "Syrie", "إسرائيل", "غزة"] },
+  { name = "Asie-Pacifique (Chine, Taïwan, Corées)", keywords = ["China & Taiwan", "Taiwan", "South China Sea", "North Korea", "Kim Jong*", "Xi Jinping", "Beijing & Washington", "Taïwan", "mer de Chine", "Corée du Nord", "Pékin & Washington"] },
+  { name = "Afrique et Sahel", keywords = ["Sahel", "African Union", "Mali", "Burkina Faso", "Niger & junta", "Sudan", "Ethiopia", "Congo & M23", "Union africaine", "Alliance des États du Sahel", "Soudan", "Éthiopie", "RDC"] },
+  { name = "Diplomatie, sommets et organisations internationales", keywords = ["G20", "G7", "BRICS", "NATO", "Security Council", "United Nations", "summit", "OTAN", "ONU", "sommet", "Conseil de sécurité"] },
+]
+feeds = [
+  # Occidental
+  "bbc_world", "france24_fr", "rfi_afrique",
+  "lemonde_international", "franceinfo_monde", "rfi_monde", "lefigaro_international",
+  "liberation_international", "courrier_international", "iris_france",
+  "lemonde_afrique", "france24_afrique", "bbc_afrique",
+  "guardian_world", "nyt_world", "wapo_world", "npr_world", "dw_world", "euronews", "sky_news_world",
+  "foreign_policy", "foreign_affairs", "the_diplomat", "economist_latest", "politico_europe",
+  "le_grand_continent", "middle_east_eye", "al_monitor", "middle_east_monitor",
+  # Chinois
+  "scmp", "cgtn_world", "cgtn_sitemap",
+  # Arabe et Golfe (Qatar, Émirats, Arabie saoudite)
+  "aljazeera", "aljazeera_arabic", "the_national", "asharq_al_awsat", "aljazeera_sitemap",
+  "gulf_news", "saudi_gazette",
+  # Iranien
+  "tehran_times", "irna_en", "mehr_en", "iran_international",
+  # Russe
+  "tass", "rt", "meduza_en", "sputnik_afrique",
+  "moscow_times", "novaya_gazeta_europe", "the_insider",
+  # Indien
+  "the_hindu_intl", "hindustan_times_world", "indian_express_sitemap", "the_hindu_sitemap",
+  "toi_world", "ndtv_world", "economic_times",
+  # Africain
+  "jeune_afrique", "allafrica", "daily_maverick", "premium_times", "seneweb",
+  "africanews_fr", "lesoleil_sn",
+]
+queries = [
+  { q = 'geopolitics OR "foreign policy" OR "UN Security Council" OR BRICS OR G20', edition = "en" },
+  { q = 'Ukraine OR Russia OR Taiwan OR "North Korea" OR Gaza OR Sahel', edition = "en" },
+  { q = 'site:globaltimes.cn OR site:news.cgtn.com OR site:english.news.cn', edition = "en" },
+  { q = 'géopolitique OR diplomatie OR "Conseil de sécurité" OR sommet', edition = "fr" },
+  { q = 'Sahel OR "Union africaine" OR "Alliance des États du Sahel"', edition = "fr" },
+  { q = 'أوكرانيا OR روسيا OR الصين OR غزة', edition = "ar" },
+]
+keywords = [
+  "geopolitic*", "foreign minister", "foreign policy", "diplomacy", "summit", "ceasefire", "peace talks",
+  "sanctions", "war", "invasion", "election*", "coup", "tariff*", "trade war", "United Nations", "UN",
+  "China", "Beijing", "Xi Jinping", "Kremlin", "Putin", "NATO", "Europe", "European Union", "Turkey",
+  "Pakistan", "India & China", "Venezuela", "Cuba",
+  "géopolitique", "diplomatie", "cessez-le-feu", "guerre", "coup d'État", "Chine", "Pékin", "Russie",
+  "Union européenne", "Turquie",
+  "أوكرانيا", "روسيا", "الصين", "إسرائيل", "غزة",
+]
+# Tout ce qui touche l'Iran et le Golfe va au thème « Crise Iran–Golfe », jamais ici :
+exclude_strict = [
+  "Iran", "Iranian", "Tehran", "Hormuz", "Persian Gulf", "Gulf states", "Gulf countries", "Houthi*",
+  "Saudi", "Qatar", "UAE", "Emirates", "Bahrain", "Oman", "Kuwait", "IRGC", "Khamenei",
+  "Téhéran", "iranien*", "golfe Persique", "pays du Golfe", "Houthis", "Arabie saoudite", "Émirats",
+  "إيران", "الخليج",
+]
+exclude = []
+required_regions = ["western", "chinese", "arab_gulf", "iranian", "russian", "indian", "african"]
+# La géopolitique peut garder un sujet déjà traité par un autre thème (angle différent :
+# ex. Starlink en Iran = technologie dans « Espace », conflit dans « Géopolitique »).
+share_stories = true
+special_section = """## 🧭 Lecture croisée des points de vue
+Pour les 2 événements majeurs du jour, comparer comment les présentent les médias de chaque région, uniquement à partir des articles fournis (la région et l'affiliation de chaque média sont indiquées dans la liste). Pour chaque événement, une ligne par point de vue, dans cet ordre, sans en omettre aucun :
+- **Occidental :** …
+- **Chinois :** …
+- **Arabe et Golfe :** …
+- **Iranien :** …
+- **Russe :** …
+- **Indien :** …
+- **Africain :** …
+Si aucun article d'une région ne traite de l'événement, écris « absent des articles du jour » sur sa ligne au lieu de l'imaginer. Une seule phrase par point de vue : nomme le média, signale les médias d'État, et dis ce que son cadrage met en avant ou passe sous silence."""
+instructions = """Niveau expert en relations internationales. Le lecteur tient ABSOLUMENT à la pluralité des points de vue : la section « Lecture croisée » est obligatoire et doit être substantielle.
+Comme la lecture croisée occupe de la place, limite la section Analyse à 3 ou 4 sujets, pour rester sous la longueur maximale.
+Indique l'affiliation d'un média quand elle éclaire son point de vue (média d'État, média public, média proche du pouvoir).
+Distingue faits établis, déclarations officielles et accusations. Écarte les rumeurs, les spéculations et les fuites non vérifiées.
+Géopolitique mondiale : rapports de force entre grandes puissances, conflits, alliances, organisations internationales, BRICS. La crise Iran–Golfe a son propre thème : ne la traite pas ici.
+Angle Afrique : conséquences sur les prix de l'énergie, le commerce et le transport maritime, les investissements chinois, européens et russes en Afrique, et le positionnement diplomatique des pays africains."""
+
+# ------------------------------------------------------------------ 3
 [[briefing]]
 id = "espace"
 emoji = "🚀"
@@ -1711,7 +2194,7 @@ feeds = [
   "spaceflight_now", "nasaspaceflight", "universe_today", "space_in_africa",
   "cgtn_sitemap", "the_hindu_sitemap", "advanced_tv_satellite", "esa_webb",
   # Francophones
-  "ciel_espace", "futura", "sciences_avenir", "lemonde_sciences", "numerama", "pour_la_science",
+  "ciel_espace", "futura", "sciences_avenir", "science_et_vie", "lemonde_sciences", "numerama", "pour_la_science",
 ]
 queries = [
   { q = '"James Webb" OR JWST', edition = "en" },
@@ -1744,7 +2227,7 @@ Pour SpaceX et Starlink : écarte les déclarations promotionnelles et les prome
 Suis la compétition des constellations en orbite basse (Starlink, Kuiper, OneWeb, Guowang, Qianfan) et le programme spatial chinois (station Tiangong, Lune, Mars, lanceurs, coopérations internationales).
 Angle Afrique : autorisations, interdictions et prix de Starlink selon les pays, accès à Internet dans les zones rurales, souveraineté numérique, Agence spatiale africaine et agences nationales, satellites africains, coopérations spatiales avec la Chine et les autres puissances."""
 
-# ------------------------------------------------------------------ 3
+# ------------------------------------------------------------------ 4
 [[briefing]]
 id = "ia"
 emoji = "🤖"
@@ -1790,53 +2273,6 @@ Pour la robotique, suis les robots humanoïdes et industriels, la production en 
 Suis aussi la régulation, la gouvernance et les débats sur la sécurité de l'IA, ainsi que la géopolitique des puces et du calcul.
 Angle Afrique : adoption, langues africaines, centres de données, emploi, start-up, talents et politiques publiques sur le continent."""
 
-# ------------------------------------------------------------------ 4
-[[briefing]]
-id = "sante"
-emoji = "🧬"
-title = "Santé & sciences du vivant"
-subtopics = "usages des neurosciences, nanobiologie, technologies de santé disruptives"
-topics = [
-  { name = "Applications des neurosciences", keywords = ["neuroscien*", "neurotechnolog*", "neuron*", "brain", "brain-computer interface", "brain implant", "EEG", "Neuralink", "cerveau", "neurosciences", "neurone*", "cérébra*", "interface* cerveau-machine", "implant* & cerveau", "neurodégénérati*", "Alzheimer", "Parkinson", "maladie de Charcot"] },
-  { name = "Nanobiologie", keywords = ["nanomedicine", "nanoparticle*", "nanobio*", "nanorobot*", "nanocarrier*", "nanotechnolog*", "nanomédecine", "nanoparticule*", "nanotechnologie*", "nanomédicament*"] },
-  { name = "Technologies de santé disruptives", keywords = ["gene therapy", "gene editing", "CRISPR", "mRNA", "cell therapy", "medical AI", "AI & diagnos*", "drug discovery", "clinical trial", "organoid*", "biomarker*", "thérapie génique", "essai clinique", "thérapies géniques", "thérapie* cellulaire*", "édition du génome", "édition génomique", "ARN messager", "ARNm", "essais cliniques", "IA & médic*", "IA & diagnostic*", "organoïde*", "biomarqueur*", "découverte de médicaments"] },
-]
-feeds = [
-  "nature", "sciencedaily_neuro", "sciencedaily_nano", "stat_news",
-  "nature_medicine", "medrxiv", "biorxiv_neuro",
-  "down_to_earth_sitemap",
-  # Francophones
-  "inserm", "futura", "sciences_avenir", "lemonde_sciences", "lefigaro_sciences", "pour_la_science", "theconversation_fr",
-]
-queries = [
-  { q = 'neuroscience OR neurotechnology OR "brain-computer interface" OR "brain implant"', edition = "en" },
-  { q = 'nanomedicine OR nanobiotechnology OR "nanoparticle therapy" OR nanorobots', edition = "en" },
-  { q = '"gene therapy" OR "gene editing" OR CRISPR OR "mRNA vaccine" OR "cell therapy"', edition = "en" },
-  { q = '"AI drug discovery" OR "AI diagnostics" OR "medical AI"', edition = "en" },
-  { q = 'Africa "health innovation" OR "malaria vaccine" OR "sickle cell" therapy', edition = "en" },
-  { q = 'neurosciences OR nanomédecine OR "thérapie génique" OR "innovation médicale"', edition = "fr" },
-  # Ajoutée le 30/11/2026 : nanobiologie
-  { q = '"nanoparticle" "drug delivery" OR "lipid nanoparticles" OR nanocarrier OR "DNA nanotechnology"', edition = "en" },
-]
-keywords = [
-  "neuroscience", "neurotechnology", "brain-computer interface", "brain implant", "neuron*", "brain",
-  "nanomedicine", "nanoparticle*", "nanobio*", "nanorobot*",
-  "gene therapy", "gene editing", "CRISPR", "mRNA", "cell therapy", "clinical trial", "drug discovery",
-  "FDA", "malaria", "sickle cell", "tuberculosis", "vaccin*",
-  "Alzheimer*", "Parkinson*", "ALS", "cancer", "tumor*", "tumour*", "Neuralink", "EEG",
-  "organoid*", "biomarker*", "diagnostic*", "Ebola", "HIV", "antibiotic*", "drug delivery",
-  "psychedelic*", "mental health", "stem cell*", "prosthe*",
-  "neurosciences", "nanomédecine", "thérapie génique", "essai clinique", "paludisme", "drépanocytose",
-  "implant cérébral", "cancer", "maladie d'Alzheimer",
-  "علم الأعصاب", "لقاح",
-]
-exclude = ["neuroscience says", "science says", "stocks", "summit opens", "raises Rs"]
-instructions = """Niveau expert en biologie et médecine. Pour chaque avancée, précise le type d'étude (in vitro, animal, essai clinique de phase I/II/III, étude observationnelle), la taille de l'échantillon, la revue, et si l'étude est relue par les pairs ou en prépublication.
-Distingue preuve de concept et application clinique, et indique le statut réglementaire quand il est connu (FDA, EMA, autres agences).
-Écarte les communiqués promotionnels et les promesses de « révolution » sans données.
-Usages des neurosciences : interfaces cerveau-machine, neurotechnologies, santé mentale, éducation et apprentissage, mais aussi neuromarketing et usages militaires, avec leurs enjeux éthiques.
-Angle Afrique : pertinence pour les maladies prioritaires sur le continent (paludisme, drépanocytose, tuberculose, VIH, maladies tropicales négligées), coût, accès, essais cliniques et production locale."""
-
 # ------------------------------------------------------------------ 5
 [[briefing]]
 id = "defense"
@@ -1877,84 +2313,103 @@ Reste au niveau de l'analyse stratégique et technologique."""
 
 # ------------------------------------------------------------------ 6
 [[briefing]]
-id = "geopolitique"
-emoji = "🌍"
-title = "Géopolitique & crise Iran–Golfe"
-subtopics = "géopolitique mondiale, crise Iran et pays du Golfe"
+id = "quantique"
+emoji = "⚛️"
+title = "Quantique"
+min_words = 300   # complète (jusqu'à 1500 mots), ou courte les jours calmes
+subtopics = "usages des technologies quantiques, physique quantique"
 topics = [
-  { name = "Géopolitique mondiale", keywords = ["Ukraine", "Russia", "Taiwan", "NATO", "Gaza", "Israel", "BRICS", "G20", "Security Council", "summit", "Sahel", "African Union", "Kim Jong*", "geopolitic*", "géopolitique", "OTAN", "ONU"] },
-  { name = "Crise Iran – pays du Golfe", keywords = ["Iran", "Tehran", "Hormuz", "Gulf", "Saudi", "Qatar", "Emirates", "UAE", "Houthi*", "Téhéran", "Golfe", "إيران", "الخليج"] },
+  { name = "Usages des technologies quantiques", keywords = ["quantum comput*", "quantum computer*", "quantum sens*", "quantum communic*", "quantum network*", "post-quantum", "quantum cryptograph*", "quantum key", "qubit*", "quantum advantage", "informatique quantique", "ordinateur quantique", "capteur* & quantique*", "technologies quantiques", "ordinateurs quantiques", "calcul quantique", "communication* & quantique*", "cryptographie quantique", "post-quantique", "avantage quantique"] },
+  { name = "Physique quantique", keywords = ["quantum physic*", "entanglement", "quantum material*", "quantum optic*", "quantum state*", "superposition", "quantum gravity", "physique quantique", "intrication", "quantique*", "matériau* & quantique*", "optique quantique", "gravité quantique", "état* & quantique*"] },
 ]
 feeds = [
-  # Occidental
-  "bbc_world", "france24_fr", "rfi_afrique",
-  "lemonde_international", "franceinfo_monde", "rfi_monde", "lefigaro_international",
-  "liberation_international", "courrier_international", "iris_france",
-  "lemonde_afrique", "france24_afrique", "bbc_afrique",
-  # Chinois
-  "scmp", "cgtn_world", "cgtn_sitemap",
-  # Arabe et Golfe (Qatar, Émirats, Arabie saoudite)
-  "aljazeera", "aljazeera_arabic", "the_national", "asharq_al_awsat", "aljazeera_sitemap",
-  # Iranien
-  "tehran_times", "irna_en", "mehr_en",
-  # Russe
-  "tass", "rt", "meduza_en", "sputnik_afrique",
-  # Indien
-  "the_hindu_intl", "hindustan_times_world", "indian_express_sitemap", "the_hindu_sitemap",
-  # Africain
-  "jeune_afrique", "allafrica", "daily_maverick", "premium_times", "seneweb",
-  "africanews_fr", "lesoleil_sn",
+  "arxiv_quant_ph", "phys_org_quantum", "quanta", "quantum_insider",
+  "physics_world", "quantum_computing_report",
+  # Francophones
+  "futura", "sciences_avenir", "science_et_vie", "lemonde_sciences", "pour_la_science", "cnrs_journal",
 ]
 queries = [
-  { q = 'Iran OR Tehran OR "Strait of Hormuz"', edition = "en" },
-  { q = '"Gulf states" OR "Saudi Arabia" OR "United Arab Emirates" OR Qatar OR "Persian Gulf"', edition = "en" },
-  { q = 'geopolitics OR "foreign policy" OR "UN Security Council" OR BRICS OR G20', edition = "en" },
-  { q = 'site:globaltimes.cn OR site:news.cgtn.com OR site:english.news.cn', edition = "en" },
-  { q = 'Iran OR "golfe Persique" OR géopolitique OR diplomatie', edition = "fr" },
-  { q = 'Sahel OR "Union africaine" OR "Alliance des États du Sahel"', edition = "fr" },
-  { q = 'إيران OR الخليج', edition = "ar" },
+  { q = '"quantum computing" OR "quantum computer" OR qubits', edition = "en" },
+  { q = '"quantum sensing" OR "quantum communication" OR "quantum network" OR "post-quantum"', edition = "en" },
+  { q = '"quantum physics" OR "quantum entanglement" OR "quantum materials"', edition = "en" },
+  { q = 'quantum China OR "quantum satellite" OR Zuchongzhi OR Jiuzhang', edition = "en" },
+  { q = '"informatique quantique" OR "physique quantique" OR "technologies quantiques"', edition = "fr" },
 ]
 keywords = [
-  "Iran", "Tehran", "Hormuz", "Gulf", "Saudi", "Emirates", "UAE", "Qatar", "Oman", "Bahrain",
-  "Kuwait", "Red Sea", "Houthi", "sanctions", "nuclear", "IAEA", "BRICS", "G20", "Security Council",
-  "diplomacy", "summit", "ceasefire", "Sahel", "African Union", "geopolitic*", "foreign minister",
-  "foreign policy", "Ukraine", "Russia", "Kremlin", "Putin", "China", "Beijing", "Xi Jinping",
-  "Taiwan", "NATO", "Israel", "Gaza", "Lebanon", "Syria", "Yemen", "United Nations", "UN",
-  "tariff*", "trade war", "war", "invasion", "peace talks", "election*", "coup",
-  "Téhéran", "Golfe", "Arabie saoudite", "Émirats", "diplomatie", "Union africaine", "géopolitique",
-  "cessez-le-feu", "Russie", "Chine", "Pékin", "Taïwan", "OTAN", "Israël", "Liban", "Syrie",
-  "Yémen", "ONU", "guerre", "coup d'État",
-  "إيران", "طهران", "الخليج", "هرمز", "السعودية", "عقوبات", "أوكرانيا", "روسيا", "الصين",
-  "إسرائيل", "غزة",
+  "quantum", "qubit", "qubits", "entanglement", "superconducting", "trapped ion", "photonic",
+  "post-quantum", "Zuchongzhi", "Jiuzhang",
+  "quantique", "intrication", "cryptographie post-quantique",
+  "كمومي", "الحوسبة الكمومية",
 ]
-exclude = []
-required_regions = ["western", "chinese", "arab_gulf", "iranian", "russian", "indian", "african"]
-# La géopolitique peut garder un sujet déjà traité par un autre thème (angle différent :
-# ex. Starlink en Iran = technologie dans « Espace », conflit dans « Géopolitique »).
-share_stories = true
-special_section = """## 🧭 Lecture croisée des points de vue
-Pour les 2 événements majeurs du jour, comparer comment les présentent les médias de chaque région, uniquement à partir des articles fournis (la région et l'affiliation de chaque média sont indiquées dans la liste). Pour chaque événement, une ligne par point de vue, dans cet ordre, sans en omettre aucun :
-- **Occidental :** …
-- **Chinois :** …
-- **Arabe et Golfe :** …
-- **Iranien :** …
-- **Russe :** …
-- **Indien :** …
-- **Africain :** …
-Si aucun article d'une région ne traite de l'événement, écris « absent des articles du jour » sur sa ligne au lieu de l'imaginer. Une seule phrase par point de vue : nomme le média, signale les médias d'État, et dis ce que son cadrage met en avant ou passe sous silence."""
-instructions = """Niveau expert en relations internationales. Le lecteur tient ABSOLUMENT à la pluralité des points de vue : la section « Lecture croisée » est obligatoire et doit être substantielle.
-Comme la lecture croisée occupe de la place, limite la section Analyse à 3 ou 4 sujets, pour rester sous la longueur maximale.
-Indique l'affiliation d'un média quand elle éclaire son point de vue (média d'État, média public, média proche du pouvoir).
-Distingue faits établis, déclarations officielles et accusations. Écarte les rumeurs, les spéculations et les fuites non vérifiées.
-Crise Iran–Golfe : diplomatie, nucléaire, sanctions, sécurité maritime (Ormuz, mer Rouge), pétrole et gaz, rôle des puissances extérieures (États-Unis, Chine, Russie, Europe, Inde, Turquie).
-Géopolitique mondiale : rapports de force entre grandes puissances, conflits, alliances, organisations internationales, BRICS.
-Angle Afrique : conséquences sur les prix de l'énergie, le commerce et le transport maritime, les diasporas africaines dans le Golfe, les investissements du Golfe et de la Chine en Afrique, et le positionnement diplomatique des pays africains."""
+exclude = [
+  "quantum stock*", "Bitcoin", "Ethereum", "blockchain", "crypto", "cryptocurrenc*", "crypto market*",
+  "token", "tokens", "DeFi",  # pas « crypto* » : bloquerait « cryptography » (sujet central)
+  "LayerZero", "Aptos", "Solana", "Zcash", "wallet*",
+]
+instructions = """Lecteur de niveau expert en physique : utilise le vocabulaire technique (qubits physiques et logiques, taux d'erreur, fidélité, temps de cohérence, correction d'erreurs, architectures : supraconducteurs, ions piégés, photonique, atomes neutres, spins).
+Distingue clairement un résultat de laboratoire, un prototype, un produit commercial et une annonce marketing. Sois critique sur les revendications d'« avantage quantique » : précise si elles sont contestées ou vérifiées indépendamment.
+Les articles arXiv sont des prépublications non relues par les pairs : signale-le, et ne retiens que les travaux réellement marquants.
+Suis la course entre États-Unis, Chine, Europe et autres pays, les financements publics et privés, et les applications concrètes (chimie, matériaux, finance, cybersécurité, capteurs, navigation, imagerie).
+Angle Afrique : formation et recherche quantiques sur le continent, coopérations internationales, enjeux de la cryptographie post-quantique pour les banques, opérateurs télécoms et États africains."""
 
 # ------------------------------------------------------------------ 7
 [[briefing]]
+id = "sante"
+emoji = "🧬"
+title = "Santé & sciences du vivant"
+min_words = 600   # synthèse courte : 600 à 900 mots
+max_words = 900
+subtopics = "usages des neurosciences, nanobiologie, technologies de santé disruptives"
+topics = [
+  { name = "Applications des neurosciences", keywords = ["neuroscien*", "neurotechnolog*", "neuron*", "brain", "brain-computer interface", "brain implant", "EEG", "Neuralink", "cerveau", "neurosciences", "neurone*", "cérébra*", "interface* cerveau-machine", "implant* & cerveau", "neurodégénérati*", "Alzheimer", "Parkinson", "maladie de Charcot"] },
+  { name = "Nanobiologie", keywords = ["nanomedicine", "nanoparticle*", "nanobio*", "nanorobot*", "nanocarrier*", "nanotechnolog*", "nanomédecine", "nanoparticule*", "nanotechnologie*", "nanomédicament*"] },
+  { name = "Technologies de santé disruptives", keywords = ["gene therapy", "gene editing", "CRISPR", "mRNA", "cell therapy", "medical AI", "AI & diagnos*", "drug discovery", "clinical trial", "organoid*", "biomarker*", "thérapie génique", "essai clinique", "thérapies géniques", "thérapie* cellulaire*", "édition du génome", "édition génomique", "ARN messager", "ARNm", "essais cliniques", "IA & médic*", "IA & diagnostic*", "organoïde*", "biomarqueur*", "découverte de médicaments"] },
+]
+feeds = [
+  "nature", "sciencedaily_neuro", "sciencedaily_nano", "stat_news",
+  "nature_medicine", "medrxiv", "biorxiv_neuro",
+  "down_to_earth_sitemap",
+  # Francophones
+  "inserm", "futura", "sciences_avenir", "science_et_vie", "lemonde_sciences", "lefigaro_sciences", "pour_la_science", "theconversation_fr",
+]
+queries = [
+  { q = 'neuroscience OR neurotechnology OR "brain-computer interface" OR "brain implant"', edition = "en" },
+  { q = 'nanomedicine OR nanobiotechnology OR "nanoparticle therapy" OR nanorobots', edition = "en" },
+  { q = '"gene therapy" OR "gene editing" OR CRISPR OR "mRNA vaccine" OR "cell therapy"', edition = "en" },
+  { q = '"AI drug discovery" OR "AI diagnostics" OR "medical AI"', edition = "en" },
+  { q = 'Africa "health innovation" OR "malaria vaccine" OR "sickle cell" therapy', edition = "en" },
+  # Les Echos bloque les robots sur ses flux RSS (HTTP 403) : ses articles santé/science via Google
+  { q = 'site:lesechos.fr cerveau OR santé OR médecine OR maladie OR génétique OR neurosciences', edition = "fr" },
+  { q = 'neurosciences OR nanomédecine OR "thérapie génique" OR "innovation médicale"', edition = "fr" },
+  # Ajoutée le 30/11/2026 : nanobiologie
+  { q = '"nanoparticle" "drug delivery" OR "lipid nanoparticles" OR nanocarrier OR "DNA nanotechnology"', edition = "en" },
+]
+keywords = [
+  "neuroscience", "neurotechnology", "brain-computer interface", "brain implant", "neuron*", "brain",
+  "nanomedicine", "nanoparticle*", "nanobio*", "nanorobot*",
+  "gene therapy", "gene editing", "CRISPR", "mRNA", "cell therapy", "clinical trial", "drug discovery",
+  "FDA", "malaria", "sickle cell", "tuberculosis", "vaccin*",
+  "Alzheimer*", "Parkinson*", "ALS", "cancer", "tumor*", "tumour*", "Neuralink", "EEG",
+  "organoid*", "biomarker*", "diagnostic*", "Ebola", "HIV", "antibiotic*", "drug delivery",
+  "psychedelic*", "mental health", "stem cell*", "prosthe*",
+  "neurosciences", "nanomédecine", "thérapie génique", "essai clinique", "paludisme", "drépanocytose",
+  "implant cérébral", "cancer", "maladie d'Alzheimer",
+  "علم الأعصاب", "لقاح",
+]
+exclude = ["neuroscience says", "science says", "stocks", "summit opens", "raises Rs"]
+instructions = """Niveau expert en biologie et médecine. Pour chaque avancée, précise le type d'étude (in vitro, animal, essai clinique de phase I/II/III, étude observationnelle), la taille de l'échantillon, la revue, et si l'étude est relue par les pairs ou en prépublication.
+Distingue preuve de concept et application clinique, et indique le statut réglementaire quand il est connu (FDA, EMA, autres agences).
+Écarte les communiqués promotionnels et les promesses de « révolution » sans données.
+Usages des neurosciences : interfaces cerveau-machine, neurotechnologies, santé mentale, éducation et apprentissage, mais aussi neuromarketing et usages militaires, avec leurs enjeux éthiques.
+Angle Afrique : pertinence pour les maladies prioritaires sur le continent (paludisme, drépanocytose, tuberculose, VIH, maladies tropicales négligées), coût, accès, essais cliniques et production locale."""
+
+# ------------------------------------------------------------------ 8
+[[briefing]]
 id = "developpement"
-emoji = "🌾"
+emoji = "💧"
 title = "Chine, Inde & développement"
+min_words = 300   # synthèse courte : 300 à 600 mots
+max_words = 600
 subtopics = "innovations agricoles en Chine, technologies hydrauliques, technologies et infrastructures chinoises, lutte contre la pauvreté en Chine et en Inde"
 topics = [
   { name = "Innovation agricole en Chine", keywords = ["China & agricultur*", "Chinese & agricultur*", "China & farm*", "Chinese & farm*", "China & seed*", "China & crop*", "China & grain", "hybrid rice", "black soil", "grain output", "smart farming", "agricultural drone*", "Chine & agricole", "Chine & agriculture", "chinois* & agricole*", "Chine & semence*", "Chine & céréale*", "riz hybride", "drone* agricole*", "agriculture intelligente"] },
@@ -2011,7 +2466,11 @@ keywords = [
   "Chine & agricole", "Chine & agriculture", "routes de la soie", "dessalement",
   "barrage", "pauvreté & Chine", "pauvreté & Inde", "الزراعة & الصين",
 ]
-exclude = []
+# Avis locaux de service des eaux : pas des « technologies de l'eau » (5 déc. : « Drinking water
+# supply suspended till December 8 », « TG SAFE seizes packaged drinking water »)
+exclude = ["supply suspended", "water supply will be", "water cut", "no water supply",
+           "supply disrupted", "seizes", "suspends licences", "suspended licences", "boil water",
+           "pipeline burst", "pipe burst", "tanker supply", "water bill*", "coupure d'eau"]
 instructions = """Niveau expert en développement et politiques publiques. Donne les chiffres clés (budgets, rendements, surfaces, capacités, nombre de bénéficiaires) et précise d'où ils viennent.
 Distingue les chiffres officiels des évaluations indépendantes, en particulier pour la lutte contre la pauvreté (méthodes de mesure, seuils utilisés, critiques).
 Agriculture chinoise : semences, riz hybride, agriculture intelligente, drones agricoles, mécanisation, sécurité alimentaire.

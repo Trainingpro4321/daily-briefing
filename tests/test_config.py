@@ -23,8 +23,8 @@ def errors_for(path):
 
 def test_real_config_is_valid():
     cfg = load_config(REAL)
-    assert len(cfg.briefings) == 7
-    assert [b.id for b in cfg.briefings][0] == "quantique"
+    assert len(cfg.briefings) == 8
+    assert [b.id for b in cfg.briefings][:2] == ["geopolitique", "monde"]     # client order: geopolitics first
     geo = cfg.briefing("geopolitique")
     assert "iranian" in geo.required_regions
     assert all(f.id in cfg.feeds for f in geo.feeds)

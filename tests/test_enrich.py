@@ -29,7 +29,10 @@ def html_with_words(n: int) -> str:
 
 @pytest.fixture(scope="module")
 def settings():
-    return load_config(Path(__file__).resolve().parent.parent / "config.toml").settings
+    """The real config, with the paywall workarounds off: each test switches on what it tests."""
+    from dataclasses import replace
+    s = load_config(Path(__file__).resolve().parent.parent / "config.toml").settings
+    return replace(s, paywall_tricks=False, archive_fallback=False)
 
 
 def art(url, id_="a1"):
