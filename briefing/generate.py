@@ -109,6 +109,15 @@ def is_update(meta: dict) -> bool:
     return bool((meta.get("edition") or {}).get("update"))
 
 
+def theme_config(cfg: Config, briefing: Briefing) -> Config:
+    """A theme may have its own length ([[briefing]] min_words / max_words)."""
+    if briefing.min_words is None and briefing.max_words is None:
+        return cfg
+    s = cfg.settings
+    return replace(cfg, settings=replace(s, min_words=briefing.min_words or s.min_words,
+                                         max_words=briefing.max_words or s.max_words))
+
+
 def edition_config(cfg: Config, update: bool) -> Config:
     """An update (later edition of the day) has its own, shorter word limits."""
     if not update:
@@ -169,7 +178,9 @@ def produce(cfg: Config, briefing: Briefing, chosen: list[Article], messages: li
             if shorter:
                 condensed_from, text = len(text.split()), shorter
         if len(text.split()) > cfg.settings.max_words:
-            trimmed = trim_to_max(text, cfg.settings.max_words, 1 if update else None)
+            from .validate import story_range
+            trimmed = trim_to_max(text, cfg.settings.max_words,
+                                  1 if update else story_range(cfg.settings.max_words)[0])
             if trimmed != text:
                 log(f"  ✂️  encore {len(text.split())} mots : derniers sujets retirés → {len(trimmed.split())} mots")
                 condensed_from = condensed_from or len(text.split())
@@ -214,7 +225,7 @@ def generate_briefing(cfg: Config, briefing: Briefing, articles: list[Article], 
                       date: str | None = None, edition=None) -> dict:
     """`edition` (editions.Edition): an update gets the short format and its own word limits."""
     update = bool(edition and edition.update)
-    cfg = edition_config(cfg, update)
+    cfg = edition_config(theme_config(cfg, briefing), update)
     chosen, missing = load_selection(briefing.id, articles, date)
     # Guardrail 1: articles with text first, few headline-only ones (the order is the numbering)
     chosen, dropped_titles = arrange_articles(chosen, cfg.settings.max_title_only, briefing)
@@ -344,7 +355,8 @@ def render_outputs(cfg: Config, briefings: list[Briefing], articles: list[Articl
                             + (f"[{a.title}]({a.url})" if a.url else a.title) for n, a in enumerate(chosen, 1))
         (d / "briefing.md").write_text(md + f"\n## Sources\n\n{sources}\n", encoding="utf-8")
         body, _ = render_html_body(text, chosen)
-        checks = validate(text, edition_config(cfg, is_update(meta)), b, chosen, update=is_update(meta))
+        checks = validate(text, edition_config(theme_config(cfg, b), is_update(meta)), b, chosen,
+                          update=is_update(meta))
         if meta.get("repairs"):     # done before the checks, at generation time
             checks.append(CheckResult("réparations", "warn",
                                       f"{len(meta['repairs'])} correction(s) automatique(s)", meta["repairs"]))

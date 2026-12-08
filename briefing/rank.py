@@ -308,6 +308,9 @@ def select(scored: list[Scored], briefing: Briefing, cfg: Config,
 def rank_briefing(articles: list[Article], briefing: Briefing, cfg: Config,
                   now: datetime | None = None, blocked: dict[str, str] | None = None) -> Selection:
     pool = [a for a in articles if briefing.id in a.briefing_ids]
+    if briefing.exclude_strict:
+        never = KeywordMatcher(briefing.exclude_strict)
+        pool = [a for a in pool if not never.matches(f"{a.title} {a.summary}")]
     return select(score_pool(pool, briefing, cfg, now), briefing, cfg, blocked)
 
 

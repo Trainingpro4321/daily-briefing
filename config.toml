@@ -301,7 +301,7 @@ Respecte exactement cette structure :
 2 à 4 phrases qui résument ce qu'il faut retenir aujourd'hui.
 
 ## 🔎 Analyse
-Pour chaque sujet important (3 à 7 sujets) :
+Pour chaque sujet important (nombre et longueur : voir les règles techniques ci-dessous) :
 
 ### ▶ Titre court du sujet
 **Faits :** ce qui s'est passé, avec les chiffres clés et les acteurs [n].
@@ -313,7 +313,7 @@ Pour chaque sujet important (3 à 7 sujets) :
 ## 📡 Signaux faibles
 1 à 3 éléments discrets à surveiller dans les semaines à venir [n].
 
-N'utilise pas de tableaux. Longueur : entre 600 et 1500 mots selon la richesse de l'actualité du jour."""
+N'utilise pas de tableaux. Longueur : fixée pour chaque thème (voir les règles techniques ci-dessous), selon la richesse de l'actualité du jour."""
 
 
 # =============================================================================
@@ -2011,48 +2011,171 @@ domains = ["science.org"]
 #   instructions      consignes données à l'IA pour ce thème
 #   special_section   section supplémentaire insérée dans la structure (facultatif)
 #   share_stories     true = peut garder un sujet aussi traité par un autre thème (facultatif)
+#   min_words, max_words  longueur de CE thème (facultatif ; sinon [general] : 600 à 1500 mots).
+#                     Moins de 1000 mots : synthèse courte, 2 à 4 sujets.
+#   exclude_strict    un article qui contient un de ces mots ne va JAMAIS dans ce thème, même
+#                     un très grand sujet (facultatif ; ex. la géopolitique mondiale laisse tout
+#                     ce qui touche l'Iran et le Golfe au thème « Crise Iran–Golfe »)
+#   send_hours_utc    plusieurs éditions par jour, ex. [5, 11, 17] (facultatif ; voir [delivery])
 
 # ------------------------------------------------------------------ 1
 [[briefing]]
-id = "quantique"
-emoji = "🔬"
-title = "Quantique"
-subtopics = "usages des technologies quantiques, physique quantique"
+id = "geopolitique"
+emoji = "🌍"
+title = "Géopolitique – Crise Iran–Golfe"
+subtopics = "crise Iran et pays du Golfe : diplomatie, nucléaire, sanctions, sécurité maritime, énergie"
 topics = [
-  { name = "Usages des technologies quantiques", keywords = ["quantum comput*", "quantum computer*", "quantum sens*", "quantum communic*", "quantum network*", "post-quantum", "quantum cryptograph*", "quantum key", "qubit*", "quantum advantage", "informatique quantique", "ordinateur quantique", "capteur* & quantique*", "technologies quantiques", "ordinateurs quantiques", "calcul quantique", "communication* & quantique*", "cryptographie quantique", "post-quantique", "avantage quantique"] },
-  { name = "Physique quantique", keywords = ["quantum physic*", "entanglement", "quantum material*", "quantum optic*", "quantum state*", "superposition", "quantum gravity", "physique quantique", "intrication", "quantique*", "matériau* & quantique*", "optique quantique", "gravité quantique", "état* & quantique*"] },
+  { name = "Crise Iran – pays du Golfe", keywords = ["Iran", "Tehran", "Hormuz", "Gulf", "Saudi", "Qatar", "Emirates", "UAE", "Houthi*", "Téhéran", "Golfe", "إيران", "الخليج"] },
 ]
 feeds = [
-  "arxiv_quant_ph", "phys_org_quantum", "quanta", "quantum_insider",
-  "physics_world", "quantum_computing_report",
-  # Francophones
-  "futura", "sciences_avenir", "science_et_vie", "lemonde_sciences", "pour_la_science", "cnrs_journal",
+  # Occidental
+  "bbc_world", "france24_fr", "rfi_afrique",
+  "lemonde_international", "franceinfo_monde", "rfi_monde", "lefigaro_international",
+  "liberation_international", "courrier_international", "iris_france",
+  "lemonde_afrique", "france24_afrique", "bbc_afrique",
+  "guardian_world", "nyt_world", "wapo_world", "npr_world", "dw_world", "euronews", "sky_news_world",
+  "foreign_policy", "foreign_affairs", "the_diplomat", "economist_latest", "politico_europe",
+  "le_grand_continent", "middle_east_eye", "al_monitor", "middle_east_monitor",
+  # Chinois
+  "scmp", "cgtn_world", "cgtn_sitemap",
+  # Arabe et Golfe (Qatar, Émirats, Arabie saoudite)
+  "aljazeera", "aljazeera_arabic", "the_national", "asharq_al_awsat", "aljazeera_sitemap",
+  "gulf_news", "saudi_gazette",
+  # Iranien
+  "tehran_times", "irna_en", "mehr_en", "iran_international",
+  # Russe
+  "tass", "rt", "meduza_en", "sputnik_afrique",
+  "moscow_times", "novaya_gazeta_europe", "the_insider",
+  # Indien
+  "the_hindu_intl", "hindustan_times_world", "indian_express_sitemap", "the_hindu_sitemap",
+  "toi_world", "ndtv_world", "economic_times",
+  # Africain
+  "jeune_afrique", "allafrica", "daily_maverick", "premium_times", "seneweb",
+  "africanews_fr", "lesoleil_sn",
 ]
 queries = [
-  { q = '"quantum computing" OR "quantum computer" OR qubits', edition = "en" },
-  { q = '"quantum sensing" OR "quantum communication" OR "quantum network" OR "post-quantum"', edition = "en" },
-  { q = '"quantum physics" OR "quantum entanglement" OR "quantum materials"', edition = "en" },
-  { q = 'quantum China OR "quantum satellite" OR Zuchongzhi OR Jiuzhang', edition = "en" },
-  { q = '"informatique quantique" OR "physique quantique" OR "technologies quantiques"', edition = "fr" },
+  { q = 'Iran OR Tehran OR "Strait of Hormuz"', edition = "en" },
+  { q = '"Gulf states" OR "Saudi Arabia" OR "United Arab Emirates" OR Qatar OR "Persian Gulf"', edition = "en" },
+  { q = 'site:globaltimes.cn OR site:news.cgtn.com OR site:english.news.cn', edition = "en" },
+  { q = 'Iran OR "golfe Persique" OR Ormuz OR Houthis', edition = "fr" },
+  { q = 'إيران OR الخليج', edition = "ar" },
 ]
 keywords = [
-  "quantum", "qubit", "qubits", "entanglement", "superconducting", "trapped ion", "photonic",
-  "post-quantum", "Zuchongzhi", "Jiuzhang",
-  "quantique", "intrication", "cryptographie post-quantique",
-  "كمومي", "الحوسبة الكمومية",
+  "Iran", "Iranian", "Tehran", "Hormuz", "Persian Gulf", "Gulf", "Saudi", "Emirates", "UAE", "Qatar",
+  "Oman", "Bahrain", "Kuwait", "Red Sea", "Houthi*", "Yemen", "IAEA", "Khamenei", "IRGC",
+  "Revolutionary Guard*", "Iran & nuclear", "Iran & sanctions", "Iran & ceasefire",
+  "Téhéran", "iranien*", "Golfe", "Arabie saoudite", "Émirats", "Yémen", "mer Rouge", "AIEA",
+  "Gardiens de la révolution",
+  "إيران", "طهران", "الخليج", "هرمز", "السعودية", "الحوثي", "اليمن",
 ]
-exclude = [
-  "quantum stock*", "Bitcoin", "Ethereum", "blockchain", "crypto", "cryptocurrenc*", "crypto market*",
-  "token", "tokens", "DeFi",  # pas « crypto* » : bloquerait « cryptography » (sujet central)
-  "LayerZero", "Aptos", "Solana", "Zcash", "wallet*",
-]
-instructions = """Lecteur de niveau expert en physique : utilise le vocabulaire technique (qubits physiques et logiques, taux d'erreur, fidélité, temps de cohérence, correction d'erreurs, architectures : supraconducteurs, ions piégés, photonique, atomes neutres, spins).
-Distingue clairement un résultat de laboratoire, un prototype, un produit commercial et une annonce marketing. Sois critique sur les revendications d'« avantage quantique » : précise si elles sont contestées ou vérifiées indépendamment.
-Les articles arXiv sont des prépublications non relues par les pairs : signale-le, et ne retiens que les travaux réellement marquants.
-Suis la course entre États-Unis, Chine, Europe et autres pays, les financements publics et privés, et les applications concrètes (chimie, matériaux, finance, cybersécurité, capteurs, navigation, imagerie).
-Angle Afrique : formation et recherche quantiques sur le continent, coopérations internationales, enjeux de la cryptographie post-quantique pour les banques, opérateurs télécoms et États africains."""
+exclude = []
+required_regions = ["western", "chinese", "arab_gulf", "iranian", "russian", "indian", "african"]
+# La géopolitique peut garder un sujet déjà traité par un autre thème (angle différent :
+# ex. Starlink en Iran = technologie dans « Espace », conflit dans « Géopolitique »).
+share_stories = true
+special_section = """## 🧭 Lecture croisée des points de vue
+Pour les 2 événements majeurs du jour, comparer comment les présentent les médias de chaque région, uniquement à partir des articles fournis (la région et l'affiliation de chaque média sont indiquées dans la liste). Pour chaque événement, une ligne par point de vue, dans cet ordre, sans en omettre aucun :
+- **Occidental :** …
+- **Chinois :** …
+- **Arabe et Golfe :** …
+- **Iranien :** …
+- **Russe :** …
+- **Indien :** …
+- **Africain :** …
+Si aucun article d'une région ne traite de l'événement, écris « absent des articles du jour » sur sa ligne au lieu de l'imaginer. Une seule phrase par point de vue : nomme le média, signale les médias d'État, et dis ce que son cadrage met en avant ou passe sous silence."""
+instructions = """Niveau expert en relations internationales. Le lecteur tient ABSOLUMENT à la pluralité des points de vue : la section « Lecture croisée » est obligatoire et doit être substantielle.
+Comme la lecture croisée occupe de la place, limite la section Analyse à 3 ou 4 sujets, pour rester sous la longueur maximale.
+Indique l'affiliation d'un média quand elle éclaire son point de vue (média d'État, média public, média proche du pouvoir).
+Distingue faits établis, déclarations officielles et accusations. Écarte les rumeurs, les spéculations et les fuites non vérifiées.
+Crise Iran–Golfe : diplomatie, nucléaire, sanctions, sécurité maritime (Ormuz, mer Rouge), pétrole et gaz, rôle des puissances extérieures (États-Unis, Chine, Russie, Europe, Inde, Turquie). Le reste de la géopolitique mondiale a son propre thème : ne le traite pas ici.
+Angle Afrique : conséquences sur les prix de l'énergie, le commerce et le transport maritime, les diasporas africaines dans le Golfe, les investissements du Golfe et de la Chine en Afrique, et le positionnement diplomatique des pays africains."""
 
 # ------------------------------------------------------------------ 2
+[[briefing]]
+id = "monde"
+emoji = "🌍"
+title = "Géopolitique – Mondiale"
+subtopics = "géopolitique mondiale hors crise Iran–Golfe : grandes puissances, conflits, alliances, organisations internationales"
+topics = [
+  { name = "Ukraine – Russie", keywords = ["Ukraine", "Ukrainian", "Kyiv", "Zelensk*", "Russia", "Kremlin", "Putin", "Ukraine & Russie", "Kiev", "Poutine", "أوكرانيا", "روسيا"] },
+  { name = "Proche-Orient (Israël, Gaza, Liban, Syrie)", keywords = ["Israel", "Gaza", "West Bank", "Lebanon", "Hezbollah", "Syria", "Netanyahu", "Eisenkot", "Israël", "Cisjordanie", "Liban", "Syrie", "إسرائيل", "غزة"] },
+  { name = "Asie-Pacifique (Chine, Taïwan, Corées)", keywords = ["China & Taiwan", "Taiwan", "South China Sea", "North Korea", "Kim Jong*", "Xi Jinping", "Beijing & Washington", "Taïwan", "mer de Chine", "Corée du Nord", "Pékin & Washington"] },
+  { name = "Afrique et Sahel", keywords = ["Sahel", "African Union", "Mali", "Burkina Faso", "Niger & junta", "Sudan", "Ethiopia", "Congo & M23", "Union africaine", "Alliance des États du Sahel", "Soudan", "Éthiopie", "RDC"] },
+  { name = "Diplomatie, sommets et organisations internationales", keywords = ["G20", "G7", "BRICS", "NATO", "Security Council", "United Nations", "summit", "OTAN", "ONU", "sommet", "Conseil de sécurité"] },
+]
+feeds = [
+  # Occidental
+  "bbc_world", "france24_fr", "rfi_afrique",
+  "lemonde_international", "franceinfo_monde", "rfi_monde", "lefigaro_international",
+  "liberation_international", "courrier_international", "iris_france",
+  "lemonde_afrique", "france24_afrique", "bbc_afrique",
+  "guardian_world", "nyt_world", "wapo_world", "npr_world", "dw_world", "euronews", "sky_news_world",
+  "foreign_policy", "foreign_affairs", "the_diplomat", "economist_latest", "politico_europe",
+  "le_grand_continent", "middle_east_eye", "al_monitor", "middle_east_monitor",
+  # Chinois
+  "scmp", "cgtn_world", "cgtn_sitemap",
+  # Arabe et Golfe (Qatar, Émirats, Arabie saoudite)
+  "aljazeera", "aljazeera_arabic", "the_national", "asharq_al_awsat", "aljazeera_sitemap",
+  "gulf_news", "saudi_gazette",
+  # Iranien
+  "tehran_times", "irna_en", "mehr_en", "iran_international",
+  # Russe
+  "tass", "rt", "meduza_en", "sputnik_afrique",
+  "moscow_times", "novaya_gazeta_europe", "the_insider",
+  # Indien
+  "the_hindu_intl", "hindustan_times_world", "indian_express_sitemap", "the_hindu_sitemap",
+  "toi_world", "ndtv_world", "economic_times",
+  # Africain
+  "jeune_afrique", "allafrica", "daily_maverick", "premium_times", "seneweb",
+  "africanews_fr", "lesoleil_sn",
+]
+queries = [
+  { q = 'geopolitics OR "foreign policy" OR "UN Security Council" OR BRICS OR G20', edition = "en" },
+  { q = 'Ukraine OR Russia OR Taiwan OR "North Korea" OR Gaza OR Sahel', edition = "en" },
+  { q = 'site:globaltimes.cn OR site:news.cgtn.com OR site:english.news.cn', edition = "en" },
+  { q = 'géopolitique OR diplomatie OR "Conseil de sécurité" OR sommet', edition = "fr" },
+  { q = 'Sahel OR "Union africaine" OR "Alliance des États du Sahel"', edition = "fr" },
+  { q = 'أوكرانيا OR روسيا OR الصين OR غزة', edition = "ar" },
+]
+keywords = [
+  "geopolitic*", "foreign minister", "foreign policy", "diplomacy", "summit", "ceasefire", "peace talks",
+  "sanctions", "war", "invasion", "election*", "coup", "tariff*", "trade war", "United Nations", "UN",
+  "China", "Beijing", "Xi Jinping", "Kremlin", "Putin", "NATO", "Europe", "European Union", "Turkey",
+  "Pakistan", "India & China", "Venezuela", "Cuba",
+  "géopolitique", "diplomatie", "cessez-le-feu", "guerre", "coup d'État", "Chine", "Pékin", "Russie",
+  "Union européenne", "Turquie",
+  "أوكرانيا", "روسيا", "الصين", "إسرائيل", "غزة",
+]
+# Tout ce qui touche l'Iran et le Golfe va au thème « Crise Iran–Golfe », jamais ici :
+exclude_strict = [
+  "Iran", "Iranian", "Tehran", "Hormuz", "Persian Gulf", "Gulf states", "Gulf countries", "Houthi*",
+  "Saudi", "Qatar", "UAE", "Emirates", "Bahrain", "Oman", "Kuwait", "IRGC", "Khamenei",
+  "Téhéran", "iranien*", "golfe Persique", "pays du Golfe", "Houthis", "Arabie saoudite", "Émirats",
+  "إيران", "الخليج",
+]
+exclude = []
+required_regions = ["western", "chinese", "arab_gulf", "iranian", "russian", "indian", "african"]
+# La géopolitique peut garder un sujet déjà traité par un autre thème (angle différent :
+# ex. Starlink en Iran = technologie dans « Espace », conflit dans « Géopolitique »).
+share_stories = true
+special_section = """## 🧭 Lecture croisée des points de vue
+Pour les 2 événements majeurs du jour, comparer comment les présentent les médias de chaque région, uniquement à partir des articles fournis (la région et l'affiliation de chaque média sont indiquées dans la liste). Pour chaque événement, une ligne par point de vue, dans cet ordre, sans en omettre aucun :
+- **Occidental :** …
+- **Chinois :** …
+- **Arabe et Golfe :** …
+- **Iranien :** …
+- **Russe :** …
+- **Indien :** …
+- **Africain :** …
+Si aucun article d'une région ne traite de l'événement, écris « absent des articles du jour » sur sa ligne au lieu de l'imaginer. Une seule phrase par point de vue : nomme le média, signale les médias d'État, et dis ce que son cadrage met en avant ou passe sous silence."""
+instructions = """Niveau expert en relations internationales. Le lecteur tient ABSOLUMENT à la pluralité des points de vue : la section « Lecture croisée » est obligatoire et doit être substantielle.
+Comme la lecture croisée occupe de la place, limite la section Analyse à 3 ou 4 sujets, pour rester sous la longueur maximale.
+Indique l'affiliation d'un média quand elle éclaire son point de vue (média d'État, média public, média proche du pouvoir).
+Distingue faits établis, déclarations officielles et accusations. Écarte les rumeurs, les spéculations et les fuites non vérifiées.
+Géopolitique mondiale : rapports de force entre grandes puissances, conflits, alliances, organisations internationales, BRICS. La crise Iran–Golfe a son propre thème : ne la traite pas ici.
+Angle Afrique : conséquences sur les prix de l'énergie, le commerce et le transport maritime, les investissements chinois, européens et russes en Afrique, et le positionnement diplomatique des pays africains."""
+
+# ------------------------------------------------------------------ 3
 [[briefing]]
 id = "espace"
 emoji = "🚀"
@@ -2104,13 +2227,12 @@ Pour SpaceX et Starlink : écarte les déclarations promotionnelles et les prome
 Suis la compétition des constellations en orbite basse (Starlink, Kuiper, OneWeb, Guowang, Qianfan) et le programme spatial chinois (station Tiangong, Lune, Mars, lanceurs, coopérations internationales).
 Angle Afrique : autorisations, interdictions et prix de Starlink selon les pays, accès à Internet dans les zones rurales, souveraineté numérique, Agence spatiale africaine et agences nationales, satellites africains, coopérations spatiales avec la Chine et les autres puissances."""
 
-# ------------------------------------------------------------------ 3
+# ------------------------------------------------------------------ 4
 [[briefing]]
 id = "ia"
 emoji = "🤖"
 title = "IA & robotique"
 subtopics = "intelligence artificielle générale (AGI), IA agentique, robots dotés d'IA"
-send_hours_utc = [5, 11, 17]   # synthèse à 05:20 UTC, mises à jour à 11:20 et 17:20
 topics = [
   { name = "Intelligence artificielle générale (AGI)", keywords = ["AGI", "artificial general intelligence", "superintelligence", "frontier model*", "IA générale", "intelligence artificielle générale", "modèle* de frontière"] },
   { name = "IA agentique", keywords = ["agentic", "AI agent", "AI agents", "agents IA", "agent IA", "autonomous agent*", "agentique", "agents d'IA", "agent* autonome*"] },
@@ -2151,11 +2273,92 @@ Pour la robotique, suis les robots humanoïdes et industriels, la production en 
 Suis aussi la régulation, la gouvernance et les débats sur la sécurité de l'IA, ainsi que la géopolitique des puces et du calcul.
 Angle Afrique : adoption, langues africaines, centres de données, emploi, start-up, talents et politiques publiques sur le continent."""
 
-# ------------------------------------------------------------------ 4
+# ------------------------------------------------------------------ 5
+[[briefing]]
+id = "defense"
+emoji = "🛡️"
+title = "Défense & technologies militaires"
+subtopics = "drones, nouvelles technologies militaires"
+topics = [
+  { name = "Drones", keywords = ["drone*", "UAV", "loitering munition*", "Shahed", "Bayraktar", "unmanned", "drones militaires", "طائرة مسيرة", "مسيرات"] },
+  { name = "Nouvelles technologies militaires", keywords = ["hypersonic", "laser weapon*", "directed energy", "electronic warfare", "military AI", "autonomous weapon*", "counter-drone", "missile defen*", "air defen*", "railgun", "military satellite*", "armement", "hypersonique*", "arme* laser", "énergie dirigée", "guerre électronique", "IA militaire", "arme* autonome*", "anti-drone*", "lutte anti-drones", "défense antimissile", "défense aérienne", "défense sol-air", "satellite* militaire*", "missile* balistique*", "missile* de croisière"] },
+]
+feeds = [
+  "defense_news", "breaking_defense", "twz", "c4isrnet", "naval_news",
+  "war_on_the_rocks", "defenceweb", "military_africa",
+  "cgtn_sitemap", "indian_express_sitemap",
+  # Francophones
+  "opex360", "forces_operations",
+]
+queries = [
+  { q = '"military drone" OR "drone warfare" OR "counter-drone" OR "loitering munition"', edition = "en" },
+  { q = 'hypersonic OR "directed energy weapon" OR "laser weapon" OR "military AI" OR "autonomous weapons"', edition = "en" },
+  { q = '"defense technology" OR "defence technology" OR "electronic warfare" OR "military satellite"', edition = "en" },
+  { q = '(drones Africa military) OR (Bayraktar Africa)', edition = "en" },
+  { q = 'drones Sahel OR "drones militaires" OR armement Afrique', edition = "fr" },
+]
+keywords = [
+  "drone", "drones", "UAV", "loitering munition", "counter-drone", "hypersonic", "laser weapon",
+  "directed energy", "electronic warfare", "missile*", "military AI", "autonomous weapon*",
+  "defense", "defence", "military", "Bayraktar", "Shahed",
+  "drones militaires", "armement", "défense", "militaire",
+  "طائرة مسيرة", "مسيرات",
+]
+exclude = []
+instructions = """Niveau expert. Analyse les capacités réelles, la doctrine d'emploi, les retours d'expérience des conflits en cours et les budgets de défense.
+Les déclarations des belligérants et des industriels sont des revendications : présente-les comme telles et signale quand elles ne sont pas confirmées de façon indépendante. Écarte la propagande et les contenus promotionnels des fabricants.
+Suis la prolifération et les exportations d'armements (Turquie, Iran, Chine, Israël, États-Unis, Russie, Europe...), notamment vers l'Afrique.
+Angle Afrique : usage des drones par les armées et les groupes armés africains, sécurité au Sahel, dans la Corne de l'Afrique et dans les Grands Lacs, industries de défense africaines.
+Reste au niveau de l'analyse stratégique et technologique."""
+
+# ------------------------------------------------------------------ 6
+[[briefing]]
+id = "quantique"
+emoji = "⚛️"
+title = "Quantique"
+min_words = 300   # complète (jusqu'à 1500 mots), ou courte les jours calmes
+subtopics = "usages des technologies quantiques, physique quantique"
+topics = [
+  { name = "Usages des technologies quantiques", keywords = ["quantum comput*", "quantum computer*", "quantum sens*", "quantum communic*", "quantum network*", "post-quantum", "quantum cryptograph*", "quantum key", "qubit*", "quantum advantage", "informatique quantique", "ordinateur quantique", "capteur* & quantique*", "technologies quantiques", "ordinateurs quantiques", "calcul quantique", "communication* & quantique*", "cryptographie quantique", "post-quantique", "avantage quantique"] },
+  { name = "Physique quantique", keywords = ["quantum physic*", "entanglement", "quantum material*", "quantum optic*", "quantum state*", "superposition", "quantum gravity", "physique quantique", "intrication", "quantique*", "matériau* & quantique*", "optique quantique", "gravité quantique", "état* & quantique*"] },
+]
+feeds = [
+  "arxiv_quant_ph", "phys_org_quantum", "quanta", "quantum_insider",
+  "physics_world", "quantum_computing_report",
+  # Francophones
+  "futura", "sciences_avenir", "science_et_vie", "lemonde_sciences", "pour_la_science", "cnrs_journal",
+]
+queries = [
+  { q = '"quantum computing" OR "quantum computer" OR qubits', edition = "en" },
+  { q = '"quantum sensing" OR "quantum communication" OR "quantum network" OR "post-quantum"', edition = "en" },
+  { q = '"quantum physics" OR "quantum entanglement" OR "quantum materials"', edition = "en" },
+  { q = 'quantum China OR "quantum satellite" OR Zuchongzhi OR Jiuzhang', edition = "en" },
+  { q = '"informatique quantique" OR "physique quantique" OR "technologies quantiques"', edition = "fr" },
+]
+keywords = [
+  "quantum", "qubit", "qubits", "entanglement", "superconducting", "trapped ion", "photonic",
+  "post-quantum", "Zuchongzhi", "Jiuzhang",
+  "quantique", "intrication", "cryptographie post-quantique",
+  "كمومي", "الحوسبة الكمومية",
+]
+exclude = [
+  "quantum stock*", "Bitcoin", "Ethereum", "blockchain", "crypto", "cryptocurrenc*", "crypto market*",
+  "token", "tokens", "DeFi",  # pas « crypto* » : bloquerait « cryptography » (sujet central)
+  "LayerZero", "Aptos", "Solana", "Zcash", "wallet*",
+]
+instructions = """Lecteur de niveau expert en physique : utilise le vocabulaire technique (qubits physiques et logiques, taux d'erreur, fidélité, temps de cohérence, correction d'erreurs, architectures : supraconducteurs, ions piégés, photonique, atomes neutres, spins).
+Distingue clairement un résultat de laboratoire, un prototype, un produit commercial et une annonce marketing. Sois critique sur les revendications d'« avantage quantique » : précise si elles sont contestées ou vérifiées indépendamment.
+Les articles arXiv sont des prépublications non relues par les pairs : signale-le, et ne retiens que les travaux réellement marquants.
+Suis la course entre États-Unis, Chine, Europe et autres pays, les financements publics et privés, et les applications concrètes (chimie, matériaux, finance, cybersécurité, capteurs, navigation, imagerie).
+Angle Afrique : formation et recherche quantiques sur le continent, coopérations internationales, enjeux de la cryptographie post-quantique pour les banques, opérateurs télécoms et États africains."""
+
+# ------------------------------------------------------------------ 7
 [[briefing]]
 id = "sante"
 emoji = "🧬"
 title = "Santé & sciences du vivant"
+min_words = 600   # synthèse courte : 600 à 900 mots
+max_words = 900
 subtopics = "usages des neurosciences, nanobiologie, technologies de santé disruptives"
 topics = [
   { name = "Applications des neurosciences", keywords = ["neuroscien*", "neurotechnolog*", "neuron*", "brain", "brain-computer interface", "brain implant", "EEG", "Neuralink", "cerveau", "neurosciences", "neurone*", "cérébra*", "interface* cerveau-machine", "implant* & cerveau", "neurodégénérati*", "Alzheimer", "Parkinson", "maladie de Charcot"] },
@@ -2200,134 +2403,13 @@ Distingue preuve de concept et application clinique, et indique le statut régle
 Usages des neurosciences : interfaces cerveau-machine, neurotechnologies, santé mentale, éducation et apprentissage, mais aussi neuromarketing et usages militaires, avec leurs enjeux éthiques.
 Angle Afrique : pertinence pour les maladies prioritaires sur le continent (paludisme, drépanocytose, tuberculose, VIH, maladies tropicales négligées), coût, accès, essais cliniques et production locale."""
 
-# ------------------------------------------------------------------ 5
-[[briefing]]
-id = "defense"
-emoji = "🛡️"
-title = "Défense & technologies militaires"
-subtopics = "drones, nouvelles technologies militaires"
-send_hours_utc = [5, 14]   # synthèse à 05:20 UTC, mise à jour à 14:20
-topics = [
-  { name = "Drones", keywords = ["drone*", "UAV", "loitering munition*", "Shahed", "Bayraktar", "unmanned", "drones militaires", "طائرة مسيرة", "مسيرات"] },
-  { name = "Nouvelles technologies militaires", keywords = ["hypersonic", "laser weapon*", "directed energy", "electronic warfare", "military AI", "autonomous weapon*", "counter-drone", "missile defen*", "air defen*", "railgun", "military satellite*", "armement", "hypersonique*", "arme* laser", "énergie dirigée", "guerre électronique", "IA militaire", "arme* autonome*", "anti-drone*", "lutte anti-drones", "défense antimissile", "défense aérienne", "défense sol-air", "satellite* militaire*", "missile* balistique*", "missile* de croisière"] },
-]
-feeds = [
-  "defense_news", "breaking_defense", "twz", "c4isrnet", "naval_news",
-  "war_on_the_rocks", "defenceweb", "military_africa",
-  "cgtn_sitemap", "indian_express_sitemap",
-  # Francophones
-  "opex360", "forces_operations",
-]
-queries = [
-  { q = '"military drone" OR "drone warfare" OR "counter-drone" OR "loitering munition"', edition = "en" },
-  { q = 'hypersonic OR "directed energy weapon" OR "laser weapon" OR "military AI" OR "autonomous weapons"', edition = "en" },
-  { q = '"defense technology" OR "defence technology" OR "electronic warfare" OR "military satellite"', edition = "en" },
-  { q = '(drones Africa military) OR (Bayraktar Africa)', edition = "en" },
-  { q = 'drones Sahel OR "drones militaires" OR armement Afrique', edition = "fr" },
-]
-keywords = [
-  "drone", "drones", "UAV", "loitering munition", "counter-drone", "hypersonic", "laser weapon",
-  "directed energy", "electronic warfare", "missile*", "military AI", "autonomous weapon*",
-  "defense", "defence", "military", "Bayraktar", "Shahed",
-  "drones militaires", "armement", "défense", "militaire",
-  "طائرة مسيرة", "مسيرات",
-]
-exclude = []
-instructions = """Niveau expert. Analyse les capacités réelles, la doctrine d'emploi, les retours d'expérience des conflits en cours et les budgets de défense.
-Les déclarations des belligérants et des industriels sont des revendications : présente-les comme telles et signale quand elles ne sont pas confirmées de façon indépendante. Écarte la propagande et les contenus promotionnels des fabricants.
-Suis la prolifération et les exportations d'armements (Turquie, Iran, Chine, Israël, États-Unis, Russie, Europe...), notamment vers l'Afrique.
-Angle Afrique : usage des drones par les armées et les groupes armés africains, sécurité au Sahel, dans la Corne de l'Afrique et dans les Grands Lacs, industries de défense africaines.
-Reste au niveau de l'analyse stratégique et technologique."""
-
-# ------------------------------------------------------------------ 6
-[[briefing]]
-id = "geopolitique"
-emoji = "🌍"
-title = "Géopolitique & crise Iran–Golfe"
-subtopics = "géopolitique mondiale, crise Iran et pays du Golfe"
-send_hours_utc = [5, 11, 17]   # synthèse à 05:20 UTC, mises à jour à 11:20 et 17:20
-# quota = 6 : 6 places sur 25 garanties aux sujets de géopolitique mondiale SANS lien avec l'Iran
-# ou le Golfe (sinon la crise Iran–Golfe prend presque toutes les places : 20 sur 25 le 8 déc.)
-topics = [
-  { name = "Géopolitique mondiale", keywords = ["Ukraine", "Russia", "Taiwan", "NATO", "Gaza", "Israel", "BRICS", "G20", "Security Council", "summit", "Sahel", "African Union", "Kim Jong*", "geopolitic*", "géopolitique", "OTAN", "ONU"], quota = 6 },
-  { name = "Crise Iran – pays du Golfe", keywords = ["Iran", "Tehran", "Hormuz", "Gulf", "Saudi", "Qatar", "Emirates", "UAE", "Houthi*", "Téhéran", "Golfe", "إيران", "الخليج"] },
-]
-feeds = [
-  # Occidental
-  "bbc_world", "france24_fr", "rfi_afrique",
-  "lemonde_international", "franceinfo_monde", "rfi_monde", "lefigaro_international",
-  "liberation_international", "courrier_international", "iris_france",
-  "lemonde_afrique", "france24_afrique", "bbc_afrique",
-  "guardian_world", "nyt_world", "wapo_world", "npr_world", "dw_world", "euronews", "sky_news_world",
-  "foreign_policy", "foreign_affairs", "the_diplomat", "economist_latest", "politico_europe",
-  "le_grand_continent", "middle_east_eye", "al_monitor", "middle_east_monitor",
-  # Chinois
-  "scmp", "cgtn_world", "cgtn_sitemap",
-  # Arabe et Golfe (Qatar, Émirats, Arabie saoudite)
-  "aljazeera", "aljazeera_arabic", "the_national", "asharq_al_awsat", "aljazeera_sitemap",
-  "gulf_news", "saudi_gazette",
-  # Iranien
-  "tehran_times", "irna_en", "mehr_en", "iran_international",
-  # Russe
-  "tass", "rt", "meduza_en", "sputnik_afrique",
-  "moscow_times", "novaya_gazeta_europe", "the_insider",
-  # Indien
-  "the_hindu_intl", "hindustan_times_world", "indian_express_sitemap", "the_hindu_sitemap",
-  "toi_world", "ndtv_world", "economic_times",
-  # Africain
-  "jeune_afrique", "allafrica", "daily_maverick", "premium_times", "seneweb",
-  "africanews_fr", "lesoleil_sn",
-]
-queries = [
-  { q = 'Iran OR Tehran OR "Strait of Hormuz"', edition = "en" },
-  { q = '"Gulf states" OR "Saudi Arabia" OR "United Arab Emirates" OR Qatar OR "Persian Gulf"', edition = "en" },
-  { q = 'geopolitics OR "foreign policy" OR "UN Security Council" OR BRICS OR G20', edition = "en" },
-  { q = 'site:globaltimes.cn OR site:news.cgtn.com OR site:english.news.cn', edition = "en" },
-  { q = 'Iran OR "golfe Persique" OR géopolitique OR diplomatie', edition = "fr" },
-  { q = 'Sahel OR "Union africaine" OR "Alliance des États du Sahel"', edition = "fr" },
-  { q = 'إيران OR الخليج', edition = "ar" },
-]
-keywords = [
-  "Iran", "Tehran", "Hormuz", "Gulf", "Saudi", "Emirates", "UAE", "Qatar", "Oman", "Bahrain",
-  "Kuwait", "Red Sea", "Houthi", "sanctions", "nuclear", "IAEA", "BRICS", "G20", "Security Council",
-  "diplomacy", "summit", "ceasefire", "Sahel", "African Union", "geopolitic*", "foreign minister",
-  "foreign policy", "Ukraine", "Russia", "Kremlin", "Putin", "China", "Beijing", "Xi Jinping",
-  "Taiwan", "NATO", "Israel", "Gaza", "Lebanon", "Syria", "Yemen", "United Nations", "UN",
-  "tariff*", "trade war", "war", "invasion", "peace talks", "election*", "coup",
-  "Téhéran", "Golfe", "Arabie saoudite", "Émirats", "diplomatie", "Union africaine", "géopolitique",
-  "cessez-le-feu", "Russie", "Chine", "Pékin", "Taïwan", "OTAN", "Israël", "Liban", "Syrie",
-  "Yémen", "ONU", "guerre", "coup d'État",
-  "إيران", "طهران", "الخليج", "هرمز", "السعودية", "عقوبات", "أوكرانيا", "روسيا", "الصين",
-  "إسرائيل", "غزة",
-]
-exclude = []
-required_regions = ["western", "chinese", "arab_gulf", "iranian", "russian", "indian", "african"]
-# La géopolitique peut garder un sujet déjà traité par un autre thème (angle différent :
-# ex. Starlink en Iran = technologie dans « Espace », conflit dans « Géopolitique »).
-share_stories = true
-special_section = """## 🧭 Lecture croisée des points de vue
-Pour les 2 événements majeurs du jour, comparer comment les présentent les médias de chaque région, uniquement à partir des articles fournis (la région et l'affiliation de chaque média sont indiquées dans la liste). Pour chaque événement, une ligne par point de vue, dans cet ordre, sans en omettre aucun :
-- **Occidental :** …
-- **Chinois :** …
-- **Arabe et Golfe :** …
-- **Iranien :** …
-- **Russe :** …
-- **Indien :** …
-- **Africain :** …
-Si aucun article d'une région ne traite de l'événement, écris « absent des articles du jour » sur sa ligne au lieu de l'imaginer. Une seule phrase par point de vue : nomme le média, signale les médias d'État, et dis ce que son cadrage met en avant ou passe sous silence."""
-instructions = """Niveau expert en relations internationales. Le lecteur tient ABSOLUMENT à la pluralité des points de vue : la section « Lecture croisée » est obligatoire et doit être substantielle.
-Comme la lecture croisée occupe de la place, limite la section Analyse à 3 ou 4 sujets, pour rester sous la longueur maximale.
-Indique l'affiliation d'un média quand elle éclaire son point de vue (média d'État, média public, média proche du pouvoir).
-Distingue faits établis, déclarations officielles et accusations. Écarte les rumeurs, les spéculations et les fuites non vérifiées.
-Crise Iran–Golfe : diplomatie, nucléaire, sanctions, sécurité maritime (Ormuz, mer Rouge), pétrole et gaz, rôle des puissances extérieures (États-Unis, Chine, Russie, Europe, Inde, Turquie).
-Géopolitique mondiale : rapports de force entre grandes puissances, conflits, alliances, organisations internationales, BRICS.
-Angle Afrique : conséquences sur les prix de l'énergie, le commerce et le transport maritime, les diasporas africaines dans le Golfe, les investissements du Golfe et de la Chine en Afrique, et le positionnement diplomatique des pays africains."""
-
-# ------------------------------------------------------------------ 7
+# ------------------------------------------------------------------ 8
 [[briefing]]
 id = "developpement"
-emoji = "🌾"
+emoji = "💧"
 title = "Chine, Inde & développement"
+min_words = 300   # synthèse courte : 300 à 600 mots
+max_words = 600
 subtopics = "innovations agricoles en Chine, technologies hydrauliques, technologies et infrastructures chinoises, lutte contre la pauvreté en Chine et en Inde"
 topics = [
   { name = "Innovation agricole en Chine", keywords = ["China & agricultur*", "Chinese & agricultur*", "China & farm*", "Chinese & farm*", "China & seed*", "China & crop*", "China & grain", "hybrid rice", "black soil", "grain output", "smart farming", "agricultural drone*", "Chine & agricole", "Chine & agriculture", "chinois* & agricole*", "Chine & semence*", "Chine & céréale*", "riz hybride", "drone* agricole*", "agriculture intelligente"] },

@@ -92,7 +92,7 @@ BENCH_NOISE = ("stock", "stocks", "shares", "investors", "Bourse")    # market p
 # A theme's « natural » Google sections: there one keyword is enough; elsewhere a headline needs
 # two different keywords (otherwise « Galaxy S27 » counts for Espace, « launch » for a tariff plan…)
 HOME_SECTIONS = {
-    "geopolitique": ("WORLD",), "defense": ("WORLD",), "espace": ("SCIENCE",),
+    "geopolitique": ("WORLD",), "monde": ("WORLD",), "defense": ("WORLD",), "espace": ("SCIENCE",),
     "quantique": ("SCIENCE",), "sante": ("HEALTH", "SCIENCE"), "ia": ("TECHNOLOGY",),
     "developpement": ("WORLD", "BUSINESS"),
 }

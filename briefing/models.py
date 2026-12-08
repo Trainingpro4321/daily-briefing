@@ -70,6 +70,11 @@ class Briefing:
     topics: tuple[Topic, ...] = ()
     share_stories: bool = False   # may keep a story another briefing also covers (different angle)
     send_hours_utc: tuple[int, ...] = ()   # editions per day (UTC hours); () = [delivery] hour_utc
+    min_words: int | None = None   # this theme's length; None = [general] min_words / max_words
+    max_words: int | None = None
+    # an article containing one of these words NEVER goes to this theme, even a huge story
+    # (« Géopolitique – Mondiale » leaves everything Iran–Gulf to the other geopolitics theme)
+    exclude_strict: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

@@ -487,6 +487,11 @@ def repair(text: str, articles: list[Article]) -> tuple[str, CheckResult | None]
     return text, CheckResult("réparations", "warn", f"{len(notes)} correction(s) automatique(s)", notes)
 
 
+def story_range(max_words: int) -> tuple[int, int]:
+    """How many stories a briefing of this length should have (short themes: 2 to 4)."""
+    return (2, 4) if max_words < 1000 else (3, 7)
+
+
 def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article],
              update: bool = False) -> list[CheckResult]:
     """update=True: a short update of the day (editions.py) — 1 to 3 stories with **Faits :**,
@@ -518,8 +523,9 @@ def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article]
     problems = []
     if missing and not quiet_notice:
         problems.append("sections manquantes : " + ", ".join(missing))
-    if not slow and not 3 <= len(stories) <= 7:
-        problems.append(f"{len(stories)} sujets (attendu 3 à 7)")
+    lo, hi = story_range(s.max_words)
+    if not slow and not lo <= len(stories) <= hi:
+        problems.append(f"{len(stories)} sujets (attendu {lo} à {hi})")
     if incomplete:
         problems.append(f"{len(incomplete)} sujet(s) sans Faits/Analyse/Monde-Afrique")
     if weak and not 1 <= n_weak <= 3:

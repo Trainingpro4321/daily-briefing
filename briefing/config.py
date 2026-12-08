@@ -272,7 +272,7 @@ def load_config(path: str | Path | None = None) -> Config:
         c = _Checker(errors, f"[[briefing]] n°{i + 1}", b, {
             "id", "emoji", "title", "subtopics", "feeds", "queries", "keywords", "exclude",
             "required_regions", "instructions", "special_section", "topics", "share_stories",
-            "send_hours_utc"})
+            "send_hours_utc", "min_words", "max_words", "exclude_strict"})
         c.where = f"[[briefing]] « {c.table.get('id', i + 1)} »"
 
         feed_refs = []
@@ -322,7 +322,14 @@ def load_config(path: str | Path | None = None) -> Config:
             instructions=c.get("instructions", str), special_section=c.get("special_section", str, ""),
             topics=tuple(topics), share_stories=c.get("share_stories", bool, False),
             send_hours_utc=tuple(sorted(set(hours))),
+            min_words=c.get("min_words", int, None, min_value=1),
+            max_words=c.get("max_words", int, None, min_value=1),
+            exclude_strict=c.str_list("exclude_strict", []),
         ))
+        bmin = briefings[-1].min_words or settings.min_words
+        bmax = briefings[-1].max_words or settings.max_words
+        if isinstance(bmin, int) and isinstance(bmax, int) and bmin >= bmax:
+            c.err(f"« min_words » ({bmin}) doit être plus petit que « max_words » ({bmax})")
         if not feed_refs and not queries:
             c.err("aucune source : ajoutez au moins un flux (feeds) ou une recherche (queries)")
     _ids_unique(errors, "[[briefing]]", [b.id for b in briefings if b.id])

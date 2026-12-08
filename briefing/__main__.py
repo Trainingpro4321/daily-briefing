@@ -153,7 +153,8 @@ def cmd_generate(args) -> int:
             if args.prompt_only:
                 chosen, missing = load_selection(b.id, articles)
                 chosen, _ = arrange_articles(chosen, cfg.settings.max_title_only, b)
-                msgs = build_messages(cfg, b, chosen, missing, empty_topics=load_empty_topics(b.id))
+                from .generate import theme_config
+                msgs = build_messages(theme_config(cfg, b), b, chosen, missing, empty_topics=load_empty_topics(b.id))
                 path = day_dir() / b.id / "prompt.txt"
                 path.write_text(f"===== SYSTEM =====\n{msgs[0]['content']}\n\n===== USER =====\n"
                                 f"{msgs[1]['content']}", encoding="utf-8")

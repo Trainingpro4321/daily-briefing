@@ -52,6 +52,19 @@ RÈGLES TECHNIQUES (impératives)
 BUDGET_FULL = ("Budget : L'essentiel 60 à 100 mots ; chaque sujet de l'Analyse 150 à 230 mots ; 3 à 5 sujets "
                "(7 au maximum, seulement s'ils restent courts) ; signaux faibles 3 au maximum, une phrase chacun. "
                "Si l'actualité est riche, choisis les sujets les plus importants plutôt que d'allonger.")
+BUDGET_SHORT = ("Budget (synthèse COURTE) : L'essentiel 40 à 70 mots ; 2 à 3 sujets de 150 à 200 mots ; "
+                "signaux faibles 2 au maximum, une phrase chacun. Ne garde que les sujets les plus importants.")
+BUDGET_BRIEF = ("Budget (synthèse TRÈS COURTE) : L'essentiel 30 à 50 mots ; 2 sujets de 100 à 150 mots ; "
+                "un signal faible au maximum. Ne garde que l'essentiel.")
+
+
+def budget_for(min_words: int, max_words: int) -> str:
+    """The length budget, by theme length (the owner prompt's own figures are for a full briefing)."""
+    text = BUDGET_FULL if max_words >= 1200 else (BUDGET_SHORT if max_words >= 800 else BUDGET_BRIEF)
+    if max_words - min_words >= 900:      # « full, or short on quiet days »
+        text += (f" Si l'actualité du thème est pauvre, une version courte ({min_words} à 600 mots, 2 sujets) "
+                 "vaut mieux que du remplissage.")
+    return text + " Ces longueurs remplacent celles indiquées plus haut."
 BUDGET_UPDATE = "Budget : 1 à 3 sujets, 100 à 200 mots chacun."
 
 # Later editions of the day (editions.py): only what is new since the last edition sent.
@@ -128,7 +141,7 @@ def build_messages(cfg: Config, briefing: Briefing, articles: list[Article],
     target = max(s.min_words, s.max_words - 200)
     system += "\n\n" + TECHNICAL_RULES.format(min_words=s.min_words, max_words=s.max_words,
                                               target_words=target,
-                                              budget=BUDGET_UPDATE if update else BUDGET_FULL)
+                                              budget=BUDGET_UPDATE if update else budget_for(s.min_words, s.max_words))
     if update:
         system += "\n\n" + UPDATE_FORMAT.format(since=update.since_label, hour=update.slot.hour)
         window = f"MISE À JOUR de {update.slot.hour:02d}h : articles publiés depuis {update.since_label} UTC"

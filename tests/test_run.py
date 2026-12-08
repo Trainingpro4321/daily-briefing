@@ -46,7 +46,7 @@ def test_one_crashing_briefing_does_not_stop_the_others(cfg, env, monkeypatch):
     rep = run_mod.run_daily(cfg, list(cfg.briefings), log=quiet)
     status = {b.id: b.status for b in rep.briefings}
     assert status["ia"] == "failed" and status["sante"] == "failed"
-    assert sum(1 for s in status.values() if s == "ok") == 5          # the 5 others were produced
+    assert sum(1 for s in status.values() if s == "ok") == len(status) - 2   # all the others were produced
     assert rep.exit_code == 1
     ok = next(b for b in rep.briefings if b.id == "espace")
     assert ok.warnings == ["jargon interne"] and ok.words == 1200

@@ -31,7 +31,7 @@ on:
         options: [normal, test, sources, models]
         default: test
       only:
-        description: "Un seul thème (quantique, espace, ia, sante, defense, geopolitique, developpement) — vide = tous"
+        description: "Un seul thème (geopolitique, monde, espace, ia, defense, quantique, sante, developpement) — vide = tous"
         required: false
         default: ""
 

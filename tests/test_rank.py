@@ -135,7 +135,7 @@ def test_region_quota_and_missing_regions(cfg):
     arts = [art(f"Iran Gulf talks update {w}", source=f"W{i}", region="western", tier=1,
                 briefing="geopolitique", covered=("x", "y"))
             for i, w in enumerate(["alpha", "bravo", "charlie", "delta", "echo"])]
-    weak = art("Russia comments on Iran", source="TASS", region="russian", tier=3, hours=28,
+    weak = art("Russia comments on Iran nuclear talks", source="TASS", region="russian", tier=3, hours=28,
                briefing="geopolitique")
     sel = rank_briefing(arts + [weak], cfg.briefing("geopolitique"), cfg)
     assert any(s.article.source == "TASS" and s.reason.startswith("quota") for s in sel.chosen)
