@@ -1,0 +1,34 @@
+## 📌 L'essentiel
+
+Harvard Medical School publie dans *Nature* un protocole open-source, MedLog, pour surveiller en continu l’IA médicale déployée dans le monde réel [1]. Neuralink diffuse une vidéo montrant le contrôle d’un bras robotique par la pensée chez un participant à une étude, sans données scientifiques publiées [3]. Deux études dans *Nature* décryptent les règles de plasticité cellulaire du glioblastome à partir de 12 patients et d’organoïdes [6]. L’Afrique reste sous-représentée dans les essais cliniques et les données d’IA médicale [2].
+
+## 🔎 Analyse
+
+### ▶ MedLog : surveillance continue de l’IA médicale après déploiement
+
+**Faits :** Le protocole MedLog, développé par des chercheurs de Harvard Medical School, fait l’objet d’une publication dans *Nature* (revu par les pairs) [1]. Il peut être ajouté à tout type d’outil d’IA médicale pour enregistrer les interactions avec les professionnels, les administrateurs, les patients ou d’autres IA, créant un journal détaillé [1]. Il a été testé sur quatre modèles d’IA dans quatre systèmes de santé [1]. Il ne s’agit pas d’un essai clinique sur patients, mais d’un protocole de surveillance post-déploiement. Le code est librement disponible.
+
+**Analyse :** MedLog constitue une « boîte noire » de l’IA médicale, destinée à évaluer la sécurité et la fiabilité une fois les outils intégrés aux soins, comblant le manque de données sur la performance réelle après commercialisation. Aucun statut réglementaire (FDA, EMA) n’est mentionné ; l’initiative repose sur l’adoption volontaire par les systèmes de santé.
+
+**Monde / Afrique :** L’approche est transposable à des contextes à ressources limitées, à condition d’adapter l’infrastructure et la gouvernance des données [2]. Sankofa Health, entreprise sud-africaine de medical AI, cite l’OMS : l’Afrique compte 19 % de la population mondiale et un quart du fardeau morbide mondial, mais seulement 1,1 % des essais cliniques mondiaux de 2023 y ont été menés [2]. Sankofa dispose de dossiers cliniques déidentifiés [2], montrant qu’une base de données locale existe pour alimenter ce type de surveillance, sous réserve de financement et de partenariats techniques.
+
+### ▶ Neuralink : contrôle d’un bras robotique par la pensée, démonstration vidéo sans publication scientifique
+
+**Faits :** Une vidéo sur X montre un participant à une étude Neuralink contrôlant un bras robotique uniquement par la pensée ; Elon Musk a réagi à cette publication [3]. Aucun détail sur le type d’étude, la phase, la taille de l’échantillon, la revue ou le statut de relecture par les pairs n’est fourni [3].
+
+**Analyse :** Il s’agit d’une démonstration de faisabilité (proof of concept) revendiquée, non d’une preuve clinique validée. Le passage à une application thérapeutique nécessite des données cliniques, une évaluation de sécurité et une autorisation réglementaire absentes de cet article.
+
+**Monde / Afrique :** Piste : les interfaces cerveau-machine pourraient un jour soutenir la rééducation motrice après accident vasculaire cérébral ou traumatisme crânien, mais leur coût et leur complexité les rendent peu transposables à court terme en Afrique sans transfert de technologie et formation locale spécialisée ; l’article ne contient pas de donnée africaine.
+
+### ▶ Glioblastome : règles prévisibles de changement d’identité cellulaire dans Nature
+
+**Faits :** Deux études parues dans *Nature* (revu par les pairs) décryptent la plasticité cellulaire du glioblastome, la tumeur cérébrale maligne la plus fréquente et la plus mortelle chez l’adulte [6]. Elles s’appuient sur un atlas moléculaire construit à partir de tumeurs de 12 patients et sur l’analyse de cellules glioblastomateuses ; des modèles d’organoïdes ont confirmé les schémas de transition [6]. Il s’agit d’une recherche préclinique (échantillons de patients, organoïdes in vitro), non d’un essai clinique.
+
+**Analyse :** Les chercheurs montrent que les transitions entre états cellulaires suivent des voies organisées et spatialement structurées, et non des changements aléatoires, révélant des régulateurs moléculaires pouvant servir de cibles thérapeutiques. Cela reste une preuve de concept fondamentale ; aucune application clinique ni statut réglementaire n’est connu à ce stade.
+
+**Monde / Afrique :** Le glioblastome ne figure pas parmi les maladies prioritaires citées pour l’Afrique (paludisme, drépanocytose, tuberculose, VIH, maladies tropicales négligées) et l’approche est encore préclinique ; l’enjeu africain est donc faible à court terme.
+
+## 📡 Signaux faibles
+
+- Huntington’s Disease News annonce que la FDA a autorisé les essais cliniques humains d’une thérapie génique pour la maladie de Huntington [18] ; détails non disponibles.
+- Pandaily rapporte que NeuroXess lance un essai d’enregistrement GCP (registrational trial) d’une interface cerveau-machine de la parole triple-F [23] ; détails non disponibles.

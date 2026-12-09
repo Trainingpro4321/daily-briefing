@@ -1,0 +1,86 @@
+{
+ "briefing_id": "sante",
+ "date": "2026-12-09T06:31:29.394495+00:00",
+ "articles": 25,
+ "article_ids": [
+  "c160dc4cf5da",
+  "d9154eee4264",
+  "cea82f805176",
+  "72790cc0241e",
+  "c0dc0aae4f81",
+  "658258476b36",
+  "a4de9164fb6a",
+  "7d6b8894eaa4",
+  "82bd7fe11102",
+  "035892263cbc",
+  "aa7ca7da1b19",
+  "bc911b11a76b",
+  "aa4e1063a55b",
+  "698afc7ce40e",
+  "0ac26e40b5ce",
+  "f2863183f682",
+  "b514c381e607",
+  "eff4f8961000",
+  "de8840221c9a",
+  "9d6ad5b492b0",
+  "bf4d54f236ea",
+  "225daa4b9cb1",
+  "7b2509e99a7c",
+  "5bbd842150da",
+  "5cc7c4124efe"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 8,
+  "RÉSUMÉ": 9,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 12575,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 907,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 13 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Neuralink diffuse une vidéo montrant le contrôle d’un bras robotique par la pensée chez un participant à une é » — la source ne mentionne pas l'absence de données scientifiques publiées",
+   "« Deux études dans *Nature* décryptent les règles de plasticité cellulaire du glioblastome à partir de 12 patien » — la source ne mentionne pas d'organoïdes",
+   "« Elles s’appuient sur un atlas moléculaire construit à partir de tumeurs de 12 patients et sur l’analyse de cel » — la source ne mentionne pas de modèles d’organoïdes"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 256.0,
+ "prompt_tokens": 11113,
+ "completion_tokens": 9008,
+ "words": 651,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 86.71275874800017
+  }
+ ],
+ "quiet": false
+}

@@ -1,0 +1,37 @@
+## 📌 L'essentiel
+
+La contre-drone domine l'actualité avec une série de contrats et de partenariats : micro-ondes de haute puissance entre Séoul et Washington [1], laser LOCUST X3 pour l'US Air Force [2], capteurs WESCAM pour l'US Army [7], ciblage IA en CENTCOM [9], systèmes chinois et français [12, 14], et reconstitution de la branche de défense aérienne allemande [10]. L'hypersonique progresse avec le déploiement japonais contesté par Moscou [4, 5], les affirmations iraniennes [6] et les tests américano-australiens [20, 22]. En Afrique, Fidelity lance une division drone en Afrique du Sud [18].
+
+## 🔎 Analyse
+
+### ▶ Contre-drones et armes à énergie dirigée : contrats en série et doctrines en mutation
+
+**Faits :** LIG D&A (Séoul) et Epirus (États-Unis) signent un protocole d'accord sur les micro-ondes de haute puissance (HPM) contre les essaims de drones [1]. L'US Air Force attribue 12,93 millions de dollars à AeroVironment pour le laser LOCUST X3 (20 à plus de 35 kW, drones Group 1 à 3) [2]. L'US Army confie à L3Harris un contrat IDIQ jusqu'à 500 millions de dollars pour les capteurs EO/IR WESCAM MX-Series (C-UAS) [7]. L'armée américaine teste en CENTCOM un ciblage IA (AiTR) sur terminaux « edge » pour abattre les petits drones [9]. General Cherry (Ukraine) revendique plus de 11 000 interceptions de drones confirmées, 100 000 intercepteurs par mois et plus de 200 brigades équipées, et s'associe à DataShapesAI [11]. China Daily (média d'État chinois) rapporte que CASIC présente à Zhuhai un système intégré contre-drones et anti-missile (HQ-17AE/G, FK-3B à 50 km, FK-2000A à 35 km, drone intercepteur Peregrine) [12]. DSV produira le drone intercepteur Blaze en France (Ribeauvillé) [14]. L'Allemagne recrée sa branche de défense aérienne terrestre, commande 19 Skyranger 30 (Rheinmetall) et installe une batterie contre-drones à Lüneburg [10].
+
+**Analyse :** La contre-drone passe du prototype à l'acquisition programmatique (IDIQ, contrats de plusieurs centaines de millions). Les armes à énergie dirigée (laser, HPM) et le ciblage IA en périphérie visent à contrer la saturation des défenses classiques par des essaims peu coûteux. Les retours ukrainiens alimentent les partenariats transatlantiques. La Chine propose une défense en couches mêlant intercepteurs, canons, lasers et drones intercepteurs. L'Allemagne illustre le basculement doctrinal post-Ukraine. Limites : les chiffres de General Cherry ne sont pas confirmés indépendamment ; les calendriers de livraison des lasers ne sont pas divulgués [2].
+
+**Monde / Afrique :** Piste : les systèmes VAMPIRE, Skyranger 30 et WESCAM sont transposables au Sahel et dans les Grands Lacs face aux drones des groupes armés, à condition d'en adapter le coût et la maintenance. En Afrique, le seul fait disponible est la division drone de Fidelity Services Group (Afrique du Sud) après l'acquisition d'UAV Industries [18].
+
+### ▶ Hypersonique et missiles stratégiques : escalade en Asie du Nord-Est et affirmations iraniennes
+
+**Faits :** CGTN (média d'État chinois) rapporte que la Russie proteste contre le déploiement prévu par le Japon de missiles hypersoniques Type-25 à Camp Kamifurano (Hokkaido) à partir du 11 décembre, à environ 200 km de son territoire, et menace de contre-mesures compensatoires [4, 5]. L'Iran développe, selon The National et l'IRGC, des missiles hypersoniques hybrides dépassant 10 000 km/h, combinant les programmes Haj Qassem, Kheibar Shekan et Fattah-1, capables de manœuvrer en phase terminale pour compliquer l'interception par Patriot, THAAD et Arrow-2 [6]. Canberra confirme des tests de missiles de croisière hypersoniques avec les États-Unis et accélère sa production domestique [20, 22]. Le secrétaire à l'Air Force américain confirme des tests d'armes dans l'espace [15].
+
+**Analyse :** Le déploiement japonais ravive le contentieux des îles Kouriles du Sud et illustre la course aux capacités hypersoniques de théâtre. Les affirmations iraniennes, non vérifiées indépendamment, visent à contester les boucliers antimissiles américains et israéliens. Les tests américano-australiens signalent une accélération transpacifique.
+
+**Monde / Afrique :** Piste : la prolifération de technologies hypersoniques vers des acteurs régionaux reste à surveiller, mais sans base factuelle dans cette sélection.
+
+### ▶ Espace et reconstitution des stocks de défense antimissile
+
+**Faits :** Le secrétaire à l'Air Force américain confirme des tests d'armes dans l'espace [15]. Des contrats allant jusqu'à 58,6 milliards de dollars pour reconstituer les stocks de Patriot et 35 milliards pour THAAD ont été attribués l'été dernier [19]. Un projet de loi de politique de défense de 1 100 milliards de dollars ne prévoit ni renommage du Département de la défense ni de restrictions sur l'Iran [17].
+
+**Analyse :** Ces éléments signalent une priorité budgétaire accordée à la défense de haute altitude, à l'espace et à la reconstitution des munitions, dans un contexte de consommation rapide des intercepteurs.
+
+**Monde / Afrique :** Piste : aucun impact africain direct n'est identifié dans cette sélection.
+
+## 📡 Signaux faibles
+
+War on the Rocks rapporte que les groupes criminels d'Amérique latine continuent d'innover dans l'usage des drones [8] ; détails non disponibles.
+
+La Chine ambitionne de produire 100 000 drones d'attaque de type Shahed par an à l'échelle de l'industrie automobile [13].
+
+L'amiral Caudle estime que la marine américaine sait utiliser les drones de surface mais pas comment les déployer et les soutenir à travers un océan [16].

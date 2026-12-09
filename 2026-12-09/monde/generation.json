@@ -1,0 +1,88 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-09T06:08:26.424089+00:00",
+ "articles": 25,
+ "article_ids": [
+  "3a5d881ab4d4",
+  "506fb9da24b2",
+  "b424a34dc3d5",
+  "a49ef867ab18",
+  "822133c5ef12",
+  "140641ec4988",
+  "7708fd952eaf",
+  "1abda3f12798",
+  "ff313ce06317",
+  "4f75ef418cd2",
+  "d24142a072d4",
+  "da8a733cc468",
+  "0f785fbd504c",
+  "44aee40e2559",
+  "873bb2a7c46d",
+  "1ed844becbe9",
+  "34dec374a045",
+  "c760e56d5fcf",
+  "2d58655b5d98",
+  "30d33a40f361",
+  "ad6a6125c1f5",
+  "64288bfcb7c3",
+  "bd6677ff6c27",
+  "589e09c16d74",
+  "a0241d12beda"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 10,
+  "TITRE SEUL": 3
+ },
+ "estimated_prompt_tokens": 15249,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1554,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 31 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le vote doit avoir lieu dans les sept jours ; en cas d’échec, de nouvelles élections pourraient intervenir dès » — la source [9] ne mentionne pas de nouvelles élections en janvier",
+   "« The Guardian , DW et BBC (médias publics) relatent la menace de Trump et le memo Hegseth, citent Zelenskyy à H » — la source [6] (DW) ne rapporte pas les propos de Tusk et Rutte",
+   "« South China Morning Post (indépendant) annonce les talks militaires à Bruxelles sur l’Ukraine sans commenter l » — la source [12] ne qualifie pas le SCMP d'« indépendant »",
+   "« Asharq Al-Awsat (proche du pouvoir) détaille l’accord sur la coordination à l’ONU, l’opposition au réarmement  » — les sources [7, 8] ne qualifient pas Asharq Al-Awsat de « proche du pouvoir »"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 423.7,
+ "prompt_tokens": 13900,
+ "completion_tokens": 13627,
+ "words": 1258,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 174.65732922200004
+  }
+ ],
+ "quiet": false
+}

@@ -1,0 +1,72 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "27% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 2 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "651 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "6 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 13 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Neuralink diffuse une vidéo montrant le contrôle d’un bras robotique par la pensée chez un participant à une é » — la source ne mentionne pas l'absence de données scientifiques publiées",
+   "« Deux études dans *Nature* décryptent les règles de plasticité cellulaire du glioblastome à partir de 12 patien » — la source ne mentionne pas d'organoïdes",
+   "« Elles s’appuient sur un atlas moléculaire construit à partir de tumeurs de 12 patients et sur l’analyse de cel » — la source ne mentionne pas de modèles d’organoïdes"
+  ]
+ }
+]

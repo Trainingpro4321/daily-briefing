@@ -1,0 +1,83 @@
+{
+ "briefing_id": "defense",
+ "date": "2026-12-09T06:22:06.586413+00:00",
+ "articles": 25,
+ "article_ids": [
+  "e55cedb6e2c6",
+  "263e226059ea",
+  "43bb217ba876",
+  "728e4f1d44b4",
+  "5fa0d528b7eb",
+  "f962f22efa3a",
+  "53968d0fc155",
+  "f16c9affb133",
+  "eef388124a2c",
+  "478b808b8754",
+  "2737b25d8d9b",
+  "5150b4e14632",
+  "724c232747ee",
+  "ef8bcdf21ced",
+  "afb7c2495f3c",
+  "e4a5f021d49c",
+  "8d385ee8c435",
+  "29853db4a1b3",
+  "dda77a7c2a6b",
+  "25bc877cb696",
+  "d2d670689185",
+  "5fd0c657ea89",
+  "3ddd45912312",
+  "189fcec21b56",
+  "62c1e350782a"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 9,
+  "TITRE SEUL": 5
+ },
+ "estimated_prompt_tokens": 10969,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 21 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« En Afrique, Fidelity lance une division drone en Afrique du Sud . » — la source [18] ne mentionne ni l'Afrique ni l'Afrique du Sud"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 219.6,
+ "prompt_tokens": 10057,
+ "completion_tokens": 14122,
+ "words": 832,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 134.59537617299998
+  }
+ ],
+ "quiet": false
+}

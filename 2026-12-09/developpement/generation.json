@@ -1,0 +1,83 @@
+{
+ "briefing_id": "developpement",
+ "date": "2026-12-09T06:35:45.440060+00:00",
+ "articles": 25,
+ "article_ids": [
+  "75cc0fbaad04",
+  "b87dfb3d403a",
+  "e5e15782eede",
+  "ddf0cd753b91",
+  "86c336c29749",
+  "371325b9a674",
+  "ecd5648a896f",
+  "9a8468dd9467",
+  "22050ff5d683",
+  "916c73328634",
+  "224bf44d5430",
+  "dbfdbed5216e",
+  "a70881ddf222",
+  "8b4b8158ce2b",
+  "310bc13c8ca1",
+  "ce596cb5d501",
+  "589dd3a6d2d9",
+  "a9a3b1f0b5fa",
+  "374724f7c71b",
+  "9122db1d8eef",
+  "ebc5b9f40074",
+  "737338b23282",
+  "b07fb986ebe2",
+  "4c5ac469a73d",
+  "2f54c5220146"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 6,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 13688,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 8 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« La Guinée ouvre la révision de son pacte de 20 milliards de dollars bauxite contre infrastructures avec la Chi » — l'issue de la revue n'est pas mentionnée dans la source"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 157.3,
+ "prompt_tokens": 12510,
+ "completion_tokens": 6518,
+ "words": 442,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 60.04581877800001
+  }
+ ],
+ "quiet": false
+}

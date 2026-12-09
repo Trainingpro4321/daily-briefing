@@ -1,0 +1,73 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 1 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1234 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "10 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "0 nom(s) absent(s) des articles cités, 4 chiffre(s) sans source",
+  "items": [
+   "« 10 » sans source (ligne d'analyse) — Le gain de 10 fois est revendiqué par D-Wave dans le cadre d’un proof of concept ; il n’est pas confirmé par u",
+   "« 102,5 » sans source (ligne d'analyse) — Deux signaux de maturation matérielle : l’approche par électrons sur hélium d’EeroQ mise sur la fabrication CM",
+   "« 30 » sans source (ligne d'analyse) — Deux signaux de maturation matérielle : l’approche par électrons sur hélium d’EeroQ mise sur la fabrication CM",
+   "« 150 » sans source (ligne d'analyse) — Piste : la disponibilité de processeurs supraconducteurs à 150 qubits (IQM) et de puces de contrôle à grande é"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "ok",
+  "detail": "23 phrases de faits vérifiées par nemotron-ultra : toutes soutenues",
+  "items": []
+ }
+]

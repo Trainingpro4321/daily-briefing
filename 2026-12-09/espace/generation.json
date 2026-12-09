@@ -1,0 +1,91 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-09T06:15:30.168234+00:00",
+ "articles": 25,
+ "article_ids": [
+  "92c675c7e75b",
+  "0a12aad1c770",
+  "0853a63584ee",
+  "6e67866c058f",
+  "8ad1fb54d10f",
+  "be98a12e7bcb",
+  "47fcd418abe8",
+  "a53470c704b5",
+  "f97a53625745",
+  "ed8ece97bf9e",
+  "ca1d7255a98d",
+  "dacaefbadcdf",
+  "1680ab74a32f",
+  "1441ecf81d63",
+  "b2991c09c13b",
+  "a780ffe8f2c8",
+  "0d9a9b248e86",
+  "8f6b5a4f06d5",
+  "aebc410a74ed",
+  "d2dcd6ef2884",
+  "de53c9aee991",
+  "ee199734b4f6",
+  "346f6f348417",
+  "b8a1e53390ee",
+  "f2c2b19aacab"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 8,
+  "TITRE SEUL": 5
+ },
+ "estimated_prompt_tokens": 16567,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "« NASA » remplacé par « Space.com » devant [10]"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "6 phrase(s) sur 33 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Eutelsat/OneWeb déploie 32 satellites LEO via SpaceX, tandis qu'Amazon commande 120 lancements New Glenn à Blu » — le nom « Kuiper » n'apparaît pas dans les sources citées (elles parlent d'« Amazon Leo »)",
+   "« Starship prépare son 16e vol avec plus de 11 000 Starlink déjà en orbite . » — le chiffre « plus de 11 000 Starlink en orbite » n'est pas dans la source [9]",
+   "« La mission scientifique de cinq ans doit commencer le 1er janvier 2027 ; le télescope dispose de carburant pou » — la source ne mentionne pas « carburant pour vingt-deux ans »",
+   "« Amazon a réservé 120 lancements de la fusée New Glenn à Blue Origin pour sa constellation Kuiper : 50 sur la v » — la source nomme la constellation « Amazon Leo », pas « Kuiper »",
+   "« Plus de 11 000 satellites Starlink sont déjà en orbite, et jusqu'à 100 000 sont prévus pour la constellation V » — ces chiffres ne figurent pas dans la source [9]",
+   "« SpaceX a aussi obtenu l'autorisation de lancer Starmind, un réseau allant jusqu'à un million de satellites de  » — la source [9] ne mentionne pas Starmind"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 223.2,
+ "prompt_tokens": 15829,
+ "completion_tokens": 13381,
+ "words": 1301,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 121.04025251200005
+  }
+ ],
+ "quiet": false
+}

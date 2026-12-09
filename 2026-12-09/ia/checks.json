@@ -1,0 +1,82 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "34% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 2 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1142 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "19 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[2] « Humanoid Robots: The End of Drudgery » (15 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (nom « Juin » absent du titre cité) : Yahoo Finance UK publie le graphique interactif d’une option put « AGI Juin 2027 » à 18 000 ; détails non disp"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 20 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« The Decoder ajoute que le mathématicien d’Anthropic Levent Alpöge prétend avoir utilisé Claude pour résoudre p » — la source [6] ne mentionne pas 41 fichiers Lean avec marqueurs « sorry » ni une analyse de l'Université de Waterloo",
+   "« Sur le plan financier, Microsoft affiche une marge opérationnelle de 46,8 % sur l’exercice 2026, des dépenses  » — la source [9] ne mentionne pas un flux de trésorerie libre négatif de 5 milliards de dollars pour Oracle",
+   "« Une tribune d’Uncharted Territories | Tomas Pueyo projette des marchés de plusieurs milliards de robots et des » — la source [2] ne mentionne pas de prix chutant de 30 000 à 5 000 dollars ni de citation d'Elon Musk lors d'un appel aux "
+  ]
+ }
+]

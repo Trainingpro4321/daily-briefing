@@ -1,0 +1,77 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "28% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 1 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "832 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "20 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 1 100 » — Un projet de loi de politique de défense de 1 100 milliards de dollars ne prévoit ni renommage du Département  [17]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "3 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« Séoul » absent des articles cités — La contre-drone domine l'actualité avec une série de contrats et de partenariats : micro-ondes de haute puissa [1, 2, 7, 9, 12, 14, 10]",
+   "« Washington » absent des articles cités — La contre-drone domine l'actualité avec une série de contrats et de partenariats : micro-ondes de haute puissa [1, 2, 7, 9, 12, 14, 10]",
+   "« Séoul » absent des articles cités — LIG D&A (Séoul) et Epirus (États-Unis) signent un protocole d'accord sur les micro-ondes de haute puissance (H [1]",
+   "« 30 » sans source (ligne d'analyse) — Piste : les systèmes VAMPIRE, Skyranger 30 et WESCAM sont transposables au Sahel et dans les Grands Lacs face "
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 21 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« En Afrique, Fidelity lance une division drone en Afrique du Sud . » — la source [18] ne mentionne ni l'Afrique ni l'Afrique du Sud"
+  ]
+ }
+]

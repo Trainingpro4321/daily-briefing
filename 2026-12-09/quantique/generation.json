@@ -1,0 +1,82 @@
+{
+ "briefing_id": "quantique",
+ "date": "2026-12-09T06:25:46.188454+00:00",
+ "articles": 25,
+ "article_ids": [
+  "aa5b2c335500",
+  "8c673cab472b",
+  "e52b9d83980a",
+  "2f41b3265a39",
+  "2114bb23429c",
+  "64b6776a3381",
+  "4bd15f5c8371",
+  "6255704087dd",
+  "7b7168f57b1b",
+  "f8cf076c16e0",
+  "997df3303495",
+  "321e804a0c4d",
+  "424bb9308c8b",
+  "f5565e8544c8",
+  "810f43b3bc37",
+  "d09272dfa36e",
+  "e22195d8c538",
+  "5e9a4c4b1d96",
+  "fcbcd5d320e9",
+  "a435cb8d9e8d",
+  "a48188241c20",
+  "1ad5c5c6de33",
+  "84470eb1d337",
+  "456fdc438ea1",
+  "506196ea01ba"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 6,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 16238,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1501,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "ok"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "ok",
+  "detail": "23 phrases de faits vérifiées par nemotron-ultra : toutes soutenues",
+  "items": []
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 343.2,
+ "prompt_tokens": 14004,
+ "completion_tokens": 14351,
+ "words": 1234,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 143.92322012
+  }
+ ],
+ "quiet": false
+}

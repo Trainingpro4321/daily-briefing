@@ -1,0 +1,88 @@
+{
+ "briefing_id": "ia",
+ "date": "2026-12-09T06:19:13.410716+00:00",
+ "articles": 25,
+ "article_ids": [
+  "a05fdcb076a8",
+  "b5b476b6c104",
+  "ab52b2b50185",
+  "57f4b0563272",
+  "7d61d440bf6c",
+  "85cf07db3615",
+  "469558c96028",
+  "8c83301e73f4",
+  "17cf2ba294b5",
+  "3b5b1f7bed04",
+  "a60ac911e7b4",
+  "18ce29dad04b",
+  "c06e0feab8be",
+  "d94e2dfe2940",
+  "5e83ff8095b0",
+  "2f860140b739",
+  "87a56e89b68e",
+  "cb4d460a5814",
+  "2a4e52d87078",
+  "7bd6dcdf8f7e",
+  "44a59d628775",
+  "d5272ae5eb44",
+  "5a716d99c579",
+  "023846066b66",
+  "e1eee123a4c7"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 7,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 13867,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Juin » absent du titre cité) : Yahoo Finance UK publie le graphique interactif d’une option put « AGI Juin 2027 » à 18 000 ; détails non disp"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 20 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« The Decoder ajoute que le mathématicien d’Anthropic Levent Alpöge prétend avoir utilisé Claude pour résoudre p » — la source [6] ne mentionne pas 41 fichiers Lean avec marqueurs « sorry » ni une analyse de l'Université de Waterloo",
+   "« Sur le plan financier, Microsoft affiche une marge opérationnelle de 46,8 % sur l’exercice 2026, des dépenses  » — la source [9] ne mentionne pas un flux de trésorerie libre négatif de 5 milliards de dollars pour Oracle",
+   "« Une tribune d’Uncharted Territories | Tomas Pueyo projette des marchés de plusieurs milliards de robots et des » — la source [2] ne mentionne pas de prix chutant de 30 000 à 5 000 dollars ni de citation d'Elon Musk lors d'un appel aux "
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 173.2,
+ "prompt_tokens": 12677,
+ "completion_tokens": 9716,
+ "words": 1142,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 86.59317963800004
+  }
+ ],
+ "quiet": false
+}

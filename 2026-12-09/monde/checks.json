@@ -1,0 +1,87 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1258 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "17 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "4 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« UA-Turquie » absent des articles cités — Enfin, le sommet UA-Turquie est reporté sine die à cause de la Libye  . [4, 16]",
+   "« Choïgou » absent des articles cités — Le ministre chinois des Affaires étrangères Wang Yi et le secrétaire du Conseil de sécurité russe Sergueï Choï [7, 18]",
+   "« Hegseth » absent des articles cités — TASS   (média d’État) accuse les « partisans de la guerre » en Europe de chercher à faire dérailler les pourpa [20]",
+   "« Choïgou » absent des articles cités — CGTN   (média d’État) couvre la 21e consultation stratégique entre Wang Yi et Sergueï Choïgou à Beijing. [18]",
+   "« 3.0 » sans source (ligne d'analyse) — Une éventuelle suspension de l’aide américaine et un retrait des troupes feraient basculer la charge de la séc"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[2] « Morning Digest: India signals Ganga Water Treaty will have to be renegotiated; Far-right p » (10 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "3 points de vue : chinese, indian, russian",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 31 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le vote doit avoir lieu dans les sept jours ; en cas d’échec, de nouvelles élections pourraient intervenir dès » — la source [9] ne mentionne pas de nouvelles élections en janvier",
+   "« The Guardian , DW et BBC (médias publics) relatent la menace de Trump et le memo Hegseth, citent Zelenskyy à H » — la source [6] (DW) ne rapporte pas les propos de Tusk et Rutte",
+   "« South China Morning Post (indépendant) annonce les talks militaires à Bruxelles sur l’Ukraine sans commenter l » — la source [12] ne qualifie pas le SCMP d'« indépendant »",
+   "« Asharq Al-Awsat (proche du pouvoir) détaille l’accord sur la coordination à l’ONU, l’opposition au réarmement  » — les sources [7, 8] ne qualifient pas Asharq Al-Awsat de « proche du pouvoir »"
+  ]
+ }
+]

@@ -1,0 +1,51 @@
+## 📌 L'essentiel
+
+Le télescope spatial Roman de la NASA a livré ses premières images le 7 décembre, montrant un champ de vue plus de 100 fois supérieur à Hubble et un coronagraph capable de bloquer la lumière stellaire pour l'imagerie directe d'exoplanètes [1, 10]. Une recherche attribue la formation tardive des hot Jupiters à la gravité de la Voie lactée [2]. Eutelsat/OneWeb déploie 32 satellites LEO via SpaceX, tandis qu'Amazon commande 120 lancements New Glenn à Blue Origin pour Kuiper [3, 4, 8]. Starship prépare son 16e vol avec plus de 11 000 Starlink déjà en orbite [9].
+
+## 🔎 Analyse
+
+### ▶ Télescope Roman : basculement vers l'astronomie à grand champ
+
+**Faits :** Lancé le 30 août depuis Cap Canaveral par une Falcon Heavy, Roman est parvenu vers le point de Lagrange L2, à 1,5 million de kilomètres [1, 10]. Ses premières images ont été dévoilées le 7 décembre lors de la réunion de l'Union américaine de géophysique [1, 6]. Le télescope dispose d'un miroir de 2,4 mètres et d'une caméra Wide Field Instrument de 300 millions de pixels couvrant une surface plus grande que la pleine lune, soit plus de 100 fois le champ de Hubble [1, 10]. Son coronagraph a déjà bloqué la lumière de l'étoile Beta Carinae, démontrant une capacité d'imagerie directe d'exoplanètes [10]. Une mosaïque de 10 gigapixels a capturé plus de 300 millions d'étoiles près du centre de la Voie lactée en moins d'un jour [11]. Roman a aussi photographié la galaxie Fornax A en une exposition de neuf heures, révélant une fusion vieille de trois milliards d'années [7]. La mission scientifique de cinq ans doit commencer le 1er janvier 2027 ; le télescope dispose de carburant pour vingt-deux ans et a coûté 4,3 milliards de dollars [1, 10].
+
+**Analyse :** Roman ne remplace pas James Webb, qui excelle dans le détail sur un petit champ ; il inaugure l'astronomie de relevé à large champ, capable de produire des « films » du centre galactique et de détecter des planètes par microlensing et transits [11]. Le coronagraph préfigure les futurs télescopes destinés aux exoplanètes semblables à la Terre, comme l'Habitable Worlds Observatory mentionné par la Space.com [10]. La réalisation (images déjà en main, respect du budget et des délais) contraste avec les annonces de projets encore non volés.
+
+**Monde / Afrique :** Piste : les données ouvertes sur le centre galactique et les exoplanètes pourraient être exploitées par des équipes d'astrophysique africaines, notamment en Afrique du Sud ou au Maroc, via des collaborations de données, sans nécessité d'infrastructure spatiale nationale lourde.
+
+### ▶ James Webb : origine des hot Jupiters et des planètes orphelines
+
+**Faits :** Une recherche dirigée par Evgeni Grishin, de la Monash University, modélise 10 000 systèmes planétaires pour expliquer la migration des hot Jupiters [2]. Elle propose que la gravité de la Voie lactée modifie l'orbite d'une étoile compagne binaire, ce qui déstabilise une planète géante et la rapproche de son étoile hôte par forces de marée [2]. Avec l'influence galactique, 30 % des hot Jupiters se forment après cinq milliards d'années d'évolution, contre 17 % sans cette influence [2]. Ce mécanisme expliquerait aussi l'existence de planètes orphelines éjectées de leurs systèmes [2]. L'article ne précise pas la revue scientifique de publication.
+
+**Analyse :** Ce résultat déplace l'explication des hot Jupiters de la dynamique interne des systèmes planétaires vers l'environnement galactique, sur des milliards d'années. Il s'agit d'une modélisation, pas d'une observation directe de ce mécanisme, ce qui limite sa portée immédiate mais ouvre des pistes d'observation avec Roman et Webb.
+
+**Monde / Afrique :** Piste : ce type de recherche théorique est transposable à des équipes africaines d'astrophysique disposant de ressources de calcul, sans dépendre de télescopes spatiaux, ce qui en fait un levier accessible pour la recherche universitaire sur le continent.
+
+### ▶ Concurrence en orbite basse : OneWeb/Eutelsat et Amazon Kuiper
+
+**Faits :** Eutelsat a confirmé le lancement de 32 satellites OneWeb LEO le 7 décembre depuis Vandenberg par une Falcon 9 de SpaceX, déployés en 16 batches sur 90 minutes, avec acquisition de signal pour tous les satellites [3, 8]. Fabriqués par Airbus Defence and Space à Toulouse, ils constituent le premier lot d'un programme de renouvellement de 669 satellites ; plus de 600 satellites OneWeb sont déjà en orbite sur une constellation cible de 648 [3, 8]. Amazon a réservé 120 lancements de la fusée New Glenn à Blue Origin pour sa constellation Kuiper : 50 sur la version actuelle 7×2 et 70 sur la version 9×4, jamais volée, dont Amazon devient le premier client [4]. La 9×4 développera 2 900 tonnes de poussée et pourra emporter plus de 70 satellites de première génération par vol [4]. Aucun montant n'a été communiqué [4].
+
+**Analyse :** OneWeb renouvelle sa flotte mais reste dépendant de SpaceX, son concurrent direct, pour l'accès à l'espace [3, 20]. Amazon sécurise un volume de lancement massif, mais la version 9×4 de New Glenn n'a jamais volé : c'est une annonce d'intention, pas une capacité opérationnelle. La montée en puissance de Kuiper et de OneWeb confirme la structuration d'un marché LEO à trois acteurs majeurs (Starlink, OneWeb, Kuiper), avec des enjeux de régulation et de souveraineté numérique.
+
+**Monde / Afrique :** Piste : la multiplication des constellations LEO offre des options de connectivité pour les zones rurales africaines, mais dépend des autorisations nationales et des prix ; la dépendance à des opérateurs non africains reste un enjeu de souveraineté numérique.
+
+### ▶ SpaceX Starship et montée en charge de Starlink
+
+**Faits :** Lors du vol 15 de Starship (13 novembre), l'étage supérieur a été récupéré par la tour de lancement à Starbase, tandis que le booster Super Heavy a avorté son retour et explosé en mer [9]. Le 6 décembre, Ship 43 a réussi un test statique de six moteurs en vue du vol 16 [9]. Starship en version V3 a volé quatre fois, sans que le booster V3 ne soit encore retourné à la tour [9]. SpaceX vise une cadence de trente lancements par jour et un premier lancement depuis Floride en janvier 2027 [9]. Le prochain vol, dès le 16 décembre, doit tenter la récupération des deux étages et emporter des satellites Starlink V3, trop volumineux pour Falcon 9 [9]. Plus de 11 000 satellites Starlink sont déjà en orbite, et jusqu'à 100 000 sont prévus pour la constellation V3 [9]. SpaceX a aussi obtenu l'autorisation de lancer Starmind, un réseau allant jusqu'à un million de satellites de centres de données pour l'IA dans l'espace [9].
+
+**Analyse :** SpaceX passe de la démonstration de vol à l'opérationnalité partielle, mais le retour du booster V3 reste un point critique avant la montée en cadence. Le déploiement de Starlink V3 par Starship est la condition technique de l'expansion de la constellation. Starmind reste une autorisation récente sans déploiement concret.
+
+**Monde / Afrique :** Piste : l'expansion de Starlink (plus de 11 000 satellites) est directement pertinente pour la connectivité africaine, mais aucun article du jour ne traite des autorisations ou des prix par pays africain ; la dépendance à un opérateur américain unique pose question de souveraineté numérique.
+
+### ▶ Programmes spatiaux chinois : vol habité international et discrétion autour de Shenlong
+
+**Faits :** Deux satellites privés américains d'observation terrestre ont capturé des images de l'intérieur de l'avion spatial secret chinois Shenlong [13]. La mission Shenzhou-23 est retournée sur Terre le 30 novembre 2026 avec les astronautes chinois Zhang Zhiyuan et Li Jiaying, ainsi que l'astronaute pakistanais Muhammad Zeeshan Ali, tous en bonne condition physique [15]. Deux lancements de fusées Chang Zheng 4B sont prévus depuis Jiuquan (9 décembre) et Taiyuan (11 décembre), avec des charges utiles non divulguées [8].
+
+**Analyse :** La présence d'un astronaute pakistanais à bord de Shenzhou-23 illustre l'ouverture du programme habité chinois à des partenaires internationaux au-delà des agences traditionnelles. La photographie de Shenlong par des satellites privés montre que les objets spatiaux chinois secrets sont désormais surveillés par des acteurs commerciaux occidentaux. Les lancements CZ-4B relèvent de la routine opérationnelle chinoise.
+
+**Monde / Afrique :** Piste : ce vol habité avec un astronaute pakistanais montre que la Chine peut associer des pays sans programme spatial propre à ses missions ; l'Afrique pourrait explorer des coopérations similaires.
+
+## 📡 Signaux faibles
+
+- NASA sélectionne Rocket Lab et Impulse Space pour la constellation GDC de météo spatiale en très basse orbite ; le premier lancement (GDC Sword) n'est pas prévu avant fin 2027 [5].
+- L'Agence spatiale rwandaise dévoile un MVP d'application d'irrigation intelligente basée sur des données satellites [18].
+- Un concept de mission Starship à propulsion nucléaire électrique (SERENE) vise à rapporter des échantillons d'Enceladus en moins de vingt ans ; il reste au stade de proposition [19].

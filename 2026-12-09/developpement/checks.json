@@ -1,0 +1,75 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "34% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "2 sujets, 0 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "442 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "4 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "2 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Dabi » absent des articles cités — La Conférence des Nations unies sur l’eau s’ouvre à Abou Dabi avec 43,2 milliards de dollars de financement sé [4]",
+   "« Dabi » absent des articles cités — La 3e Conférence ONU sur l’eau se tient à Abou Dabi du 8 au 10 décembre 2026, co-hôte des Émirats et du Sénéga [4]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[1] « CMG hosts 2026 Belt and Road Media Community Summit Forum in Beijing » (5 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 8 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« La Guinée ouvre la révision de son pacte de 20 milliards de dollars bauxite contre infrastructures avec la Chi » — l'issue de la revue n'est pas mentionnée dans la source"
+  ]
+ }
+]

@@ -1,0 +1,93 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-09T06:03:08.104952+00:00",
+ "articles": 25,
+ "article_ids": [
+  "95f3f347a5db",
+  "d20b9762038b",
+  "f2ae8ecab65e",
+  "2323a3a3fcb2",
+  "ef413ad3a207",
+  "d485aeda7b56",
+  "ddd8300d29b9",
+  "1412ad31f91c",
+  "291228e5bce6",
+  "750ab935c9a6",
+  "09da5ed827c1",
+  "b92b9f41d094",
+  "72132f458560",
+  "d1eeaf114401",
+  "7c7ca4f23c45",
+  "39f623e35bf1",
+  "fa17066d4bba",
+  "4e56b29edda1",
+  "4f15c4d66ba1",
+  "3390ba63b31d",
+  "c37bf54fcf6f",
+  "98b68f8f8f40",
+  "5de126142075",
+  "703639369973",
+  "34e64ae296ca"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 8,
+  "TITRE SEUL": 5
+ },
+ "estimated_prompt_tokens": 12981,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Bessent » absent du titre cité) : CGTN  relaie l’annonce de Bessent sur le renforcement du blocus et des sanctions.",
+  "phrase retirée (nom « Scott » absent du titre cité) : CGTN  (MÉDIA D’ÉTAT) relaie l’annonce de Scott Bessent sur le renforcement du blocus et des sanctions contre l"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "6 phrase(s) sur 31 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« The Guardian , Daily Maverick et Al Jazeera rapportent qu’un projectile houthi a frappé le Kingdom Tower (300  » — les sources [1, 2, 4] ne mentionnent pas « 99 étages »",
+   "« Le même jour, quatre travailleurs ont été blessés dans une attaque de drone sur une station-service à Khamis M » — la source [6] indique que l'attaque a eu lieu mardi, pas le même jour (mercredi) que la frappe sur la Kingdom Tower",
+   "« Al Jazeera (MÉDIA D’ÉTAT) détaille l’interception de deux missiles balistiques et la réaction de la coalition  » — la source [24] (titre seul) ne mentionne pas la condamnation émiratie ni la sécurité du royaume",
+   "« RT (MÉDIA D’ÉTAT) et TASS (MÉDIA D’ÉTAT) rapportent l’impact sur la tour et énumèrent les nationalités des ble » — la source [17] (RT, résumé) n'énumère pas les nationalités des blessés",
+   "« L’armée iranienne affirme qu’un tanker violant a pris feu après avoir heurté une mine à l’est du détroit d’Orm » — les sources citées ne contiennent pas l'évaluation « le risque d’escalade maritime directe dans le détroit est élevé »",
+   "« Les démocrates américains promettent de tenter de bloquer ou de durcir l’accord nucléaire saoudien une fois au » — la source [11] ne mentionne pas « une fois au Congrès en janvier » et indique que l'accord est sur la voie d'une validat"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 318.3,
+ "prompt_tokens": 12409,
+ "completion_tokens": 10663,
+ "words": 1240,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 101.61116762800003
+  }
+ ],
+ "quiet": false
+}
