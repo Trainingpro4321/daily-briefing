@@ -1,0 +1,74 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "2 sujets, 1 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "539 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "8 articles cités sur 22",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "3 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 08 » — La Chine achève le percement du plus grand bouclier ferroviaire au monde sous le Yangtze et lance des TGV sans [1, 2]",
+   "« 500 » — L'Inde célèbre le rôle des télécoms dans la sortie de pauvreté de près de 500 millions de personnes, selon la  [4]",
+   "« 500 » — Le ministère indien des Télécommunications (PIB, média d'État) célèbre le 10 décembre la contribution des télé [4]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 11 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Dès le 28 décembre, des TGV sans arrêt relieront Beijing et Shanghai en 4 h 08 ; le plan ajoute 219 trains, po » — la source ne mentionne pas le mois de décembre, seulement « le 28 »"
+  ]
+ }
+]

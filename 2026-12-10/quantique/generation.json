@@ -1,0 +1,91 @@
+{
+ "briefing_id": "quantique",
+ "date": "2026-12-10T06:40:13.829532+00:00",
+ "articles": 25,
+ "article_ids": [
+  "8ddbfc3cd170",
+  "b31aa0b09489",
+  "2e687d1580ce",
+  "e4db8cb4aa6b",
+  "bd8eee02fc03",
+  "6469d3ba7092",
+  "202d39719cae",
+  "42acdff06e1c",
+  "7c95a7210e8a",
+  "3ec4cdc1bfbc",
+  "63d5c09e14e2",
+  "ac7a52ea026b",
+  "5b66d635f548",
+  "f7277c1d603a",
+  "707f2c380b42",
+  "01d4e576f795",
+  "51f7b75b0b42",
+  "ea5c4ed163d6",
+  "fdf22a3a6d0a",
+  "4cf4073f4d67",
+  "a6be820316cc",
+  "aea219d06f36",
+  "cc0f850eaef2",
+  "a7753eeaf908",
+  "b1e1c43b56c4"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 7,
+  "TITRE SEUL": 6
+ },
+ "estimated_prompt_tokens": 14975,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "« Nature » remplacé par « Phys.org » devant [2]",
+  "« Nature » remplacé par « Phys.org » devant [2]"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 24 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Une équipe du Max Planck et de Göttingen démontre pour la première fois l’intrication entre un électron libre  » — publié dans Nature Physics, pas Phys.org Physics",
+   "« IBM a par ailleurs annoncé le mois dernier sa puce Nighthawk r3 (2 034 qubits physiques, 520 logiques) . » — source [7] ne mentionne pas Nighthawk r3",
+   "« Phys.org rapporte qu’une équipe du Max Planck Institute for Multidisciplinary Sciences et de l’Université de G » — publié dans Nature Physics, pas Phys.org Physics",
+   "« Une équipe de TU Wien a obtenu un résultat similaire par une autre approche . » — source [2] ne mentionne pas TU Wien",
+   "« Les auteurs citent des applications potentielles en imagerie quantique et spectroscopie avec moins de dommages » — source [2] ne contient pas ces détails sur applications et efficacité"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 207.7,
+ "prompt_tokens": 12650,
+ "completion_tokens": 10980,
+ "words": 1264,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 131.4829674309999
+  }
+ ],
+ "quiet": false
+}

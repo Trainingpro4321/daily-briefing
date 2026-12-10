@@ -1,0 +1,51 @@
+## 📌 L'essentiel
+
+Le James Webb Space Telescope aurait détecté les premières lunes candidates hors du système solaire, autour de l'objet jeune STORM 58 dans la nébuleuse d'Orion [1, 2]. SpaceX prépare le premier lancement de Starship depuis la Floride pour janvier 2027 et a reçu l'accord de la FCC pour sa constellation Starmind de jusqu'à un million de satellites centres de données IA [3, 7]. La NASA confirme par ailleurs une paire record de trous noirs supermassifs dans l'univers jeune [4]. Aucun article ne traite directement de l'Afrique ce jour.
+
+## 🔎 Analyse
+
+### ▶ JWST : premiers exomoons candidats autour de STORM 58
+
+**Faits :** Le James Webb Space Telescope a pointé son caméra infrarouge vers la nébuleuse d'Orion, à 1 500 années-lumière, et détecté quatre baisses de luminosité de STORM 58, un objet jeune d'environ huit fois la masse de Jupiter [1, 2]. Ces signaux sont interprétés comme trois candidates d'exolunes, gonflées par l'hydrogène à trois à sept fois le diamètre terrestre, avec des masses probablement proches de celle de la Terre, orbitant en un à cinq jours à 45 kilomètres par seconde [1, 2]. L'âge estimé est d'un million d'années [1, 2]. La méthode consiste à appliquer la technique du transit à des planètes flottantes jeunes, encore chaudes, évitant le besoin d'un alignement avec une étoile hôte [1, 2]. L'étude est publiée dans The Astrophysical Journal Letters [2]. Les auteurs précisent que des transits répétés sont nécessaires pour confirmer et que la poussière pourrait aussi expliquer les variations [2].
+
+**Analyse :** Portée scientifique : ce serait la première détection d'exolunes, alors que plus de 6 500 exoplanètes sont confirmées sans lune associée [2]. Cela permettrait de tester les théories de formation des systèmes Terre-Lune [1]. Limite : les candidats restent non confirmés et la nature de STORM 58 (planète libre ou en orbite autour d'une étoile proche) n'est pas établie [1, 2].
+
+**Monde / Afrique :** Piste : la méthode par transit infrarouge sur objets jeunes pourrait être répliquée par des équipes disposant d'accès à des données infrarouges spatiales ou de sol, sous réserve de partenariats de données. Aucun pays africain n'est cité dans les articles.
+
+### ▶ SpaceX : Starship depuis la Floride, Starlink V3 et constellation Starmind approuvée
+
+**Faits :** SpaceX a expédié un étage Super Heavy de Starbase, au Texas, vers le Kennedy Space Center en Floride à bord de sa nouvelle barge YTML, en vue du premier lancement de Starship depuis la Space Coast, ciblé pour janvier 2027 [3]. Le 16e test depuis Starbase est attendu dès le 16 décembre [3]. Les vols 14 et 15 de Starship ont déployé 52 satellites Starlink de troisième génération (V3) ; Starship pourra en emporter jusqu'à 60 par lancement, apportant environ vingt fois plus de bande passante qu'une mission Falcon 9 actuelle [3]. SpaceX prévoit une constellation Starlink de 100 000 satellites [3]. La FCC a approuvé en novembre le déploiement de jusqu'à un million de satellites pour Starmind, constellation de centres de données IA en orbite, avec des jalons à un satellite d'ici novembre 2033, 100 000 d'ici 2035, 500 000 d'ici 2038 et la totalité d'ici 2040 [3, 7]. Par ailleurs, un Falcon 9 a lancé une charge utile classifiée du NRO sur orbite rétrograde depuis Vandenberg (NROL-53, booster B1097, 15e vol) [8].
+
+**Analyse :** Réalisé : transport du Super Heavy et approbation réglementaire de Starmind. Annoncé : premier lancement floridien en janvier 2027 et déploiement de Starmind jusqu'en 2040. L'économie repose sur la cadence de Starship pour réduire le coût du déploiement Starlink V3, trop volumineux pour Falcon 9 [3]. La régulation américaine ouvre la voie à une infrastructure spatiale IA, mais les déploiements restent à venir.
+
+**Monde / Afrique :** Piste : l'augmentation de la capacité Starlink via Starship pourrait abaisser le coût du débit satellitaire et faciliter l'accès rural, sous réserve d'autorisations nationales ; aucun pays africain n'est mentionné dans les articles.
+
+### ▶ Chandra : paire record de trous noirs supermassifs
+
+**Faits :** La NASA (média d'État) annonce, via l'observatoire Chandra, des preuves directes de la paire la plus serrée de trous noirs supermassifs dans l'univers jeune, le système MG B2016+112, séparés de 570 années-lumière lorsque l'univers avait environ deux milliards d'années [4]. Chaque objet fait au moins dix millions de masses solaires [4]. La détection combine les données X de Chandra et les données MUSE du Very Large Telescope, grâce à une lentille gravitationnelle [4]. Les résultats sont publiés dans The Astrophysical Journal et The Astrophysical Journal Letters [4]. Les deux trous noirs ne sont pas encore liés gravitairement (il faudrait une séparation inférieure à 100 années-lumière) et pourraient fusionner dans environ deux milliards d'années [4].
+
+**Analyse :** Cette découverte démontre le rapprochement des trous noirs centraux après une fusion de galaxies dans l'univers primitif, mais la séparation reste trop grande pour produire des ondes gravitationnelles détectables immédiatement [4]. La rareté des lentilles gravitationnelles limite ce type d'observation, bien que les futurs télescopes (Roman, Rubin, Euclid, SKA) devraient en identifier davantage [4].
+
+**Monde / Afrique :** Piste : les données ouvertes de Chandra et les futures observations du Square Kilometer Array, impliquant des pays africains, offrent des opportunités d'analyse aux équipes du continent, sous réserve d'accès aux données et à la formation.
+
+### ▶ NASA et Italie : module d'habitation lunaire MPH
+
+**Faits :** La NASA et l'Agence spatiale italienne (ASI) ont signé le 8 décembre un partenariat pour concevoir et développer le module d'habitation multi-usage (MPH) destiné à la base lunaire Artemis [6]. Thales Alenia Space est le contractant principal [6]. Le module doit soutenir des astronautes jusqu'à trente jours et être extensible [6]. La NASA offrira deux opportunités de vol à des astronautes italiens [6]. Soixante-dix-huit nations ont rejoint les Artemis Accords, dont le Vietnam en octobre 2026 [6]. La base de surface remplace le Lunar Gateway comme priorité, bien que le MPH reste dans les plans de la NASA [6].
+
+**Analyse :** Cet accord concrétise le passage d'une architecture en orbite (Gateway) à une présence lunaire durable sur la surface, et confie à un partenaire industriel européen un élément critique d'habitation [6].
+
+**Monde / Afrique :** Piste : les Artemis Accords et les modules d'habitation lunaires pourraient intéresser l'Agence spatiale africaine pour des coopérations futures, mais aucun article ne mentionne d'implication africaine.
+
+### ▶ Matière noire : étude sur 136 galaxies proches
+
+**Faits :** Une étude portant sur 136 galaxies proches, publiée dans Nature Astronomy, révèle des densités de matière noire inférieures aux prédictions des simulations (IllustrisTNG, EAGLE, SIMBA) dans les régions intérieures, un écart qui croît avec la masse galactique [12]. L'équipe inclut l'observatoire de Shanghai CAS, le Max Planck, l'INAF, l'IAC et le Kavli Institute, et s'appuie sur les observations radio du télescope FAST et de l'IAC sur l'hydrogène neutre [12]. Les galaxies analysées vont d'un milliard à 300 milliards de masses solaires, sur des distances de 20 à 50 kiloparsecs [12].
+
+**Analyse :** Ce résultat remet en question les modèles de formation des galaxies et suggère soit une redistribution de la matière noire par les trous noirs supermassifs, soit des interactions entre particules de matière noire [12]. Des observations supplémentaires sont nécessaires pour trancher [12].
+
+**Monde / Afrique :** Piste : la cosmologie par radioélectrique, complémentaire aux ambitions du SKA en Afrique, est un domaine où des instituts africains pourraient contribuer via des partenariats internationaux existants.
+
+## 📡 Signaux faibles
+
+- AST SpaceMobile développe sa propre fusée, Blacklift, dont le vol inaugural est visé pour fin 2028, afin de réduire ses coûts de lancement actuellement estimés entre 21 et 23 millions de dollars par satellite ; treize de ses satellites sont déjà en orbite [9].
+- Honeywell s'associe à EutelsatNS pour intégrer le réseau OneWeb en orbite basse à ses solutions de connectivité défense, avec des débits allant jusqu'à 195 Mbps [10].
+- L'Asahi Shimbun annonce le lancement de Shenzhou 24 emportant deux astronautes chinois et un astronaute pakistanais ; détails non disponibles [24].

@@ -1,0 +1,19 @@
+## 📌 L'essentiel
+
+La Chine achève le percement du plus grand bouclier ferroviaire au monde sous le Yangtze et lance des TGV sans arrêt Beijing-Shanghai en 4 h 08 [1, 2]. L'Inde célèbre le rôle des télécoms dans la sortie de pauvreté de près de 500 millions de personnes, selon la Banque mondiale [4].
+
+## 🔎 Analyse
+
+### ▶ Chine : percée ferroviaire et nouvelles routes de la soie
+**Faits :** Le bouclier « Linghang », plus grand diamètre au monde pour grande vitesse, a achevé le tunnel Chongming-Taicang sous le Yangtze (13,2 km, roue de coupe 15,4 m, 4 000 tonnes), autorisant le passage à 350 km/h [1]. Dès le 28 décembre, des TGV sans arrêt relieront Beijing et Shanghai en 4 h 08 ; le plan ajoute 219 trains, porte les circulations voyageurs à 12 418 et augmente la capacité de 13 % [2]. Le sommet des médias de la Belt and Road a réuni plus de 150 participants de 47 organisations [8]. La Guinée souhaite renégocier son accord minier-infrastructures de 20 milliards de dollars conclu en 2017 avec Pékin [14].
+**Analyse :** Ces annonces illustrent la montée en gamme de l'ingénierie civile chinoise et le glissement de la BRI de la « connectivité dure » vers la connectivité des règles et des personnes. Le tunnel confirme la capacité domestique à creuser sous grands fleuves, tandis que l'accélération Beijing-Shanghai renforce l'intégration des mégarégions économiques.
+**Monde / Afrique :** Piste : le modèle d'infrastructures échangées contre l'accès aux minerais, illustré par le partenariat sino-guinéen en cours de renégociation [14], est transposable en Afrique à condition de prévoir des clauses de révision et de transparence sur la dette.
+
+### ▶ Inde : télécoms, inclusion numérique et mesure de la pauvreté
+**Faits :** Le ministère indien des Télécommunications (PIB, média d'État) célèbre le 10 décembre la contribution des télécoms à la sortie de pauvreté de près de 50 crore (500 millions) de citoyens [4]. Selon le World Bank Poverty and Equity Brief for India (octobre 2026), la part de la population sous le seuil international de pauvreté est passée de 57,7 % en 2011 à 16,1 % en 2023 [4]. Le coût des données mobiles est tombé de ₹269 par Go en 2014 à moins de ₹8 en 2026 ; les connexions haut débit sont passées de 6 crore à plus de 100 crore [4]. Une étude de l'université de Lucknow propose un « Rural Happiness Index » en quatre dimensions lié aux programmes PM-KISAN, MGNREGA, Ayushman Bharat, Jan Dhan, etc. [5]. Une commission de consommateurs a condamné une banque rurale pour une transaction UPI échouée [7].
+**Analyse :** L'Inde lie réduction monétaire de la pauvreté et inclusion numérique à bas coût. La donnée de la Banque mondiale utilise un seuil monétaire international, tandis que l'indice du bonheur rural ajoute une évaluation multidimensionnelle non encore institutionnalisée.
+**Monde / Afrique :** Piste : le modèle indien de données mobiles bon marché et de transferts directs (DBT) est transposable en Afrique pour accélérer l'inclusion financière et l'accès aux services, à condition de disposer d'une couverture réseau étendue et d'une identification unique type Aadhaar.
+
+## 📡 Signaux faibles
+
+- Zambie : Absa doit arranger et souscrire jusqu'à 80 millions de dollars de dette pour Chimpili, une centrale au fil de l'eau de 27 MW destinée aux mines de First Quantum via le réseau ZESCO ; c'est le premier mandat de ce type confié par Anzana à une banque commerciale [11].

@@ -1,0 +1,89 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1341 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "19 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 14 » — Le Parlement israélien (120 membres) doit voter jeudi 10 décembre à 14 heures (1200 GMT) sur le gouvernement p [7, 12]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "6 points de vue : african, arab_gulf, chinese, indian, russian, western",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (nom « Haut-Commissariat » absent du titre cité) : Asharq Al-Awsat , média proche du pouvoir, titre seulement sur l'appel du Haut-Commissariat de l'ONU aux droit"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 30 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Il aurait eu un premier appel téléphonique avec Donald Trump . » — sources [7] et [12] ne mentionnent pas d'appel téléphonique avec Donald Trump",
+   "« En quittant le pouvoir, Netanyahu perdrait sa protection dans son procès pour corruption et fait l'objet d'un  » — source [12] ne contient pas d'information sur le procès pour corruption, l'immunité ou un mandat de la CPI",
+   "« Un avion gouvernemental américain (Boeing 757 du ministère de la Justice) s'est posé à Moscou mardi en provena » — source [10] ne mentionne pas les détails de l'avion (Boeing 757), ni l'itinéraire (Riga, Saint-Pétersbourg, Luton), ni l",
+   "« BBC et Le Monde rapportent la visite de Patel, les déclarations de Rubio et les bilans de l'ONU sur les civils » — BBC ne rapporte pas la visite de Patel, Le Monde ne rapporte pas les déclarations de Rubio ni le bilan de l'ONU"
+  ]
+ }
+]

@@ -1,0 +1,85 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "31% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1264 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "14 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Lituanie » absent des articles cités — Par ailleurs, Phys.org rapporte des travaux publiés dans *2D Materials* (revu par les pairs) où une équipe du  [12]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "2 correction(s) automatique(s)",
+  "items": [
+   "« Nature » remplacé par « Phys.org » devant [2]",
+   "« Nature » remplacé par « Phys.org » devant [2]"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 24 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Une équipe du Max Planck et de Göttingen démontre pour la première fois l’intrication entre un électron libre  » — publié dans Nature Physics, pas Phys.org Physics",
+   "« IBM a par ailleurs annoncé le mois dernier sa puce Nighthawk r3 (2 034 qubits physiques, 520 logiques) . » — source [7] ne mentionne pas Nighthawk r3",
+   "« Phys.org rapporte qu’une équipe du Max Planck Institute for Multidisciplinary Sciences et de l’Université de G » — publié dans Nature Physics, pas Phys.org Physics",
+   "« Une équipe de TU Wien a obtenu un résultat similaire par une autre approche . » — source [2] ne mentionne pas TU Wien",
+   "« Les auteurs citent des applications potentielles en imagerie quantique et spectroscopie avec moins de dommages » — source [2] ne contient pas ces détails sur applications et efficacité"
+  ]
+ }
+]

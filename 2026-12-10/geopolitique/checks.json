@@ -1,0 +1,93 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 2 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1246 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "16 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "6 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« États-Unis » absent des articles cités — Donald Trump, relayé par CGTN, déclare que les États-Unis « gagnent la guerre avec l’Iran » et que Téhéran ne  [10]",
+   "« Téhéran » absent des articles cités — Donald Trump, relayé par CGTN, déclare que les États-Unis « gagnent la guerre avec l’Iran » et que Téhéran ne  [10]",
+   "« Russie » absent des articles cités — La Russie, via The Insider, présente le statu quo d’Ormuz comme un rapport de force entre les ressources écono [21]",
+   "« Golfe » absent des articles cités — Arabe et Golfe : Al Jazeera (MÉDIA D'ÉTAT) couvre les frappes de la coalition et les ripostes Houthis en citan [2, 7, 24]",
+   "« États-Unis » absent des articles cités — Chinois : CGTN (MÉDIA D'ÉTAT) relaie la déclaration de Trump affirmant que les États-Unis gagnent la guerre av [10]",
+   "« Téhéran » absent des articles cités — Chinois : CGTN (MÉDIA D'ÉTAT) relaie la déclaration de Trump affirmant que les États-Unis gagnent la guerre av [10]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "7 points de vue : african, arab_gulf, chinese, indian, iranian, russian, western",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (nom « Golfe » absent du titre cité) : Arabe et Golfe : Gulf News (proche du pouvoir) lie la condamnation émiratie de l’attaque Houthi à la pression "
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 31 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L’Arabie saoudite et sa coalition ont répliqué par des dizaines de frappes aériennes au Yémen, tandis que Téhé » — sources [9,12] ne mentionnent pas de frappes aériennes saoudiennes au Yémen",
+   "« Plus de 130 navires auraient été attaqués par l’Iran dans le détroit d’Ormuz cette année, et trois ont été cou » — source [9] ne mentionne pas trois navires coulés ni le délai d’exportation de 18 jours",
+   "« TASS (russe, MÉDIA D'ÉTAT) indique que la Turquie n’a pas l’intention de réexporter des systèmes S-400 vers le » — source [22] indique que les négociations sur les S-400 progressent, pas qu’il n’y a pas de détail"
+  ]
+ }
+]

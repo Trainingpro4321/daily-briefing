@@ -1,0 +1,90 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-10T06:11:13.153257+00:00",
+ "articles": 25,
+ "article_ids": [
+  "be3a30d6d8c2",
+  "03655b024df5",
+  "251cc7d8c0da",
+  "5ae5817b7118",
+  "d1eeaf114401",
+  "0c1143686279",
+  "8176e471b853",
+  "727a3070ebe2",
+  "bc7d72d5522b",
+  "9d5a7a16596a",
+  "d54a6866f884",
+  "1a5190c2efd7",
+  "fd6feb5054c3",
+  "0dcd79c2376d",
+  "a642d58b35f7",
+  "2044042e3034",
+  "575d208fdf5f",
+  "f07fc3df2d71",
+  "da873aa33807",
+  "50e17fa1e4ad",
+  "bc6945cdfd34",
+  "85d018af39e9",
+  "ee42e9ec4d33",
+  "9c5358137506",
+  "6380e617906c"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 13,
+  "TITRE SEUL": 2
+ },
+ "estimated_prompt_tokens": 14524,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1504,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Golfe » absent du titre cité) : Arabe et Golfe : Gulf News (proche du pouvoir) lie la condamnation émiratie de l’attaque Houthi à la pression "
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 31 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L’Arabie saoudite et sa coalition ont répliqué par des dizaines de frappes aériennes au Yémen, tandis que Téhé » — sources [9,12] ne mentionnent pas de frappes aériennes saoudiennes au Yémen",
+   "« Plus de 130 navires auraient été attaqués par l’Iran dans le détroit d’Ormuz cette année, et trois ont été cou » — source [9] ne mentionne pas trois navires coulés ni le délai d’exportation de 18 jours",
+   "« TASS (russe, MÉDIA D'ÉTAT) indique que la Turquie n’a pas l’intention de réexporter des systèmes S-400 vers le » — source [22] indique que les négociations sur les S-400 progressent, pas qu’il n’y a pas de détail"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 696.5,
+ "prompt_tokens": 13462,
+ "completion_tokens": 12210,
+ "words": 1246,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 173.694057037
+  }
+ ],
+ "quiet": false
+}

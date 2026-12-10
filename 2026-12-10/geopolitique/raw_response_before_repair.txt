@@ -1,0 +1,57 @@
+## 📌 L'essentiel
+
+Les Houthis, présentés comme soutenus par l’Iran, ont frappé mardi soir la Kingdom Tower à Riyadh, faisant au moins 13 blessés, dont un Indien, et endommageant l’un des plus hauts gratte-ciel du royaume [1, 3]. L’Arabie saoudite et sa coalition ont répliqué par des dizaines de frappes aériennes au Yémen, tandis que Téhéran subit de nouvelles sanctions américaines et un blocus naval qui ont provoqué une fermeture nationale d’un jour pour pénurie de carburant [12, 9]. Washington pousse pour davantage de trafic pétrolier via le détroit d’Ormuz malgré les attaques iraniennes [9].
+
+## 🔎 Analyse
+
+### ▶ Escalade militaire : les Houthis frappent Riyadh, la coalition riposte au Yémen
+
+**Faits :** Le groupe yéménite Houthi a visé la Kingdom Tower à Riyadh mardi soir, blessant 13 personnes, dont un Indien [1, 3]. La coalition saoudienne affirme avoir intercepté deux missiles balistiques [1, 2]. En riposte, des frappes aériennes ont visé Sanaa, Taiz, Saada et d’autres zones tenues par les Houthis ; les bilans divergent : 133 raids en 24 heures selon les médias houthis, 68 frappes saoudiennes selon le porte-parole Houthi, 675 opérations de ciblage selon les forces gouvernementales [2, 7]. Une frappe sur la centrale d’Al-Hafa à Sanaa a fait huit morts et 51 blessés selon le ministère de la santé Houthi [1, 2, 3].
+
+**Analyse :** Cette escalade met fin à quatre années de calme relatif et cible directement les symboles du pouvoir et de la diversification économique saoudienne (Vision 2030) [1, 3]. Elle s’inscrit dans un conflit plus large où les Houthis contrôlent le détroit de Bab al-Mandab, passage de 12 % du trafic maritime mondial en temps de paix [1]. Une guerre de l’information accompagne les frappes, avec des vidéos générées par IA et des images détournées circulant en ligne [8].
+
+**Monde / Afrique :** Piste : la montée des risques sur les routes de la mer Rouge et d’Ormuz pourrait renchérir l’assurance maritime et le fret pour les pays africains importateurs nets de pétrole et de denrées, et exposer les nombreuses diasporas africaines présentes dans le Golfe (Égypte, Tunisie, Soudan, etc.) à des évacuations ou des pertes d’emplois.
+
+### ▶ Guerre économique : sanctions américaines, blocus d’Ormuz et tension nucléaire autour de l’Iran
+
+**Faits :** Moins de 24 heures après de nouvelles sanctions américaines sur l’industrie pétrolière iranienne, Téhéran a décrété une fermeture nationale d’un jour (bureaux fermés, cours en ligne) en raison de pénuries de carburant et d’une épidémie de grippe [12]. Le blocus naval américain aurait empêché l’exportation de plus de 35 milliards de dollars de brut iranien cette année, et la CIA estime que l’Iran pourrait être à court de pétrole à exporter d’ici la fin de l’année, privant le pays de revenus pétroliers pour la première fois en 47 ans [12]. L’inflation annuelle atteint 78,6 % selon le FMI [12]. Plus de 130 navires auraient été attaqués par l’Iran dans le détroit d’Ormuz cette année, et trois ont été coulés ; le temps d’exportation depuis le Moyen-Orient est passé à environ 18 jours contre quelques jours avant la guerre [9]. Téhéran tente de restreindre le départ des tankers de brut et de GNL d’Ormuz ; l’IRGC a endommagé un navire LNG qatari [12]. Le ministre des affaires étrangères Araghchi déclare que la fatwa contre les armes nucléaires de Khamenei a cessé d’exister après son assassinat, mais qu’une solution diplomatique reste possible [5].
+
+**Analyse :** L’Iran est soumis à une pression économique maximale combinant sanctions, blocus naval et dégradation de ses infrastructures énergétiques, tout en cherchant à maintenir un levier sur le marché pétrolier via Ormuz. La levée de la fatwa nucléaire, si elle est confirmée, modifie le cadre doctrinal sans impliquer nécessairement une course à l’arme nucléaire.
+
+**Monde / Afrique :** Piste : une hausse durable des prix du pétrole et du fret pèserait sur les comptes publics des pays africains importateurs nets (Sénégal, Côte d’Ivoire, Kenya, etc.) et pourrait réduire les capacités d’investissement des États du Golfe en Afrique si leurs recettes pétrolières se contractent.
+
+### ▶ Diplomatie et positionnement des puissances extérieures
+
+**Faits :** Araghchi affirme que l’Iran est prêt pour la guerre mais préfère la diplomatie, à condition qu’un accord soit « juste et équilibré » [5]. Il accuse les États-Unis de presser plusieurs pays, dont l’Irak, pour durcir les sanctions, et plaide pour un engagement politique plutôt que militaire [20]. Donald Trump, relayé par CGTN, déclare que les États-Unis « gagnent la guerre avec l’Iran » et que Téhéran ne pourra jamais posséder d’arme nucléaire [10]. Washington a appelé armateurs et assureurs à faire transiter davantage de tankers par Ormuz malgré les attaques [9]. La Russie, via The Insider, présente le statu quo d’Ormuz comme un rapport de force entre les ressources économiques de Téhéran et la volonté politique de Washington [21].
+
+**Analyse :** Les puissances extérieures n’affichent pas de front commun : les États-Unis mènent une campagne de pression maximale, tandis que l’Iran cherche à diviser ses adversaires et à préserver une porte diplomatique. L’absence de médiation européenne ou chinoise clairement positionnée dans les articles du jour laisse un vide diplomatique.
+
+**Monde / Afrique :** Piste : l’Inde et la Chine, grands importateurs d’énergie du Golfe, pourraient chercher à sécuriser des routes alternatives ou à renforcer leurs partenariats portuaires en Afrique de l’Est pour contourner les détroits menacés.
+
+## 🧭 Lecture croisée des points de vue
+
+### Événement 1 : Attaque sur Riyadh et escalade au Yémen
+
+- Occidental : BBC (média public) relate les frappes Houthis et la riposte saoudienne en soulignant le soutien iranien aux rebelles et les dommages civils [1], tandis que The Washington Post (indépendant) se concentre sur les dégâts matériels à la Kingdom Tower [11].
+- Chinois : CGTN (MÉDIA D'ÉTAT) se limite à rapporter la revendication houthiste sur la tour de Riyadh et le port de Jeddah sans analyse propre [15].
+- Arabe et Golfe : Al Jazeera (MÉDIA D'ÉTAT) couvre les frappes de la coalition et les ripostes Houthis en citant les bilans des deux camps [2, 7], et Gulf News (proche du pouvoir) titre sur la condamnation émiratie et la pression américaine sur l’Iran [24].
+- Iranien : absent des articles du jour sur cet événement spécifique.
+- Russe : absent des articles du jour sur cet événement spécifique.
+- Indien : The Hindu (indépendant) détaille l’attaque, les blessés dont un ressortissant indien, et cite un diplomate occidental parlant d’escalade « de niveau supérieur » [3].
+- Africain : BBC Afrique (média public) résume l’attaque sur la Kingdom Tower [14], et Africanews (indépendant) rapporte l’évacuation d’un hôpital à Sanaa et des blessés à Ras Isa [18].
+
+### Événement 2 : Sanctions américaines, blocus d’Ormuz et position nucléaire iranienne
+
+- Occidental : Foreign Policy (indépendant) détaille les sanctions, le blocus naval, la fermeture nationale en Iran et l’inflation à 78,6 % [12].
+- Chinois : CGTN (MÉDIA D'ÉTAT) relaie la déclaration de Trump affirmant que les États-Unis gagnent la guerre avec l’Iran et que Téhéran n’aura pas l’arme nucléaire [10].
+- Arabe et Golfe : Gulf News (proche du pouvoir) lie la condamnation émiratie de l’attaque Houthi à la pression américaine sur l’Iran [24], et The National (proche du pouvoir) rapporte que Rubio blâme Téhéran pour toute souffrance humanitaire [25].
+- Iranien : Tehran Times (proche du pouvoir) rapporte qu’Araghchi accuse Washington de presser l’Irak et d’autres pays pour durcir les sanctions, et appelle à un engagement politique [20].
+- Russe : The Insider (indépendant) analyse le blocus d’Ormuz comme un affrontement entre les ressources économiques de Téhéran et la volonté politique de Washington [21].
+- Indien : The Hindu (indépendant) rapporte les propos d’Araghchi sur la fin de la fatwa nucléaire et la préférence iranienne pour la diplomatie [5].
+- Africain : absent des articles du jour sur ce sujet.
+
+## 📡 Signaux faibles
+
+- France 24 (occidental, média public) documente une guerre de l’information avec des vidéos générées par IA et des images détournées sur les attaques à Riyadh, compliquant la vérification des dégâts réels [8].
+- TASS (russe, MÉDIA D'ÉTAT) indique que la Turquie n’a pas l’intention de réexporter des systèmes S-400 vers les Émirats ou l’Arabie saoudite, sans détail sur les négociations en cours [22].
+- Foreign Policy (occidental, indépendant) rapporte des blackouts énergétiques en Iran et la tentative de Téhéran de bloquer les tankers de GNL sortant d’Ormuz, après qu’un navire LNG qatari a été endommagé par l’IRGC [12].

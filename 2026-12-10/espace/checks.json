@@ -1,0 +1,92 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "29% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "5 sujets, 2 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1181 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "9 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 500 000 » — La FCC a approuvé en novembre le déploiement de jusqu'à un million de satellites pour Starmind, constellation  [3, 7]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "angle africain",
+  "status": "warn",
+  "detail": "« aucun article/fait africain » répété 2 fois (une fois suffit)",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "2 correction(s) automatique(s)",
+  "items": [
+   "« NASA » remplacé par « Universe Today » devant [6]",
+   "phrase retirée (nom « Shimbun » absent du titre cité) : L'Asahi Shimbun annonce le lancement de Shenzhou 24 emportant deux astronautes chinois et un astronaute pakist"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "6 phrase(s) sur 31 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Ces signaux sont interprétés comme trois candidates d'exolunes, gonflées par l'hydrogène à trois à sept fois l » — détails orbitaux (période 1-5 jours, vitesse 45 km/s) absents des sources",
+   "« L'âge estimé est d'un million d'années . » — âge d'un million d'années non mentionné dans les sources",
+   "« Par ailleurs, un Falcon 9 a lancé une charge utile classifiée du NRO sur orbite rétrograde depuis Vandenberg ( » — la source indique un lancement futur (« will launch »), pas accompli",
+   "« Chaque objet fait au moins dix millions de masses solaires . » — masse minimale de 10 millions de masses solaires non mentionnée dans la source",
+   "« La NASA offrira deux opportunités de vol à des astronautes italiens . » — aucune mention de deux opportunités de vol pour astronautes italiens dans la source",
+   "« La base de surface remplace le Lunar Gateway comme priorité, bien que le MPH reste dans les plans de la Univer » — la source attribue les plans à la NASA, pas à Universe Today"
+  ]
+ }
+]

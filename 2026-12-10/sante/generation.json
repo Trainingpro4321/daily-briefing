@@ -1,0 +1,83 @@
+{
+ "briefing_id": "sante",
+ "date": "2026-12-10T06:43:41.552163+00:00",
+ "articles": 21,
+ "article_ids": [
+  "3da45f5cb48f",
+  "a3afda86318d",
+  "996f9d4c19c3",
+  "07e5e2addbc4",
+  "b09db3b172cd",
+  "f3e7eeb1ae79",
+  "5564295fbe37",
+  "aa8e8a4223a6",
+  "698afc7ce40e",
+  "7177b4486dd8",
+  "30ab8d242fec",
+  "a6c163cbbc20",
+  "386249681c5e",
+  "04290a96a752",
+  "24c8eaa6b381",
+  "ec2c4aeec99f",
+  "95c4715bd16d",
+  "7436e8728daa",
+  "a45863324fc2",
+  "25a3ccc003fb",
+  "f42f70541f5f"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 3,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 10833,
+ "title_only_dropped": 4,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 19 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le premier patient émirati a été traité en janvier 2026 à la Yas Clinic de Khalifa City (Abou Dabi), par l’Abu » — la source indique « January this year » (contexte : approbation décembre 2024), pas janvier 2026",
+   "« Le temps pour se lever, marcher sur une courte distance et s’asseoir est passé de 46,56 à 24,76 secondes ; la  » — les chiffres précis ne figurent pas dans le texte fourni (source tronquée)",
+   "« Le courant moyen est passé de 2,7 à 3,6 milliampères . » — l'information sur le courant moyen n'est pas dans le texte fourni",
+   "« Les bénéfices étaient maintenus en moyenne 22 mois plus tard chez les quatre patients de l’analyse principale  » — l'information sur le suivi à 22 mois n'est pas dans le texte fourni",
+   "« Il s’agit d’une petite série de cas (n=5) sans groupe contrôle décrit ; le mécanisme, possiblement la voie hyp » — la source ne mentionne pas explicitement « série de cas » ni l'absence de groupe contrôle"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 235.5,
+ "prompt_tokens": 9808,
+ "completion_tokens": 11777,
+ "words": 722,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 167.84432609800024
+  }
+ ],
+ "quiet": false
+}

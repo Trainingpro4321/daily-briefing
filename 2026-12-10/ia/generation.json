@@ -1,0 +1,87 @@
+{
+ "briefing_id": "ia",
+ "date": "2026-12-10T06:33:13.869526+00:00",
+ "articles": 25,
+ "article_ids": [
+  "2cbabbd59bef",
+  "d27095ce81de",
+  "9d35162f1168",
+  "9b7b39911b9a",
+  "7cc4dbe59d75",
+  "cc115cf491d1",
+  "13c0fb3d7ca2",
+  "6204621e7739",
+  "32dedcc646d7",
+  "9afdedf84164",
+  "d6ed6fb23ffe",
+  "3634a87dece6",
+  "3add31906ef5",
+  "c2c2618d9764",
+  "0e8074df34c8",
+  "43ec0379eff2",
+  "d4c3ec0d365e",
+  "a4a2dfab9411",
+  "e5b00cf434cd",
+  "1e43ef9dd737",
+  "421b24577ff3",
+  "5ec759937915",
+  "d69a9ced4356",
+  "07af9e26e734",
+  "bf67255dfbdb"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 8,
+  "TITRE SEUL": 6
+ },
+ "estimated_prompt_tokens": 13999,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 26 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le chiffre d'affaires atteint près de 116 milliards de dollars et le bénéfice environ 65 milliards . » — Le texte source [7] ne mentionne pas le chiffre d'affaires total (116 milliards) ni le bénéfice (65 milliards), seulemen",
+   "« Le dépôt trimestriel est retardé pour la première fois en vingt ans ; le salaire de base de Huang passe à 1 do » — Le texte source [7] ne mentionne pas que le dépôt est retardé « pour la première fois en vingt ans »",
+   "« L'AIE estime que l'électricité des centres de données a crû de 17 % en 2025, de 50 % pour ceux dédiés à l'IA,  » — Le texte source [4] ne cite pas l'AIE ni ces pourcentages (17 %, 50 %, doublement d'ici 2030)",
+   "« Reflection Robotics lance RM-1, un modèle de robotique industrielle capable d'apprendre une tâche après une dé » — Le texte source [6] ne mentionne pas la disponibilité ou non de détails sur les déploiements clients"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 222.5,
+ "prompt_tokens": 12548,
+ "completion_tokens": 9732,
+ "words": 1263,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 102.12044217900007
+  }
+ ],
+ "quiet": false
+}

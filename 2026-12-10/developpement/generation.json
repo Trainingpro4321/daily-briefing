@@ -1,0 +1,80 @@
+{
+ "briefing_id": "developpement",
+ "date": "2026-12-10T06:47:37.057484+00:00",
+ "articles": 22,
+ "article_ids": [
+  "9a3f93249441",
+  "f171bd305db6",
+  "02f4ade91f39",
+  "70bb9208b6ad",
+  "e74c2c9520e7",
+  "9e5709e07266",
+  "763959119813",
+  "f786eb29fea4",
+  "f48508573530",
+  "00d071ddebc8",
+  "b06a54e822b2",
+  "11151fd11a35",
+  "16c1f161375c",
+  "8fe87f788aa7",
+  "c390bf007953",
+  "6bcab6ed6fa9",
+  "8bbc301a4127",
+  "f0431f329caa",
+  "fcc04af2c616",
+  "966a3f5a5221",
+  "2abba488e9bc",
+  "6c1b895f70a0"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 2,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 14395,
+ "title_only_dropped": 3,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 11 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Dès le 28 décembre, des TGV sans arrêt relieront Beijing et Shanghai en 4 h 08 ; le plan ajoute 219 trains, po » — la source ne mentionne pas le mois de décembre, seulement « le 28 »"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 144.5,
+ "prompt_tokens": 12567,
+ "completion_tokens": 6661,
+ "words": 539,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 70.06435677599984
+  }
+ ],
+ "quiet": false
+}

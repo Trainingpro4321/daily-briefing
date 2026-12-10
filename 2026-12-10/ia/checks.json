@@ -1,0 +1,79 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "5 sujets, 1 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1263 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "10 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "angle africain",
+  "status": "warn",
+  "detail": "« aucun article/fait africain » répété 5 fois (une fois suffit)",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 26 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le chiffre d'affaires atteint près de 116 milliards de dollars et le bénéfice environ 65 milliards . » — Le texte source [7] ne mentionne pas le chiffre d'affaires total (116 milliards) ni le bénéfice (65 milliards), seulemen",
+   "« Le dépôt trimestriel est retardé pour la première fois en vingt ans ; le salaire de base de Huang passe à 1 do » — Le texte source [7] ne mentionne pas que le dépôt est retardé « pour la première fois en vingt ans »",
+   "« L'AIE estime que l'électricité des centres de données a crû de 17 % en 2025, de 50 % pour ceux dédiés à l'IA,  » — Le texte source [4] ne cite pas l'AIE ni ces pourcentages (17 %, 50 %, doublement d'ici 2030)",
+   "« Reflection Robotics lance RM-1, un modèle de robotique industrielle capable d'apprendre une tâche après une dé » — Le texte source [6] ne mentionne pas la disponibilité ou non de détails sur les déploiements clients"
+  ]
+ }
+]

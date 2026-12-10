@@ -1,0 +1,86 @@
+{
+ "briefing_id": "defense",
+ "date": "2026-12-10T06:36:56.353521+00:00",
+ "articles": 24,
+ "article_ids": [
+  "7b9102c33f26",
+  "10ec323262f9",
+  "d4fed94d901f",
+  "7a9d2eca7315",
+  "6df7389ff722",
+  "883a33a35214",
+  "9bcf4e8001bf",
+  "083d9a826def",
+  "10c604236979",
+  "85cf1b2db61b",
+  "9b6ae29bba0c",
+  "403be0ecf6e9",
+  "b174eada0c10",
+  "55f13d25e921",
+  "e2a034934b3c",
+  "7dc91dd1c430",
+  "4d3ee33f90b8",
+  "c92c1f511da0",
+  "9140d5776fe8",
+  "33fdad2aef6b",
+  "4ed15b1f72aa",
+  "97c700a34323",
+  "8f54b0db76a7",
+  "5fc58ea1e79f"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 13,
+  "RÉSUMÉ": 3,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 15172,
+ "title_only_dropped": 1,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 23 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le Danemark annonce moins de chars et davantage de drones aériens, de véhicules terrestres sans équipage (UGV) » — la source ne mentionne pas de drones marins « Orca » pour la 1re Brigade",
+   "« Elle prévoit d'ajouter des Skyranger 30 sur Boxer (canon 30 mm, portée environ 1,8 mile) et des IRIS-T SLS et  » — les portées des IRIS-T SLS et SLM (7,5 et 25 miles) ne figurent pas dans la source",
+   "« Par ailleurs, l'US Air Force a perdu environ cinquante MQ-9 dans la campagne Opération Epic Fury contre l'Iran » — la source [9] ne mentionne aucune perte de MQ-9 dans une « Opération Epic Fury »",
+   "« Hanwha Systems et Leonardo signent un mémorandum d'entente à K-DEX 2026 pour exporter le laser antiaérien sud- » — la source ne qualifie pas l'affirmation de « revendication commerciale non confirmée indépendamment »"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 197.5,
+ "prompt_tokens": 13725,
+ "completion_tokens": 9319,
+ "words": 1045,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 104.06601180899997
+  }
+ ],
+ "quiet": false
+}

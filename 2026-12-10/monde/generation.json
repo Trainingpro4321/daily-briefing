@@ -1,0 +1,90 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-10T06:22:49.658148+00:00",
+ "articles": 25,
+ "article_ids": [
+  "071a57687f24",
+  "f3fdc4af1097",
+  "68b535dd6245",
+  "2361803c1a74",
+  "c6af454dcc53",
+  "052f2156d7a0",
+  "c7c603feb3b3",
+  "0631159b7903",
+  "91e70afa2f7e",
+  "f2c8367fa012",
+  "bf9d56340326",
+  "4beec3f1a406",
+  "b683a09e5709",
+  "cfd7a302cc01",
+  "2da6a88d97b8",
+  "f584007d37b6",
+  "91cb3047317b",
+  "c9d41b0e1a5b",
+  "1b1b89a26e0d",
+  "a5bcb1703ebd",
+  "d388405db815",
+  "89d71ee921f2",
+  "24414d62c5fa",
+  "aa467239a1a8",
+  "b77e6bccaf71"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 10,
+  "TITRE SEUL": 3
+ },
+ "estimated_prompt_tokens": 14159,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Haut-Commissariat » absent du titre cité) : Asharq Al-Awsat , média proche du pouvoir, titre seulement sur l'appel du Haut-Commissariat de l'ONU aux droit"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 30 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Il aurait eu un premier appel téléphonique avec Donald Trump . » — sources [7] et [12] ne mentionnent pas d'appel téléphonique avec Donald Trump",
+   "« En quittant le pouvoir, Netanyahu perdrait sa protection dans son procès pour corruption et fait l'objet d'un  » — source [12] ne contient pas d'information sur le procès pour corruption, l'immunité ou un mandat de la CPI",
+   "« Un avion gouvernemental américain (Boeing 757 du ministère de la Justice) s'est posé à Moscou mardi en provena » — source [10] ne mentionne pas les détails de l'avion (Boeing 757), ni l'itinéraire (Riga, Saint-Pétersbourg, Luton), ni l",
+   "« BBC et Le Monde rapportent la visite de Patel, les déclarations de Rubio et les bilans de l'ONU sur les civils » — BBC ne rapporte pas la visite de Patel, Le Monde ne rapporte pas les déclarations de Rubio ni le bilan de l'ONU"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 375.3,
+ "prompt_tokens": 13238,
+ "completion_tokens": 13211,
+ "words": 1341,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 168.103832259
+  }
+ ],
+ "quiet": false
+}

@@ -1,0 +1,36 @@
+## 📌 L'essentiel
+
+Les Émirats autorisent la thérapie génique CRISPR Casgevy dès l’âge de deux ans pour la drépanocytose et la bêta-thalassémie transfusion-dépendante, auparavant réservée aux plus de douze ans [6]. En Inde, la Cour suprême encadre les thérapies cellulaires souches pour l’autisme hors essais cliniques [3]. Une petite étude montre qu’inverser la polarité d’un implant cérébral améliore la marche chez des patients Parkinson [2].
+
+## 🔎 Analyse
+
+### ▶ Thérapie génique : Casgevy ouvert aux enfants dès deux ans aux Émirats
+
+**Faits :** The National rapporte que l’Emirates Drug Establishment a approuvé Casgevy pour des enfants dès deux ans atteints de drépanocytose ou de bêta-thalassémie transfusion-dépendante ; l’autorisation précédente concernait les patients de douze ans et plus [6]. Cette thérapie géni
+que en une seule administration utilise CRISPR-Cas9 pour modifier les cellules souches sanguines du patient afin d’augmenter la production d’hémoglobine fœtale, après une chimiothérapie intensive [6]. Le premier patient émirati a été traité en janvier 2026 à la Yas Clinic de Khalifa City (Abou Dabi), par l’Abu Dhabi Stem Cells Centre en collaboration avec Vertex [6]. Le développement de Casgevy aurait coûté environ deux millions de dollars [6].
+
+**Analyse :** Il s’agit d’une application clinique concrète d’édition génique, étendue à l’enfance très jeune pour prévenir les complications précoces telles que les accidents vasculaires cérébraux et les dommages organiques. Le statut réglementaire est une approbation nationale émiratie ; aucune extension FDA ou EMA n’est mentionnée dans l’article. Les contraintes majeures restent la chimiothérapie conditionnelle, l’infrastructure de greffe de cellules souches et le coût.
+
+**Monde / Afrique :** Piste : la drépanocytose est une maladie prioritaire en Afrique, notamment au Nigeria, en République démocratique du Congo et au Cameroun, mais le coût et la nécessité d’un centre spécialisé rendent l’accès quasi inexistant à court terme. Une transposition exigerait des essais cliniques locaux, des partenariats de transfert de technologie et une baisse des prix ; l’article n’en donne pas les modalités.
+
+### ▶ Parkinson : réprogrammation d’un implant cérébral existant
+
+**Faits :** The Indian Express rapporte une étude de l’hôpital Jaslok de Mumbai publiée dans Neuromodulation: Technology at the Neural Interface [2]. Cinq patients porteurs d’une stimulation cérébrale profonde (DBS) bilatérale du noyau sous-thalamique, équipés d’un implant Boston Scientific Vercise, ont testé l’inversion de la polarité de stimulation (anodique) [2]. Quatre souffraient de freezing of gait persistant malgré la programmation conventionnelle ; un présentait des tremblements récidivants [2]. Le temps pour se lever, marcher sur une courte distance et s’asseoir est passé de 46,56 à 24,76 secondes ; la marche de dix mètres de 21,02 à 10,92 secondes ; le score Freezing of Gait de 12,5 à 6 ; le score Berg Balance de 46,75 à 50 sur 56 [2]. Le courant moyen est passé de 2,7 à 3,6 milliampères [2]. Les bénéfices étaient maintenus en moyenne 22 mois plus tard chez les quatre patients de l’analyse principale [2]. Il s’agit d’une petite série de cas (n=5) sans groupe contrôle décrit ; le mécanisme, possiblement la voie hyperdirecte, reste à confirmer [2].
+
+**Analyse :** Preuve de concept qu’un réglage logiciel d’un implant déjà en place peut restaurer la marche sans nouvelle intervention chirurgicale. Ce n’est pas encore une application clinique généralisée : l’échantillon est très réduit et l’étude n’est pas présentée comme un essai de phase II ou III. L’intérêt réside dans l’optimisation d’un matériel existant, ce qui réduit les risques opératoires.
+
+**Monde / Afrique :** Piste : la maladie de Parkinson est sous-diagnostiquée en Afrique et la neurochirurgie fonctionnelle y est quasi absente hors d’Afrique du Sud et d’Égypte. Cette optimisation pourrait intéresser les centres spécialisés déjà équipés, mais l’absence de données sur le coût et d’essais cliniques africains rend la transposition incertaine.
+
+### ▶ Thérapies cellulaires : l’Inde encadre l’usage non approuvé dans l’autisme
+
+**Faits :** The Times of India rapporte que la Cour suprême indienne s’inquiète de cliniques proposant une thérapie cellulaire souches pour l’autisme en dehors d’essais cliniques ou de recherches approuvées [3]. Elle a autorisé les patients ayant commencé le traitement avant le 30 janvier à continuer temporairement dans leurs cliniques, sous enregistrement, surveillance et sauvegardes [3]. La cour pointe l’absence d’information publique claire sur la réglementation et le défaut des autorités à endiguer la pratique [3].
+
+**Analyse :** Décision jurisprudentielle restrictive qui illustre la tension entre offre commerciale de thérapies disruptives et protection des patients. Ce n’est pas une validation scientifique de la thérapie cellulaire dans l’autisme, mais un cadre de contrôle temporaire qui crée un précédent pour d’autres thérapies géniques ou cellulaires non éprouvées.
+
+**Monde / Afrique :** Piste : plusieurs pays africains ne disposent pas encore de cadre clair pour les thérapies cellulaires et géniques, ce qui peut favoriser des offres non régulées. Mettre en place des agences de régulation nationales et exiger l’enregistrement des essais cliniques serait transposable ; l’article ne documente aucune initiative africaine en ce sens.
+
+## 📡 Signaux faibles
+
+MassDevice annonce le lancement de la startup d’interface cerveau-machine Kaon avec une levée de 265 millions de dollars ; détails non disponibles [14].
+
+Global News rapporte que des chercheurs travaillent à développer un vaccin ARN messager contre les « superbugs » ; détails non disponibles [21].

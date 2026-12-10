@@ -1,0 +1,93 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-10T06:29:04.975407+00:00",
+ "articles": 25,
+ "article_ids": [
+  "d57532ebb0e0",
+  "be52381b5897",
+  "dc8aaf7a7321",
+  "04249cbcf090",
+  "76c049c8c7d2",
+  "6c6c2aee7ec4",
+  "a37284878aac",
+  "c02d3299eaa8",
+  "3fb958904117",
+  "6a934cc994fd",
+  "f1601af1a261",
+  "b48c6d9053eb",
+  "544db76ef71d",
+  "27706e34a33e",
+  "3e24ec02f306",
+  "eddc47f6b2dd",
+  "854d1a5e3c91",
+  "ce7cdf29c456",
+  "fc0728f56ba2",
+  "8f14878df97e",
+  "d4a36971d505",
+  "0e245272e55e",
+  "28024b835c76",
+  "c170e796adb5",
+  "76890a009c6c"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 5,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 15626,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "« NASA » remplacé par « Universe Today » devant [6]",
+  "phrase retirée (nom « Shimbun » absent du titre cité) : L'Asahi Shimbun annonce le lancement de Shenzhou 24 emportant deux astronautes chinois et un astronaute pakist"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "6 phrase(s) sur 31 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Ces signaux sont interprétés comme trois candidates d'exolunes, gonflées par l'hydrogène à trois à sept fois l » — détails orbitaux (période 1-5 jours, vitesse 45 km/s) absents des sources",
+   "« L'âge estimé est d'un million d'années . » — âge d'un million d'années non mentionné dans les sources",
+   "« Par ailleurs, un Falcon 9 a lancé une charge utile classifiée du NRO sur orbite rétrograde depuis Vandenberg ( » — la source indique un lancement futur (« will launch »), pas accompli",
+   "« Chaque objet fait au moins dix millions de masses solaires . » — masse minimale de 10 millions de masses solaires non mentionnée dans la source",
+   "« La NASA offrira deux opportunités de vol à des astronautes italiens . » — aucune mention de deux opportunités de vol pour astronautes italiens dans la source",
+   "« La base de surface remplace le Lunar Gateway comme priorité, bien que le MPH reste dans les plans de la Univer » — la source attribue les plans à la NASA, pas à Universe Today"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 248.9,
+ "prompt_tokens": 14172,
+ "completion_tokens": 11317,
+ "words": 1181,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 115.12494061400002
+  }
+ ],
+ "quiet": false
+}
