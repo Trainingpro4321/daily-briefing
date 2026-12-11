@@ -1,0 +1,57 @@
+# 💧 Chine, Inde & développement — vendredi 11 décembre 2026
+
+## 📌 L'essentiel
+
+Le World Bank documente la sortie de 496 millions d’Indiens de la pauvreté entre 2011 et 2023, confirmée par New Delhi. Parallèlement, les exportations agricoles sud-africaines vers la Chine bondissent de 48 % au troisième trimestre 2026, à 480 millions de dollars, grâce à la suppression de droits d’importation.
+
+## 🔎 Analyse
+
+### ▶ L’Inde revendique près de 500 millions de personnes sorties de la pauvreté en dix ans
+
+**Faits :** Le média d’État indien PIB confirme 49,6 crore de personnes sorties de la pauvreté sur la même période et détaille le PMGKAY (81,35 crore de bénéficiaires, 11,80 lakh crore ₹), ainsi que Jal Jeevan Mission, Ujjwala, Swachh Bharat et Ayushman Bharat [[PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348077&reg=3&lang=1)].
+
+**Analyse :** Convergence entre une évaluation internationale indépendante et le récit officiel indien. Les leviers identifiés sont la consommation, l’emploi (+134 millions entre 2017 et 2023) et les transferts sociaux. Limites : les seuils retenus (4,20 $, 3 $) diffèrent des seuils nationaux ; les données sur les programmes émanent du gouvernement.
+
+**Monde / Afrique :** Piste : l’infrastructure publique numérique indienne (identité, paiements instantanés) est déjà exportée, l’UPI étant acceptée aux Émirats arabes unis [[The National](https://www.thenationalnews.com/opinion/comment/2026/12/11/india-poverty-world-bank/)]. Pour l’Afrique, la transposition repose sur une base d’identification biométrique fiable et l’interopérabilité des systèmes de paiement mobile, encore très inégale d’un pays à l’autre.
+
+### ▶ Les exportations agricoles sud-africaines vers la Chine bondissent de 48 %
+
+**Faits :** FreshPlaza rapporte, sur la base de Wandile Sihlobo (Agbiz), que la Chine est devenue le deuxième marché agricole d’Afrique du Sud au troisième trimestre 2026, avec 480 millions de dollars (8,37 milliards de rands), après une septième place en 2025 et une quatrième au deuxième trimestre 2026 (environ 6 % des exportations agricoles) [[FreshPlaza](https://www.freshplaza.com/asia/article/9901269/south-african-agricultural-exports-to-china-rise-48/)]. Ce montant représente 95 % des exportations agricoles annuelles de l’Afrique du Sud vers les États-Unis en 2025 (504 millions de dollars). La suppression des droits d’importation depuis le 1er mai a bénéficié aux macadamias (12 % auparavant) et au vin (14 à 20 %). Les agrumes, pommes, poires et noix sont les principaux produits ; des barrières phytosanitaires subsistent [[FreshPlaza](https://www.freshplaza.com/asia/article/9901269/south-african-agricultural-exports-to-china-rise-48/)].
+
+**Analyse :** Une préférence tarifaire ciblée peut redessiner un flux agricole en un trimestre. La rapidité de la progression (de la septième à la deuxième place) illustre la sensibilité des marchés africains aux droits de douane chinois.
+
+**Monde / Afrique :** Opportunité concrète pour l’Afrique du Sud et, par extension, pour d’autres pays exportateurs de fruits et de noix vers Pékin, à condition de négocier des exonérations similaires et d’investir dans la traçabilité sanitaire. Aucun article ne précise de mécanisme FOCAC lié à ce flux ; détails non disponibles sur la durée de l’exonération.
+
+## 📡 Signaux faibles
+
+The National annonce un test à Abou Dabi de SaltCrete, un matériau de construction fabriqué à partir de déchets de saumure de dessalement et captant du CO₂ lors de son durcissement ; 50 m² de pavés doivent être installés l’an prochain, le ciment classique représentant 7 à 8 % des émissions mondiales de CO₂ [[The National](https://www.thenationalnews.com/news/uae/2026/12/10/nyu-abu-dhabi-to-test-construction-material-made-from-desalination-waste/)]. Piste pour les pays africains disposant d’usines de dessalement, sous réserve des données de durabilité et de la certification commerciale.
+
+---
+_Synthèse générée automatiquement par une IA à partir des articles cités. Vérifiez les sources avant de citer un fait._
+
+## Sources
+
+1. **International Water Power & Dam Construction** (western, independent) — TEXTE COMPLET — [Google PPA backs Japanese hydropower upgrades](https://www.waterpowermagazine.com/news/google-ppa-backs-japanese-hydropower-upgrades/)
+2. **FreshPlaza** (other, independent) — TEXTE COMPLET — [South African agricultural exports to China rise 48%](https://www.freshplaza.com/asia/article/9901269/south-african-agricultural-exports-to-china-rise-48/)
+3. **Dailyhunt** (other, independent) — TEXTE COMPLET — [Over 2.47 Crore Rural Households in Uttar Pradesh Receive Tap Water Connections Under Jal Jeevan Mission: CM Yogi Adityanath Government](https://m.dailyhunt.in/news/india/english/dnp+india-epaper-dnpindia/over+247+crore+rural+households+in+uttar+pradesh+receive+tap+water+connections+under+jal+jeevan+mission+cm+yogi+adityanath+government-newsid-n736413956)
+4. **South China Morning Post** (chinese, independent) — TEXTE COMPLET — [China’s high-speed rail gets even faster with more non-stop intercity services](https://www.scmp.com/economy/china-economy/article/3377603/china-expands-high-speed-rail-services-boost-connectivity-between-major-hubs)
+5. **The National** (arab_gulf, state_aligned) — TEXTE COMPLET — [What the Global South can learn from India’s war on poverty](https://www.thenationalnews.com/opinion/comment/2026/12/11/india-poverty-world-bank/)
+6. **PIB** (indian, state) — TEXTE COMPLET — [Food Security and Consumer Protection Play a Key Role in India's Poverty Reduction: Shri Pralhad Joshi](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348077&reg=3&lang=1)
+7. **The National** (arab_gulf, state_aligned) — TEXTE COMPLET — [NYU Abu Dhabi to test construction material made from desalination waste](https://www.thenationalnews.com/news/uae/2026/12/10/nyu-abu-dhabi-to-test-construction-material-made-from-desalination-waste/)
+8. **Hindustan Times** (indian, independent) — TEXTE COMPLET — [AIP calls for time-bound completion of Jal Jeevan Mission schemes in J&K | Hindustan Times](https://www.hindustantimes.com/cities/chandigarh-news/aip-calls-for-time-bound-completion-of-jal-jeevan-mission-schemes-in-jk-101796931229761.html)
+9. **H2O Global News** (western, independent) — TEXTE COMPLET — [Aganova and SETHA to inspect 18km drinking water main east of Lyon for SIEPEL](https://h2oglobalnews.com/aganova-setha-siepel-lyon-pipeline-inspection/)
+10. **The Hindu** (indian, independent) — TEXTE COMPLET — [NoC made mandatory for drinking water supply using tanker lorries in Kozhikode](https://www.thehindu.com/news/national/kerala/noc-made-mandatory-for-drinking-water-supply-using-tanker-lorries-in-kozhikode/article71799681.ece)
+11. **CEO Insights Asia** (other, independent) — TEXTE COMPLET — [Hydropower Energy Joins Abu Dhabi Water & Power Week](https://www.ceoinsightsasia.com/news/hydropower-energy-joins-abu-dhabi-water-power-week-nwid-15145.html)
+12. **ECNS** (chinese, state) — TEXTE COMPLET — [Jiangyin Port in E China's Jiangsu opens 4th new international container route this year](http://www.ecns.cn/cns-wire/2026-12-10/detail-ihfnvnhe3783056.shtml)
+13. **H2O Global News** (western, independent) — RÉSUMÉ — [Carollo to lead WRF study of regenerable ion exchange for PFAS and organics removal](https://h2oglobalnews.com/carollo-wrf-regenerable-ion-exchange-pfas-organics-study/)
+14. **ECNS** (chinese, state) — RÉSUMÉ — [China succeeds in first natural-water breeding trial for Chinese sturgeon](http://www.ecns.cn/cns-wire/2026-12-10/detail-ihfnvnhe3783554.shtml)
+15. **BusinessLine** (indian, independent) — RÉSUMÉ — [Gadkari favours GM crops, calls for leveraging genetic technology](https://www.thehindubusinessline.com/economy/agri-business/gadkari-favours-gm-crops-calls-for-leveraging-genetic-technology/article71800631.ece)
+16. **H2O Global News** (western, independent) — RÉSUMÉ — [South West Water withdraws business water restrictions bid as reservoirs refill](https://h2oglobalnews.com/south-west-water-withdraws-business-water-restrictions/)
+17. **PIB** (indian, state) — TITRE SEUL — [LokOS: A Digital Backbone for Rural Livelihoods](https://news.google.com/rss/articles/CBMid0FVX3lxTE51OFZhTlVMUGN5STRyZG5jb2F1YlNfaVFLS21xbEoyOEhDZnZBeE9NODZBVTZZLURBcXh1a0RJaHRVNEtENFR0bGVxeWlHcDJyOEtXUWFIUUgwVzNlQ204SjJ6S3lHQjVHLTlBXzl1XzRwaUc4anhj?oc=5)
+18. **finance.biggo.com** (other, independent) — TITRE SEUL — [Tokyo Electric Power affiliate, Sumitomo Corp to supply hydropower renewables to Google's Japan data centers, refurbishing 16 plants](https://news.google.com/rss/articles/CBMidkFVX3lxTE1DWFdvb1hJT0pYMFZOV1BUZ3FGLUVtUTF6a3R4SlExQnhIb1paUVpza2wzVFB0NHBRMU5UYUxkM2JIY1paaTJkcXlkM1JMWVhRcjU4SmJZS0RoMkRURW5LZkVtRS1LUVJIRWNvM2tUQVZCQlhhYnc?oc=5)
+19. **US Muslims** (other, independent) — TITRE SEUL — [Over 60% of East Africans live in multidimensional poverty](https://news.google.com/rss/articles/CBMiqwFBVV95cUxPR21oMzVzY2lhOUI0dW9DckxITnNkSTI4cEgydjVCLWdjejlXSkhKbVVfb25XWHZwS1FIQi13UzRiMUJ5ODlGczk5TGgzV0hmQjgtNXAzcEVOWmJnWi1jYnFaaUltUGk4WnRMNFFrVTYtOE8yUXRjSWNGU05oaDRXSkc3MVdxZ3I0dURsVkYwdHZpZkVKbGtackxRLTI0R1YwMU8wdXRvZV9WNlnSAasBQVVfeXFMT0dtaDM1c2NpYTlCNHVvQ3JMSE5zZEkyOHBIMnY1Qi1nY3o5V0pISm1VX29uV1h2cEtRSEItd1M0YjFCeTg5RnM5OUxoM1dIZkI4LTVwM3BFTlpiZ1otY2JxWmlJbVBpOFp0TDRRa1U2LThPMlF0Y0ljRlNOaGg0V0pHNzFXcWdyNHVEbFZGMHR2aWZFSmxrWnJMUS0yNEdWMDFPMHV0b2VfVjZZ?oc=5)
+20. **paysonroundup.com** (other, independent) — TITRE SEUL — [SRP plans massive hydropower project](https://news.google.com/rss/articles/CBMivgFBVV95cUxPTzRETnpnbmN3XzA3VWNEZFEzZFZybEcteVUzVW00dXViNFQyQkVEbnQ3LU5Ca0RvYTd0UmNmSjNrOXRVbEZlNkNrSTlTVXRvOXdtNGhKUjN6djU5WEdBaHYxTC1Ucm5MZTBVR2k1VE9MM2d4TmJENUt0TDg5Ym54eFpyMjNUeWRMd3U1SUUwZS1xSWVDaTc4dWVvMGNuUGVIaEdGa2NYTjA0d3lCbGJvOFpTX0UwWm1RUHBjNXJn?oc=5)
+21. **The Washington Post** (western, independent) — TITRE SEUL — [Opinion | The invisible Chinese signals reaching America’s infrastructure](https://news.google.com/rss/articles/CBMipgFBVV95cUxPazBNa3Rya2hYYTFESHJTOUU5Z0pyTUxpSms2dk1WcS1hVXZ5WXlHLXd6LThhbVpYbDlIam1hbi1rTEtrSm1zX3dTRUdMUmxsVlJES0lUSS13NHQ0SUNHcmFRSjZ4X3REWDF3TmJMZWhUdUtudnoyR01faG1kSVhVT0xfd2VGQzNRb0JmNkc1QnM0aHlpX3hLTmVQSzhvaGdhbm12LXRR?oc=5)
+22. **Boston University** (other, independent) — TITRE SEUL — [Heine Discusses Latin America and the Impacts of the Belt and Road Initiative (BRI) with the Beijing Review](https://news.google.com/rss/articles/CBMi4wFBVV95cUxOa1pXTUszMVRJT0cxVWt5RDNWOEdaMVlkcXhPZHRNN19fWXY4VUpHeXVtajl2dkg3RVkzOTBLbFIydTNwNjVRblZJSE9FRzh0MzgzMWhiVG5KajJEV3MwS0hSaDcyRmN3TTB6SUgyMmdRYVB4c1VkQVA0clM2TmVhY2xmQTFxYXlsUWx1amtIYmEzTG55V3NzZDV3dHN0ZHBDa1gwZnNISXpnQzZ6dnZ0SXM2NmhOeWpmSmtiUkw3VDZob1h2cTdibldITUFhWTktR3RHVmdubUp2RXd6OFNNOUhJaw?oc=5)
+23. **Hindusthan Samachar English** (other, independent) — TITRE SEUL — [CHIEF SECRETARY REVIEWS RURAL DEVELOPMENT DEPARTMENT, CALLS FOR RESULT-ORIENTED IMPLEMENTATION OF SCHEMES](https://news.google.com/rss/articles/CBMikwFBVV95cUxQckcxbVl1dk9iYXBaT3NMWHRNZEF3ZnlqRmgwWjVLYkZTSUZNcHZFWG5Ed1Q5VDkzVXh1dmpXNGdTa191ejUySW9iT1J6R25ndFFsbGtHem9VdmdNVHg5d0NNTVZDVURDRG5pRE5PaVRXSHZnUFBlSmp4Umg2TWZldGVJeFR1Y1h6SzVMSEZCY1J1NVE?oc=5)
+24. **China Daily** (chinese, state) — TITRE SEUL — [China, Germany look to boost agricultural ties](https://news.google.com/rss/articles/CBMifkFVX3lxTE1Hb0V3eWRSMF9UWnQ4SFVDUXc0Q2t3SmdHam9oVmJFSUc2Z1pCMUN0bjZzdWtOY1dkODljZ3NUQXpxeWFTTU9ZX3M3R2xyOE04TnBLdHppTHJhVHQ0bjQ5dENGVm1qYy1uV243YWlUZnN0WWxxQTFEYnlvZC1qQQ?oc=5)

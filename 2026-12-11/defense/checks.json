@@ -1,0 +1,78 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "31% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1145 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "7 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Pentagone » absent des articles cités — Le rapport annuel du Pentagone sur la puissance militaire chinoise note l’existence de brouilleurs solaires et [3]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "angle africain",
+  "status": "warn",
+  "detail": "« aucun article/fait africain » répété 4 fois (une fois suffit)",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 27 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« De son côté, Airbus positionne le Tiger comme solution contre-drone après ce que l’entreprise présente comme d » — source [2] ne mentionne pas Airbus ni le Tiger (c'est la source [5])"
+  ]
+ }
+]

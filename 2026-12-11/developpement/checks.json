@@ -1,0 +1,76 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "34% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "2 sujets, 1 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "520 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "4 articles cités sur 24",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 2 chiffre(s) sans source",
+  "items": [
+   "« Dabi » absent des articles cités — The National annonce un test à Abou Dabi de SaltCrete, un matériau de construction fabriqué à partir de déchet [7]",
+   "« 134 » sans source (ligne d'analyse) — Les leviers identifiés sont la consommation, l’emploi (+134 millions entre 2017 et 2023) et les transferts soc",
+   "« 4,20 » sans source (ligne d'analyse) — Limites : les seuils retenus (4,20 $, 3 $) diffèrent des seuils nationaux ; les données sur les programmes éma"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[1] « Google PPA backs Japanese hydropower upgrades » (4 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 5 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Selon le *World Bank’s Poverty and Equity Brief on India* (octobre 2026), cité par The National, la part de la » — la source [5] ne mentionne pas « octobre 2026 », seulement « published last month »"
+  ]
+ }
+]

@@ -1,0 +1,86 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 0 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1222 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "13 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "2 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 28 » — La guerre, lancée par les États-Unis et Israël le 28 février, a déjà fait 23 morts parmi les militaires améric [2]",
+   "« 20 » — **Arabe et Golfe :** Gulf News  (proche du pouvoir) annonce l’interception de drones houthi visant Riyad et le [24, 4]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« Riyad » absent des articles cités — TASS   (média d’État) rapporte les déclarations d’Araghchi sur l’unité de l’Irak, sans commenter l’attaque con [19]",
+   "« 20 » sans source (ligne d'analyse) — Le report du déplacement de MBS au G20 signale que la sécurité intérieure prime désormais sur la diplomatie mu"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "5 points de vue : arab_gulf, indian, iranian, russian, western",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 31 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L’IAEA indique par ailleurs que plus de 440 kg d’uranium iranien proche du niveau militaire restent non vérifi » — source [4] ne mentionne pas 440 kg d'uranium ni suspension diplomatie nucléaire",
+   "« Africanews (indépendant, déjà envoyé) rapporte les frappes de la coalition saoudienne au Yémen après l’attaque » — source [16] ne mentionne pas de comparaison avec un envoi précédent",
+   "« L’IAEA signale que plus de 440 kg d’uranium iranien proche du niveau militaire restent non vérifiés et que la  » — source [4] ne contient pas cette information sur l'uranium et la diplomatie nucléaire",
+   "« L’IRGC revendique la capture d’un drone sous-marin américain REMUS 600 dans le golfe Persique et le détroit d’ » — sources [6,12,18] ne soutiennent pas pleinement la localisation pour le REMUS 600 et l'interprétation « guerre navale di",
+   "« Le report du scrutin pour le choix du prochain secrétaire général de l’ONU après le G20, avec l’opposition bri » — source [17] ne mentionne pas l'affaiblissement de la coordination diplomatique sur la crise du Golfe"
+  ]
+ }
+]

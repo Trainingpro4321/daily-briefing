@@ -1,0 +1,78 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "856 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "10 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "angle africain",
+  "status": "warn",
+  "detail": "« aucun article/fait africain » répété 3 fois (une fois suffit)",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 21 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Terran R, réutilisable, n'a jamais volé ; son premier lancement est prévu en 2027 . » — source [1] ne mentionne pas 2027 pour le premier vol, seulement que la fusée n'a jamais volé et que les missions Amazon ",
+   "« Amazon dispose désormais de plus de 200 lancements sous contrat, incluant 120 missions sur New Glenn de Blue O » — le nombre de missions New Glenn est inexact : les sources indiquent 120 nouvelles missions annoncées le 3 décembre en pl",
+   "« Le 11 décembre à 11h11 heure de Pékin, la Chine a placé sur orbite le satellite Gaofen-7 02 depuis le centre d » — la source [2] mentionne « Friday » (vendredi) mais pas la date calendaire « 11 décembre »"
+  ]
+ }
+]

@@ -1,0 +1,88 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-11T07:03:45.178139+00:00",
+ "articles": 25,
+ "article_ids": [
+  "8329f1b683d6",
+  "97caa1047ba6",
+  "6a059cf2cd8a",
+  "fc1757aab16d",
+  "cb42e4da0e7b",
+  "70c31e3a1c61",
+  "7bc4937a1b72",
+  "7fb502e72391",
+  "0ca443f2c4f7",
+  "342e6cf801f3",
+  "6882888be3b2",
+  "b3c55c2a4d1b",
+  "73ffd832104a",
+  "86dfff4e3c19",
+  "f8fc9db4d42c",
+  "cf879fc79403",
+  "599df7d85d61",
+  "2dd81763eb4d",
+  "1dd5a190ab87",
+  "adfd05589758",
+  "e03c3c75442e",
+  "1942f3d3be3e",
+  "a16ffcc14a2b",
+  "ed87b2af57cd",
+  "647a02e1f8bd"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 9,
+  "TITRE SEUL": 5
+ },
+ "estimated_prompt_tokens": 11401,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 31 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L’IAEA indique par ailleurs que plus de 440 kg d’uranium iranien proche du niveau militaire restent non vérifi » — source [4] ne mentionne pas 440 kg d'uranium ni suspension diplomatie nucléaire",
+   "« Africanews (indépendant, déjà envoyé) rapporte les frappes de la coalition saoudienne au Yémen après l’attaque » — source [16] ne mentionne pas de comparaison avec un envoi précédent",
+   "« L’IAEA signale que plus de 440 kg d’uranium iranien proche du niveau militaire restent non vérifiés et que la  » — source [4] ne contient pas cette information sur l'uranium et la diplomatie nucléaire",
+   "« L’IRGC revendique la capture d’un drone sous-marin américain REMUS 600 dans le golfe Persique et le détroit d’ » — sources [6,12,18] ne soutiennent pas pleinement la localisation pour le REMUS 600 et l'interprétation « guerre navale di",
+   "« Le report du scrutin pour le choix du prochain secrétaire général de l’ONU après le G20, avec l’opposition bri » — source [17] ne mentionne pas l'affaiblissement de la coordination diplomatique sur la crise du Golfe"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 263.9,
+ "prompt_tokens": 10992,
+ "completion_tokens": 11974,
+ "words": 1222,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 78.98640137000007
+  }
+ ],
+ "quiet": false
+}

@@ -1,0 +1,94 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-11T07:08:09.115251+00:00",
+ "articles": 25,
+ "article_ids": [
+  "990ae335e9e0",
+  "dca05a8e503f",
+  "cd7e82c00f0a",
+  "57b22c4b5b81",
+  "742a50a4a6ca",
+  "28cb3efb7302",
+  "bb4e66e4380f",
+  "57e9b0713ba7",
+  "f626ff1eb9d7",
+  "ed601eaeff3c",
+  "7067f47f5a66",
+  "c8469a493fd3",
+  "33ecc617ad74",
+  "227d50767ff8",
+  "7f4615c339f3",
+  "6e9601a5cea5",
+  "8d99e8045942",
+  "ef2f5cb6f12f",
+  "d3d6541c9ba3",
+  "c1e7e57dd7be",
+  "73144df6e048",
+  "6e461eb33c57",
+  "df6f48dc1058",
+  "0ba9d3f5a385",
+  "1f65bbd4e4fa"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 11,
+  "TITRE SEUL": 3
+ },
+ "estimated_prompt_tokens": 14446,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "warn",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (détail sans source) : Occidental : The New York Times (indépendant), France 24 (média public) et BBC (média public) relatent la fin "
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "8/21 phrases contestées par nemotron-ultra — trop pour être fiable : rien retiré, à relire",
+  "items": [
+   "« Vladimir Poutine, lors de sa conférence de fin d'année, revendique la supériorité nucléaire de la Russie sur l » — la source [6] ne mentionne pas explicitement que Poutine « maintient ses conditions pour la paix », elle rapporte ses va",
+   "« Le Parlement israélien a approuvé jeudi le gouvernement de Gadi Eisenkot par 58 voix contre 50, avec 11 absten » — le chiffre de 61 sièges pour la majorité absolue n'est pas dans les sources citées [3, 4, 9]",
+   "« Sa coalition hétéroclite rassemble Yisrael Beiteinu, les Démocrates, Yesh Atid, Beyachad et l'ultra-orthodoxe  » — les noms des partis Démocrates, Yesh Atid et Beyachad ne figurent pas dans les extraits des sources [5, 7, 9]",
+   "« Hamas, l'Autorité palestinienne et l'Iran via Mohsen Rezaï ont réagi ; Israël et les Émirats arabes unis convi » — la source [12] est coupée et ne mentionne pas d'accord pour une rencontre entre ministres des Affaires étrangères israél",
+   "« Il a conditionné tout accord au retrait de l'Ukraine du Donbass, à l'abandon de l'OTAN, à des limites militair » — ces conditions spécifiques (retrait du Donbass, abandon OTAN, limites militaires, langue, Église orthodoxe) ne figurent ",
+   "« Volodymyr Zelenskyy rejette ces exigences et conditionne toute rencontre à un cessez-le-feu préalable . » — Zelenskyy n'est pas mentionné dans la source [6]",
+   "« La cheffe de la diplomatie européenne, Kaja Kalla, a plaidé pour une « approche sur mesure » en cas de reprise » — le nom « Kaja Kalla » (orthographe incorrecte) ne figure pas dans la source [22]",
+   "« L'Union européenne envisage une reprise de la coopération avec l'Alliance des États du Sahel via une « approch » — le nom « Kalla » ne figure pas dans la source [22]"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 290.2,
+ "prompt_tokens": 13602,
+ "completion_tokens": 15230,
+ "words": 1393,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 134.7130872849998
+  }
+ ],
+ "quiet": false
+}

@@ -1,0 +1,86 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-11T07:12:59.296628+00:00",
+ "articles": 25,
+ "article_ids": [
+  "cb9a7cef4e7d",
+  "1b620f29cd07",
+  "b7d053a8529a",
+  "75ec70223a46",
+  "e75b0962950e",
+  "82afdd2e68b4",
+  "84d68b299a3c",
+  "e4cb2d8f6414",
+  "0c5a76d479d7",
+  "da82fc9138d2",
+  "4797bd258c03",
+  "752f86246c9d",
+  "7c2b521173cb",
+  "621f3eff224e",
+  "eddc47f6b2dd",
+  "c02d3299eaa8",
+  "9ae5fad49223",
+  "87101547bb9f",
+  "7ffd5e1867bf",
+  "2d89f342b9a3",
+  "5fe02745d6f8",
+  "7de001e0fbaf",
+  "6af7975b9a47",
+  "bf177d625d07",
+  "537af67082c3"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 7,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 15638,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 21 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Terran R, réutilisable, n'a jamais volé ; son premier lancement est prévu en 2027 . » — source [1] ne mentionne pas 2027 pour le premier vol, seulement que la fusée n'a jamais volé et que les missions Amazon ",
+   "« Amazon dispose désormais de plus de 200 lancements sous contrat, incluant 120 missions sur New Glenn de Blue O » — le nombre de missions New Glenn est inexact : les sources indiquent 120 nouvelles missions annoncées le 3 décembre en pl",
+   "« Le 11 décembre à 11h11 heure de Pékin, la Chine a placé sur orbite le satellite Gaofen-7 02 depuis le centre d » — la source [2] mentionne « Friday » (vendredi) mais pas la date calendaire « 11 décembre »"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 197.0,
+ "prompt_tokens": 14731,
+ "completion_tokens": 8930,
+ "words": 856,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 61.6295106929997
+  }
+ ],
+ "quiet": false
+}

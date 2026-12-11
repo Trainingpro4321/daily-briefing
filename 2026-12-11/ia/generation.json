@@ -1,0 +1,86 @@
+{
+ "briefing_id": "ia",
+ "date": "2026-12-11T07:16:16.295984+00:00",
+ "articles": 24,
+ "article_ids": [
+  "c12dcf202a57",
+  "7a89a71d7a02",
+  "83b2bd675874",
+  "1e43ef9dd737",
+  "77e51cc4a09c",
+  "9e121096a8aa",
+  "7e6d2508e4ac",
+  "3fcdcdecba0d",
+  "49953ef65056",
+  "6564ef2e79e3",
+  "b39e2c76b4f7",
+  "47fafe520a3c",
+  "f96b0a851b90",
+  "3755685c6b31",
+  "2c61b796a68c",
+  "2a377cd05f8c",
+  "5b9819f6d75f",
+  "e93fa1ff925c",
+  "887b0c827b09",
+  "405aac3bc526",
+  "669844eb99be",
+  "dfdd8aeea267",
+  "4d1cb63f91fc",
+  "9c1c3c986376"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 5,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 10896,
+ "title_only_dropped": 1,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Grande-Bretagne » absent du titre cité) : La Grande-Bretagne publie des normes de sécurité IA en draft avant les discussions du G20  ; détails non dispo"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 18 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Parallèlement, les agents IA d'Anthropic, Google et Meta passent au déploiement entreprise et grand public , e » — La source [9] indique que les Minis de Google sont déployés dans Workspace pour les entreprises, pas pour le grand publi",
+   "« Al Jazeera (média d'État) rapporte qu'Anthropic relève son évaluation du risque de désalignement de « très fai » — La source [8] ne qualifie pas Al Jazeera de « média d'État »"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 173.6,
+ "prompt_tokens": 10373,
+ "completion_tokens": 11813,
+ "words": 1176,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 77.06042122500003
+  }
+ ],
+ "quiet": false
+}

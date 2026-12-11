@@ -1,0 +1,67 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "26% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "2 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "687 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "11 articles cités sur 22",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 5 000 » — L'EEG portable (<5 000 $) est déjà utilisé en recherche en Afrique (ex. : Malawi, Ghana) ; intégrer un algorit [12]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "0 nom(s) absent(s) des articles cités, 2 chiffre(s) sans source",
+  "items": [
+   "« 21 » sans source (ligne d'analyse) — Pour la trisomie 21, le dépistage néonatal et le suivi neurocognitif restent quasi inexistants sur le continen",
+   "« 20 000 » sans source (ligne d'analyse) — Les amputations traumatiques sont fréquentes en Afrique ; les prothèses myoélectriques coûtent >20 000 $."
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "réponse illisible (7/11 verdicts, openrouter-auto-free) : texte conservé",
+  "items": []
+ }
+]

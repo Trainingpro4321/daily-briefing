@@ -1,0 +1,84 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "31% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 2 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1176 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "14 articles cités sur 24",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "2 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Virginie-Occidentale » absent des articles cités — Nscale suspend son data center de 8 gigawatts (Monarch Compute Campus) en Virginie-Occidentale faute de financ [5]",
+   "« Bourse » absent des articles cités — DeepSeek vise une valorisation de 250 milliards de dollars pour une introduction à la Bourse de Shanghai (Star [6]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[17] « SK Group chairman sees robust memory chip demand backed by AI agents, humanoid robots » (3 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (nom « Grande-Bretagne » absent du titre cité) : La Grande-Bretagne publie des normes de sécurité IA en draft avant les discussions du G20  ; détails non dispo"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 18 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Parallèlement, les agents IA d'Anthropic, Google et Meta passent au déploiement entreprise et grand public , e » — La source [9] indique que les Minis de Google sont déployés dans Workspace pour les entreprises, pas pour le grand publi",
+   "« Al Jazeera (média d'État) rapporte qu'Anthropic relève son évaluation du risque de désalignement de « très fai » — La source [8] ne qualifie pas Al Jazeera de « média d'État »"
+  ]
+ }
+]

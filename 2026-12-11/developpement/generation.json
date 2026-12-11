@@ -1,0 +1,82 @@
+{
+ "briefing_id": "developpement",
+ "date": "2026-12-11T07:34:44.903447+00:00",
+ "articles": 24,
+ "article_ids": [
+  "7596ec8b17fb",
+  "102693738892",
+  "afb4f3cc46e6",
+  "33fab40db6f6",
+  "57c4e2f966f3",
+  "47e755eb934a",
+  "86ae20575c75",
+  "585a70958b55",
+  "4e4884151504",
+  "d6a5e84262b3",
+  "b08bfa2e9080",
+  "10671803ec00",
+  "cf5ac5125f3a",
+  "c559029d1dae",
+  "ee94f16352ea",
+  "b0df3bf57a36",
+  "aa34748433b9",
+  "52eead7333b3",
+  "8539b4beb91d",
+  "76522e632751",
+  "a1fed853c4c5",
+  "dea4345016f6",
+  "12198159f174",
+  "1954ba0951e9"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 4,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 12430,
+ "title_only_dropped": 1,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 5 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Selon le *World Bank’s Poverty and Equity Brief on India* (octobre 2026), cité par The National, la part de la » — la source [5] ne mentionne pas « octobre 2026 », seulement « published last month »"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 73.1,
+ "prompt_tokens": 11173,
+ "completion_tokens": 6410,
+ "words": 520,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 50.20916089699995
+  }
+ ],
+ "quiet": false
+}

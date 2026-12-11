@@ -1,0 +1,25 @@
+## 📌 L'essentiel
+
+Le World Bank documente la sortie de 496 millions d’Indiens de la pauvreté entre 2011 et 2023, confirmée par New Delhi. Parallèlement, les exportations agricoles sud-africaines vers la Chine bondissent de 48 % au troisième trimestre 2026, à 480 millions de dollars, grâce à la suppression de droits d’importation.
+
+## 🔎 Analyse
+
+### ▶ L’Inde revendique près de 500 millions de personnes sorties de la pauvreté en dix ans
+
+**Faits :** Selon le *World Bank’s Poverty and Equity Brief on India* (octobre 2026), cité par The National, la part de la population sous le seuil de 4,20 $ par jour est passée de 57,7 % en 2011 à 16,1 % en 2023, soit 496 millions de personnes ; l’extrême pauvreté (3 $/jour) est tombée de 27,1 % à 2,6 %, et la pauvreté multidimensionnelle à 15,5 % en 2022-23 [5]. Le média d’État indien PIB confirme 49,6 crore de personnes sorties de la pauvreté sur la même période et détaille le PMGKAY (81,35 crore de bénéficiaires, 11,80 lakh crore ₹), ainsi que Jal Jeevan Mission, Ujjwala, Swachh Bharat et Ayushman Bharat [6].
+
+**Analyse :** Convergence entre une évaluation internationale indépendante et le récit officiel indien. Les leviers identifiés sont la consommation, l’emploi (+134 millions entre 2017 et 2023) et les transferts sociaux. Limites : les seuils retenus (4,20 $, 3 $) diffèrent des seuils nationaux ; les données sur les programmes émanent du gouvernement.
+
+**Monde / Afrique :** Piste : l’infrastructure publique numérique indienne (identité, paiements instantanés) est déjà exportée, l’UPI étant acceptée aux Émirats arabes unis [5]. Pour l’Afrique, la transposition repose sur une base d’identification biométrique fiable et l’interopérabilité des systèmes de paiement mobile, encore très inégale d’un pays à l’autre.
+
+### ▶ Les exportations agricoles sud-africaines vers la Chine bondissent de 48 %
+
+**Faits :** FreshPlaza rapporte, sur la base de Wandile Sihlobo (Agbiz), que la Chine est devenue le deuxième marché agricole d’Afrique du Sud au troisième trimestre 2026, avec 480 millions de dollars (8,37 milliards de rands), après une septième place en 2025 et une quatrième au deuxième trimestre 2026 (environ 6 % des exportations agricoles) [2]. Ce montant représente 95 % des exportations agricoles annuelles de l’Afrique du Sud vers les États-Unis en 2025 (504 millions de dollars). La suppression des droits d’importation depuis le 1er mai a bénéficié aux macadamias (12 % auparavant) et au vin (14 à 20 %). Les agrumes, pommes, poires et noix sont les principaux produits ; des barrières phytosanitaires subsistent [2].
+
+**Analyse :** Une préférence tarifaire ciblée peut redessiner un flux agricole en un trimestre. La rapidité de la progression (de la septième à la deuxième place) illustre la sensibilité des marchés africains aux droits de douane chinois.
+
+**Monde / Afrique :** Opportunité concrète pour l’Afrique du Sud et, par extension, pour d’autres pays exportateurs de fruits et de noix vers Pékin, à condition de négocier des exonérations similaires et d’investir dans la traçabilité sanitaire. Aucun article ne précise de mécanisme FOCAC lié à ce flux ; détails non disponibles sur la durée de l’exonération.
+
+## 📡 Signaux faibles
+
+The National annonce un test à Abou Dabi de SaltCrete, un matériau de construction fabriqué à partir de déchets de saumure de dessalement et captant du CO₂ lors de son durcissement ; 50 m² de pavés doivent être installés l’an prochain, le ciment classique représentant 7 à 8 % des émissions mondiales de CO₂ [7]. Piste pour les pays africains disposant d’usines de dessalement, sous réserve des données de durabilité et de la certification commerciale.

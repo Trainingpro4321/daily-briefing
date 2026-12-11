@@ -1,0 +1,106 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1393 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "14 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 61 » — Le Parlement israélien a approuvé jeudi le gouvernement de Gadi Eisenkot par 58 voix contre 50, avec 11 absten [3, 4, 9]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "11 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« Démocrates » absent des articles cités — Sa coalition hétéroclite rassemble Yisrael Beiteinu, les Démocrates, Yesh Atid, Beyachad et l'ultra-orthodoxe  [5, 7, 9]",
+   "« Yesh » absent des articles cités — Sa coalition hétéroclite rassemble Yisrael Beiteinu, les Démocrates, Yesh Atid, Beyachad et l'ultra-orthodoxe  [5, 7, 9]",
+   "« Atid » absent des articles cités — Sa coalition hétéroclite rassemble Yisrael Beiteinu, les Démocrates, Yesh Atid, Beyachad et l'ultra-orthodoxe  [5, 7, 9]",
+   "« Beyachad » absent des articles cités — Sa coalition hétéroclite rassemble Yisrael Beiteinu, les Démocrates, Yesh Atid, Beyachad et l'ultra-orthodoxe  [5, 7, 9]",
+   "« Donbass » absent des articles cités — Il a décrit un front de 1 200 km dans un statu quo largement reconnu par l'Ouest, tout en promettant de prendr [6]",
+   "« Kertch » absent des articles cités — Il a décrit un front de 1 200 km dans un statu quo largement reconnu par l'Ouest, tout en promettant de prendr [6]",
+   "« Donbass » absent des articles cités — Il a conditionné tout accord au retrait de l'Ukraine du Donbass, à l'abandon de l'OTAN, à des limites militair [6]",
+   "« Pékin » absent des articles cités — Donald Trump a annoncé jeudi que Washington prolongerait au-delà du 10 janvier sa trêve commerciale fragile av [14]",
+   "« Kaja » absent des articles cités — La cheffe de la diplomatie européenne, Kaja Kalla, a plaidé pour une « approche sur mesure » en cas de reprise [22]",
+   "« Kalla » absent des articles cités — La cheffe de la diplomatie européenne, Kaja Kalla, a plaidé pour une « approche sur mesure » en cas de reprise [22]",
+   "« Kalla » absent des articles cités — L'Union européenne envisage une reprise de la coopération avec l'Alliance des États du Sahel via une « approch [22]",
+   "« 20 » sans source (ligne d'analyse) — Piste : une stabilisation des relations commerciales sino-américaines pourrait préserver les flux d'investisse"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "warn",
+  "detail": "seulement 0 point(s) de vue cité(s)",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (détail sans source) : Occidental : The New York Times (indépendant), France 24 (média public) et BBC (média public) relatent la fin "
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "8/21 phrases contestées par nemotron-ultra — trop pour être fiable : rien retiré, à relire",
+  "items": [
+   "« Vladimir Poutine, lors de sa conférence de fin d'année, revendique la supériorité nucléaire de la Russie sur l » — la source [6] ne mentionne pas explicitement que Poutine « maintient ses conditions pour la paix », elle rapporte ses va",
+   "« Le Parlement israélien a approuvé jeudi le gouvernement de Gadi Eisenkot par 58 voix contre 50, avec 11 absten » — le chiffre de 61 sièges pour la majorité absolue n'est pas dans les sources citées [3, 4, 9]",
+   "« Sa coalition hétéroclite rassemble Yisrael Beiteinu, les Démocrates, Yesh Atid, Beyachad et l'ultra-orthodoxe  » — les noms des partis Démocrates, Yesh Atid et Beyachad ne figurent pas dans les extraits des sources [5, 7, 9]",
+   "« Hamas, l'Autorité palestinienne et l'Iran via Mohsen Rezaï ont réagi ; Israël et les Émirats arabes unis convi » — la source [12] est coupée et ne mentionne pas d'accord pour une rencontre entre ministres des Affaires étrangères israél",
+   "« Il a conditionné tout accord au retrait de l'Ukraine du Donbass, à l'abandon de l'OTAN, à des limites militair » — ces conditions spécifiques (retrait du Donbass, abandon OTAN, limites militaires, langue, Église orthodoxe) ne figurent ",
+   "« Volodymyr Zelenskyy rejette ces exigences et conditionne toute rencontre à un cessez-le-feu préalable . » — Zelenskyy n'est pas mentionné dans la source [6]",
+   "« La cheffe de la diplomatie européenne, Kaja Kalla, a plaidé pour une « approche sur mesure » en cas de reprise » — le nom « Kaja Kalla » (orthographe incorrecte) ne figure pas dans la source [22]",
+   "« L'Union européenne envisage une reprise de la coopération avec l'Alliance des États du Sahel via une « approch » — le nom « Kalla » ne figure pas dans la source [22]"
+  ]
+ }
+]

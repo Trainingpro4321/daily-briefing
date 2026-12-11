@@ -1,0 +1,84 @@
+{
+ "briefing_id": "quantique",
+ "date": "2026-12-11T07:22:23.812804+00:00",
+ "articles": 25,
+ "article_ids": [
+  "fead49494f82",
+  "03eec73cd6f4",
+  "c3033e5af9d5",
+  "992fe2defe74",
+  "2df7a2ba3da4",
+  "0b66c386cef1",
+  "e2ea26745669",
+  "aa42bc025ddb",
+  "c34c77160021",
+  "23f790b01040",
+  "46c7cc2d2e2e",
+  "18741af10039",
+  "28c931f40bc2",
+  "2c24e5ee3129",
+  "b8ea2513c887",
+  "a919743d1b4c",
+  "a859c67d5c7f",
+  "1a8075e3ecf0",
+  "7f85538d36b0",
+  "e600f63fd399",
+  "eb11677e5bcd",
+  "225e148c21ed",
+  "2fc1305f0cb5",
+  "0f55b31c3033",
+  "c2fb0b163e0b"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 7,
+  "TITRE SEUL": 6
+ },
+ "estimated_prompt_tokens": 18386,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 21 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« La transition vers la cryptographie post-quantique (PQC) devient une urgence gouvernementale : la NSA, le CISA » — CISA et ONCD absents des sources [2,6,8] pour l'appel conjoint du 2 déc. 2026",
+   "« Le 2 décembre 2026, la NSA, le CISA et l'Office of the National Cyber Director ont conjointement exhorté les o » — CISA et ONCD absents des sources [2,6,8] pour l'exhortation conjointe du 2 déc. 2026"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 193.1,
+ "prompt_tokens": 15654,
+ "completion_tokens": 10346,
+ "words": 1151,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 81.45051518399987
+  }
+ ],
+ "quiet": false
+}

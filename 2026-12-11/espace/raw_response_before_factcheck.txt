@@ -1,0 +1,35 @@
+## 📌 L'essentiel
+
+Amazon signe avec Relativity Space pour au moins 70 lancements de la fusée Terran R (28 fermes) afin de déployer sa constellation Leo à partir de 2028, portant à plus de 200 ses lancements sous contrat après les déboires de Vulcan et l'immobilisation de New Glenn [1, 7, 8]. Le JWST découvre des éruptions sur des planètes jeunes dans la nébuleuse d'Orion et trois candidates d'exolunes, publiés dans The Astrophysical Journal Letters [3, 5]. La Chine lance Gaofen-7 02, marquant le 685e vol de la famille Long March [2]. Aucun article du jour ne porte sur l'Afrique.
+
+## 🔎 Analyse
+
+### ▶ Amazon multiplie les lanceurs pour sécuriser sa constellation Leo
+
+**Faits :** Amazon a conclu avec Relativity Space un accord portant sur au moins 70 lancements de Terran R, dont 28 sont fermes, les premiers vols Leo étant attendus en 2028 depuis le complexe de lancement 16 à Cap Canaveral [1, 7]. Terran R, réutilisable, n'a jamais volé ; son premier lancement est prévu en 2027 [1]. Amazon dispose désormais de plus de 200 lancements sous contrat, incluant 120 missions sur New Glenn de Blue Origin (annoncé le 3 décembre, dont 24 déjà réservées), 13 sur Falcon 9 de SpaceX, ainsi que des accords avec ULA et Arianespace [1, 8]. Le 19 décembre, SpaceX doit lancer 24 satellites Leo sur Falcon 9 depuis SLC-40, les déployant à 465 km avant de les remonter à 630 km d'altitude [8]. Ariane 64 a déjà placé 36 satellites Leo le 24 novembre depuis Kourou (16e mission Leo) [8]. La constellation compte plus de 400 satellites en orbite, plus de 1 000 ont été construits, et un service initial doit commencer dans les semaines à venir ; Gen 2 vise plus de 7 000 satellites, plus un système direct-to-device [1, 8]. Vulcan d'ULA a perdu 40 satellites Leo le 15 novembre (approvisionnement en carburant insuffisant vers les moteurs BE-4) et est au sol ; New Glenn est immobilisé depuis avril après une explosion le 28 mai, avec un retour visé en janvier [1, 8].
+
+**Analyse :** Amazon ne mise plus sur un seul lanceur après deux immobilisations majeures. Le contrat Relativity est le plus important de l'entreprise, dirigée depuis 2025 par Eric Schmidt, qui a abandonné l'impression 3D majoritaire pour Terran R ; son carnet de commandes dépasse 7 milliards de dollars [1]. C'est une course à la capacité de lancement, plus qu'à la seule fabrication de satellites.
+
+**Monde / Afrique :** Piste : si Amazon déploie son service direct-to-device, des opérateurs télécoms africains pourraient devenir clients ou partenaires pour connecter les zones rurales, sous réserve d'autorisations nationales de spectre et d'atterrissage. Aucun article du jour ne documente de démarche africaine concrète.
+
+### ▶ JWST observe des planètes jeunes qui "flambent" et détecte des exolunes candidates
+
+**Faits :** Le JWST, dans le cadre du projet GO 8155, a observé des objets de masse planétaire dans l'amas d'Orion (Orion Nebula Cluster) en train de produire des éruptions semblables à celles des étoiles [3]. L'équipe en a déduit des champs magnétiques d'au moins 100 gauss, bien supérieurs aux quelque 10 gauss de Jupiter [3, 5]. La même étude signale trois candidates d'exolunes autour de l'objet de masse planétaire STORM 58 (plus de huit fois la taille de Jupiter), détectées par la méthode des transits (dips de luminosité) ; deux candidates présentent deux transits, la troisième un seul [5]. L'article est paru le 9 décembre dans The Astrophysical Journal Letters, une revue à comité de lecture, et non en simple prépublication [3, 5]. Les chercheurs prévoient un suivi avec JWST et le télescope Roman, puis une extension à la région de formation d'étoiles Westerlund 2, où ils espèrent identifier jusqu'à 10 000 cibles contre 500 dans Orion [3, 5].
+
+**Analyse :** C'est une première : les planètes jeunes n'étaient pas considérées comme capables d'éruptions stellaires. Cette découverte rebat les cartes sur l'origine des champs magnétiques des géantes gazeuses et sur l'environnement magnétique des exolunes potentielles. Leur confirmation reste conditionnée à l'obtention d'au moins trois transits.
+
+**Monde / Afrique :** Piste : les données publiques du JWST peuvent alimenter les programmes de formation et de recherche des agences spatiales nationales africaines (Afrique du Sud, Nigeria, Égypte), mais aucun article du jour ne mentionne de coopération de ce type.
+
+### ▶ Chine : lancement de Gaofen-7 02 et 685e vol de Long March
+
+**Faits :** Le 11 décembre à 11h11 heure de Pékin, la Chine a placé sur orbite le satellite Gaofen-7 02 depuis le centre de lancement de Taiyuan, dans le Shanxi, à l'aide d'une fusée Long March-4B [2]. Il s'agit du 685e vol de la série des lanceurs Long March [2]. Une astrophotographie récente montre par ailleurs la station Tiangong en transit devant Jupiter, capturé depuis Shenzhen [9].
+
+**Analyse :** Ce lancement confirme le rythme soutenu des activités chinoises d'observation de la Terre et la maturité de la famille Long March. Tiangong demeure opérationnelle en orbite basse, mais l'image de transit relève davantage de l'astrophotographie que d'une avancée programmatique.
+
+**Monde / Afrique :** Piste : cette cadence de lancement pourrait intéresser les pays africains cherchant des partenaires pour déployer leurs propres satellites d'observation, dans le cadre de coopérations avec la Chine, mais aucun article du jour ne cite un pays ou un projet africain concerné.
+
+## 📡 Signaux faibles
+
+- KeepTrack dénombre 11 171 satellites Starlink en orbite en décembre 2026 [23] ; détails non disponibles.
+- The American Bazaar rapporte que la tarification dynamique de Starlink augmente les coûts d'accès à Internet pour les Américains ruraux [24] ; détails non disponibles.
+- SpaceNews indique qu'Arianespace finalise un accord de 22 lancements pour la constellation européenne IRIS² [20] ; détails non disponibles.

@@ -1,0 +1,85 @@
+{
+ "briefing_id": "defense",
+ "date": "2026-12-11T07:19:09.876010+00:00",
+ "articles": 25,
+ "article_ids": [
+  "6f99070582e7",
+  "defcd5636442",
+  "394c2461d861",
+  "cb034f7d4737",
+  "7df54d726e6a",
+  "5120bc837102",
+  "462c5b2f30a7",
+  "fd21d537ffae",
+  "c5bf93564292",
+  "30192c16b455",
+  "684646bba68c",
+  "eccc1af0884b",
+  "3f90380b5e73",
+  "d4da89e199a3",
+  "1fb0bec192b2",
+  "ca1578689216",
+  "dbb58e205bf7",
+  "e535df0bee87",
+  "a0af49965a38",
+  "90127e01d208",
+  "f69032944ed3",
+  "1ccb39dc2129",
+  "17e7033c0c16",
+  "f042b1027e89",
+  "f038d67b3934"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 7,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 12775,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1563,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 27 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« De son côté, Airbus positionne le Tiger comme solution contre-drone après ce que l’entreprise présente comme d » — source [2] ne mentionne pas Airbus ni le Tiger (c'est la source [5])"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 193.9,
+ "prompt_tokens": 11521,
+ "completion_tokens": 12033,
+ "words": 1145,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 87.55230989200027
+  }
+ ],
+ "quiet": false
+}
