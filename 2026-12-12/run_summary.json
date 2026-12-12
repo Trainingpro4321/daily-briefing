@@ -1,0 +1,229 @@
+{
+ "date": "2026-12-12",
+ "started": "2026-12-12T06:46:33+00:00",
+ "mode": "normal",
+ "briefings": [
+  {
+   "id": "geopolitique",
+   "title": "🌍 Géopolitique – Crise Iran–Golfe",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1374,
+   "elapsed_s": 224.0,
+   "warnings": [
+    "détails sourcés",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "1/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "monde",
+   "title": "🌍 Géopolitique – Mondiale",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1329,
+   "elapsed_s": 356.6,
+   "warnings": [
+    "citations",
+    "chiffres sourcés",
+    "angle africain",
+    "points de vue",
+    "réparations",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": 1566,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "espace",
+   "title": "🚀 Espace",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1221,
+   "elapsed_s": 154.2,
+   "warnings": [
+    "détails sourcés",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "1/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "ia",
+   "title": "🤖 IA & robotique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1176,
+   "elapsed_s": 268.0,
+   "warnings": [
+    "angle africain",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": 1530,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "2/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "defense",
+   "title": "🛡️ Défense & technologies militaires",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1378,
+   "elapsed_s": 159.2,
+   "warnings": [
+    "angle africain",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "1/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "quantique",
+   "title": "⚛️ Quantique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1242,
+   "elapsed_s": 203.0,
+   "warnings": [
+    "détails sourcés",
+    "angle africain",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "1/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "sante",
+   "title": "🧬 Santé & sciences du vivant",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 695,
+   "elapsed_s": 134.1,
+   "warnings": [
+    "détails sourcés",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": 1019,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "developpement",
+   "title": "💧 Chine, Inde & développement",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 442,
+   "elapsed_s": 89.8,
+   "warnings": [
+    "détails sourcés",
+    "sujets majeurs",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "",
+   "edition_hour": 5,
+   "update": false
+  }
+ ],
+ "sources_ok": 200,
+ "sources_total": 200,
+ "sources_failed": [],
+ "sources_rescued": [
+  "indian_express_sitemap (via Google site: ; principal : HTTP 403)",
+  "arxiv_cs_ro (via autre adresse ; principal : flux vide)",
+  "usine_digitale (via Google site: ; principal : HTTP 403)",
+  "arxiv_quant_ph (via autre adresse ; principal : flux vide)"
+ ],
+ "sources_to_fix": [],
+ "unique_articles": 1913,
+ "google_links": {
+  "decoded": 79,
+  "publisher": 0,
+  "bing": 0,
+  "own_collection": 0,
+  "title_only": 0,
+  "google_blocked": false
+ },
+ "fulltext": {
+  "ok": 86,
+  "rss": 9,
+  "disguise": 7,
+  "archive": 1,
+  "twin": 4,
+  "short": 5,
+  "errors": 4
+ },
+ "empty_topics": [],
+ "duration_s": 1704.1,
+ "fatal": "",
+ "benchmark_notes": [
+  "🌍 Géopolitique – Crise Iran–Golfe — 🟡 retenu, pas écrit : « Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port »",
+  "🌍 Géopolitique – Crise Iran–Golfe — 🟠 collecté, non retenu : « U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenu »",
+  "🌍 Géopolitique – Crise Iran–Golfe — ❌ absent de nos sources : « UK prepared to block UAE’s Lana Nusseibeh over Manchester City and Sudan »",
+  "🌍 Géopolitique – Crise Iran–Golfe — 🟠 collecté, non retenu : « Exclusive | Trump to Hold Up Saudi Nuclear Deal Over Israel Normalization »",
+  "🌍 Géopolitique – Mondiale — ❌ absent de nos sources : « Europe Is On the Brink of War. Nobody Wants To Admit It. »",
+  "🌍 Géopolitique – Mondiale — 🟠 collecté, non retenu : « Eisenkot pledges a ‘new chapter for Israel’ as world leaders welcome his rise to power »",
+  "🌍 Géopolitique – Mondiale — 🟡 retenu, pas écrit : « Car Bomb Attack, a First in Kyiv, Unnerves Ukraine’s Capital »",
+  "🌍 Géopolitique – Mondiale — ❌ absent de nos sources : « Marco Rubio’s 2028 Election Chances Amid Reports He’s Leaving Trump Admin »",
+  "🌍 Géopolitique – Mondiale — ❌ absent de nos sources : « A legacy of bloodshed plagues Mexico’s ‘war on drugs’ 20 years later »",
+  "🚀 Espace — 🟠 collecté, non retenu : « Processing a 10-billion-pixel picture: How the Roman Space Telescope's gorgeous images are »",
+  "🚀 Espace — 🟡 retenu, pas écrit : « NASA Taps This Nation to Help Build Moon Base Habitat »",
+  "🚀 Espace — ❌ absent de nos sources : « The mystery of a distant 'dead' galaxy deepens as its cause of death is called into questi »",
+  "🚀 Espace — ❌ absent de nos sources : « NASA ends Mars Odyssey mission after 25 years orbiting red planet »",
+  "🤖 IA & robotique — 🟡 retenu, pas écrit : « Popular AI Agent Instinct Expands from iMessage to Android and Own App »",
+  "🤖 IA & robotique — ❌ absent de nos sources : « « Ma boîte de réception n'est plus jamais encombrée » : la bataille des agents IA personne »",
+  "🤖 IA & robotique — ❌ absent de nos sources : « Anthropic freine sa future IA : son Model 7 devient trop puissant pour ses propres tests »",
+  "🛡️ Défense & technologies militaires — ❌ absent de nos sources : « Japan sets $410 billion defence plan as US presses allies for more »",
+  "🛡️ Défense & technologies militaires — 🟡 retenu, pas écrit : « Japan deploys long-range missiles near Russia amid rising tensions with Moscow »",
+  "🛡️ Défense & technologies militaires — ⏪ déjà envoyé : « Ukraine reports first successful use of Klyn drone swarm technology in combat »",
+  "🛡️ Défense & technologies militaires — ❌ absent de nos sources : « Russian nuclear plant blast killed scientists behind experimental military project, docume »",
+  "⚛️ Quantique — 🟠 collecté, non retenu : « IBM Finally Puts a Price Tag on Quantum Computing »",
+  "⚛️ Quantique — ❌ absent de nos sources : « Electron microscope produces images of an object the electrons have never seen using trick »",
+  "⚛️ Quantique — ❌ absent de nos sources : « Integrated quantum memory crosses the 90% efficiency benchmark »",
+  "⚛️ Quantique — 🟠 collecté, non retenu : « Le ministère des Armées accélère le développement de l’ordinateur quantique PROQCIMA »",
+  "🧬 Santé & sciences du vivant — ⏪ déjà envoyé : « Why cycling seems to help people with Parkinson’s disease »",
+  "🧬 Santé & sciences du vivant — ⏪ déjà envoyé : « New Study Offers Hope Some Metastatic Breast Cancer Patients Can Stop Treatment »",
+  "🧬 Santé & sciences du vivant — 🟠 collecté, non retenu : « Will the latest COVID vaccine protect against the new Perijove variant? What scientists kn »",
+  "🧬 Santé & sciences du vivant — ❌ absent de nos sources : « Wyoming County That Ranked Last In Childhood Vaccinations Faces Measles Outbreak »",
+  "🧬 Santé & sciences du vivant — ❌ absent de nos sources : « Smoking cannabis probably causes cancer, WHO says »"
+ ],
+ "index": "/home/runner/work/daily-briefing/daily-briefing/output/2026-12-12/index.html",
+ "exit_code": 0
+}

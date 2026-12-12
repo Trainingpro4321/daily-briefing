@@ -1,0 +1,77 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "31% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 1 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1176 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "9 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "angle africain",
+  "status": "warn",
+  "detail": "« aucun article/fait africain » répété 2 fois (une fois suffit)",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« TechCrunch indique que l’agent IA Instinct lance sa propre application avant son retrait de WhatsApp, et que d » — le résumé fourni ne mentionne pas le lancement d'application, seulement le retrait de WhatsApp",
+   "« Le Monde Pixels rapporte que Donald Trump ordonne un audit des risques sur les systèmes fédéraux américains, a » — le résumé fourni ne mentionne pas Donald Trump, seulement « l’État fédéral »"
+  ]
+ }
+]

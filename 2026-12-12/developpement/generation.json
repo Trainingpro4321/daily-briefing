@@ -1,0 +1,81 @@
+{
+ "briefing_id": "developpement",
+ "date": "2026-12-12T07:12:47.707463+00:00",
+ "articles": 21,
+ "article_ids": [
+  "0c9b8a379bf5",
+  "d1d7b2fc66ec",
+  "8a6c4267a194",
+  "cbcb55a5ba5c",
+  "581e9dfda809",
+  "077d4b29bb61",
+  "d1e08a380025",
+  "6011e356e02a",
+  "d8598119ebcc",
+  "6f956acc664f",
+  "84e2af7bfd08",
+  "fa8822cea1ba",
+  "8d84c5a69aaf",
+  "78ff9625e1e6",
+  "e3b0e75651eb",
+  "3950de7402cb",
+  "2d654f5d79f2",
+  "ab025ed299fd",
+  "8ad35f2be603",
+  "5f43e7bb477e",
+  "e2de29bd2bc8"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 3,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 12176,
+ "title_only_dropped": 4,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 13 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L'Inde remporte les trois lots principaux du chantier hydroélectrique de Dorjilung au Bhoutan (1 125 MW) via P » — La source indique que Patel Engineering est « lowest bidder » (soumissionnaire le plus bas) et que l'attribution finale ",
+   "« Un contrat de travaux préparatoires de 2 307 milliards de roupies avait déjà été attribué en mars 2026 . » — La source mentionne « INR2.307bbn » (≈ 2,3 milliards de roupies, soit ~24,9 M$), l'affirmation écrit « 2 307 milliards »",
+   "« Six districts, dont Kullu et Araria, ont présenté leurs bonnes pratiques lors du 15e Samvad des collecteurs de » — La source ne cite explicitement que Kullu parmi les six districts ; Araria n'est pas mentionné."
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 89.8,
+ "prompt_tokens": 11041,
+ "completion_tokens": 6355,
+ "words": 442,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 36.13930001400013
+  }
+ ],
+ "quiet": false
+}

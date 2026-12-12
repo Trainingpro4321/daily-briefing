@@ -1,0 +1,87 @@
+{
+ "briefing_id": "defense",
+ "date": "2026-12-12T07:04:31.424725+00:00",
+ "articles": 25,
+ "article_ids": [
+  "dde43bf6aa62",
+  "c14a09d5f6b1",
+  "9f7f9f867d4e",
+  "106b6d60c54b",
+  "1900c0310e4e",
+  "bd22220fc136",
+  "97246e78126c",
+  "a18a56ecd89d",
+  "23017c633c45",
+  "d544dc40b78f",
+  "4ed4184cf7e4",
+  "4f26e19c94b7",
+  "6465cdad13a7",
+  "c88a3af57b94",
+  "6b13ce4c4279",
+  "156c08b448a2",
+  "ab2a0d54a6a3",
+  "3aac5eea00c3",
+  "f31b2acb97a3",
+  "409afcb6d01e",
+  "754094c7ae2d",
+  "817707b505b3",
+  "7a0bc65e6ebe",
+  "b49f197ccd26",
+  "88d71232ae08"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 6,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 12221,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 28 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Les États-Unis et leurs alliés multiplient les démonstrations d'essaims autonomes, de missiles de défense aéri » — Sources [5, 9, 10, 17] ne décrivent pas tous des « démonstrations » d'essaims, missiles air-air ou avions spécialisés an",
+   "« En mars 2026, la Russie aurait fourni à l'Iran des composants pour améliorer le Shahed-136 et serait proche d' » — Le texte de la source [7] s'arrête à « Russia reportedly sent Iran components » et ne mentionne pas l'amélioration du Sh",
+   "« Les Geran-3, -4 et -5 sont à propulsion à réaction ; l'Iran aurait utilisé un tel drone le 1er mars au Koweït  » — La source [7] ne mentionne pas les Geran-3/4/5, leur propulsion à réaction, ni l'utilisation par l'Iran d'un tel drone l",
+   "« Le général cite un taux de réussite de 98 % face aux aéronefs russes et l'usage des canons DEFA 554 contre les » — Le taux de 98 % est cité par un pilote ukrainien (novembre 2025), pas par le général Mandon ; la source ne mentionne pas"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 159.2,
+ "prompt_tokens": 11077,
+ "completion_tokens": 14556,
+ "words": 1378,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 85.07378213499987
+  }
+ ],
+ "quiet": false
+}

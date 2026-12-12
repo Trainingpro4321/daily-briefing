@@ -1,0 +1,26 @@
+## 📌 L'essentiel
+
+Une patiente de 68 ans atteinte de sclérose latérale primaire a retrouvé une parole en temps réel grâce à un implant cérébral sans fil de Paradromics, premier implant à long terme de l’étude Connect-One, résultats non encore publiés dans une revue à comité de lecture [1]. Nature rapporte une ingénierie in vivo des lymphocytes T par nanoparticules chez la souris pour le myélome et le diabète [9], tandis que Nature Communications décrit comment le paludisme résistant à l’artémisinine échappe au filtre de la rate [3].
+
+## 🔎 Analyse
+
+### ▶ Implant cérébral sans fil pour restaurer la parole
+
+**Faits :** Une femme de 68 ans atteinte de sclérose latérale primaire a utilisé un implant cérébral sans fil (Connexus, 421 microélectrodes dans le cortex moteur, transceiver dans la poitrine) pour choisir ses mots et les faire prononcer par une voix informatique en temps réel [1]. Premier implant à long terme de l’étude Connect-One de Paradromics, posé en juin à l’Université du Michigan ; la FDA a accordé une exemption pour dispositif expérimental en novembre 2025, suivi sur six ans [1]. Paradromics prévoit d’enrôler 10 personnes (ALS, AVC, autres paralysies) dans plusieurs sites, avec un recrutement national sans contrainte de proximité [1]. Résultats non publiés dans une revue à comité de lecture ; une seule participante : faisabilité, pas preuve de fiabilité pour d’autres [1].
+
+**Analyse :** Preuve de concept précoce revendiquée par l’entreprise, non application clinique validée. L’absence de données publiées (exactitude, vitesse, vocabulaire) limite la comparaison. Statut : dispositif investigational (IDE FDA). La fin de l’obligation de proximité géographique améliore l’accès rural, mais la neurochirurgie et le suivi de six ans restent des barrières lourdes.
+
+**Monde / Afrique :** À court terme, l’enjeu africain est faible : neurochirurgie spécialisée, suivi intensif et coûts élevés sont hors de portée des systèmes de santé africains actuels pour les maladies de la motoneurone. Piste : si les délais de traitement tombent sous les 10 millisecondes (objectif NVIDIA non démontré chez l’homme) et si les coûts baissent, le modèle d’essai décentralisé pourrait inspirer des essais de réadaptation post-AVC ou de paralysie au Kenya ou au Nigeria, à condition de disposer de centres de neurochirurgie et de suivi à long terme.
+
+### ▶ Ingénierie in vivo des lymphocytes T par nanoparticules
+
+**Faits :** Nature publie une étude d’ingénierie in vivo des lymphocytes T par nanoparticules antigéniques (APN) : nanoparticules lipidiques à ARN messager affichant des molécules peptide–CMH, internalisées principalement par endocytose médiatée par le récepteur des lymphocytes T [9]. Chez la souris, des APN portant l’ARNm du CAR anti-BCMA reprogramment des T cells spécifiques de virus en CAR T cells in vivo et contrôlent un myélome multiple humain, sans fabrication ex vivo [9]. Dans un modèle murin de diabète de type 1, des APN portant l’ARNm de la caspase 6 épuisent sélectivement les T cells autoréactives ciblant les cellules bêta pancréatiques, sans lymphopénie, avec un contrôle glycémique durable et sans toxicité hépatique ou rénale détectable [9]. Étude animale, pas d’essai clinique.
+
+**Analyse :** Preuve de concept chez l’animal qui contourne la fabrication ex vivo complexe et coûteuse des thérapies CAR-T, un goulot d’étranglement majeur. Aucun statut réglementaire (FDA, EMA) n’est mentionné pour cette approche in vivo. La traduction chez l’homme reste à démontrer.
+
+**Monde / Afrique :** Si validée chez l’homme, cette approche pourrait réduire drastiquement le coût d’accès aux thérapies cellulaires, quasi inaccessibles en Afrique subsaharienne en raison de la chaîne logistique ex vivo (collecte, modification, réinfusion). Piste : une production locale de nanoparticules lipidiques, par exemple dans des pays engagés dans la production de vaccins à ARN messager (Afrique du Sud, Sénégal, Maroc), pourrait rendre ces thérapies transposables, à condition d’essais cliniques locaux et de cadres réglementaires adaptés.
+
+## 📡 Signaux faibles
+
+- Science et Vie rapporte le lancement, le 23 novembre 2026, de l’essai EDITH au Royaume-Uni, qui teste l’IA pour le dépistage du cancer du sein auprès de près de 700 000 femmes dans 30 centres ; un outil d’images mammographiques synthétiques par IA publié dans PNAS reste une démonstration, aucun régulateur ne l’utilisant encore [2].
+- BioPharm International indique que la FDA a publié en novembre 2026 une guidance sur la puissance des thérapies géniques et cellulaires, prônant une stratégie analytique basée sur les risques sur le cycle de vie des produits [11].

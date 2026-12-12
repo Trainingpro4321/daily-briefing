@@ -1,0 +1,79 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "29% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "5 sujets, 1 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1378 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "15 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "angle africain",
+  "status": "warn",
+  "detail": "« aucun article/fait africain » répété 4 fois (une fois suffit)",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 28 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Les États-Unis et leurs alliés multiplient les démonstrations d'essaims autonomes, de missiles de défense aéri » — Sources [5, 9, 10, 17] ne décrivent pas tous des « démonstrations » d'essaims, missiles air-air ou avions spécialisés an",
+   "« En mars 2026, la Russie aurait fourni à l'Iran des composants pour améliorer le Shahed-136 et serait proche d' » — Le texte de la source [7] s'arrête à « Russia reportedly sent Iran components » et ne mentionne pas l'amélioration du Sh",
+   "« Les Geran-3, -4 et -5 sont à propulsion à réaction ; l'Iran aurait utilisé un tel drone le 1er mars au Koweït  » — La source [7] ne mentionne pas les Geran-3/4/5, leur propulsion à réaction, ni l'utilisation par l'Iran d'un tel drone l",
+   "« Le général cite un taux de réussite de 98 % face aux aéronefs russes et l'usage des canons DEFA 554 contre les » — Le taux de 98 % est cité par un pilote ukrainien (novembre 2025), pas par le général Mandon ; la source ne mentionne pas"
+  ]
+ }
+]

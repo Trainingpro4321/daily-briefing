@@ -1,0 +1,43 @@
+## 📌 L'essentiel
+
+La France sélectionne Alice & Bob, Quandela et Quobly pour la Phase 2 de PROQCIMA, visant 1 024 qubits logiques tolérants aux fautes d'ici 2032 avec un financement doublé [1]. Les États-Unis imposent, à partir de mardi, une licence d'exportation pour les logiciels et équipements quantiques critiques, quelle que soit la destination [2, 3, 4]. Aucun article du jour ne traite directement de l'Afrique.
+
+## 🔎 Analyse
+
+### ▶ PROQCIMA : la France mise sur trois architectures pour 1 024 qubits logiques d'ici 2032
+
+**Faits :** Quantum Computing Report indique qu'Alice & Bob, Quandela et Quobly sont les trois finalistes retenus pour la Phase 2 de PROQCIMA, le programme souverain français de dix ans opéré par la DGA et l'Agence de l'innovation de défense (AID) et financé par France 2030 [1]. Le programme a doublé son enveloppe de Phase 2 et relevé l'objectif industriel de 2032 de 128 à 1 024 qubits logiques, avec deux prototypes à choisir après la huitième année [1]. La compétition est technologiquement agnostique et à jalons : elle a évalué entre 2024 et 2026 des architectures par des tests techniques en direct supervisés par la DGA et l'ANR, avant de réduire le champ à trois finalistes [1]. Les modalités couvertes sont les qubits cat supraconducteurs bosoniques (Alice & Bob), l'interconnect spin-photonique (Quandela) et les spins silicium sur wafers 300 mm compatibles CMOS (Quobly, en co-design FD-SOI avec STMicroelectronics à Crolles) [1]. Quobly a par ailleurs levé 140 millions d'euros en Série A [1].
+
+**Analyse :** Cette stratégie de down-selection progressive évite l'engagement prématuré sur une seule plateforme de qubits physiques et impose une validation système de la correction d'erreurs logiques, de l'industrialisation des puces et de l'intégration HPC. L'objectif de 1 024 qubits logiques tolérants aux fautes à l'horizon 2032 est disruptif, mais il suppose que les taux d'erreur physiques et les temps de cohérence des trois modalités franchissent le seuil de correction d'erreurs à grande échelle, ce qui n'est pas encore démontré industriellement.
+
+**Monde / Afrique :** Piste : ce modèle de compétition publique avec jalons techniques et réduction progressive du nombre de candidats pourrait inspirer des programmes de souveraineté quantique nationale ou régionale, y compris sur des marchés émergents, à condition de disposer d'un financement public de long terme et d'un écosystème de semi-conducteurs ou de photonique intégré.
+
+### ▶ États-Unis : licences d'exportation pour les technologies quantiques, quel que soit le pays de destination
+
+**Faits :** Le département américain du Commerce a publié vendredi 11 décembre de nouvelles règles durcissant l'exportation de certains logiciels et équipements liés à l'informatique quantique, applicables à partir de mardi [2, 3, 4]. Elles concernent notamment certains logiciels de conception pour ordinateurs cryogéniques, les systèmes de refroidissement à grande échelle et d'autres infrastructures critiques [2, 3, 4]. Toute exportation hors des États-Unis nécessitera une licence, quelle que soit la destination ; aucune interdiction n'a été formulée [2, 3, 4]. Le ministère invoque la sécurité nationale et la prévention de la modernisation militaire déstabilisante [2, 3, 4]. Ces mesures s'inscrivent dans le contexte de puces d'IA haut de gamme contournant les contrôles pour atteindre des clients chinois, et du scandale impliquant Nvidia et Jensen Huang [2, 3, 4].
+
+**Analyse :** Le passage à une licence universelle, indépendamment du pays de destination, marque une escalade dans le contrôle des technologies critiques et la compétition technologique avec la Chine. Pour les utilisateurs européens et asiatiques de réfrigérateurs à dilution ou de logiciels de design cryogénique d'origine américaine, cela crée une friction administrative et un risque de refus ou de délai, susceptible d'accélérer la constitution de chaînes d'approvisionnement quantiques hors des États-Unis.
+
+**Monde / Afrique :** Piste : pour les banques, opérateurs télécoms et États africains, ce durcissement américain renforce l'urgence de la cryptographie post-quantique (PQC) et de la souveraineté numérique, bien qu'aucun article du jour ne documente d'initiative africaine spécifique sur ce sujet.
+
+### ▶ Réseaux quantiques et modularité : Innsbruck et IonQ avancent sur l'interconnexion de processeurs
+
+**Faits :** L'Université d'Innsbruck a reçu une bourse ERC Consolidator de 3 millions d'euros sur cinq ans (Horizon Europe) pour le projet QN-AACA, un réseau de trois nodes de processeurs quantiques à atomes neutres couplés à des résonateurs cavités photoniques, jusqu'à 100 qubits par node, destiné au sensing distribué, aux répéteurs et au calcul modulaire [7]. Le 30 novembre 2026, Innsbruck a inauguré OTTER, un ordinateur quantique à ions piégés de 20 qubits fourni par la spin-off AQT, couplé au système HPC LEO5 dans l'infrastructure MUSICA [7]. Par ailleurs, des chercheurs d'IonQ estiment, dans une prépublication arXiv non relue par les pairs, que 19 processeurs à ions piégés liés pourraient égaler la vitesse d'une seule machine pour certaines simulations quantiques avec 418 qubits logiques, à condition de disposer d'environ 2 100 paires intriquées par seconde et par module à 97,6 % de fidélité ; ce design modulaire requiert 24 624 qubits physiques contre 14 979 pour l'architecture monolithique (+64 %), chaque module contenant environ 1 300 qubits physiques [10].
+
+**Analyse :** Ces deux travaux illustrent la convergence vers le calcul quantique distribué et modulaire pour contourner les limites de l'intégration monolithique (rendement, câblage de contrôle, dissipation thermique). Innsbruck mise sur l'interface atome-cavité pour accélérer l'émission photonique et générer de l'entanglement en parallèle ; le modèle IonQ quantifie le compromis entre surcoût en qubits physiques et débit d'entanglement requis entre modules. Comme il s'agit d'une prépublication arXiv pour IonQ, le résultat reste à valider par les pairs et par des démonstrations matérielles.
+
+**Monde / Afrique :** Piste : les réseaux de nodes distribués et les liens photoniques entre qubits sont des domaines où des collaborations de recherche Nord-Sud pourraient se développer, notamment via des programmes de bourses européens ouverts à des partenaires internationaux, sous réserve d'accords de mobilité et de financement.
+
+### ▶ Formation et post-quantum : annonces de financement aux États-Unis
+
+**Faits :** Google.org accorde 3 millions de dollars sur deux ans à l'initiative QBIT de l'Illinois, visant plus de 18 800 étudiants, enseignants et travailleurs, coordonnée par l'Illinois EDC et le Chicago Quantum Exchange avec Fermilab, des collèges et universités [8]. Le PDG d'IBM, Arvind Krishna, déclare que les grandes entreprises se précipitent désormais vers la sécurité post-quantique après des années d'atermoiement, et cite l'appel de la NSA et de la Maison Blanche à migrer vers la cryptographie post-quantique (PQC) [6].
+
+**Analyse :** Ces annonces relèvent davantage de la structuration de l'écosystème et de la communication que d'une rupture technique. Le programme QBIT illustre le modèle de partenariat public-privé pour la formation quantique aux États-Unis. Les déclarations d'IBM confirment une prise de conscience marché sur la PQC, sans indiquer de calendrier de déploiement concret ni de standard retenu.
+
+**Monde / Afrique :** Piste : ce type de coalition (laboratoire national, universités, collèges communautaires, opérateurs privés) est transposable en Afrique pour former une main-d'œuvre quantique et préparer la migration PQC des systèmes bancaires et télécoms, à condition d'adapter l'échelle et les financements aux capacités locales.
+
+## 📡 Signaux faibles
+
+- Une prépublication arXiv d'EigenOrbit propose un protocole de « tilted resets » pour le calcul de réservoir quantique en ligne, avec un avantage de capacité mémoire de +0,19 ± 0,06 sur un processeur superconducteur IBM Heron [5] ; à surveiller pour les applications de séries temporelles.
+- Une étude théorique d'Oxford (QUEPASA, bourse ERC) examine la frontière entre intrication quantique macroscopique et simulabilité classique [9] ; résultat fondamental sans application industrielle immédiate.
+- IonQ et Honeywell Aerospace ont signé un mémorandum d'accord pour la navigation quantique en environnement privé de GPS, s'appuyant sur un vol d'essai sur Embraer 170 [13] ; détails non disponibles sur l'avancement technique.

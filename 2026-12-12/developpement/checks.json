@@ -1,0 +1,76 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "2 sujets, 1 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "442 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "5 articles cités sur 21",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Inde » absent des articles cités — En Inde même, la mission Jal Jeevan 2.0 pour l'eau rurale peine à décaisser près de la moitié de ses crédits,  [6, 8, 19]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[14] « Four districts showcase best practices to strengthen rural drinking water supply under Jal » (5 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 13 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L'Inde remporte les trois lots principaux du chantier hydroélectrique de Dorjilung au Bhoutan (1 125 MW) via P » — La source indique que Patel Engineering est « lowest bidder » (soumissionnaire le plus bas) et que l'attribution finale ",
+   "« Un contrat de travaux préparatoires de 2 307 milliards de roupies avait déjà été attribué en mars 2026 . » — La source mentionne « INR2.307bbn » (≈ 2,3 milliards de roupies, soit ~24,9 M$), l'affirmation écrit « 2 307 milliards »",
+   "« Six districts, dont Kullu et Araria, ont présenté leurs bonnes pratiques lors du 15e Samvad des collecteurs de » — La source ne cite explicitement que Kullu parmi les six districts ; Araria n'est pas mentionné."
+  ]
+ }
+]

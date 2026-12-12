@@ -1,0 +1,92 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-12T06:51:32.655823+00:00",
+ "articles": 25,
+ "article_ids": [
+  "89c3db956ae0",
+  "c870cb148b43",
+  "0bf6504740da",
+  "33c48713fa5a",
+  "3cfe74d78185",
+  "efa333f65530",
+  "df8fca939adf",
+  "c980d54537b8",
+  "d19e8a4d4c55",
+  "b5722023f44d",
+  "7f4a80a342a4",
+  "0623922ef53f",
+  "6fdffddb27f1",
+  "802313f21985",
+  "92290bf3fe95",
+  "5bb354bb08ae",
+  "9496e608a520",
+  "eedc4a975a65",
+  "53e6877021f2",
+  "d8b488dc27a0",
+  "8fc44e114dc5",
+  "1b2dd220205a",
+  "7ab4344b5b08",
+  "c12ae15b007b",
+  "799f10bba308"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 12,
+  "TITRE SEUL": 1
+ },
+ "estimated_prompt_tokens": 14383,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1566,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "warn",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "points de vue": "warn",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (détail sans source) : TASS (Média d’État) rapporte que Poutine a proposé les deux trêves et l’échange, et que Trump les a immédiatem"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 23 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« La dette extérieure des pays à revenu faible et intermédiaire a atteint un record de 9 400 milliards de dollar » — les sources ne mentionnent pas les montants de 9 400 milliards ni 5 000 milliards, ni que la Chine est le premier créanc",
+   "« Pékin a supprimé les droits d’importation sur les biens en provenance de 53 des 54 pays africains ; Eswatini e » — la source [2] ne contient aucune information sur les droits d’importation africains ni sur l’Eswatini",
+   "« La Norvège crée une unité de contre-sabotage après avoir accusé la Russie de tenter de recruter des Norvégiens » — la source [1] s’arrête avant d’évoquer une unité de contre-sabotage norvégienne ou des accusations contre la Russie",
+   "« Pékin a supprimé les droits d’importation sur les biens en provenance de 53 des 54 pays africains, Eswatini re » — la source [2] ne mentionne pas la suppression de droits d’importation pour les pays africains ni l’Eswatini"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 356.6,
+ "prompt_tokens": 13635,
+ "completion_tokens": 9397,
+ "words": 1329,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 73.481869631
+  }
+ ],
+ "quiet": false
+}

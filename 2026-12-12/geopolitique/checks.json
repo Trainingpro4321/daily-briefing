@@ -1,0 +1,85 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 2 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1374 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "18 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "3 nom(s) absent(s) des articles cités, 3 chiffre(s) sans source",
+  "items": [
+   "« Affaires » absent des articles cités — Lors du 24e Forum de Doha le 6 décembre, l'envoyée spéciale saoudienne Manal Radwan a confronté le vice-minist [5]",
+   "« Affaires » absent des articles cités — Le prince héritier Mohammed ben Salmane a annulé sa participation au sommet du G20 pour superviser la sécurité [8, 22]",
+   "« Affaires » absent des articles cités — L'absence de Mohammed ben Salmane au G20, remplacé par le ministre saoudien des Affaires étrangères, signale u [8, 22]",
+   "« 20 » sans source (ligne d'analyse) — L'absence de MBS au G20 signale que la sécurité régionale prime sur l'agenda économique international.",
+   "« 20 » sans source (ligne d'analyse) — Piste : l'absence de l'Arabie saoudite au plus haut niveau au G20 réduit la visibilité des investissements du ",
+   "« 20 » sans source (ligne d'analyse) — Piste : l'absence de l'Arabie saoudite au plus haut niveau au G20 réduit la visibilité des investissements du "
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "5 points de vue : arab_gulf, chinese, indian, iranian, western",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 35 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L'armée iranienne annonce avoir capturé un drone américain MQM-170 (Outlaw, de Griffon Aerospace) au-dessus du » — Le chiffre « dixième drone saisi intact et cinquième de ce type » est attribué aux déclarations de l'IRGC (Gardiens de l",
+   "« Middle East Eye (indépendant) et Al-Monitor (indépendant) rapportent la frappe d'un tanker près d'Ormuz et la  » — La source [6] est Mehr News, et non Al-Monitor.",
+   "« Le débat ouvert en Iran sur le retrait du TNP et l'acquisition de l'arme nucléaire, après la mort de l'ancien  » — La source rapporte le débat interne et les appels au retrait du TNP ou à l'arme nucléaire, mais n'affirme pas que cela «"
+  ]
+ }
+]

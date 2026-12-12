@@ -1,0 +1,98 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 1 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1329 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "warn",
+  "detail": "2 paragraphe(s) de faits sans citation",
+  "items": [
+   "- **Occidental :** The Guardian (indépendant) relate l’accord annoncé par Trump ",
+   "- **Occidental :** DW (média public) analyse la volonté de Pékin de porter la vo"
+  ]
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 1 500 » — En 2026, la Chine est en voie de battre son record d’excédent commercial, au-dessus des 1 500 milliards de dol [2]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "angle africain",
+  "status": "warn",
+  "detail": "« aucun article/fait africain » répété 2 fois (une fois suffit)",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "warn",
+  "detail": "seulement 0 point(s) de vue cité(s)",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (détail sans source) : TASS (Média d’État) rapporte que Poutine a proposé les deux trêves et l’échange, et que Trump les a immédiatem"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 23 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« La dette extérieure des pays à revenu faible et intermédiaire a atteint un record de 9 400 milliards de dollar » — les sources ne mentionnent pas les montants de 9 400 milliards ni 5 000 milliards, ni que la Chine est le premier créanc",
+   "« Pékin a supprimé les droits d’importation sur les biens en provenance de 53 des 54 pays africains ; Eswatini e » — la source [2] ne contient aucune information sur les droits d’importation africains ni sur l’Eswatini",
+   "« La Norvège crée une unité de contre-sabotage après avoir accusé la Russie de tenter de recruter des Norvégiens » — la source [1] s’arrête avant d’évoquer une unité de contre-sabotage norvégienne ou des accusations contre la Russie",
+   "« Pékin a supprimé les droits d’importation sur les biens en provenance de 53 des 54 pays africains, Eswatini re » — la source [2] ne mentionne pas la suppression de droits d’importation pour les pays africains ni l’Eswatini"
+  ]
+ }
+]

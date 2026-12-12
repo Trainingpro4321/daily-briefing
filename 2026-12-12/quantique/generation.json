@@ -1,0 +1,80 @@
+{
+ "briefing_id": "quantique",
+ "date": "2026-12-12T07:07:10.642461+00:00",
+ "articles": 21,
+ "article_ids": [
+  "47471aa49988",
+  "a511342c67f9",
+  "106abbd93601",
+  "e3423d8d4c70",
+  "eaa92e06735a",
+  "b0059f38560b",
+  "b8b74f9f662d",
+  "1e866fbe769c",
+  "4a3ca1f59583",
+  "027d0219460d",
+  "e8b42ec3e162",
+  "884800c7457e",
+  "bcbb9599502b",
+  "6b5f55f079ef",
+  "1804d242368b",
+  "21f9d3c300c0",
+  "36d00b382379",
+  "1cc192e6c063",
+  "9502ea616273",
+  "c38867f08e2a",
+  "743e8c5a2aff"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 2,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 11700,
+ "title_only_dropped": 4,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 20 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Une étude théorique d'Oxford (QUEPASA, bourse ERC) examine la frontière entre intrication quantique macroscopi » — la source ne mentionne pas l'absence d'application industrielle immédiate"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 203.0,
+ "prompt_tokens": 10255,
+ "completion_tokens": 10449,
+ "words": 1242,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 83.36988770500011
+  }
+ ],
+ "quiet": false
+}

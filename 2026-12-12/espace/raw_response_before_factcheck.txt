@@ -1,0 +1,43 @@
+## 📌 L'essentiel
+
+Amazon Leo a signé avec Relativity Space jusqu'à 70 lancements de la fusée Terran R, dont 28 déjà commandés, avec des premiers départs attendus en 2028 [1, 2]. Le télescope James Webb a détecté des signes d'une jeune étoile à neutrons au cœur de la supernova SN 1987A [8] et observé une galaxie « morte » 700 millions d'années après le Big Bang qui conserve un vaste réservoir de gaz inutilisé [4, 25]. La Chine est devenue la troisième nation à prélever des échantillons sur un astéroïde avec Tianwen-2 [9]. Starlink s'est déployé commercialement aux Seychelles via Airtel en satellite-to-mobile [7].
+
+## 🔎 Analyse
+
+### ▶ Constellations LEO : Amazon/Relativity renforce la concurrence face à Starlink
+
+**Faits :** Amazon Leo a conclu un accord élargi avec Relativity Space pour jusqu'à 70 lancements de sa fusée Terran R, dont 28 déjà commandés ; les premiers départs sont attendus en 2028 [1]. Relativity va étendre ses installations en Floride avec un deuxième pas de tir au complexe LC-16 de Cape Canaveral pour soutenir une cadence élevée [2]. StreetInsider annonce qu'AST SpaceMobile et AT&T ont complété des transferts voix et données entre satellite et sol ; détails non disponibles [19]. Briefs Finance indique que Starlink domine le haut débit satellite au Brésil ; détails non disponibles [22], et que le lancement de la constellation chinoise SpaceSail au Brésil est attendu dans plusieurs mois, voire années ; détails non disponibles [24].
+
+**Analyse :** L'entrée de Relativity dans le « top tier » des lanceurs confirme que la capacité de lancement reste le goulot d'étranglement des constellations LEO. Le passage à un lanceur lourd réutilisable (Terran R) donne à Amazon une alternative à ses autres prestataires et accélère le déploiement de sa constellation. La multiplication des annonces (AST SpaceMobile, SpaceSail) montre une segmentation croissante entre large bande fixe, satellite-to-mobile et couverture nationale.
+
+**Monde / Afrique :** Le Brésil illustre la domination actuelle de Starlink [22] et les retards des concurrents chinois [24]. Piste : un pays africain pourrait faire appel à un opérateur local, sur le modèle d'Airtel aux Seychelles [7], pour revendre la capacité de Leo/Kuiper via Terran R, sous réserve d'un agrément régulateur national et d'un cadre de souveraineté des données.
+
+### ▶ Astronomie : JWST redessine l'histoire des étoiles et des galaxies
+
+**Faits :** Le JWST (instruments MIRI et NIRSpec) a trouvé des signes d'une jeune étoile à neutrons au centre des débris de la supernova SN 1987A, dans le Grand Nuage de Magellan à environ 160 000 années-lumière, explosée en 1987 ; l'émission d'argon ionisé est présentée comme la première preuve directe de l'objet compact [8]. Le JWST avait repéré en 2024 la galaxie Rubies-UDS-QG-z7, « morte » 700 millions d'années après le Big Bang (5 % de l'âge actuel de l'Univers) ; Alma révèle qu'elle est entourée d'un important réservoir de gaz, dont le nuage s'étend sur environ 40 fois la taille de la galaxie, sans que ce gaz ne forme d'étoiles ; l'étude est acceptée dans Astronomy & Astrophysics, avec une version en accès libre sur arXiv [4, 25]. Une analyse de 13 ans de données ALMA sur 70 galaxies à moins de 900 millions d'années-lumière montre que les trous noirs actifs ne vident pas le gaz froid sur plusieurs milliers d'années-lumière ; l'effet est limité aux 160 années-lumière les plus proches ; publié dans Monthly Notices of the Royal Astronomical Society [3]. Le télescope Roman a imaged Fornax A (NGC 1316, 62 millions d'années-lumière) en assemblant plus de 100 images en neuf heures, révélant une fusion vieille de 3 milliards d'années [11]. Reuters signale la détection de deux trous noirs supermassifs proches ; détails non disponibles [20].
+
+**Analyse :** SN 1987A comble un vide de près de quarante ans sur la formation des résidus d'effondrement de cœur. Rubies-UDS-QG-z7 remet en cause les modèles de formation précoce des galaxies et alimente le débat matière noire / MOND sans trancher. L'étude ALMA nuance le rôle des trous noirs dans l'extinction de la formation stellaire.
+
+**Monde / Afrique :** Aucun article ne mentionne d'implication africaine directe. Piste : les archives ALMA et JWST sont accessibles aux chercheurs africains ; l'Agence spatiale africaine ou des universités pourraient s'appuyer sur ces données pour développer l'astrophysique locale, à condition d'investir dans la formation et l'accès aux données.
+
+### ▶ SpaceX et Starlink : cadence militaire, premier Starship depuis la Floride, contrôle politique
+
+**Faits :** SpaceX a lancé le 11 décembre la mission classée NROL-53 pour le renseignement américain (NRO) depuis Vandenberg ; c'était la septième mission de sécurité nationale en cinq semaines et le 129e lancement Falcon 9 de l'année, dont 85 dédiés à Starlink ; le booster B1097 en était à son 15e vol [5]. SpaceX prépare le premier lancement de Starship depuis la Floride (Kennedy Space Center), prévu à la fin de janvier ; tous les vols précédents étaient partis du Texas [10]. Washington Examiner rapporte que le candidat de Trump à la tête du Space Command affirme que l'armée, et non SpaceX, décide de l'usage de Starlink ; détails non disponibles [21]. internationalfinance.com annonce que ICEYE et Nokia planifient des tests en 2027 pour une alternative européenne à Starlink ; détails non disponibles [23].
+
+**Analyse :** La cadence de SpaceX reste élevée, mais la part des lancements Starlink ralentit au profit de la prochaine génération déployée par Starship. Le premier vol de Starship depuis la Floride marque une diversification stratégique des sites de lancement. La déclaration sur le contrôle militaire de Starlink souligne la dépendance des utilisateurs civils et gouvernementaux vis-à-vis d'une entreprise américaine.
+
+**Monde / Afrique :** Le déploiement commercial d'Airtel Starlink aux Seychelles [7] montre que Starlink passe par des opérateurs locaux nationaux. Piste : un État africain pourrait conditionner l'autorisation de Starlink à des garanties de contrôle local des données et des opérations, face à la possible prééminence militaire américaine signalée par [21].
+
+### ▶ Programme spatial chinois : échantillons d'astéroïde et diplomatie orbitale
+
+**Faits :** Le vaisseau Tianwen-2 a prélevé avec succès des échantillons sur l'astéroïde Kamoʻoalewa (2016 HO3, environ 20 mètres de large, à environ 20 millions de kilomètres de la Terre) le 5 décembre, dix-huit mois après son lancement en mai 2025 ; la Chine devient la troisième nation à réaliser une telle opération après le Japon et la NASA ; la capsule d'échantillons doit être déposée lors d'un survol de la Terre en novembre 2027, avant que le vaisseau ne se rende à l'astéroïde 311P/PanSTARRS en 2035 [9]. Le South China Morning Post rapporte que des vaisseaux de recherche chinois offrent aux pays partenaires un accès aux « frontières stratégiques » des grands fonds et de l'espace, citant des chercheurs des îles Cook et un astronaute pakistanais passé une semaine à bord de la station Tiangong ; détails non disponibles [13].
+
+**Analyse :** Tianwen-2 confirme la montée en puissance de la Chine dans l'exploration des petits corps du Système solaire, avec une mission étendue vers la ceinture principale d'astéroïdes. L'offre d'accès à Tiangong et aux vaisseaux de recherche illustre une diplomatie spatiale ciblée.
+
+**Monde / Afrique :** Aucun pays africain n'est cité dans ces articles. Piste : la coopération chinoise (vol d'astronaute, accès aux vaisseaux de recherche) est transposable à un pays africain souhaitant développer des capacités spatiales, sous réserve d'un accord bilatéral et d'un financement durable.
+
+## 📡 Signaux faibles
+
+- Relativity Space ajoute un deuxième pas de tir à LC-16 (Cap Canaveral) pour monter en cadence sur Terran R [2].
+- SpaceX prépare le premier lancement de Starship depuis la Floride (Kennedy) à la fin de janvier [10].
+- ICEYE et Nokia planifient des tests en 2027 pour une alternative européenne à Starlink [23].

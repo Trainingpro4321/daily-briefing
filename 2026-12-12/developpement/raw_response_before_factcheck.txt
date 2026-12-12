@@ -1,0 +1,25 @@
+## 📌 L'essentiel
+
+L'Inde remporte les trois lots principaux du chantier hydroélectrique de Dorjilung au Bhoutan (1 125 MW) via Patel Engineering [1]. En Inde même, la mission Jal Jeevan 2.0 pour l'eau rurale peine à décaisser près de la moitié de ses crédits, malgré son extension jusqu'en 2028 [6, 8, 19]. La Chine annonce une récolte céréalière record en 2026 [5].
+
+## 🔎 Analyse
+
+### ▶ Projet hydroélectrique Dorjilung : l'Inde s'installe au Bhoutan
+
+**Faits :** Patel Engineering, groupe indien, est déclaré plus bas soumissionnaire pour trois lots de travaux civils et hydromécaniques du projet hydroélectrique de 1 125 MW au Bhoutan, porté par la coentreprise DHPL (Druk Green Power Corporation et Tata Power) [1]. Les lots couvrent le barrage, les tunnels d'amenée, la chambre des vannes, la centrale et les ouvrages associés, pour des durées de 1 502 à 1 792 jours [1]. Un contrat de travaux préparatoires de 2 307 milliards de roupies avait déjà été attribué en mars 2026 [1]. L'attribution finale reste soumise à la décision de DHPL [1].
+
+**Analyse :** Ce contrat renforce le positionnement des entreprises indiennes dans l'hydraulique de montagne et illustre un modèle de coentreprise bilatérale pour l'énergie renouvelable. La phasaison longue et les délais de plusieurs années soulignent la lourdeur de ces infrastructures.
+
+**Monde / Afrique :** Piste : ce schéma de partenariat entre opérateur public et groupe privé pourrait être étudié pour les projets hydroélectriques régionaux africains (bassins du Niger, du Congo ou du Nil), à condition d'assurer la transparence des marchés et la sécurisation des financements.
+
+### ▶ Jal Jeevan Mission 2.0 : forte sous-exécution des fonds en Inde
+
+**Faits :** Près de 50 % des crédits de la Jal Jeevan Mission 2.0 et plus de 75 % de ceux de Swachh Bharat Phase II restent inutilisés en 2026-27 [8]. Huit des quatorze divisions de JJM 2.0 n'ont enregistré aucune dépense pour les adductions multi-villages [8]. Six districts, dont Kullu et Araria, ont présenté leurs bonnes pratiques lors du 15e Samvad des collecteurs de district [6]. Le gouvernement indien a prolongé la mission jusqu'en décembre 2028 et porté son enveloppe à 8,69 lakh crore de roupies [19]. Un système d'aide à la décision (DSS) a été présenté pour cartographier les risques sur les sources d'eau [6].
+
+**Analyse :** L'Inde affiche une ambition nationale d'accès à l'eau potable rurale, mais la sous-exécution massive et les écarts entre districts (zéro dépense contre 100 % ailleurs) révèlent des blocages administratifs et techniques [8, 6].
+
+**Monde / Afrique :** Piste : le suivi déconcentré par district et l'outil de suivi des risques hydriques sont transposables aux programmes d'eau rurale africains (ex. Sénégal, Éthiopie), à condition de lever d'abord les goulots de décaissement et de renforcer l'ingénierie locale.
+
+## 📡 Signaux faibles
+
+La Chine a récolté 722,345 millions de tonnes de céréales en 2026, avec un rendement moyen de 402,7 kg par mu, une première au-dessus de 400 kg [5]. Aucun détail sur les semences ou les drones n'est fourni dans les articles cités.

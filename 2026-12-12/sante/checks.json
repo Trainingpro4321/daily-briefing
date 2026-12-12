@@ -1,0 +1,72 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "28% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "2 sujets, 2 signal(aux) faible(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "695 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "5 articles cités sur 22",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "0 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« 10 » sans source (ligne d'analyse) — Piste : si les délais de traitement tombent sous les 10 millisecondes (objectif NVIDIA non démontré chez l’hom"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "1 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 11 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Paradromics prévoit d’enrôler 10 personnes (ALS, AVC, autres paralysies) dans plusieurs sites, avec un recrute » — la source [1] ne mentionne pas le nombre de 10 personnes, ni les pathologies précises (ALS, AVC, autres paralysies), ni "
+  ]
+ }
+]

@@ -1,0 +1,81 @@
+{
+ "briefing_id": "sante",
+ "date": "2026-12-12T07:10:33.609329+00:00",
+ "articles": 22,
+ "article_ids": [
+  "ad0bfe652603",
+  "0d71131459f9",
+  "9569adc8f328",
+  "8c148ba70489",
+  "c6be87c73fe7",
+  "fd34a3bc991d",
+  "531d6c3c83ef",
+  "28e37c0442f8",
+  "700ae50e0c9f",
+  "8de30f43e0e2",
+  "006d17f35bb4",
+  "360daa3bd941",
+  "01b79633211b",
+  "b41bf1656250",
+  "7ee2253ac874",
+  "36cca5852602",
+  "d64d7288ccd7",
+  "7ae4106c3964",
+  "616de4384192",
+  "985d32a1ab5b",
+  "779eff5df2d6",
+  "ef3c4bacf214"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 2,
+  "TITRE SEUL": 9
+ },
+ "estimated_prompt_tokens": 15724,
+ "title_only_dropped": 3,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1019,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 11 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Paradromics prévoit d’enrôler 10 personnes (ALS, AVC, autres paralysies) dans plusieurs sites, avec un recrute » — la source [1] ne mentionne pas le nombre de 10 personnes, ni les pathologies précises (ALS, AVC, autres paralysies), ni "
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 134.1,
+ "prompt_tokens": 13816,
+ "completion_tokens": 10835,
+ "words": 695,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 64.59802471800003
+  }
+ ],
+ "quiet": false
+}

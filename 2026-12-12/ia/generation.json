@@ -1,0 +1,86 @@
+{
+ "briefing_id": "ia",
+ "date": "2026-12-12T07:00:03.461355+00:00",
+ "articles": 25,
+ "article_ids": [
+  "3581bd46115e",
+  "5910056a03f4",
+  "09d6d20dc461",
+  "9cc9128e92a1",
+  "1cbb21fe0153",
+  "21596eafb9be",
+  "0e6100150f75",
+  "f94172acd1ba",
+  "ab338dccaee2",
+  "716e5c513e03",
+  "066d76da694d",
+  "f5ce7f711bc0",
+  "cb835e420f8a",
+  "2c61b796a68c",
+  "a146acf2c7ff",
+  "209b217e90b5",
+  "d908576b709b",
+  "5b9819f6d75f",
+  "aaafbd319b8d",
+  "253db194a46d",
+  "e68d073ad59f",
+  "32c5b0e7946d",
+  "bdec9608e845",
+  "c4040c880e5c",
+  "dfdcb4db10eb"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 6,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 13521,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1530,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« TechCrunch indique que l’agent IA Instinct lance sa propre application avant son retrait de WhatsApp, et que d » — le résumé fourni ne mentionne pas le lancement d'application, seulement le retrait de WhatsApp",
+   "« Le Monde Pixels rapporte que Donald Trump ordonne un audit des risques sur les systèmes fédéraux américains, a » — le résumé fourni ne mentionne pas Donald Trump, seulement « l’État fédéral »"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 268.0,
+ "prompt_tokens": 12713,
+ "completion_tokens": 13161,
+ "words": 1176,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 85.83642930000008
+  }
+ ],
+ "quiet": false
+}

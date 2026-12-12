@@ -1,0 +1,86 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-12T06:47:48.690786+00:00",
+ "articles": 25,
+ "article_ids": [
+  "08eac4ab063f",
+  "79e7bc0703a2",
+  "7486798ce76f",
+  "dc241425afd8",
+  "8367686ea824",
+  "9f7f9f867d4e",
+  "9dcbdc5432a2",
+  "361d05f16445",
+  "fb52feef6492",
+  "11bb8d75de87",
+  "b3489e2667c5",
+  "f1e00e725aa9",
+  "5575bba62982",
+  "143fe0bdb90e",
+  "5df6d7977c87",
+  "d950166f16d7",
+  "f8e6486bf94f",
+  "83a5e982e5b1",
+  "61ae30079e08",
+  "f8544c0a8d32",
+  "c1ee1405ca89",
+  "33b5287439d6",
+  "001796b17f04",
+  "3b6f558e9aa3",
+  "dc168e784ecd"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 10,
+  "TITRE SEUL": 5
+ },
+ "estimated_prompt_tokens": 12553,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 35 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L'armée iranienne annonce avoir capturé un drone américain MQM-170 (Outlaw, de Griffon Aerospace) au-dessus du » — Le chiffre « dixième drone saisi intact et cinquième de ce type » est attribué aux déclarations de l'IRGC (Gardiens de l",
+   "« Middle East Eye (indépendant) et Al-Monitor (indépendant) rapportent la frappe d'un tanker près d'Ormuz et la  » — La source [6] est Mehr News, et non Al-Monitor.",
+   "« Le débat ouvert en Iran sur le retrait du TNP et l'acquisition de l'arme nucléaire, après la mort de l'ancien  » — La source rapporte le débat interne et les appels au retrait du TNP ou à l'arme nucléaire, mais n'affirme pas que cela «"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 224.0,
+ "prompt_tokens": 11903,
+ "completion_tokens": 14338,
+ "words": 1374,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 85.50567616299998
+  }
+ ],
+ "quiet": false
+}

@@ -1,0 +1,83 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-12T06:57:29.282561+00:00",
+ "articles": 25,
+ "article_ids": [
+  "339e4a51b9bb",
+  "6329b98397ca",
+  "98abdebde8ba",
+  "e338e58c88cb",
+  "6c8947451192",
+  "5601f4dc8c2b",
+  "b9e0619b107e",
+  "e9176ddf1ef0",
+  "5c79844aee31",
+  "60bd993e3124",
+  "efe237d74f0f",
+  "fa5412b61f1e",
+  "2e9e5e89f31e",
+  "9ae5fad49223",
+  "b83688ee820c",
+  "567f4cc6fbd7",
+  "211fae698e4f",
+  "82500ced5c96",
+  "b6c8cb93761f",
+  "9460d2cc1db4",
+  "1cff724b2ffe",
+  "751a826d4e52",
+  "fd4655afb6f7",
+  "1c2b5ba50de1",
+  "e067bb74b763"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 7,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 13858,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 21 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Une analyse de 13 ans de données ALMA sur 70 galaxies à moins de 900 millions d'années-lumière montre que les  » — journal non mentionné dans la source"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 154.2,
+ "prompt_tokens": 13046,
+ "completion_tokens": 10680,
+ "words": 1221,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 69.65947804899997
+  }
+ ],
+ "quiet": false
+}
