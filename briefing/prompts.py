@@ -33,7 +33,8 @@ RÈGLES TECHNIQUES (impératives)
   · TEXTE COMPLET : tu peux en tirer faits et chiffres ;
   · RÉSUMÉ : seulement ce que dit le résumé ;
   · TITRE SEUL (bloc « TITRES À SIGNALER ») : tu ne connais que le titre. Tu peux seulement redire ce que dit le titre, en une phrase, en nommant le média, et ajouter « détails non disponibles ». N'ajoute AUCUN chiffre, lieu, pays, nom, date, cause, conséquence ni supposition (« pourrait », « ce qui signale… ») qui n'est pas écrit dans le titre — même si tu crois le savoir.
-- NE RIEN INVENTER. Les phrases de « L'essentiel », des lignes **Faits :**, de la lecture croisée et des « Signaux faibles » ne contiennent QUE ce que disent les articles cités. Tes connaissances générales ne sont admises que dans les lignes **Analyse :** et **Monde / Afrique :**, pour expliquer un contexte, jamais pour apporter un fait, un chiffre, une date ou un nom nouveau sur l'actualité. Si une information manque, écris « détails non disponibles » : ne devine pas, ne complète pas.
+- NE RIEN INVENTER. Les phrases de « L'essentiel », des lignes **Faits :**, de la lecture croisée et des « Signaux faibles » ne contiennent QUE ce que disent les articles cités. Tes connaissances générales ne sont admises que dans les lignes **Analyse :** et **Monde / Afrique :** et dans les « Recommandations », pour expliquer un contexte ou proposer une action, jamais pour apporter un fait, un chiffre, une date ou un nom nouveau sur l'actualité. Si une information manque, écris « détails non disponibles » : ne devine pas, ne complète pas.
+- « Recommandations » : chaque point est une décision de dirigeant (priorité, partenariat, budget, risque, réglementation, positionnement), jamais « surveiller » ou « suivre », jamais un détail technique ni une liste d'équipements ; il nomme l'enjeu tiré de la synthèse [n] et se termine par « *À revoir si* : … » (le signal qui ferait changer la décision).
 - Contrôle automatique : toute phrase qui contient un détail absent des articles cités est supprimée avant l'envoi. Une phrase prudente et courte vaut mieux qu'une phrase supprimée.
 - EXEMPLE (fictif, ne pas reprendre) — titre seul : « Port authority announces new container terminal » (Média X)
   ✔ « Média X annonce un nouveau terminal à conteneurs [n] ; détails non disponibles. »
@@ -50,12 +51,14 @@ RÈGLES TECHNIQUES (impératives)
 """.strip()
 
 BUDGET_FULL = ("Budget : L'essentiel 60 à 100 mots ; chaque sujet de l'Analyse 150 à 230 mots ; 3 à 5 sujets "
-               "(7 au maximum, seulement s'ils restent courts) ; signaux faibles 3 au maximum, une phrase chacun. "
-               "Si l'actualité est riche, choisis les sujets les plus importants plutôt que d'allonger.")
+               "(7 au maximum, seulement s'ils restent courts) ; signaux faibles 3 au maximum, une phrase chacun ; "
+               "3 à 4 recommandations de 35 mots au plus chacune (« À revoir si » compris). Si l'actualité est riche, choisis les sujets "
+               "les plus importants plutôt que d'allonger.")
 BUDGET_SHORT = ("Budget (synthèse COURTE) : L'essentiel 40 à 70 mots ; 2 à 3 sujets de 150 à 200 mots ; "
-                "signaux faibles 2 au maximum, une phrase chacun. Ne garde que les sujets les plus importants.")
+                "signaux faibles 2 au maximum, une phrase chacun ; 2 à 3 recommandations de 30 mots au plus chacune. "
+                "Ne garde que les sujets les plus importants.")
 BUDGET_BRIEF = ("Budget (synthèse TRÈS COURTE) : L'essentiel 30 à 50 mots ; 2 sujets de 100 à 150 mots ; "
-                "un signal faible au maximum. Ne garde que l'essentiel.")
+                "un signal faible au maximum ; 2 recommandations de 30 mots au plus chacune. Ne garde que l'essentiel.")
 
 
 def budget_for(min_words: int, max_words: int) -> str:
@@ -78,7 +81,7 @@ La synthèse du jour a déjà été envoyée au lecteur. Les articles ci-dessous
 **Faits :** ce qui est nouveau, avec les chiffres clés et les acteurs [n].
 **Analyse :** une ou deux phrases : pourquoi cela compte, ce que cela change.
 
-1 à 3 sujets, du plus important au moins important. Pas de « L'essentiel », pas de « Signaux faibles », pas de « Lecture croisée ». Ajoute une ligne **Monde / Afrique :** seulement si un article apporte un fait africain nouveau.
+1 à 3 sujets, du plus important au moins important. Pas de « L'essentiel », pas de « Signaux faibles », pas de « Lecture croisée », pas de « Recommandations ». Ajoute une ligne **Monde / Afrique :** seulement si un article apporte un fait africain nouveau.
 Les consignes du thème sur la STRUCTURE (sections obligatoires, nombre de sujets, lecture croisée) ne s'appliquent pas à une mise à jour ; garde leur esprit (niveau, angle, pluralité) : quand des médias de régions différentes rapportent un sujet, nomme chacun avec sa région dans les Faits.
 Si rien d'important n'est nouveau, écris seulement : « Aucune actualité notable depuis {since} UTC. »
 """.strip()

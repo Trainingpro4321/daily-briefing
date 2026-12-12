@@ -6,6 +6,8 @@ modifies the text: fixing (dropping invalid [n], links…) is the renderer's job
 Checks
   language        mostly French
   structure       L'essentiel / Analyse with 3–7 stories (Faits, Analyse, Monde / Afrique) / Signaux faibles
+                  / Recommandations (2–4 leader decisions, each with a horizon and « À revoir si »,
+                  never « surveiller » — anything off is a warning, never a rewrite)
   length          min_words–max_words (a short text is fine if it says the day is slow)
   citations       every [n] exists; no raw URL; paragraphs with facts but no citation
   numbers         every number in a cited sentence appears in one of the cited articles
@@ -341,6 +343,27 @@ def _fix_attribution(text: str, articles: list[Article]) -> tuple[str, list[str]
 
 _RUBRIC = re.compile(r"^\s*(?:[-•*]\s+)?\*\*\s*([^*\n]{1,40}?)\s*\*\*")
 _ANALYSIS_RUBRICS = ("analyse", "monde", "piste", "afrique", "pourquoi", "enjeu")
+_RECOMMENDATIONS = re.compile(r"recommandation")      # on _fold()ed headings
+# a leader's recommendation: « - **Court terme :** décision — enjeu [n]. *À revoir si* : signal »
+_RECO_POINT = re.compile(r"^\s*(?:[-•*]|\d+[.)])\s+(.*)$", re.M)
+_RECO_HORIZON = re.compile(r"^\**\s*(?:court|moyen|long)\s+terme", re.I)
+_RECO_LABEL = re.compile(r"^\s*(?:court|moyen|long)\s+terme\s*:?\s*", re.I)
+_RECO_WATCH = re.compile(r"^(?:surveiller|suivre|observer|rester attentif|garder un œil)\b", re.I)
+_RECO_REVISE = re.compile(r"à revoir si|a revoir si", re.I)
+
+
+def recommendation_issues(section: str) -> list[str]:
+    """What keeps a « Recommandations » point from being a leader's decision (warnings only)."""
+    issues = []
+    for point in _RECO_POINT.findall(section):
+        short = CITATION.sub("", point).strip()[:70]
+        if not _RECO_HORIZON.match(point):
+            issues.append(f"sans horizon (court / moyen / long terme) : {short}")
+        if _RECO_WATCH.match(_RECO_LABEL.sub("", point.replace("*", ""), count=1)):
+            issues.append(f"« surveiller » n'est pas une décision : {short}")
+        if not _RECO_REVISE.search(point):
+            issues.append(f"sans « À revoir si » : {short}")
+    return issues
 # guesses built on a headline (« si elle se concrétise, pourrait… »)
 _SPECULATION = re.compile(
     r"\b(?:pourrai(?:t|ent)|devrai(?:t|ent)|laisse(?:nt)? (?:présager|penser|entrevoir|supposer)|"
@@ -354,18 +377,22 @@ _HEDGED_TITLE = re.compile(r"\b(?:could|may|might|would|likely|expected|set to|p
 
 def line_kinds(text: str):
     """(line, kind) for every line. kind: heading | fact | analysis | other.
-    A line without a rubric of its own belongs to the rubric above it in the same story."""
-    current = "fact"
+    A line without a rubric of its own belongs to the rubric above it in the same story.
+    The whole « Recommandations » section is analysis: advice built on the stories, not facts
+    (its sentences may still not add a figure or a name to a headline-only source)."""
+    current, advice = "fact", False
     for line in text.splitlines():
         if line.startswith("#"):
-            current = "fact"
+            if not line.startswith("###"):
+                advice = bool(_RECOMMENDATIONS.search(_fold(line)))
+            current = "analysis" if advice else "fact"
             yield line, "heading"
             continue
         if re.match(r"\s*\**\s*sans actualit[ée] notable", line, re.I) or SLOW_DAY.search(line):
             yield line, "other"
             continue
         m = _RUBRIC.match(line)
-        if m:
+        if m and not advice:
             current = "analysis" if _fold(m.group(1)).startswith(_ANALYSIS_RUBRICS) else "fact"
         yield line, current
 
@@ -516,6 +543,8 @@ def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article]
                   if not all(re.search(p, st, re.I) for p in (r"faits\s*:", r"analyse\s*:", r"monde\s*/\s*afrique\s*:"))]
     weak = secs.get(_find(secs, "signaux") or "", "")
     n_weak = len(re.findall(r"^\s*[-•*]|\n\s*\d+\.", weak, flags=re.M)) or (1 if weak.strip() else 0)
+    reco = secs.get(_find(secs, "recommandation") or "", "")
+    n_reco = len(re.findall(r"^\s*(?:[-•*]|\d+[.)])\s", reco, flags=re.M)) or (1 if reco.strip() else 0)
     slow = bool(SLOW_DAY.search(text))
     # A short notice that the day is quiet is a VALID output (the brief: "say so in one or two
     # sentences instead of padding"; the prompt asks for it when there are no articles).
@@ -530,6 +559,13 @@ def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article]
         problems.append(f"{len(incomplete)} sujet(s) sans Faits/Analyse/Monde-Afrique")
     if weak and not 1 <= n_weak <= 3:
         problems.append(f"{n_weak} signaux faibles (attendu 1 à 3)")
+    if not _find(secs, "recommandation"):
+        problems.append("recommandations absentes")
+    elif not 2 <= n_reco <= 4:
+        problems.append(f"{n_reco} recommandation(s) (attendu 2 à 4)")
+    reco_issues = recommendation_issues(reco)
+    if reco_issues:
+        problems.append(f"{len(reco_issues)} défaut(s) dans les recommandations")
     if update and not quiet_notice:
         stories = re.split(r"^###\s*", text, flags=re.M)[1:]
         incomplete = [st.splitlines()[0][:60] for st in stories if not re.search(r"faits\s*:", st, re.I)]
@@ -544,8 +580,9 @@ def validate(text: str, cfg: Config, briefing: Briefing, articles: list[Article]
         results.append(CheckResult("structure", "ok", f"avis de journée calme ({n_words} mots)"))
     else:
         results.append(CheckResult("structure", "fail" if missing else ("warn" if problems else "ok"),
-                                   "; ".join(problems) or f"{len(stories)} sujets, {n_weak} signal(aux) faible(s)",
-                                   incomplete))
+                                   "; ".join(problems) or f"{len(stories)} sujets, {n_weak} signal(aux) faible(s), "
+                                   f"{n_reco} recommandation(s)",
+                                   incomplete + reco_issues))
 
     # ---- length: the brief's 600–1,500 words is a hard limit above (the condensing step and,
     # as a last resort, trimming whole stories, run before this check)
