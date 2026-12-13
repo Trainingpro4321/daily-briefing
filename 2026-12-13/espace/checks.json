@@ -1,0 +1,84 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 1 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1068 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "7 articles cités sur 21",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "2 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (détail sans source) : Amazon a perdu une charge de 40 satellites lors de l’explosion d’une fusée ; 36 autres doivent décoller de Guy",
+   "phrase retirée (nom « Afghanistan » absent du titre cité) : Les talibans ont désactivé deux appareils Starlink à Helmand, en Afghanistan, montrant des risques de suspensi"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "6 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L’Europe tente de bâtir un rival souverain à Starlink, mais manque d’opérateur satellite mobile et subit des r » — la source [3] ne mentionne aucune explosion de fusée Amazon ni 40 satellites perdus",
+   "« Le vol 15 avait duré 22,5 heures et s’était achevé par la première capture de l’étage supérieur par la tour de » — la source [2] attribue les problèmes de carburant/GNC et l'autodestruction au booster du vol 15, pas au booster 23 (qui ",
+   "« Amazon a lancé un peu moins de 400 satellites et a payé 11,5 milliards de dollars pour racheter Globalstar afi » — la source [3] ne contient aucune information sur Amazon, Globalstar, 400 satellites, 11,5 milliards $, direct-to-device ",
+   "« Vodafone s’est associée à Orange, Telefónica et Deutsche Telekom pour potentiellement enchérir sur ce spectre, » — la source [3] ne mentionne pas AST SpaceMobile ni de test au Royaume-Uni",
+   "« Elon Musk a payé 8 milliards de dollars le mois dernier pour des licences de spectre visant à faire de Starlin » — la source [3] ne mentionne aucun paiement de 8 milliards $ pour des licences de spectre",
+   "« SpaceX demande l’approbation de la FCC pour Starlink Mobile, sans que les détails de la demande ne soient conn » — le titre seul [17] indique seulement que SpaceX veut l'approbation FCC, sans affirmer que les détails de la demande sont"
+  ]
+ }
+]

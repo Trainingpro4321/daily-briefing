@@ -1,0 +1,86 @@
+{
+ "briefing_id": "ia",
+ "date": "2026-12-13T06:56:19.363287+00:00",
+ "articles": 25,
+ "article_ids": [
+  "3724031ccd9d",
+  "dd6204286ba8",
+  "77fc56c4ac3c",
+  "f8f29f089046",
+  "1f1e11968512",
+  "098fb6f7736b",
+  "8080ec5b8765",
+  "30943f2ac5b0",
+  "99f5b36fbffe",
+  "730ef68d1e4e",
+  "57ee05ecd7ff",
+  "f460d9f25c98",
+  "dbb434bb42c5",
+  "ea26ed1567d6",
+  "209b217e90b5",
+  "171dee881b5e",
+  "d908576b709b",
+  "0e84688b884d",
+  "009e587b5c90",
+  "c200893d3cb3",
+  "97e4dde8bd0d",
+  "93caed5344e0",
+  "f4f66eb88298",
+  "b4764ecfb1f4",
+  "579d180d9cbb"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 5,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 14028,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Inde » absent du titre cité) : Un titre indique qu'OpenAI doit finaliser une feuille de route pour l'IA et les centres de données au Telangan"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 19 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Trois anciens responsables de la sécurité chez OpenAI et Anthropic appellent les législateurs à freiner la cou » — Source [3] cite deux anciens employés sécurité (un Anthropic, un OpenAI), pas trois ; source [5] concerne un investisseu"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 263.1,
+ "prompt_tokens": 12885,
+ "completion_tokens": 15278,
+ "words": 1238,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 154.7881443350002
+  }
+ ],
+ "quiet": false
+}

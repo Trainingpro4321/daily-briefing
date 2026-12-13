@@ -1,0 +1,70 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "5 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1432 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "10 articles cités sur 23",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le JIATF 401, créé en août 2025, coordonne la contre-drone à l'échelle du département de la Défense . » — date de création (août 2025) non mentionnée dans la source"
+  ]
+ }
+]

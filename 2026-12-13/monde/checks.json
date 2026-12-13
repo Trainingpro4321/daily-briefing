@@ -1,0 +1,82 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "31% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1367 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "15 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« Kiev » absent des articles cités — South China Morning Post   présente le départ de Xi pour Miami, sa suite (Wang Yi, He Lifeng, Cai Qi) et la pr [1]",
+   "« 20 » sans source (ligne d'analyse) — Piste : l’exclusion de Zelensky du G20 réduit la visibilité de l’Ukraine dans les organisations multilatérales"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "warn",
+  "detail": "médias d'État cités sans être signalés; point(s) de vue ni cité(s) ni signalé(s) absent(s) : iranian",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 26 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Un dîner Trump-Xi est prévu sans annonces majeures attendues . » — Source [1] ne mentionne ni dîner Trump-Xi ni absence d’annonces",
+   "« Le sommet se tiendra à Doral, en Floride, sous présidence américaine tournante . » — Source [11] indique « Miami suburb » sans nommer Doral",
+   "« The Hindu décrit le sommet comme une démonstration de force de Trump affaibli chez lui, avec un dîner « famili » — Source [9] ne mentionne pas de « menaces météorologiques »",
+   "« Le Canada et l’Inde prévoient de signer leur accord de libre-échange en 2027 après ratification parlementaire, » — Source [4] ne contient pas l’expression « ouvrant une fenêtre de négociation pour d’autres partenaires »"
+  ]
+ }
+]

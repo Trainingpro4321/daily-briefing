@@ -1,0 +1,80 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1238 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "18 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 1 500 » — Le premier investisseur d'Anthropic, Jaan Tallinn, appelle à arrêter l'entraînement de nouveaux modèles, quali [5]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (nom « Inde » absent du titre cité) : Un titre indique qu'OpenAI doit finaliser une feuille de route pour l'IA et les centres de données au Telangan"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 19 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Trois anciens responsables de la sécurité chez OpenAI et Anthropic appellent les législateurs à freiner la cou » — Source [3] cite deux anciens employés sécurité (un Anthropic, un OpenAI), pas trois ; source [5] concerne un investisseu"
+  ]
+ }
+]

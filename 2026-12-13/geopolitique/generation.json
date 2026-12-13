@@ -1,0 +1,86 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-13T06:30:00.283520+00:00",
+ "articles": 25,
+ "article_ids": [
+  "1fe53327f42f",
+  "284515ef9f33",
+  "95ab15abdf3a",
+  "e344494cde33",
+  "06684a76d695",
+  "fafbf391f4aa",
+  "8827c4041f0a",
+  "5ca6b1e15ddd",
+  "858326e5e868",
+  "ec8d4e80d0be",
+  "f616dc6205b1",
+  "c5516935007c",
+  "bb91225939eb",
+  "01d091f1e5ae",
+  "2021f5947e44",
+  "ad6f63271a98",
+  "87613562b5b8",
+  "45f6e334b214",
+  "e165a456f0e4",
+  "aa46019734f3",
+  "ac1cd2d9f41b",
+  "ef90efed3981",
+  "9d584887a096",
+  "8bf36ae53bc3",
+  "2e6eee80e912"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 14,
+  "RÉSUMÉ": 8,
+  "TITRE SEUL": 3
+ },
+ "estimated_prompt_tokens": 13559,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1611,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 29 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Téhéran a abattu un 59e drone américain MQ-9 au-dessus de Bushehr et menace de fermer le détroit d’Ormuz, tand » — les sources [3, 4, 7] ne mentionnent pas de menace de fermer le détroit d'Ormuz ; la source [4] évoque une offre de réou",
+   "« Les Houthis, soutenus par l’Iran, ont mené cinq opérations contre des cibles saoudiennes : la station de pompa » — les sources [8, 10] ne mentionnent pas le soutien iranien aux Houthis"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 402.4,
+ "prompt_tokens": 12829,
+ "completion_tokens": 14413,
+ "words": 1240,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 177.27216202500006
+  }
+ ],
+ "quiet": false
+}

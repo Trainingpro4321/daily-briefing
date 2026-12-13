@@ -1,0 +1,82 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "33% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1240 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "14 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "2 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Golfe » absent des articles cités — Arabe et Golfe : Al Jazeera (média d’État) rapporte l’offre iranienne de rouvrir le détroit d’Ormuz sous deux  [4]",
+   "« Affaires » absent des articles cités — Début d’une tournée africaine du ministre iranien des Affaires étrangères par la Libye  . [4]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[2] « Iran's Mojtaba Khamenei declines title of top religious authority » (7 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "6 points de vue : arab_gulf, chinese, indian, iranian, russian, western",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 29 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Téhéran a abattu un 59e drone américain MQ-9 au-dessus de Bushehr et menace de fermer le détroit d’Ormuz, tand » — les sources [3, 4, 7] ne mentionnent pas de menace de fermer le détroit d'Ormuz ; la source [4] évoque une offre de réou",
+   "« Les Houthis, soutenus par l’Iran, ont mené cinq opérations contre des cibles saoudiennes : la station de pompa » — les sources [8, 10] ne mentionnent pas le soutien iranien aux Houthis"
+  ]
+ }
+]

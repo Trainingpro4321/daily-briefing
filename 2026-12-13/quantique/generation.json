@@ -1,0 +1,77 @@
+{
+ "briefing_id": "quantique",
+ "date": "2026-12-13T07:07:55.575078+00:00",
+ "articles": 20,
+ "article_ids": [
+  "aa5b2c335500",
+  "d79ec488a65b",
+  "e6fe303c8c2d",
+  "fcf6860cd656",
+  "f12bbb966811",
+  "f457fe60a4c7",
+  "5b026ebab2c2",
+  "b579523844b4",
+  "edfa9afb5d21",
+  "4ec6bcd121a8",
+  "74e612b6f8f5",
+  "c64d5a99680f",
+  "ad3a53e50aa6",
+  "939cf2edc68e",
+  "c5e063824638",
+  "c32e6898eb74",
+  "d0687799e0a4",
+  "88aca227d828",
+  "819d37545010",
+  "dc530222ed5a"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 0,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 14069,
+ "title_only_dropped": 5,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "vérification IA": "ok"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "ok",
+  "detail": "17 phrases de faits vérifiées par nemotron-ultra : toutes soutenues",
+  "items": []
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 203.9,
+ "prompt_tokens": 13268,
+ "completion_tokens": 11634,
+ "words": 1070,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 118.01493380400007
+  }
+ ],
+ "quiet": false
+}

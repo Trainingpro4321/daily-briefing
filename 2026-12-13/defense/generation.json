@@ -1,0 +1,87 @@
+{
+ "briefing_id": "defense",
+ "date": "2026-12-13T07:00:42.489335+00:00",
+ "articles": 23,
+ "article_ids": [
+  "7fbae3b6a7fc",
+  "45f6e334b214",
+  "cb5437dd85c4",
+  "b05dd9bbad12",
+  "ab06df294018",
+  "1a9f77b1214b",
+  "b6b72e882360",
+  "7bd77c83d661",
+  "ac1cd2d9f41b",
+  "837576e8e2e4",
+  "b6213a79be74",
+  "c899389b6b4c",
+  "5e6094df9362",
+  "0f194fa5638d",
+  "b3c31b06b651",
+  "d0b40d921078",
+  "15954c118308",
+  "2e6eee80e912",
+  "9d584887a096",
+  "de3d7254d6dd",
+  "08b4acba5147",
+  "dafdc5b0f597",
+  "19b9374e781d"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 4,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 12369,
+ "title_only_dropped": 2,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le JIATF 401, créé en août 2025, coordonne la contre-drone à l'échelle du département de la Défense . » — date de création (août 2025) non mentionnée dans la source"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 433.1,
+ "prompt_tokens": 11692,
+ "completion_tokens": 12699,
+ "words": 1432,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 159.7741414410002
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 145.44416267700035
+  }
+ ],
+ "quiet": false
+}

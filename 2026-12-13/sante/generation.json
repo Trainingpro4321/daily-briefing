@@ -1,0 +1,85 @@
+{
+ "briefing_id": "sante",
+ "date": "2026-12-13T07:11:19.506964+00:00",
+ "articles": 25,
+ "article_ids": [
+  "88744d9bb7d4",
+  "d56c5e8eff95",
+  "5b8947639170",
+  "91ce0e047a46",
+  "b3f1259ad991",
+  "93eb4bb990f6",
+  "53205d5711b6",
+  "e1d9427ad45e",
+  "7ae4106c3964",
+  "5f3d10ca9eea",
+  "d74657ef3c63",
+  "a9027424a7b5",
+  "28115f69c75b",
+  "5e7b899c4405",
+  "49e55a46bf72",
+  "4f54df76de47",
+  "8c72ebf87add",
+  "1f8652f429f2",
+  "e7e42cb436f1",
+  "c925057bfd6a",
+  "a6c1b17ec79d",
+  "706f3dd1944b",
+  "e6ab174e7c53",
+  "2c67cc077e38",
+  "a85ada51f285"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 4,
+  "TITRE SEUL": 9
+ },
+ "estimated_prompt_tokens": 14736,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 936,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 14 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Beam Therapeutics présente à l'American Society of Hematology des résultats positifs de risto-cel, une thérapi » — « édition de base » non mentionné dans les sources (seule une « forme plus précise et plus douce de CRISPR » est décrite",
+   "« Le 11 décembre 2026, l'Académie pontificale pour la vie a publié un document sur la protection de la personne  » — l'année 2026 n'est pas mentionnée dans la source (seule la date « Friday, December 11 » figure)"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 220.0,
+ "prompt_tokens": 13538,
+ "completion_tokens": 7703,
+ "words": 758,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 83.74632677600039
+  }
+ ],
+ "quiet": false
+}

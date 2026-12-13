@@ -1,0 +1,87 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 2 signal(aux) faible(s), 2 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "495 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "9 articles cités sur 20",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "4 nom(s) absent(s) des articles cités, 2 chiffre(s) sans source",
+  "items": [
+   "« Est-Côte » absent des articles cités — La liaison ferroviaire Est-Côte en Malaisie, relancée après une réduction d’un tiers des coûts, marque une éta [1]",
+   "« Nouvelles » absent des articles cités — La liaison ferroviaire Est-Côte en Malaisie, relancée après une réduction d’un tiers des coûts, marque une éta [1]",
+   "« Ouzbékistan » absent des articles cités — La Chine exporte son modèle agricole au Cambodge, finance des centrales hydroélectriques en Ouzbékistan et for [3, 5, 19]",
+   "« Inde » absent des articles cités — Tensions hydriques inter‑états en Inde  . [7, 9]",
+   "« 500 » sans source (ligne d'analyse) — Le chiffre de 500 M repose sur le seuil de 2,15 $/jour de la Banque mondiale ; les critiques notent que le seu",
+   "« 2,15 » sans source (ligne d'analyse) — Le chiffre de 500 M repose sur le seuil de 2,15 $/jour de la Banque mondiale ; les critiques notent que le seu"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (nom « Ouzbékistan » absent du titre cité) : En Ouzbékistan, la Eximbank chinoise financera la modernisation de cinq centrales hydroélectriques ."
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 9 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« L’Inde revendique avoir sorti 500 millions de personnes de la pauvreté, portée par une dépense publique de san » — source ne mentionne pas la multiplication par 3,2 de la dépense de santé depuis 2013-14",
+   "« La dépense publique de santé a été multipliée par 3,2 ; la part des dépenses de poche chute de 64,2 % à 42,7 % » — source ne contient pas ces chiffres (multiplication 3,2, parts de dépenses de poche)",
+   "« Priorité 2027 de la Chine à l’emploi (« politique emploi d’abord ») . » — source ne mentionne pas « priorité 2027 à l’emploi » ni « politique emploi d’abord »"
+  ]
+ }
+]

@@ -1,0 +1,41 @@
+## 📌 L'essentiel
+
+SpaceX livre Booster 24 à Kennedy Space Center pour le premier lancement de Starship depuis la Floride ; Booster 23 passe son test statique avant le vol 16 ciblé le 16 décembre [1, 2]. L’Europe tente de bâtir un rival souverain à Starlink, mais manque d’opérateur satellite mobile et subit des revers, comme l’explosion d’une fusée Amazon emportant 40 satellites [3]. Le Pentagone rapporte un test chinois d’arme spatiale en orbite basse, dans une escalade des tensions orbitales avec les États-Unis [5]. Aucun article ne traite directement de l’Afrique.
+
+## 🔎 Analyse
+
+### ▶ Starship et SpaceX : vers le premier lancement depuis la Floride
+
+**Faits :** Le navire « You’ll Thank Me Later » a livré à Kennedy Space Center le booster Super Heavy 24, destiné au premier lancement de Starship depuis la Floride ; il doit rejoindre le Gigabay pour des tests sur la nouvelle tour du pas de tir 39-A avant l’arrivée de l’étage supérieur en janvier et un lancement potentiel ce mois-là [1]. À Starbase, Texas, SpaceX a achevé un test d’allumage statique de pleine durée du booster 23 en vue du vol 16, ciblé pour le 16 décembre, 33 jours après le vol 15 du 13 novembre [2]. Le vol 15 avait duré 22,5 heures et s’était achevé par la première capture de l’étage supérieur par la tour de lancement ; le booster 23 avait connu des problèmes de carburant et de guidage, navigation et contrôle (GNC), s’autodétruisant dans le golfe d’Amérique [2]. SpaceX prépare le vol 17 et développe Starship V4, dont le booster mesurerait 81 mètres contre 72 pour la version actuelle, et l’étage supérieur 61 mètres contre 52 [2]. Starship doit assurer le rendez-vous et l’amarrage avec Orion en orbite basse dans le cadre d’Artemis III, avant un atterrissage humain sur la Lune en 2028 [2].
+
+**Analyse :** Le transfert des opérations de Starship du Texas vers la Floride marque une montée en cadence industrielle, conditionnée par la réutilisation complète du méta-rocket. L’enchaînement rapide des vols et l’implication dans Artemis III lient le succès commercial de SpaceX au calendrier lunaire américain.
+
+**Monde / Afrique :** Piste : un accès fréquent et moins coûteux à l’orbite basse pourrait réduire le prix du déploiement de satellites d’observation ou de télécommunications pour les agences spatiales nationales africaines, à condition qu’elles disposent de cadres réglementaires et de partenariats de lancement adaptés.
+
+### ▶ Constellations en orbite basse et souveraineté numérique
+
+**Faits :** Starlink compte plus de 11 000 satellites et SpaceX peut lancer à volonté [3]. L’Union européenne a proposé en mai de réserver une partie du spectre satellite aux acteurs européens, une bande licenciée aux américains Viasat et EchoStar et mise aux enchères l’an prochain [3]. SpaceX s’est insurgé, estimant que cette restriction risquerait de dégrader la connectivité en Ukraine ; l’Ukraine a par ailleurs signalé que des limitations de vitesse sur Starshield, la version militaire gérée par le gouvernement américain, entravent ses capacités défensives [3]. BT a suspendu un partenariat avec Starlink pour le haut débit rural [3]. OneWeb, exploité par Eutelsat et soutenu par Sunil Bharti Mittal, compte environ 650 satellites mais ne propose ni large bande grand public ni services mobiles ; il lui faudrait au moins cinq ans pour entrer dans le domaine mobile [3]. Amazon a lancé un peu moins de 400 satellites et a payé 11,5 milliards de dollars pour racheter Globalstar afin d’activer le direct-to-device ; un service large bande est attendu l’an prochain, une offre mobile en 2028 [3]. Vodafone s’est associée à Orange, Telefónica et Deutsche Telekom pour potentiellement enchérir sur ce spectre, et collabore avec AST SpaceMobile sur un service mobile testé au Royaume-Uni [3]. Elon Musk a payé 8 milliards de dollars le mois dernier pour des licences de spectre visant à faire de Starlink Mobile un quatrième opérateur mobile américain [3].
+
+**Analyse :** L’Europe cherche une souveraineté spatiale mais se heurte à un gap industriel : aucun opérateur européen ne peut fournir aujourd’hui une solution mobile par satellite. La dépendance à Starlink, illustrée par l’Ukraine, devient un enjeu de sécurité et de politique industrielle. Les revers techniques d’Amazon confirment l’avance de SpaceX.
+
+**Monde / Afrique :** Piste : les pays africains peuvent s’inspirer du débat européen sur le spectre et la souveraineté pour encadrer l’arrivée de Starlink et des constellations LEO sur leur territoire, en articulant autorisations, prix d’accès rural et protection des données.
+
+### ▶ Militarisation de l’orbite basse et programme spatial chinois
+
+**Faits :** Le Pentagone rapporte que la Chine a testé une arme spatiale en orbite basse à la fin octobre, à quelques centaines de kilomètres d’altitude, sans créer de champ de débris ; il s’agirait d’un système cinétique pouvant attaquer des satellites par missile ou projectile, lancé en orbite plusieurs mois auparavant [5]. La Chine n’a pas confirmé et plaide pour l’usage pacifique de l’espace et des négociations de contrôle des armements [5]. Les États-Unis ont déployé des « armes de contrôle en orbite » selon le secrétaire de l’Air Force Troy Meink en septembre 2026, et prévoient des intercepteurs spatiaux dans le programme Golden Dome à 180 milliards de dollars [5]. Les deux puissances répètent des « combats orbitaux » et visent des retours d’astronautes sur la Lune (2028 pour les États-Unis, 2030 pour la Chine) [5]. Le traité de 1967 interdit les armes nucléaires en orbite mais pas les armes conventionnelles [5]. Par ailleurs, le Pakistanais Muhammad Zeeshan Ali doit devenir le premier astronaute étranger à bord de la station Tiangong dans le cadre de Shenzhou-24, première mission conjointe chinoise et étrangère du programme habité chinois [4]. Une expérience chinoise et pakistanaise sur les cyanobactéries se déroule aussi à bord de Tiangong [18].
+
+**Analyse :** L’espace bascule d’un domaine d’exploration scientifique à un domaine de guerre, avec des capacités offensives opérationnelles des deux côtés. La coopération chinoise avec le Pakistan sur Tiangong illustre une stratégie d’alliances spatiales Sud-Sud.
+
+**Monde / Afrique :** Piste : le modèle chinois de vol d’astronautes étrangers à bord de Tiangong offre une voie de coopération pour les agences spatiales africaines souhaitant envoyer des nationaux dans l’espace sans développer leur propre vol habité, sous réserve d’accords bilatéraux avec Pékin.
+
+## 📡 Signaux faibles
+
+- Le Pakistan enverra son premier astronaute à bord de Tiangong via Shenzhou-24, signalant l’ouverture de la station chinoise aux équipages étrangers [4, 18].
+- SpaceX demande l’approbation de la FCC pour Starlink Mobile, sans que les détails de la demande ne soient connus [17].
+
+## 🎯 Recommandations
+
+- **Court terme :** Décider d’un audit national des dépendances aux constellations étrangères (Starlink, OneWeb) pour les communications critiques, en citant le cas ukrainien et les restrictions sur Starshield [3]. *À revoir si* : un opérateur européen propose une solution mobile souveraine opérationnelle.
+- **Moyen terme :** Engager un dialogue avec la Chine sur l’accès d’astronautes africains à Tiangong, sur le modèle pakistanais de Shenzhou-24 [4]. *À revoir si* : Pékin conditionne l’accès à des alignements politiques exclusifs.
+- **Long terme :** Investir dans la formation et le calcul haute performance pour que les astronomes africains exploitent l’IA sur les données ouvertes du ciel, comme l’étude de São Paulo [7]. *À revoir si* : les données restent verrouillées par des opérateurs privés ou des pays tiers.
+- **Moyen terme :** Réglementer l’attribution du spectre satellite pour préserver la capacité des opérateurs nationaux à offrir des services mobiles directs face à Starlink (plus de 11 000 satellites) [3]. *À revoir si* : l’Union européenne ou une autre région ouvre son spectre aux acteurs non américains.

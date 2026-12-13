@@ -1,0 +1,58 @@
+## 📌 L'essentiel
+
+L'Inde inaugure son premier hub national de technologie drone militaire à IIT Kanpur [1]. L'Iran revendique la neutralisation de trois drones américains « Red Dragon » par guerre électronique et l'abattage d'un MQ-9, sans preuve indépendante [2, 8, 12]. La France crée la Flottille 41F, première unité navale exclusivement dédiée aux drones aériens [3]. L'US Army attribue jusqu'à 200 millions de dollars pour une technologie de prise de contrôle de drones [6]. En Ouganda, Museveni lie les drones à intelligence artificielle à l'arme combinée [15].
+
+## 🔎 Analyse
+
+### ▶ Revendications iraniennes de neutralisation de drones américains
+
+**Faits :** L'IRGC affirme avoir pris le contrôle de trois drones américains « Red Dragon » (munitions rôdeuses d'AeroVironment) dans le sud de l'Iran et les avoir fait atterrir par guerre électronique [2, 8]. Aucun cliché ni vidéo n'accompagne ces annonces, et le Pentagone n'a pas réagi [8]. L'IRGC affirme aussi avoir abattu un drone MQ-9 au sud de Bushehr, qu'il présente comme son 59e drone américain abattu [12]. Le « Red Dragon » est conçu pour naviguer sans GPS et a fait l'objet d'un contrat de l'US Army de plus de 17 millions de dollars en mars 2026 [8]. Ces allégations ne sont pas confirmées de façon indépendante.
+
+**Analyse :** Ces revendications illustrent la montée en puissance de la guerre électronique contre les drones et l'importance des capacités de navigation autonome en environnement dégradé. Elles doivent être lues avec prudence car elles émanent d'un belligérant et ne sont pas vérifiées. Elles montrent néanmoins que les drones dépendant des liens radio ou du GPS restent vulnérables à la prise de contrôle électronique.
+
+**Monde / Afrique :** Piste : les armées africaines qui acquièrent des drones (Turquie, Iran, Chine, Israël) doivent intégrer la résistance au brouillage et la guerre électronique dans leur doctrine d'emploi. Au Sahel et en Corne de l'Afrique, où les drones sont déjà utilisés par des États et des groupes armés, la capacité à neutraliser ou à reprendre le contrôle d'un drone pourrait devenir un enjeu opérationnel majeur, à condition de disposer des moyens techniques et de la formation adéquats.
+
+### ▶ Inde : premier hub national de drones militaires à IIT Kanpur
+
+**Faits :** Le ministre de la Défense Rajnath Singh inaugure dimanche le premier National Military Drone Technology Hub à l'IIT Kanpur [1]. Le hub développera des drones avancés, des UAV et des technologies contre-drone intégrant l'intelligence artificielle, le machine learning et l'autonomie pour l'Armée, l'Air Force et la Navy. Il regroupera des installations de tests sur un seul site, s'appuyant sur un Centre of Excellence existant pour la recherche drone et UAV [1]. Lors de la même visite, un avion cargo AN-32 révisé est remis à l'Indian Air Force [1].
+
+**Analyse :** Cette initiative institutionnalise la recherche drone en Inde en reliant un institut technique de premier plan aux besoins opérationnels des trois armées. Elle traduit une ambition d'autonomie stratégique dans les drones militaires et les capacités contre-drone, avec une dimension civilo-militaire forte.
+
+**Monde / Afrique :** Piste : l'Inde pourrait devenir un partenaire de formation et d'équipement drone pour des pays africains cherchant des alternatives aux fournisseurs traditionnels. Des coopérations avec des institutions comme l'IIT Kanpur sont transposables à des écoles techniques africaines, sous réserve d'accords bilatéraux de défense et de financement durable.
+
+### ▶ France : création de la Flottille 41F, unité navale dédiée aux drones
+
+**Faits :** Le 15 décembre, l'amiral Christophe Cluzel préside à Hyères la cérémonie de création de la Flottille 41F, première unité de l'Aéronautique navale exclusivement dédiée aux drones aériens [3]. Elle mettra en œuvre une flotte hétérogène de drones tactiques, dont le S-100F (déjà sur les porte-hélicoptères Mistral) et, prochainement, le VSR700 sur les bâtiments ravitailleurs de forces, ainsi que les Aliaca et les munitions téléopérées MX-10 Damocles [3]. La Marine a récemment testé le DT46 de Delair, l'Akeron RCX50 (MBDA/Novadem), le Hercules de DroneVolt, le Flexrotor et l'U050 Capa-X d'Airbus Helicopters [3]. Les missions visées sont la surveillance maritime, le renseignement et, à court terme, l'action offensive [3].
+
+**Analyse :** La France passe de l'expérimentation à une unité opérationnelle dédiée aux drones embarqués, signalant une montée en gamme des capacités aéromaritimes sans pilote. La diversification des modèles et l'ouverture à l'action offensive montrent une doctrine en construction face à la multiplication des menaces autonomes.
+
+**Monde / Afrique :** Piste : les marines africaines (Nigeria, Afrique du Sud, Maroc, Kenya) pourraient s'inspirer de ce modèle d'unité dédiée pour surveiller leurs zones économiques exclusives et lutter contre les trafics maritimes. La transposition suppose l'acquisition de drones tactiques maritimes et la formation d'opérateurs spécialisés, ce qui reste un défi budgétaire et technique.
+
+### ▶ US Army : contrat de 200 millions de dollars pour la prise de contrôle de drones
+
+**Faits :** L'US Army attribue à D-Fend Solutions (depuis rachetée par Motorola Solutions) un contrat pouvant atteindre 200 millions de dollars, courant jusqu'au 10 décembre 2029, après 76 offres reçues [6]. Une première commande de 2,7 millions de dollars équipe le Joint Interagency Task Force 401 pour le U.S. Army Western Hemisphere Command [6]. La technologie EnforceAir2 permet de détecter, localiser et prendre le contrôle d'un drone hostile pour l'atterrir, sans brouillage ni effet cinétique [6]. Ce système est inefficace contre les drones pilotés par câble fibre ou suivant une route préprogrammée sans lien radio [6]. Le JIATF 401, créé en août 2025, coordonne la contre-drone à l'échelle du département de la Défense [6].
+
+**Analyse :** Ce contrat illustre la diversification des effets contre-drone vers des solutions non cinétiques, adaptées aux zones sensibles (aéroports, villes, bases) où le brouillage ou les débris sont problématiques. Il confirme aussi la montée en puissance des budgets américains dans ce domaine (4,15 milliards de dollars de contrats en septembre 2026 selon le même article [6]).
+
+**Monde / Afrique :** Piste : les pays africains confrontés à l'usage de drones par des groupes armés en zone urbaine pourraient évaluer des solutions de prise de contrôle plutôt que de destruction, afin de limiter les dommages collatéraux. Cela suppose un cadre réglementaire sur les fréquences radio et des partenariats industriels ou de formation avec des pays disposant de ces technologies.
+
+### ▶ Ouganda : Museveni lie drones à intelligence artificielle et arme combinée
+
+**Faits :** Museveni s'est adressé à 1 062 stagiaires équipages de chars de l'UPDF à Kalama, affirmant que les drones à intelligence artificielle exigent l'arme combinée et que l'Ouganda recherche comment répondre à cette menace [15].
+
+**Analyse :** Cette déclaration au plus haut niveau de l'État montre qu'un pays africain intègre déjà la menace des drones autonomes dans sa réflexion sur la guerre de chars et la manœuvre interarmes. L'UPDF, engagée en RDC et en Somalie, est directement exposée à l'emploi de drones sur le terrain.
+
+**Monde / Afrique :** Cette prise de conscience est directement transposable aux forces des Grands Lacs et de la Corne de l'Afrique, où les drones sont de plus en plus présents. L'adaptation de la doctrine d'arme combinée aux drones nécessite des exercices interarmes et une recherche opérationnelle adaptée, des leviers que les ministères de la défense africains peuvent activer sans attendre des équipements lourds.
+
+## 📡 Signaux faibles
+
+- Naval News indique que le Japon a complété six tests de tir du missile anti-navire Type 12 près d'Iwo Jima en octobre et novembre 2026 [14].
+- Interesting Engineering rapporte que la Chine montre un essaim de mille drones pour contrer des raids de masse [20] ; détails non disponibles.
+- The Defence Blog rapporte que le Kosovo achète son premier système de défense aérienne antimissile américain, l'EAGLS X, équipé de roquettes APKWS [5].
+
+## 🎯 Recommandations
+
+- **Court terme :** Prioriser l'évaluation des vulnérabilités des drones en service face à la guerre électronique et à la prise de contrôle, notamment pour les flottes déployées au Sahel et en Corne de l'Afrique [2, 8, 12]. *À revoir si* : des preuves indépendantes confirment ou infirment les revendications iraniennes.
+- **Moyen terme :** Engager un partenariat de formation drone avec des institutions techniques étrangères, sur le modèle de l'IIT Kanpur en Inde, pour les écoles militaires africaines [1]. *À revoir si* : aucun accord bilatéral de défense n'est signé dans les six mois.
+- **Moyen terme :** Allouer un budget à des drones tactiques maritimes et à une unité navale dédiée, sur le modèle de la Flottille 41F française, pour sécuriser les zones économiques exclusives [3]. *À revoir si* : les contraintes budgétaires bloquent l'achat de plateformes.
+- **Long terme :** Intégrer la doctrine d'arme combinée face aux drones à IA dans l'entraînement des forces terrestres, à l'instar de Museveni pour l'UPDF [15]. *À revoir si* : les exercices interarmes ne montrent pas d'amélioration de la détection des drones.

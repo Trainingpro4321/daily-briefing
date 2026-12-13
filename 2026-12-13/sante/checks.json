@@ -1,0 +1,79 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 2 signal(aux) faible(s), 3 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "758 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "7 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 10 » — Un vaccin personnalisé contre le cancer de l'ovaire obtient une réponse immunitaire chez 8 patientes sur 10 en [5]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 2 chiffre(s) sans source",
+  "items": [
+   "« ARNm » absent des articles cités — Le vaccin ARNm contre la mpox SYS6037 a reçu l'autorisation d'essais cliniques en Chine, après une approbation [8]",
+   "« 2,2 » sans source (ligne d'analyse) — Piste : ce traitement pourrait concerner directement le Ghana et d'autres pays d'Afrique de l'Ouest à forte pr",
+   "« 2,2 » sans source (ligne d'analyse) — *À revoir si* : le prix par patient reste proche de 2,2 millions de dollars."
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[2] « Health Ministry issues public notice on registration of patients who received Stem Cell Th » (3 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 14 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Beam Therapeutics présente à l'American Society of Hematology des résultats positifs de risto-cel, une thérapi » — « édition de base » non mentionné dans les sources (seule une « forme plus précise et plus douce de CRISPR » est décrite",
+   "« Le 11 décembre 2026, l'Académie pontificale pour la vie a publié un document sur la protection de la personne  » — l'année 2026 n'est pas mentionnée dans la source (seule la date « Friday, December 11 » figure)"
+  ]
+ }
+]

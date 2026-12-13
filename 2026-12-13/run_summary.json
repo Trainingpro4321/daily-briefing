@@ -1,0 +1,234 @@
+{
+ "date": "2026-12-13",
+ "started": "2026-12-13T06:27:35+00:00",
+ "mode": "normal",
+ "briefings": [
+  {
+   "id": "geopolitique",
+   "title": "🌍 Géopolitique – Crise Iran–Golfe",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1240,
+   "elapsed_s": 402.4,
+   "warnings": [
+    "détails sourcés",
+    "sujets majeurs",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": 1611,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "2/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "monde",
+   "title": "🌍 Géopolitique – Mondiale",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1367,
+   "elapsed_s": 426.5,
+   "warnings": [
+    "détails sourcés",
+    "points de vue",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": 1655,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "1/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "espace",
+   "title": "🚀 Espace",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1068,
+   "elapsed_s": 750.1,
+   "warnings": [
+    "réparations",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": 1567,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "ia",
+   "title": "🤖 IA & robotique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1238,
+   "elapsed_s": 263.1,
+   "warnings": [
+    "chiffres sourcés",
+    "réparations",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "1/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "defense",
+   "title": "🛡️ Défense & technologies militaires",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1432,
+   "elapsed_s": 433.1,
+   "warnings": [
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "quantique",
+   "title": "⚛️ Quantique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1070,
+   "elapsed_s": 203.9,
+   "warnings": [
+    "détails sourcés",
+    "angle africain"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/2",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "sante",
+   "title": "🧬 Santé & sciences du vivant",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 758,
+   "elapsed_s": 220.0,
+   "warnings": [
+    "chiffres sourcés",
+    "détails sourcés",
+    "sujets majeurs",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": 936,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "developpement",
+   "title": "💧 Chine, Inde & développement",
+   "status": "ok",
+   "model": "nemotron-ultra",
+   "words": 495,
+   "elapsed_s": 461.9,
+   "warnings": [
+    "détails sourcés",
+    "réparations",
+    "vérification IA"
+   ],
+   "regenerated": true,
+   "condensed_from": 903,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "",
+   "edition_hour": 5,
+   "update": false
+  }
+ ],
+ "sources_ok": 197,
+ "sources_total": 200,
+ "sources_failed": [
+  "nasaspaceflight — HTTP 403 — plan B échoué (Google site:nasaspaceflight.com : aucun article)",
+  "inserm — HTTP 415 — plan B échoué (Google site:presse.inserm.fr : aucun article)",
+  "h2o_global — délai dépassé (20 s) — plan B échoué (Google site:h2oglobalnews.com : aucun article)"
+ ],
+ "sources_rescued": [
+  "franceinfo_monde (via Google site: ; principal : HTTP 403)",
+  "premium_times (via Google site: ; principal : réponse illisible (pas un flux RSS valide))",
+  "space_in_africa (via Google site: ; principal : HTTP 415)",
+  "arxiv_cs_ai (via autre adresse ; principal : flux vide)",
+  "arxiv_cs_ro (via autre adresse ; principal : flux vide)",
+  "usine_digitale (via Google site: ; principal : HTTP 403)",
+  "arxiv_quant_ph (via autre adresse ; principal : flux vide)"
+ ],
+ "sources_to_fix": [],
+ "unique_articles": 1425,
+ "google_links": {
+  "decoded": 105,
+  "publisher": 0,
+  "bing": 0,
+  "own_collection": 0,
+  "title_only": 0,
+  "google_blocked": false
+ },
+ "fulltext": {
+  "ok": 89,
+  "rss": 5,
+  "disguise": 9,
+  "archive": 0,
+  "twin": 1,
+  "short": 3,
+  "errors": 4
+ },
+ "empty_topics": [],
+ "duration_s": 3344.9,
+ "fatal": "",
+ "benchmark_notes": [
+  "🌍 Géopolitique – Crise Iran–Golfe — ❌ absent de nos sources : « U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenu »",
+  "🌍 Géopolitique – Crise Iran–Golfe — ❌ absent de nos sources : « UK prepared to block UAE’s Lana Nusseibeh over Manchester City and Sudan »",
+  "🌍 Géopolitique – Crise Iran–Golfe — ⏪ déjà envoyé : « Iran expands attacks to throttle Gulf oil exports »",
+  "🌍 Géopolitique – Mondiale — 🟠 collecté, non retenu : « 30 arrested as right-wing protest blocks Tel Aviv highway for 5 hours; Netanyahu: ‘We’re j »",
+  "🌍 Géopolitique – Mondiale — 🟠 collecté, non retenu : « Pregnant woman and husband among nine killed in Israeli attacks on Gaza »",
+  "🌍 Géopolitique – Mondiale — 🟠 collecté, non retenu : « Inside Israel’s diplomatic reset: Eisenkot government looks to rebuild US ties, reshape Mi »",
+  "🌍 Géopolitique – Mondiale — 🔵 dans un autre thème : « Russian strikes on buses in Zaporizhzhia, Ukraine kill 25, officials say, as Kyiv car bomb »",
+  "🚀 Espace — 🟡 retenu, pas écrit : « NASA’s Roman Space Telescope reveals the stunning aftermath of a galactic collision »",
+  "🚀 Espace — 🟡 retenu, pas écrit : « Watch an exclusive clip from NOVA's new Vera C. Rubin Telescope special, 'Universe in Moti »",
+  "🚀 Espace — 🟠 collecté, non retenu : « Just Like You, NASA Wants An Italian Villa (On The Moon) »",
+  "🚀 Espace — ❌ absent de nos sources : « BepiColombo orbiters successfully separate at Mercury »",
+  "🚀 Espace — 🟡 retenu, pas écrit : « Not guilty! Black holes may not kill their galaxies after all »",
+  "🤖 IA & robotique — ❌ absent de nos sources : « Model 7 : Anthropic n'arrive plus à évaluer correctement sa propre IA et repousse son proc »",
+  "🤖 IA & robotique — ❌ absent de nos sources : « « Le marché de Noël a perdu son âme » : à Bordeaux, l’invasion des affiches générées par I »",
+  "🤖 IA & robotique — ❌ absent de nos sources : « Délocalisations, IA : BNP Paribas revoit l'organisation de sa banque de financement et d'i »",
+  "🤖 IA & robotique — ❌ absent de nos sources : « YouTube : ce réglage vous alerte si une IA copie votre visage (à une condition) »",
+  "🛡️ Défense & technologies militaires — ❌ absent de nos sources : « Japan sets $410 billion defence plan as US presses allies for more »",
+  "🛡️ Défense & technologies militaires — 🔵 dans un autre thème : « Russian strikes on buses in Zaporizhzhia, Ukraine kill 25, officials say, as Kyiv car bomb »",
+  "🛡️ Défense & technologies militaires — 🟡 retenu, pas écrit : « North Korea warns Japan's missile deployments will become targets for its strategic weapon »",
+  "🛡️ Défense & technologies militaires — 🟠 collecté, non retenu : « Zhuhai air show: CASIC offers full coastal defence package – from space to missiles »",
+  "🛡️ Défense & technologies militaires — ❌ absent de nos sources : « Thirteen people die in Somalia after helicopter crash, defence ministry says »",
+  "⚛️ Quantique — ❌ absent de nos sources : « Electron microscope produces images of an object the electrons have never seen using trick »",
+  "⚛️ Quantique — ❌ absent de nos sources : « Le ministère des Armées accélère le développement de l’ordinateur quantique PROQCIMA »",
+  "🧬 Santé & sciences du vivant — ⏪ déjà envoyé : « Why cycling seems to help people with Parkinson’s disease »",
+  "🧬 Santé & sciences du vivant — ❌ absent de nos sources : « As Measles Spreads, Top Pediatrics Group Recommends Early Vaccines for More Babies »",
+  "🧬 Santé & sciences du vivant — ❌ absent de nos sources : « ‘Life-changing.’ She stopped treatment for Stage 4 breast cancer. She’s still okay. »",
+  "🧬 Santé & sciences du vivant — ❌ absent de nos sources : « She Believed an Influencer Who Warned Against Vitamin K Shots. Her Son’s Brain Started Ble »",
+  "🧬 Santé & sciences du vivant — ❌ absent de nos sources : « Smoking cannabis probably causes cancer, WHO says »"
+ ],
+ "index": "/home/runner/work/daily-briefing/daily-briefing/output/2026-12-13/index.html",
+ "exit_code": 0
+}

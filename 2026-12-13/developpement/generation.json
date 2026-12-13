@@ -1,0 +1,85 @@
+{
+ "briefing_id": "developpement",
+ "date": "2026-12-13T07:14:59.500311+00:00",
+ "articles": 20,
+ "article_ids": [
+  "8df92ca5aac9",
+  "438820aa6820",
+  "8d91cc1440c3",
+  "6c28ab4274cf",
+  "8b8736b89e74",
+  "388cc47ae8b5",
+  "6bfb5c36c83e",
+  "d72119f395b3",
+  "a1217f011178",
+  "812d45f3048a",
+  "233f59c65c8d",
+  "fa8822cea1ba",
+  "42b2a0f305b7",
+  "64c1ad22d067",
+  "ee35fb18d70a",
+  "ee4088f598ca",
+  "5e23de78f827",
+  "6327290ed178",
+  "03e7380c4c5d",
+  "7936717d3e97"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 0,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 13998,
+ "title_only_dropped": 5,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 903,
+ "regenerated_after_failed_checks": true,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Ouzbékistan » absent du titre cité) : En Ouzbékistan, la Eximbank chinoise financera la modernisation de cinq centrales hydroélectriques ."
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 9 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« L’Inde revendique avoir sorti 500 millions de personnes de la pauvreté, portée par une dépense publique de san » — source ne mentionne pas la multiplication par 3,2 de la dépense de santé depuis 2013-14",
+   "« La dépense publique de santé a été multipliée par 3,2 ; la part des dépenses de poche chute de 64,2 % à 42,7 % » — source ne contient pas ces chiffres (multiplication 3,2, parts de dépenses de poche)",
+   "« Priorité 2027 de la Chine à l’emploi (« politique emploi d’abord ») . » — source ne mentionne pas « priorité 2027 à l’emploi » ni « politique emploi d’abord »"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-ultra",
+ "elapsed_s": 461.9,
+ "prompt_tokens": 12481,
+ "completion_tokens": 3159,
+ "words": 495,
+ "attempts": [
+  {
+   "model_id": "nemotron-ultra",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 92.10054432200013
+  }
+ ],
+ "quiet": false
+}

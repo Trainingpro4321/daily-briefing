@@ -1,0 +1,28 @@
+## 📌 L'essentiel
+La liaison ferroviaire Est-Côte en Malaisie, relancée après une réduction d’un tiers des coûts, marque une étape symbolique pour les Nouvelles routes de la soie [1]. L’Inde revendique avoir sorti 500 millions de personnes de la pauvreté, portée par une dépense publique de santé multipliée par 3,2 depuis 2013‑14 [2]. La Chine exporte son modèle agricole au Cambodge, finance des centrales hydroélectriques en Ouzbékistan et forme des cadres dans un port tanzanien [3, 5, 19].
+
+## 🔎 Analyse
+
+### ▶ ECRL Malaisie : jalon BRI et précédent de renégociation
+**Faits :** La ligne a effectué son premier voyage commercial. Annulée pour « accords inéquitables », elle a été relancée après une baisse d’environ un tiers du coût [1].  
+**Analyse :** La mise en service valide la capacité de Pékin à adapter ses conditions financières pour sauver des projets phares, créant un précédent pour d’autres pays partenaires endettés.  
+**Monde / Afrique :** Les pays africains engagés dans des corridors ferroviaires chinois peuvent exiger des clauses de révision de coûts et de transfert de maintenance.
+
+### ▶ Inde : revendication massive de réduction de pauvreté et virage santé
+**Faits :** Le ministère de la Santé annonce « near 50 crore » (≈500 millions) de sortis de la pauvreté, citant la Banque mondiale. La dépense publique de santé a été multipliée par 3,2 ; la part des dépenses de poche chute de 64,2 % à 42,7 % [2].  
+**Analyse :** Le chiffre de 500 M repose sur le seuil de 2,15 $/jour de la Banque mondiale ; les critiques notent que le seuil national indien est plus bas et que la pandémie a créé une « nouvelle pauvreté ». L’explosion budgétaire santé est réelle mais l’efficacité du dernier kilomètre reste le goulot.  
+**Monde / Afrique :** L’architecture « Ayushman Bharat » inspire le Ghana et le Rwanda.
+
+### ▶ Transfert agricole et hydraulique chinois vers le Sud global
+**Faits :** Au Cambodge, un projet agricole a doté des éleveurs de matériel, drones et formation. En Ouzbékistan, la Eximbank chinoise financera la modernisation de cinq centrales hydroélectriques [19]. En Tanzanie, un terminal portuaire emploie majoritairement des locaux, avec mentorat ingénieur‑à‑ingénieur [5].  
+**Analyse :** La Chine combine « hardware » et « software » dans des paquetages « clé en main ».  
+**Monde / Afrique :** Les bassins du Niger et du lac Tchad peuvent négocier des accords cadres « infrastructure + formation + gouvernance de l’eau » avec la Chine, en exigeant des clauses de maintenance locale et de partage de données hydrologiques.
+
+## 📡 Signaux faibles
+- Tensions hydriques inter‑états en Inde [7, 9].  
+- Priorité 2027 de la Chine à l’emploi (« politique emploi d’abord ») [4].  
+- Programme indien de gazéification du charbon pour réduire la dépendance aux engrais importés [12].
+
+## 🎯 Recommandations
+- **Court terme :** Négocier avec les bailleurs chinois l’inclusion systématique de clauses « transfert de compétences + maintenance locale » dans tout nouveau projet hydraulique ou portuaire en Afrique, en s’appuyant sur le précédent tanzanien [5]. *À revoir si* : la Chine refuse toute contractualisation de la formation au-delà de la phase chantier.  
+- **Moyen terme :** Lancer une étude comparative indépendante des seuils et méthodologies de mesure de la pauvreté en Inde et en Chine, pour calibrer les objectifs nationaux africains sur des bases vérifiables [2, 4]. *À revoir si* : les données brutes des enquêtes ménages indiennes/chinoises restent inaccessibles aux chercheurs extérieurs.
