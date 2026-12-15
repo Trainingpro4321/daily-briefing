@@ -1,0 +1,85 @@
+{
+ "briefing_id": "ia",
+ "date": "2026-12-15T05:30:36.701411+00:00",
+ "articles": 25,
+ "article_ids": [
+  "51ca8739f8ba",
+  "ca0823e4cc28",
+  "330fd590b4fc",
+  "8d5532c055f5",
+  "393ce3c0e705",
+  "34a2aa26c804",
+  "27aacc5467fa",
+  "41826a6f2956",
+  "66c35803f871",
+  "5ce6b258052a",
+  "95c9e5adb241",
+  "daea09f01562",
+  "f5d9d73e6baa",
+  "a48ad054c9dd",
+  "d51945a4fc30",
+  "ca28db00b487",
+  "ec006c9c0c6a",
+  "7c95c58bcfac",
+  "0a02c09670be",
+  "f6219163b918",
+  "abb72c001f86",
+  "f9593684b4b5",
+  "85f3037a90a5",
+  "839f8c5d1c05",
+  "d895c08aceee"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 8,
+  "TITRE SEUL": 6
+ },
+ "estimated_prompt_tokens": 16111,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1660,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 16 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Des chercheurs de Tracebit ont testé des pièges basés sur Tetris, Space Invaders et NetHack contre sept modèle » — chiffre de 21 % non mentionné dans la source",
+   "« Une étude de l'Académie chinoise des sciences décrit un système d'agents IA guidant un bras robotique pour pei » — la source ne dit pas que le système est lent et redondant"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 294.1,
+ "prompt_tokens": 15086,
+ "completion_tokens": 12380,
+ "words": 1297,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 122.78462340400006
+  }
+ ],
+ "quiet": false
+}

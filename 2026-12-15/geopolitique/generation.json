@@ -1,0 +1,91 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-15T05:04:34.543270+00:00",
+ "articles": 25,
+ "article_ids": [
+  "ffbc9567afc4",
+  "63bd0da93594",
+  "97d2552c0279",
+  "830614685df0",
+  "66e308f15dcb",
+  "71214c56cfe9",
+  "59781b305c2e",
+  "45983ee60347",
+  "e0540f4ebb70",
+  "8cd785e73dfa",
+  "90dfa739dedb",
+  "361af33a07d3",
+  "78a8566a0b93",
+  "e4186d740925",
+  "21731a6be934",
+  "3a11d2904868",
+  "68278b3034ea",
+  "2a093d89a4b7",
+  "23d817149176",
+  "5212e608e611",
+  "d469284e9b2a",
+  "a5896d1b4cb3",
+  "6bf38dea17bf",
+  "54c06413df49",
+  "46ae97e50c9c"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 8,
+  "RÉSUMÉ": 12,
+  "TITRE SEUL": 5
+ },
+ "estimated_prompt_tokens": 10067,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "points de vue": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "7 phrase(s) sur 24 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L'Arabie saoudite a rencontré l'Iran au Forum de Doha et presse pour un règlement politique avec l'Iran, tout  » — source [7] ne mentionne pas de rencontre avec l'Iran au Forum de Doha",
+   "« Asharq Al-Awsat , média proche du pouvoir saoudien, condamne l'attaque, affirme la solidarité avec le Koweït e » — source [1] ne qualifie pas Asharq Al-Awsat de média proche du pouvoir saoudien",
+   "« Tehran Times , média proche du pouvoir, revendique la destruction du centre de guidage américain et justifie l » — source [6] ne qualifie pas Tehran Times de média proche du pouvoir",
+   "« RT , média d'État, relaie la revendication iranienne sur la base de Koweït sans commentaire critique. » — source [17] ne qualifie pas RT de média d'État",
+   "« RFI , média public, annonce les sanctions de l'UE et l'attribution des attaques par la France à l'IRGC. » — source [9] ne qualifie pas RFI de média public",
+   "« Al Jazeera , média d'État, détaille les sanctions de l'UE contre l'unité cyber Shahid Kaveh et les officiers i » — source [3] ne qualifie pas Al Jazeera de média d'État",
+   "« La visite du ministre iranien des Affaires étrangères au Niger pourrait préfigurer un élargissement des parten » — source [18] ne mentionne qu'une réunion, pas un élargissement des partenariats"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 333.4,
+ "prompt_tokens": 9748,
+ "completion_tokens": 12670,
+ "words": 1092,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 114.06662883400003
+  }
+ ],
+ "quiet": false
+}

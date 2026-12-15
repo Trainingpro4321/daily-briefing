@@ -1,0 +1,81 @@
+{
+ "briefing_id": "sante",
+ "date": "2026-12-15T05:43:31.787908+00:00",
+ "articles": 24,
+ "article_ids": [
+  "c04df880fc9b",
+  "6e534d5c94f1",
+  "8500d0bbe4e9",
+  "ffa8385dce09",
+  "a0a6a35b747d",
+  "124ee0343876",
+  "074252fdcb82",
+  "75cab2652787",
+  "75192ec9d381",
+  "f44bf4bba505",
+  "cb710eadfc34",
+  "a470294a7e90",
+  "d96873e730bf",
+  "3810b4149e8e",
+  "45a77533a9f2",
+  "f3a4dea419ca",
+  "14ff24f22c07",
+  "6468bcdd257b",
+  "9071bf129690",
+  "9308de1d1a05",
+  "c1e14ef553fd",
+  "35df918d84ca",
+  "e6d60e930990",
+  "a0efcf5e285a"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 8,
+  "RÉSUMÉ": 8,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 10830,
+ "title_only_dropped": 1,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 907,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "ok"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "ok",
+  "detail": "12 phrases de faits vérifiées par nemotron-ultra : toutes soutenues",
+  "items": []
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 312.9,
+ "prompt_tokens": 10687,
+ "completion_tokens": 14131,
+ "words": 787,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 161.048844165
+  }
+ ],
+ "quiet": false
+}

@@ -1,0 +1,64 @@
+## 📌 L'essentiel
+
+L'Iran revendique une attaque par drone contre une base aérienne américaine au Koweït, tandis que l'Arabie saoudite condamne l'opération et affiche sa solidarité avec Koweït [1, 2, 5]. Dans le détroit d'Ormuz, plusieurs tankers ont touché des mines navales et un drone américain MQ-9 a été abattu [6, 8, 13]. L'Union européenne sanctionne l'Iran pour des cyberattaques contre des supermarchés [3, 9]. Le ministre iranien des Affaires étrangères se rend au Niger pour une réunion avec l'Alliance des États du Sahel [18].
+
+## 🔎 Analyse
+
+### ▶ Escalade militaire directe Iran–États-Unis dans le Golfe
+
+**Faits :** L'Iran revendique, par la voix des gardiens de la révolution (IRGC), une attaque par drone et missile le 14 décembre contre un centre de commande de drones américains à la base d'Ali Al Salem au Koweït, présentée comme une riposte à une frappe américaine présumée sur l'île de Hengam dans le détroit d'Ormuz [2, 5, 6]. L'Arabie saoudite condamne l'attaque, exprime sa solidarité avec le Koweït et tient l'Iran pour responsable des conséquences [1]. Koweït dénonce une violation de sa souveraineté [2, 5]. L'armée iranienne annonce que plusieurs tankers ont touché des mines navales dans le détroit d'Ormuz et pris feu, et qu'un drone américain MQ-9 a été abattu [6, 8, 13].
+
+**Analyse :** Il s'agit d'une escalade ouverte et revendiquée, non d'une action par procuration. L'Iran lie ses opérations à la sécurité du détroit d'Ormuz et à la lutte contre ce qu'il appelle le trafic de pétrole soutenu par les drones américains. La fermeture revendiquée du détroit aux navires « violants » crée un risque immédiat pour les flux énergétiques mondiaux. L'Arabie saoudite, tout en soutenant le Koweït, cherche à éviter un engagement militaire direct et appelle à un règlement politique avec l'Iran [7].
+
+**Monde / Afrique :** Piste : une perturbation durable du détroit d'Ormuz ferait grimper les prix du pétrole et du fret maritime, pénalisant les importateurs d'énergie et de denrées en Afrique ; aucun article ne donne de fait africain sur ce sujet précis.
+
+### ▶ Sanctions de l'Union européenne contre l'Iran pour des cyberattaques
+
+**Faits :** L'Union européenne a annoncé le 14 décembre des sanctions – gel d'avoirs et interdictions de voyage – contre trois individus et l'unité cyber Shahid Kaveh des gardiens de la révolution (IRGC), en réponse à des piratages de systèmes de réfrigération de supermarchés en France et dans onze pays européens en octobre et novembre [3, 9, 14]. Des centaines de supermarchés français ont été touchés, avec des températures montées à 50 degrés Celsius, des pertes de plusieurs millions d'euros et des incendies [3].
+
+**Analyse :** L'UE passe des accusations à des mesures restrictives ciblées sur le renseignement et la cyberdéfense iranienne. Cela marque une montée en gamme de la riposte européenne au-delà du dossier nucléaire, sur le terrain des opérations cyber contre des infrastructures civiles de grande distribution.
+
+**Monde / Afrique :** Piste : des pays africains dont les réseaux de distribution dépendent de technologies européennes pourraient être des cibles collatérales ou des partenaires de coopération cyber ; aucun article ne mentionne d'impact direct en Afrique.
+
+### ▶ Diplomatie régionale et présence iranienne en Afrique
+
+**Faits :** Le ministre iranien des Affaires étrangères, Abbas Araghchi, est arrivé à Niamey pour une réunion entre l'Iran et l'Alliance des États du Sahel (AES), regroupant le Mali, le Niger et le Burkina Faso [18]. Puntland, en Somalie, a rejeté l'arrivée de migrants déportés d'Arabie saoudite et du Yémen, affirmant que la décision a été prise sans son approbation ni consultation préalable [20]. L'Arabie saoudite a rencontré l'Iran au Forum de Doha et presse pour un règlement politique avec l'Iran, tout en cherchant des livraisons d'armes américaines contre les Houthis [7].
+
+**Analyse :** L'Iran cherche à diversifier ses alliances face à l'isolement et aux sanctions en s'adressant aux régimes du Sahel. L'Arabie saoudite maintient un équilibre délicat entre dissuasion contre les Houthis, dialogue avec l'Iran et pression américaine pour la normalisation avec Israël.
+
+**Monde / Afrique :** Piste : les pays du Sahel pourraient devenir des points d'appui diplomatique pour l'Iran, au risque de tensions avec les pays du Golfe qui y investissent ; les déportations de migrants depuis l'Arabie saoudite posent des problèmes d'accueil et de sécurité aux autorités somaliennes, sans que l'article ne précise le nombre de migrants concernés.
+
+## 🧭 Lecture croisée des points de vue
+
+**Événement 1 : attaque iranienne sur le Koweït et escalade dans le détroit d'Ormuz**
+
+- **Occidental :** Associated Press [5] relate la revendication iranienne et la dénonciation koweïtienne sans prendre parti, tout en notant l'absence de progrès dans les efforts de paix régionaux.
+- **Chinois :** absent des articles du jour.
+- **Arabe et Golfe :** Asharq Al-Awsat [1], média proche du pouvoir saoudien, condamne l'attaque, affirme la solidarité avec le Koweït et tient l'Iran pour responsable des conséquences.
+- **Iranien :** Tehran Times [6], média proche du pouvoir, revendique la destruction du centre de guidage américain et justifie l'opération par une frappe américaine préalable sur Hengam.
+- **Russe :** RT [17], média d'État, relaie la revendication iranienne sur la base de Koweït sans commentaire critique.
+- **Indien :** The Hindu [2] rapporte les faits de manière factuelle et les replace dans la série d'attaques contre les pays du Golfe alliés des États-Unis.
+- **Africain :** absent des articles du jour.
+
+**Événement 2 : sanctions de l'UE contre l'Iran pour des cyberattaques contre des supermarchés**
+
+- **Occidental :** RFI [9], média public, annonce les sanctions de l'UE et l'attribution des attaques par la France à l'IRGC.
+- **Chinois :** absent des articles du jour.
+- **Arabe et Golfe :** Al Jazeera [3], média d'État, détaille les sanctions de l'UE contre l'unité cyber Shahid Kaveh et les officiers iraniens, en citant les dommages aux supermarchés européens.
+- **Iranien :** absent des articles du jour.
+- **Russe :** absent des articles du jour.
+- **Indien :** The Hindu [14] confirme l'adoption des sanctions de l'UE après les accusations françaises de novembre.
+- **Africain :** absent des articles du jour.
+
+## 📡 Signaux faibles
+
+- L'Iran affirme contrôler fermement le détroit d'Ormuz et menace de réponses plus fortes en cas de violation de son espace aérien [6].
+- L'Arabie saoudite cherche des livraisons d'armes américaines et l'achat de F-35 tout en appelant à un règlement politique avec l'Iran [7].
+- La visite du ministre iranien des Affaires étrangères au Niger pourrait préfigurer un élargissement des partenariats iraniens dans le Sahel [18].
+
+## 🎯 Recommandations
+
+- **Court terme :** Évaluer les risques d'approvisionnement en pétrole et en fret pour les pays importateurs d'Afrique en cas de fermeture du détroit d'Ormuz [6, 8]. *À revoir si* : les attaques de mines contre les tankers se multiplient.
+- **Moyen terme :** Renforcer la coopération cyber avec les partenaires européens pour protéger les infrastructures civiles contre les attaques de l'unité Shahid Kaveh [3, 9]. *À revoir si* : de nouvelles sanctions ciblent des opérateurs africains.
+- **Long terme :** Négocier avec l'Alliance des États du Sahel un cadre clair pour éviter que le rapprochement avec l'Iran ne compromette les investissements du Golfe [18]. *À revoir si* : des accords militaires irano-saheliens sont annoncés.
+- **Moyen terme :** Préparer un plan de gestion des migrants déportés d'Arabie saoudite vers la Corne de l'Afrique avec Puntland et la Somalie [20]. *À revoir si* : les déportations reprennent à grande échelle.

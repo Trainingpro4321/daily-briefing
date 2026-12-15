@@ -1,0 +1,80 @@
+{
+ "briefing_id": "quantique",
+ "date": "2026-12-15T05:39:33.307134+00:00",
+ "articles": 22,
+ "article_ids": [
+  "ae6f3df99578",
+  "3f32e60e2011",
+  "3291b210c5fa",
+  "6165b15eec13",
+  "6b9ee51dfe6a",
+  "eef7e925cc8a",
+  "352db5c3ab7a",
+  "3a966d6dd487",
+  "4615b46aa5f5",
+  "7338f0c433e3",
+  "54a8ef3b8df6",
+  "1344f6194e09",
+  "f78a7fa54d9c",
+  "afc08d65d025",
+  "60adc1ac118d",
+  "78b065db6cb7",
+  "ae9ed7a48708",
+  "45cf6c337b2f",
+  "d9315a5f64b9",
+  "ec71237aa871",
+  "fff20cac449e",
+  "e76c689f91e7"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 3,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 15852,
+ "title_only_dropped": 3,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 21 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Au moins neuf projets pilotes sont prévus dans des secteurs tels que l'énergie, les hydrocarbures, les transpo » — les secteurs précis (énergie, hydrocarbures, transports, finance, télécoms, eau, agriculture, climat) ne sont pas listés"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 238.5,
+ "prompt_tokens": 13752,
+ "completion_tokens": 14089,
+ "words": 1265,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 130.19888690800008
+  }
+ ],
+ "quiet": false
+}

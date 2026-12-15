@@ -1,0 +1,85 @@
+{
+ "briefing_id": "defense",
+ "date": "2026-12-15T05:35:30.817247+00:00",
+ "articles": 25,
+ "article_ids": [
+  "5933b2bd17b7",
+  "650461d466a4",
+  "a0e3f596a963",
+  "e05134527703",
+  "638c02282999",
+  "f39be1c1dbc2",
+  "7043ba45baa5",
+  "ce7e7cfc265e",
+  "e8ed15691748",
+  "44d0c5e35fe2",
+  "821774323fb1",
+  "fae830b9fc86",
+  "4965c78b6547",
+  "857ce87b5222",
+  "0ebeab6462e7",
+  "fe0177bc97d9",
+  "cd6aa3aab897",
+  "05975162915b",
+  "98ea93eebefa",
+  "9a9ffa5890e5",
+  "e73aba169859",
+  "784259ab0ef8",
+  "13eec6678cd7",
+  "582ac76f05af",
+  "d1c75f3960b7"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 8,
+  "RÉSUMÉ": 10,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 11591,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "warn",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 19 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Des images satellites révèlent une activité croissante de drones militaires chinois sur la base de Malan, au X » — la source [6] ne mentionne pas le terme « loyal wingman » ni de classification allant du tactique au loyal wingman",
+   "« Les allégations iraniennes sur la destruction de drones américains restent des revendications non vérifiées . » — la source [11] rapporte les allégations sans les qualifier de « non vérifiées »",
+   "« Quatre drones avancés y ont été alignés mi-septembre, dont le GJ-11, présenté par les médias d’État chinois co » — la source [6] ne nomme pas le GJ-11 ni ne donne ses caractéristiques (envergure, charge, rôle loyal wingman)"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 242.5,
+ "prompt_tokens": 10598,
+ "completion_tokens": 13409,
+ "words": 1116,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 143.25181556300004
+  }
+ ],
+ "quiet": false
+}

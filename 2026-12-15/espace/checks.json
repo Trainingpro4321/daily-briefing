@@ -1,0 +1,87 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "29% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 1 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1128 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "11 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "0 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« 1 000 » sans source (ligne d'analyse) — Le déorbitage de 1 000 satellites montre que SpaceX gère activement la fin de vie de sa mégaconstellation, tan"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "angle africain",
+  "status": "warn",
+  "detail": "« aucun article/fait africain » répété 2 fois (une fois suffit)",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (nom « Maroc » absent du titre cité) : Piste : le Maroc accueille la 9e école internationale d’astrophysique centrée sur le télescope James Webb  ; d"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 21 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Un article antérieur de la même équipe sur les sorties de gaz de cette galaxie a paru en 2025 dans la même rev » — la source ne mentionne pas d'article antérieur de 2025",
+   "« Une équipe de l’UC Berkeley propose un détecteur spatial d’ondes gravitationnelles par horloges atomiques à st » — la source ne mentionne pas de tests à bord de Tiangong"
+  ]
+ }
+]

@@ -1,0 +1,81 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "warn",
+  "detail": "0 signaux faibles (attendu 1 à 3)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "510 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "2 articles cités sur 22",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[2] « The Cojimar, Havana Desalination Plant » (5 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "2 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (nom « Inde » absent du titre cité) : En Inde, 81,71 % des ménages ruraux ont l'eau au robinet .",
+   "phrase retirée (détail sans source) : Production attendue : 7,7 TWh/an."
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 9 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« La Conférence des Nations Unies sur l'eau, tenue à Abou Dabi, s'est conclue sur 43,2 milliards de dollars de f » — la source ne mentionne pas l'Afrique ni les appels à projets pour l'Afrique"
+  ]
+ }
+]

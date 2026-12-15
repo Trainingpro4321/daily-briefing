@@ -1,0 +1,96 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-15T05:10:07.927149+00:00",
+ "articles": 25,
+ "article_ids": [
+  "2bf822ff9176",
+  "0eb9d0daf5b1",
+  "8af2b644de8b",
+  "39b17f616bf9",
+  "49d3cd773be5",
+  "7ec33212419b",
+  "e8a7b89675c1",
+  "bdead4a8c281",
+  "71f640638100",
+  "a05bba404cf1",
+  "ebb46c8b455a",
+  "88934c1e071d",
+  "85282425864e",
+  "7288436fcbbe",
+  "c56c34b40970",
+  "34b9533056ec",
+  "860951358692",
+  "86a5e32ebe0a",
+  "8a90b8fafecf",
+  "53197334c83c",
+  "90a310d6424f",
+  "ea972f8bd35f",
+  "7a5817592a40",
+  "cca411e21724",
+  "707bc9181962"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 11,
+  "TITRE SEUL": 3
+ },
+ "estimated_prompt_tokens": 15096,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1901,
+ "checks": {
+  "français": "ok",
+  "structure": "warn",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "6 phrase(s) sur 34 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« South China Morning Post et CGTN soulignent l'appel de Xi Jinping au libre-échange et à des chaînes d'approvis » — la source [2] est Al-Monitor, pas South China Morning Post",
+   "« The Moscow Times et Meduza relatent l'ouverture du sommet dans la propriété de Trump à Miami, l'intervention à » — la source [15] (The Moscow Times) ne relate pas l'ouverture du sommet à Miami ni l'intervention de Poutine/Zelensky",
+   "« Daily Maverick et France 24 Afrique relèvent l'exclusion de l'Afrique du Sud du G20 malgré son statut de membr » — la source [20] concerne le sommet de la Cedeao à Abuja, pas l'exclusion de l'Afrique du Sud du G20 ni la présence de l'U",
+   "« La trêve commerciale sino-américaine expire le 10 janvier ; son renouvellement ou son échec pourrait redessine » — la source [2] ne mentionne pas d'impact sur les flux d'investissement vers l'Afrique",
+   "« Les trois cessez-le-feu de 48 heures en Ukraine sont fragiles et ont déjà été violés par le passé ; une ruptur » — la source [10] n'évoque pas d'impact sur les marchés mondiaux de l'énergie",
+   "« Le sommet de la Cedeao à Abuja appelle à un nouveau cadre avec le Sahel, mais les divergences avec les juntes  » — la source [20] ne mentionne pas de risque de rupture diplomatique redessinant les alliances sécuritaires"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 816.0,
+ "prompt_tokens": 14145,
+ "completion_tokens": 12523,
+ "words": 1308,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 135.25782926299996
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 105.88204988099994
+  }
+ ],
+ "quiet": false
+}

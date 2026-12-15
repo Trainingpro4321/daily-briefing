@@ -1,0 +1,75 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "33% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1297 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "12 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "2 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« Travail » absent des articles cités — Burnham cite une cyberattaque menée par IA contre le département britannique du Travail et des Retraites le mo [4]",
+   "« Retraites » absent des articles cités — Burnham cite une cyberattaque menée par IA contre le département britannique du Travail et des Retraites le mo [4]",
+   "« 1.0 » sans source (ligne d'analyse) — Lento 1.0 illustre la tendance à l'entraînement en simulation seule pour la robotique, avec une latence réelle"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 16 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Des chercheurs de Tracebit ont testé des pièges basés sur Tetris, Space Invaders et NetHack contre sept modèle » — chiffre de 21 % non mentionné dans la source",
+   "« Une étude de l'Académie chinoise des sciences décrit un système d'agents IA guidant un bras robotique pour pei » — la source ne dit pas que le système est lent et redondant"
+  ]
+ }
+]

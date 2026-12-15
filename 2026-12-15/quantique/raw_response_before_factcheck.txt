@@ -1,0 +1,50 @@
+## 📌 L'essentiel
+
+Washington s'apprête à restreindre les exportations de technologies quantiques ; la Chine promet de riposter [15, 18]. Parallèlement, des chercheurs américains lancent un projet de sécurité « full-stack » pour les ordinateurs quantiques en cloud [1]. Microsoft et l'Université du Nouveau-Mexique ouvrent un centre à Albuquerque en 2027 avec 50 puis 100 qubits logiques [4, 8]. L'Égypte dévoile sa première stratégie nationale quantique 2027-2030, visant 30 % de systèmes critiques en cryptographie post-quantique [6].
+
+## 🔎 Analyse
+
+### ▶ Guerre technologique quantique : restrictions d'exportation US-Chine et sécurité des systèmes
+
+**Faits :** Washington prépare des restrictions à l'exportation de technologies liées à l'informatique quantique [18] ; la Chine promet de protéger ses intérêts face à ces nouvelles mesures américaines sur le quantique et les puces [15]. Aux États-Unis, Yuntao Liu (Lehigh University) et Qian Wang (University of California, Merced), soutenus par la National Science Foundation, développent un cadre de sécurité « full-stack » pour les ordinateurs quantiques accessibles via le cloud, afin de protéger la confidentialité et l'intégrité des programmes contre les compilateurs tiers et les attaques sur le matériel [1].
+
+**Analyse :** La conjonction de restrictions commerciales et de travaux de sécurité intrinsèque marque un basculement : le quantique n'est plus seulement un domaine de recherche, il devient un enjeu de souveraineté et de sécurité nationale. Le projet américain traite la sécurité à la racine (compilation, exécution, accès distant), alors que les restrictions d'exportation visent à ralentir la diffusion du matériel. Aucune démonstration d'avantage quantique n'est en jeu ici ; il s'agit de gouvernance et de protection des systèmes futurs.
+
+**Monde / Afrique :** Piste : les banques centrales, opérateurs télécoms et États africains peuvent anticiper ces ruptures de chaîne d'approvisionnement et adopter dès maintenant la cryptographie post-quantique standardisée (ML-KEM, ML-DSA, SLH-DSA) pour leurs données sensibles [3, 10], à condition d'adapter les cadres réglementaires et les budgets locaux.
+
+### ▶ Nouveau centre quantique Microsoft-Université du Nouveau-Mexique
+
+**Faits :** Microsoft et l'Université du Nouveau-Mexique (UNM), via le nonprofit Lobo Catalyst, créent le New Mexico Quantum Applications Center à Albuquerque, avec une ouverture prévue en mai 2027 [4, 8]. Le projet dispose de 42,5 millions de dollars, dont 38 millions appropriés par la législature de l'État [8]. Microsoft sera le fournisseur exclusif de logiciels quantiques et de correction d'erreurs ; un appel d'offres sera lancé ce mois-ci pour un système tolérant aux pannes, débutant par un accès cloud à un processeur de 50 qubits logiques, puis un système sur site de 100 qubits logiques d'ici 2028 [8]. C'est la première implantation de Microsoft à Albuquerque depuis sa fondation en 1975 [4].
+
+**Analyse :** Ce projet sépare clairement le matériel (à choisir par appel d'offres) de la couche logicielle et de correction d'erreurs (Microsoft), un modèle modulaire qui évite le verrouillage sur une seule technologie de qubits physiques (supraconducteurs, ions piégés, atomes neutres). Il illustre une tendance : les États américains créent des centres quantiques publics-privés avec des objectifs de qubits logiques, pas seulement physiques.
+
+**Monde / Afrique :** Piste : ce modèle d'université d'État associée à un industriel et à un financement législatif est transposable en Afrique, par exemple via des pôles de recherche existants, à condition de disposer d'un financement public stable et d'une stratégie de formation aux qubits logiques et à la correction d'erreurs.
+
+### ▶ Égypte se dote de la première stratégie nationale quantique africaine détaillée
+
+**Faits :** L'Égypte publie sa première stratégie nationale de technologie quantique, couvrant 2027-2030, avec 13 initiatives pour faire du pays un hub régional de calcul, de communication, de capteurs et de recherche quantiques [6]. Le ministère des Communications et des Technologies de l'Information prévoit une plateforme hybride quantique-classique, au moins trois partenariats internationaux, deux laboratoires partagés, trois bancs d'essai et une plateforme logicielle nationale [6]. Côté cybersécurité, l'Égypte vise la transition d'au moins 30 % des systèmes gouvernementaux et d'infrastructures critiques vers la cryptographie résistante aux ordinateurs quantiques, et l'intégration d'exigences de sécurité quantique dans 75 % des nouveaux achats technologiques gouvernementaux d'ici 2030 [6]. Au moins neuf projets pilotes sont prévus dans des secteurs tels que l'énergie, les hydrocarbures, les transports, la finance, les télécoms, l'eau, l'agriculture et le climat [6]. Aucun montant global de financement n'est indiqué [6].
+
+**Analyse :** L'Égypte se positionne comme le premier pays africain à détailler une stratégie quantique nationale avec des cibles de cybersécurité et de transfert de technologie. L'absence de budget global et d'architecture matérielle préférentielle laisse une marge d'adaptation, mais aussi une incertitude sur la mise en œuvre.
+
+**Monde / Afrique :** Cette stratégie offre un modèle de cadre national que d'autres pays africains pourraient adapter, notamment pour les secteurs bancaire et télécom. La transposition suppose une coordination entre ministères, un financement dédié et des partenariats internationaux pour l'accès au matériel quantique.
+
+### ▶ Architectures matérielles : promesses de réduction des qubits et réorganisations industrielles
+
+**Faits :** Alice & Bob publie une estimation selon laquelle son architecture de « cat qubits » pourrait réduire de 15 à 39 fois le nombre de qubits physiques nécessaires pour le calcul de l'état fondamental de FeMoco, un benchmark de chimie quantique : 6 808 qubits contre environ 200 000 avec l'approche surface code [11]. Il s'agit d'une estimation théorique dans un communiqué de presse, pas d'une démonstration matérielle à cette échelle. Par ailleurs, C12 (Paris) annonce trois résultats expérimentaux et de simulation sur ses qubits spin dans nanotubes de carbone, tout en sortant du programme français PROQCIMA pour poursuivre sa feuille de route en dehors de ce cadre souverain, tout en restant lié à l'AID, au SGPI et à la DGE [2, 14]. C12 reçoit également une subvention Innov'up France 2030 pour le criblage cryogénique automatisé et s'associe à l'allemand MQSC pour l'intégration HPC via le standard ouvert QDMI [14].
+
+**Analyse :** Les revendications de réduction des qubits (cat qubits, LDPC, compilation matérielle) restent à valider expérimentalement ; elles illustrent la compétition entre architectures pour réduire la surcharge de correction d'erreurs. La sortie de C12 de PROQCIMA montre que des entreprises européennes peuvent choisir des voies indépendantes des programmes souverains nationaux tout en restant dans les stratégies nationales plus larges.
+
+**Monde / Afrique :** Piste : les laboratoires africains pourraient suivre ces benchmarks de chimie quantique (engrais, matériaux) sans posséder de matériel, via des plateformes cloud et des partenariats internationaux, à condition de former des chercheurs aux algorithmes quantiques et à la correction d'erreurs.
+
+## 📡 Signaux faibles
+
+- Le marché de la cryptographie post-quantique s'active avec des offres commerciales (Proofpoint, Confidencial) et une mise à niveau annoncée par Circle pour mars [3, 10, 16].
+- QuamCore (Israël) lève 34 millions de dollars et cible un système superconducteur de 128 qubits d'ici fin 2027, dans un contexte de valorisation privée élevée [5].
+- Un levier de la taille d'un cheveu aurait été placé dans un état quasi-quantique au MIT [12] ; détails non disponibles.
+
+## 🎯 Recommandations
+
+- **Court terme :** Engager la migration des systèmes bancaires et télécoms africains vers la cryptographie post-quantique NIST avant 2030 [3, 6, 10]. *À revoir si* : aucun ordinateur quantique ne casse RSA avant 2035.
+- **Court terme :** Soutenir le modèle de centre quantique associant université, État et industriel, avec qubits logiques et correction d'erreurs [4, 8]. *À revoir si* : les jalons de 50 puis 100 qubits logiques ne sont pas tenus.
+- **Moyen terme :** Conclure des partenariats de recherche avec les institutions égyptiennes dans le cadre de sa stratégie nationale 2027-2030 [6]. *À revoir si* : le budget global de la stratégie égyptienne n'est pas publié.
+- **Long terme :** Diversifier les sources de matériel quantique pour réduire l'exposition aux restrictions d'exportation entre les États-Unis et la Chine [15, 18]. *À revoir si* : les listes de contrôles à l'exportation sont publiées ou assouplies.

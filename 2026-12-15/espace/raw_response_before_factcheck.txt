@@ -1,0 +1,44 @@
+## 📌 L'essentiel
+
+SpaceX a effectué le 13 décembre le quatrième lancement de la constellation militaire américaine SB-AMTI de suivi des cibles aériennes depuis l’espace, avec 17 satellites par déploiement et des contrats de plusieurs milliards de dollars [1]. La compagnie prévoit aussi de déorbiter environ 1 000 satellites Starlink, tandis que la Chine a envoyé le 31e groupe de ses satellites Internet en orbite basse depuis Hainan [4, 5]. En astronomie, JWST et ALMA ont identifié une galaxie jeune massive qui a cessé de former des étoiles malgré un réservoir de gaz, une étude publiée dans Astronomy & Astrophysics [6].
+
+## 🔎 Analyse
+
+### ▶ Militarisation de l’orbite basse : le programme américain SB-AMTI accélère
+
+**Faits :** SpaceX a lancé le 13 décembre la mission USSF-321 (TH-4) pour l’U.S. Space Force depuis Vandenberg, quatrième vol de la série TH du programme Space-Based Airborne Moving Target Indicator (SB-AMTI) [1]. Chaque déploiement a mis en orbite 17 satellites [1]. En mai, SpaceX a remporté un contrat de 4,16 milliards de dollars pour construire les premiers satellites de cette constellation via le portefeuille SBST ; en juillet, un task order de 1,6 milliard de dollars sous NSSL Phase 3 Lane 1 prévoit 18 lancements Falcon 9 d’ici fin 2027 [1]. Le booster B1103 a effectué son huitième vol et le 688e atterrissage d’un étage Falcon [1]. Trois autres entreprises (Rocket Lab, STR, LLC et une non nommée) ont reçu 615 millions de dollars au total [1].
+
+**Analyse :** Ce programme transforme l’orbite basse en un réseau opérationnel de surveillance et de ciblage aérien, avec une cadence mensuelle et un passage de la demande de proposition au premier lancement en six mois, selon l’US Air Force [1]. C’est une rupture dans la militarisation de l’espace proche, qui donne aux États-Unis une capacité de suivi d’objectifs mobiles depuis l’espace, au-delà des systèmes terrestres.
+
+**Monde / Afrique :** Cette capacité renforce l’avance américaine dans la guerre de l’information spatiale. Aucun article ne mentionne l’Afrique ; piste : les pays africains n’ont pas d’équivalent et pourraient dépendre de données étrangères pour la surveillance de leurs espaces aériens et frontières, à condition d’accords de partage avec les États-Unis ou des partenaires.
+
+### ▶ Constellations Internet LEO : Starlink nettoie son orbite, Starship monte en puissance, la Chine déploie SatNet
+
+**Faits :** SpaceX a annoncé début décembre le déorbitage contrôlé d’environ 1 000 satellites Starlink pour des raisons de sécurité et de durabilité orbitale ; ces satellites doivent se consumer entièrement lors de la rentrée, ciblant l’océan ouvert [5]. La constellation compte plus de 13 000 satellites lancés, dont environ 11 000 actifs [5]. Le vol Starship 16, ciblé vers le 20 décembre sous réserve d’approbation de la FAA, doit emporter 24 satellites Starlink V3 (dont trois avec caméras pour inspecter le bouclier thermique) et tenter la récupération des deux étages sur la tour de lancement [9, 11]. Chaque V3 ajoute environ 1 Tbps de capacité descendante [9]. CGTN (média d’État chinois) rapporte qu’un Long March-12 a placé le 14 décembre le 31e groupe de satellites Internet en orbite basse depuis Hainan [4]. Le programme SatNet chinois vise 13 000 satellites en LEO ; le CZ-12 a effectué son septième lancement en 2026 et peut emporter 12 000 kg en LEO [12].
+
+**Analyse :** Le déorbitage de 1 000 satellites montre que SpaceX gère activement la fin de vie de sa mégaconstellation, tandis que Starship et les V3 préparent une montée en capacité massive. La Chine accélère son propre réseau (SatNet/Guowang) avec des lancements fréquents depuis ses sites commerciaux. La compétition entre constellations américaine et chinoise s’intensifie sur le plan technique et industriel.
+
+**Monde / Afrique :** Cette rivalité pourrait offrir aux pays africains plus d’options pour l’Internet rural par satellite, à condition que leurs régulateurs autorisent plusieurs opérateurs étrangers et évitent la dépendance exclusive à un seul fournisseur [4, 5]. Aucun article ne détaille les autorisations ou prix Starlink en Afrique ; l’enjeu de souveraineté numérique reste à documenter.
+
+### ▶ Astronomie : une galaxie jeune massive et « éteinte » mais riche en gaz remet en cause les modèles
+
+**Faits :** Des chercheurs ont observé, avec ALMA, la galaxie RUBIES-UDS-QG-z7 à z = 7,27, soit environ 700 millions d’années après le Big Bang [6]. Cette galaxie massive (16 milliards de masses solaires) a cessé de former des étoiles tout en conservant un réservoir substantiel de gaz froid, dont une grande partie se trouve en dehors de la galaxie, dans un halo montrant des signes d’expulsion passée liée peut-être à un noyau galactique actif [6]. L’étude est publiée dans la revue Astronomy & Astrophysics, et non en prépublication ; le premier auteur est Francesco Valentino (Université de Copenhague / DTU Space) [6]. Un article antérieur de la même équipe sur les sorties de gaz de cette galaxie a paru en 2025 dans la même revue [6].
+
+**Analyse :** Cette découverte contredit l’idée qu’une galaxie arrête de former des étoiles parce qu’elle a épuisé son gaz. Elle suggère que des mécanismes de rétroaction (trous noirs actifs, éjections de gaz) peuvent « éteindre » une galaxie très tôt dans l’histoire de l’Univers, laissant du carburant inutilisé. C’est une avancée significative pour la compréhension de l’évolution des galaxies.
+
+**Monde / Afrique :** Cette recherche utilise des infrastructures internationales (ALMA, JWST) et des équipes européennes. Ce modèle de formation régionale est transposable à d’autres pays africains si des partenariats avec des universités et des agences spatiales sont conclus.
+
+## 📡 Signaux faibles
+
+Une équipe de l’UC Berkeley propose un détecteur spatial d’ondes gravitationnelles par horloges atomiques à strontium, publié dans Physical Review D, avec des sous-systèmes déjà testés à bord de Tiangong [10] ; à surveiller pour les prochaines années.
+
+Rocket Lab prévoit plus de 40 lancements Electron en 2027 et le premier vol de sa fusée Neutron au premier semestre 2027 [2] ; à surveiller pour la concurrence sur le marché des petits lancements.
+
+L’Union européenne adopte de nouvelles sanctions visant l’alternative russe à Starlink dans le contexte de la guerre en Ukraine [20, 23] ; à surveiller pour l’impact sur les marchés de connectivité par satellite hors Starlink.
+
+## 🎯 Recommandations
+
+- **Court terme :** Décider d’évaluer la dépendance aux capacités de surveillance spatiale américaine (SB-AMTI) pour la sécurité aérienne et les frontières nationales [1]. *À revoir si* : une puissance régionale ou un opérateur commercial propose un système équivalent accessible.
+- **Moyen terme :** Négocier l’accès aux constellations Internet en orbite basse américaine et chinoise pour les zones rurales, en évitant l’exclusivité à un seul opérateur [4, 5]. *À revoir si* : les déorbitages massifs ou les débris orbitaux compromettent la durabilité de ces réseaux.
+- **Long terme :** Investir dans la formation en astrophysique spatiale et l’exploitation des données du JWST via des partenariats universitaires, sur le modèle de l’école de Marrakech [19]. *À revoir si* : aucun budget panafricain ou national n’est alloué à l’astronomie spatiale.
+- **Moyen terme :** Soutenir le développement de capacités de lancement nationales ou régionales pour réduire la dépendance aux opérateurs américains et chinois [2, 4]. *À revoir si* : aucun projet de lanceur africain n’est lancé dans les cinq ans.

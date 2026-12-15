@@ -1,0 +1,79 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "warn",
+  "detail": "1 défaut(s) dans les recommandations",
+  "items": [
+   "sans horizon (court / moyen / long terme) : **Réglementation :** Encadrer les exportations de drones de combat ver"
+  ]
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1116 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "10 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« Pentagone » absent des articles cités — Le budget du Pentagone reçoit un ajout de 27 milliards de dollars pour l’équipement, la construction navale, l [14]",
+   "« 11 » sans source (ligne d'analyse) — Les capacités réelles du GJ-11 restent des revendications chinoises non confirmées indépendamment."
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[1] « Hypersonic aircraft company Stratolaunch expanding back into Huntsville » (4 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 19 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Des images satellites révèlent une activité croissante de drones militaires chinois sur la base de Malan, au X » — la source [6] ne mentionne pas le terme « loyal wingman » ni de classification allant du tactique au loyal wingman",
+   "« Les allégations iraniennes sur la destruction de drones américains restent des revendications non vérifiées . » — la source [11] rapporte les allégations sans les qualifier de « non vérifiées »",
+   "« Quatre drones avancés y ont été alignés mi-septembre, dont le GJ-11, présenté par les médias d’État chinois co » — la source [6] ne nomme pas le GJ-11 ni ne donne ses caractéristiques (envergure, charge, rôle loyal wingman)"
+  ]
+ }
+]

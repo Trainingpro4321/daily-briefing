@@ -1,0 +1,84 @@
+{
+ "briefing_id": "developpement",
+ "date": "2026-12-15T05:48:44.728548+00:00",
+ "articles": 22,
+ "article_ids": [
+  "52cfffc6b7fb",
+  "0ed64e81a059",
+  "a31a1f770c39",
+  "eb5193e441dd",
+  "9af7206e49b4",
+  "e21709c7e8a5",
+  "8cbae37d4b43",
+  "85afa97191cd",
+  "cb9170490881",
+  "c81413444e61",
+  "914269de2a8e",
+  "fd6be807dda9",
+  "ac37d9864c17",
+  "593369693083",
+  "d18578740297",
+  "4d5f9db178c5",
+  "b4204961f2ac",
+  "0f8566e2fcb4",
+  "2e020b161501",
+  "0d7094473979",
+  "505266bc3463",
+  "1a8bd76df869"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 9,
+  "RÉSUMÉ": 5,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 11754,
+ "title_only_dropped": 3,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "warn",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Inde » absent du titre cité) : En Inde, 81,71 % des ménages ruraux ont l'eau au robinet .",
+  "phrase retirée (détail sans source) : Production attendue : 7,7 TWh/an."
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 9 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« La Conférence des Nations Unies sur l'eau, tenue à Abou Dabi, s'est conclue sur 43,2 milliards de dollars de f » — la source ne mentionne pas l'Afrique ni les appels à projets pour l'Afrique"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 100.1,
+ "prompt_tokens": 10772,
+ "completion_tokens": 6998,
+ "words": 510,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 55.65968555800009
+  }
+ ],
+ "quiet": false
+}

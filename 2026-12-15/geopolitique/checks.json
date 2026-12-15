@@ -1,0 +1,90 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 2 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1092 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "12 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[21] « How do the Houthis keep attacking Saudi Arabia? » (10 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "angle africain",
+  "status": "warn",
+  "detail": "« aucun article/fait africain » répété 2 fois (une fois suffit)",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "warn",
+  "detail": "seulement 2 point(s) de vue cité(s)",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "7 phrase(s) sur 24 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L'Arabie saoudite a rencontré l'Iran au Forum de Doha et presse pour un règlement politique avec l'Iran, tout  » — source [7] ne mentionne pas de rencontre avec l'Iran au Forum de Doha",
+   "« Asharq Al-Awsat , média proche du pouvoir saoudien, condamne l'attaque, affirme la solidarité avec le Koweït e » — source [1] ne qualifie pas Asharq Al-Awsat de média proche du pouvoir saoudien",
+   "« Tehran Times , média proche du pouvoir, revendique la destruction du centre de guidage américain et justifie l » — source [6] ne qualifie pas Tehran Times de média proche du pouvoir",
+   "« RT , média d'État, relaie la revendication iranienne sur la base de Koweït sans commentaire critique. » — source [17] ne qualifie pas RT de média d'État",
+   "« RFI , média public, annonce les sanctions de l'UE et l'attribution des attaques par la France à l'IRGC. » — source [9] ne qualifie pas RFI de média public",
+   "« Al Jazeera , média d'État, détaille les sanctions de l'UE contre l'unité cyber Shahid Kaveh et les officiers i » — source [3] ne qualifie pas Al Jazeera de média d'État",
+   "« La visite du ministre iranien des Affaires étrangères au Niger pourrait préfigurer un élargissement des parten » — source [18] ne mentionne qu'une réunion, pas un élargissement des partenariats"
+  ]
+ }
+]

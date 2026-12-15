@@ -1,0 +1,93 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "warn",
+  "detail": "0 signaux faibles (attendu 1 à 3)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1308 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "19 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "7 nom(s) absent(s) des articles cités, 4 chiffre(s) sans source",
+  "items": [
+   "« Kiev » absent des articles cités — Moscou et Kiev acceptent trois cessez-le-feu de 48 heures pour Noël, le Nouvel An et Noël orthodoxe  . [4, 9, 10]",
+   "« Nouvel » absent des articles cités — Moscou et Kiev acceptent trois cessez-le-feu de 48 heures pour Noël, le Nouvel An et Noël orthodoxe  . [4, 9, 10]",
+   "« Kiev » absent des articles cités — Moscou et Kiev acceptent trois cessez-le-feu de 48 heures : Noël catholique, Nouvel An et Noël orthodoxe  . [4, 9, 10, 15]",
+   "« Nouvel » absent des articles cités — Moscou et Kiev acceptent trois cessez-le-feu de 48 heures : Noël catholique, Nouvel An et Noël orthodoxe  . [4, 9, 10, 15]",
+   "« Washington » absent des articles cités — Un accord-cadre parrainé par les États-Unis et une compréhension entre Washington et Téhéran datent de juin, m [8]",
+   "« Téhéran » absent des articles cités — Un accord-cadre parrainé par les États-Unis et une compréhension entre Washington et Téhéran datent de juin, m [8]",
+   "« Bekaa » absent des articles cités — absent des articles du jour (NPR couvre une enquête sur le 7 octobre, pas la frappe du Bekaa)  . [13]",
+   "« 20 » sans source (ligne d'analyse) — Les pays africains pourraient demander un siège renforcé au G20 et peser sur les négociations de cessez-le-feu",
+   "« 20 » sans source (ligne d'analyse) — Le G20 sert de cadre à des négociations bilatérales plutôt qu'à une gouvernance multilatérale.",
+   "« 20 » sans source (ligne d'analyse) — *À revoir si* : l'UA n'obtient aucune réponse formelle du G20 avant le prochain sommet.",
+   "« 10 » sans source (ligne d'analyse) — *À revoir si* : la trêve commerciale sino-américaine est prolongée au-delà du 10 janvier sans nouvelle escalad"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "warn",
+  "detail": "médias d'État cités sans être signalés",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "6 phrase(s) sur 34 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« South China Morning Post et CGTN soulignent l'appel de Xi Jinping au libre-échange et à des chaînes d'approvis » — la source [2] est Al-Monitor, pas South China Morning Post",
+   "« The Moscow Times et Meduza relatent l'ouverture du sommet dans la propriété de Trump à Miami, l'intervention à » — la source [15] (The Moscow Times) ne relate pas l'ouverture du sommet à Miami ni l'intervention de Poutine/Zelensky",
+   "« Daily Maverick et France 24 Afrique relèvent l'exclusion de l'Afrique du Sud du G20 malgré son statut de membr » — la source [20] concerne le sommet de la Cedeao à Abuja, pas l'exclusion de l'Afrique du Sud du G20 ni la présence de l'U",
+   "« La trêve commerciale sino-américaine expire le 10 janvier ; son renouvellement ou son échec pourrait redessine » — la source [2] ne mentionne pas d'impact sur les flux d'investissement vers l'Afrique",
+   "« Les trois cessez-le-feu de 48 heures en Ukraine sont fragiles et ont déjà été violés par le passé ; une ruptur » — la source [10] n'évoque pas d'impact sur les marchés mondiaux de l'énergie",
+   "« Le sommet de la Cedeao à Abuja appelle à un nouveau cadre avec le Sahel, mais les divergences avec les juntes  » — la source [20] ne mentionne pas de risque de rupture diplomatique redessinant les alliances sécuritaires"
+  ]
+ }
+]

@@ -1,0 +1,94 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-15T05:23:43.922858+00:00",
+ "articles": 25,
+ "article_ids": [
+  "46e3a76aa1fb",
+  "ba3718422b69",
+  "447a62be701f",
+  "1813b8a0ee9e",
+  "1ed8a83b3415",
+  "dd14c51f2970",
+  "7ada3dfbbf72",
+  "fa02a7a54863",
+  "e154d7477d75",
+  "7475315b5856",
+  "b8ae342a2bc8",
+  "9ecfec309b39",
+  "45df26502a96",
+  "4d5cbe8618ca",
+  "17578afcaea6",
+  "7c272974e10c",
+  "8376d9532b35",
+  "c141aa0617be",
+  "df6deffcfac1",
+  "4c5cb1b9bdac",
+  "ee2b2ae09fd8",
+  "fd364979f2dc",
+  "c7e22772a7c1",
+  "4ecd15c73854",
+  "2373bfe50944"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 5,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 13334,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Maroc » absent du titre cité) : Piste : le Maroc accueille la 9e école internationale d’astrophysique centrée sur le télescope James Webb  ; d"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 21 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Un article antérieur de la même équipe sur les sorties de gaz de cette galaxie a paru en 2025 dans la même rev » — la source ne mentionne pas d'article antérieur de 2025",
+   "« Une équipe de l’UC Berkeley propose un détecteur spatial d’ondes gravitationnelles par horloges atomiques à st » — la source ne mentionne pas de tests à bord de Tiangong"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 412.8,
+ "prompt_tokens": 13117,
+ "completion_tokens": 10740,
+ "words": 1128,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 143.33195991700018
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 130.60344741099993
+  }
+ ],
+ "quiet": false
+}

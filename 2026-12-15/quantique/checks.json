@@ -1,0 +1,74 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1265 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "14 articles cités sur 22",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "0 nom(s) absent(s) des articles cités, 3 chiffre(s) sans source",
+  "items": [
+   "« 12 » sans source (ligne d'analyse) — La sortie de C12 de PROQCIMA montre que des entreprises européennes peuvent choisir des voies indépendantes de",
+   "« 50 » sans source (ligne d'analyse) — *À revoir si* : les jalons de 50 puis 100 qubits logiques ne sont pas tenus.",
+   "« 100 » sans source (ligne d'analyse) — *À revoir si* : les jalons de 50 puis 100 qubits logiques ne sont pas tenus."
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 21 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Au moins neuf projets pilotes sont prévus dans des secteurs tels que l'énergie, les hydrocarbures, les transpo » — les secteurs précis (énergie, hydrocarbures, transports, finance, télécoms, eau, agriculture, climat) ne sont pas listés"
+  ]
+ }
+]
