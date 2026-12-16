@@ -1,0 +1,74 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "29% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1060 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "12 articles cités sur 24",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "0 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« 16 » sans source (ligne d'analyse) — *À revoir si* : la règle intérimaire est modifiée après la période de commentaires (16 février 2027)."
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 21 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« BCG évalue le coût de migration à 2,5 à 5 % des dépenses informatiques annuelles et recommande d'achever les s » — le texte [1] ne mentionne aucun pourcentage de coût (2,5 à 5 %)",
+   "« BCG recommande de migrer les systèmes de données critiques d'ici 2030, la majorité des systèmes restants d'ici » — le texte [1] s'arrête à « and » et ne donne pas d'échéance 2033-2035 pour le solde",
+   "« Le coût est estimé à 2,5 à 5 % des dépenses informatiques annuelles d'une entreprise . » — le texte [1] ne mentionne aucun pourcentage de coût"
+  ]
+ }
+]

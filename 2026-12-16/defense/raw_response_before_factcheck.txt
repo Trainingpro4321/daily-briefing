@@ -1,0 +1,50 @@
+## 📌 L'essentiel
+
+Deux faits dominent : des frappes de drones de l’armée soudanaise ont tué au moins 160 combattants RSF dans un camp près de Nyala [1], tandis que l’armée soudanaise accuse des drones RSF lancés depuis l’Éthiopie d’avoir frappé Khartoum [22] ; parallèlement, le pape Léon XIV appelle à l’interdiction des armes létales autonomes et à des règles contraignantes sur l’IA militaire [2]. En Afrique, l’Éthiopie devient le premier utilisateur connu du drone chinois Wing Loong III hors de Chine [5], et le Burkina Faso dévoile des roquettes et systèmes de défense aérienne chinois [10]. Les États-Unis accélèrent leurs programmes de drones attritables et hypersoniques [6, 7, 9].
+
+## 🔎 Analyse
+
+### ▶ Soudan : frappes de drones et escalade régionale
+
+**Faits :** L’armée soudanaise a mené des frappes de drones sur un camp d’entraînement des Forces de soutien rapide (RSF) près de Nyala, au Darfour, tuant au moins 160 combattants et blessant environ 200 personnes [1]. L’armée soudanaise affirme par ailleurs que des drones RSF lancés depuis le territoire éthiopien ont frappé Khartoum [22] ; détails non disponibles. Le conflit, qui oppose l’armée aux RSF depuis avril 2023, a fait près de 60 000 morts et déplacé 13 millions de personnes [1]. Khartoum accuse l’Éthiopie de soutenir les RSF, accusation démentie par Addis-Abeba [1]. Les Émirats arabes unis sont accusés par des experts de l’ONU de soutenir les RSF, ce qu’ils démentent [1]. Une déclaration conjointe d’Égypte, d’Arabie saoudite, du Pakistan, de la Turquie, du Qatar, d’Oman et de la Somalie appelle à la retenue [1].
+
+**Analyse :** Le Soudan illustre l’usage intensif de drones dans un conflit de haute intensité en Afrique, avec des frappes sur des camps d’entraînement et des zones urbaines. L’implication de puissances régionales (Éthiopie, Émirats, Égypte, Turquie) transforme une guerre civile en enjeu de sécurité régionale. Les allégations restent pour la plupart des revendications des belligérants, non confirmées indépendamment.
+
+**Monde / Afrique :** Piste : les armées du Sahel et de la Corne de l’Afrique peuvent tirer deux leçons : la vulnérabilité des camps concentrés face aux drones de reconnaissance et de frappe, et le risque d’escalade transfrontière quand des drones sont lancés depuis un pays voisin. La déclaration des sept pays montre que la communauté régionale tente de contenir l’escalade, mais sans mécanisme de vérification des frappes de drones.
+
+### ▶ Prolifération chinoise de drones et de systèmes d’armes en Afrique
+
+**Faits :** Des images satellites montrent deux drones de combat chinois Wing Loong III à la base aérienne éthiopienne de Debre Zeit, faisant de l’Éthiopie le premier utilisateur connu hors de Chine [5]. L’Éthiopie opère déjà des Bayraktar TB-2 et Akinci turcs, des drones iraniens et des Wing Loong I et II [5]. Le Burkina Faso a paré des roquettes chinoises A200 et des systèmes de défense aérienne LY-80 et Sky Dragon 30 lors d’un défilé à Ouagadougou le 11 décembre 2026 [10]. Pékin livre du matériel à Ouagadougou depuis 2024 [10].
+
+**Analyse :** La Chine propose aux pays africains des systèmes d’armes complets (roquettes, défense aérienne, drones de combat) avec infrastructure de rechargement et de commandement, à des coûts présentés comme compétitifs. Cela modifie l’équilibre des capacités aériennes et de défense sol-air en Afrique, au détriment des fournisseurs occidentaux et russes traditionnels. Les allégations sur l’usage des drones éthiopiens dans des conflits internes soulèvent des préoccupations de droits humains, selon l’ECFR cité dans [5].
+
+**Monde / Afrique :** Piste : pour le Sahel (Burkina Faso) et la Corne de l’Afrique (Éthiopie), l’acquisition de systèmes chinois longue portée offre une option de frappe sans dépendre d’avions de chasse rares, mais crée une dépendance technique et logistique envers Pékin. Les pays africains doivent négocier des clauses de maintenance, de souveraineté des données et de transfert de technologie avant tout achat.
+
+### ▶ Réarmement drone des États-Unis : AUTOWARCOM, Drone Dominance et remplacement du Reaper
+
+**Faits :** Le secrétaire à la Défense Pete Hegseth a présenté huit lignes de produits « Drone Dominance » avec des enveloppes budgétaires : strike courte portée, multi-mission moyenne portée, strike longue portée, ISR basse coût, drones bateaux, drones sous-marins, drones terrestres et contre-systèmes sans équipage [6]. Le Pentagone crée le commandement AUTOWARCOM pour les capacités autonomes [6]. General Atomics rouvre la ligne de production du MQ-9A Reaper avec ses propres fonds et propose une version Block 10 [9]. Hermeus a obtenu une extension de son contrat DIU pour son drone hypersonique Quarterhorse, destiné notamment à des missions de strike longue portée [7].
+
+**Analyse :** Les États-Unis misent sur des drones attritables, multi-domaines et hypersoniques pour compenser les pertes subies et réduire les coûts unitaires. Le financement reste incertain, le Pentagone fonctionnant sous une résolution budgétaire provisoire jusqu’à mi-mars et le NDAA 2027 n’étant pas encore adopté [6, 15].
+
+**Monde / Afrique :** Piste : les pays africains partenaires de Washington pourraient voir l’offre américaine évoluer vers des drones moins coûteux et plus nombreux, avec des implications pour la formation et la maintenance. Le développement du contre-drone est directement pertinent pour les armées africaines confrontées aux drones des groupes armés [6].
+
+### ▶ Appel du pape à l’interdiction des armes létales autonomes et régulation de l’IA militaire
+
+**Faits :** Le pape Léon XIV a appelé, dans son message pour la Journée mondiale de la paix du 1er janvier, à une interdiction totale des armes létales autonomes et à des règles internationales contraignantes et vérifiables sur l’intelligence artificielle [2]. Il s’appuie sur son encyclique « Magnificent Humanity » et affirme qu’il n’est pas permis de confier des décisions létales à des systèmes d’IA [2].
+
+**Analyse :** Cette intervention place le Saint-Siège dans le camp des partisans d’une interdiction totale, face aux puissances qui développent ces armes (États-Unis, Chine, Israël, Russie, etc.). Elle renforce la pression morale sur les négociations onusiennes, mais ne constitue pas une contrainte juridique immédiate.
+
+**Monde / Afrique :** Piste : les États africains acheteurs de drones armés (Éthiopie, Nigeria, etc.) devront intégrer ce cadre éthique naissant dans leurs règles d’engagement et leurs achats futurs, sous peine de se trouver isolés diplomatiquement si des armes autonomes sont utilisées contre des civils.
+
+## 📡 Signaux faibles
+
+- Les États-Unis passent à l’enregistrement automatique des hommes de 18 à 25 ans dans le fichier de conscription (Selective Service System) à partir de décembre [11] ; cela peut signaler une préparation à une mobilisation de grande échelle, à surveiller.
+- La France confirme son retrait du programme européen de drone MALE EuroDrone, tandis que les pays clients se mettent d’accord sur le soutien logistique [12] ; cela affaiblit la capacité MALE européenne indépendante.
+- La Russie aurait utilisé un nouveau drone à réaction Geran-5K « Pelargonia » avec une ogive de 441 livres contre le pont de Kherson [14] ; l’information est présentée comme une allégation non confirmée, à suivre comme indicateur de l’évolution des drones de frappe russes.
+
+## 🎯 Recommandations
+
+- **Court terme :** Prioriser l’acquisition de systèmes de contre-drones et de défense aérienne à courte portée pour protéger les camps et bases militaires en zone de conflit [1, 22]. *À revoir si* : une frappe de drone majeure contre une base africaine confirme l’urgence.
+- **Moyen terme :** Engager un dialogue avec Pékin sur la maintenance, la souveraineté des données et le transfert de technologie pour les systèmes d’armes chinois en Afrique [5, 10]. *À revoir si* : un pays africain signale une dépendance critique ou une indisponibilité des pièces.
+- **Long terme :** Revoir les achats de drones MALE coûteux au profit de systèmes attritables et multi-domaines, en anticipant l’évolution de l’offre américaine [6, 9]. *À revoir si* : le Congrès américain valide le financement de l’AUTOWARCOM et du programme MMA.
+- **Court terme :** Soutenir une initiative africaine commune sur l’éthique et la régulation des armes létales autonomes, en s’appuyant sur l’appel du pape et les discussions onusiennes [2]. *À revoir si* : une grande puissance militaire déploie des armes létales autonomes sans contrôle humain.

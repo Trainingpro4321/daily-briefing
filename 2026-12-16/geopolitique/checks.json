@@ -1,0 +1,83 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "33% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1364 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "18 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "2 nom(s) absent(s) des articles cités, 2 chiffre(s) sans source",
+  "items": [
+   "« Houthis » absent des articles cités — Les Houthis affirment que l’Arabie saoudite a mené 174 frappes aériennes et de missiles en 24 heures  . [17]",
+   "« Riyad » absent des articles cités — Al-Monitor   (via Reuters) souligne que le sommet couronne Vision 2030 et la réduction de la dépendance au pét [16]",
+   "« 20 » sans source (ligne d'analyse) — Le G20 2030 offre à Riyad une plateforme pour présenter sa diversification économique et son rôle de médiateur",
+   "« 20 » sans source (ligne d'analyse) — La présence de l’Union africaine au G20 offre un cadre pour porter les préoccupations africaines sur les prix "
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "3 points de vue : arab_gulf, iranian, western",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (nemotron-super)",
+  "items": [
+   "« Au Yémen, les Houthis multiplient les attaques sur l’Arabie saoudite et le siège de Taiz s’intensifie . » — siège de Taiz qui s'intensifie absent de [3,4,8]",
+   "« Des médias affiliés aux Houthis revendiquent des frappes sur Sana’a ; détails non disponibles. » — titre [25] ne mentionne pas de revendication",
+   "« Asharq Al-Awsat rapporte qu’un tanker GNL de Nakilat a été touché par un projectile non identifié et que l’IRG » — [5] ne mentionne pas le blocus ni les déclarations de Téhéran"
+  ]
+ }
+]

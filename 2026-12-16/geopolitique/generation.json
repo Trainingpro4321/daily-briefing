@@ -1,0 +1,111 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-16T05:03:44.921157+00:00",
+ "articles": 25,
+ "article_ids": [
+  "f01a388ad526",
+  "cc7efbc91599",
+  "fb9d67e29bfa",
+  "bafd1adc4eda",
+  "d333907cf20e",
+  "a2baa4def633",
+  "dee8214c532f",
+  "8d2f8e2fdeef",
+  "154446ddfec4",
+  "48cb3dc03640",
+  "19c5dcd6863a",
+  "3a09080dc9c0",
+  "25872a4a1fc4",
+  "7bf41e6da721",
+  "846ab439ca87",
+  "57b7df5ef03b",
+  "32782ec3c9c4",
+  "5f8953d2a8ff",
+  "79d193a18635",
+  "b8762bcff89d",
+  "41061c6585fc",
+  "11ecc4eedf33",
+  "9273bd4c0d47",
+  "80dcda928924",
+  "908cc66976ab"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 9,
+  "RÉSUMÉ": 14,
+  "TITRE SEUL": 2
+ },
+ "estimated_prompt_tokens": 11690,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "regenerated_after_failed_checks": true,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (nemotron-super)",
+  "items": [
+   "« Au Yémen, les Houthis multiplient les attaques sur l’Arabie saoudite et le siège de Taiz s’intensifie . » — siège de Taiz qui s'intensifie absent de [3,4,8]",
+   "« Des médias affiliés aux Houthis revendiquent des frappes sur Sana’a ; détails non disponibles. » — titre [25] ne mentionne pas de revendication",
+   "« Asharq Al-Awsat rapporte qu’un tanker GNL de Nakilat a été touché par un projectile non identifié et que l’IRG » — [5] ne mentionne pas le blocus ni les déclarations de Téhéran"
+  ]
+ },
+ "status": "ok",
+ "model": "openrouter-auto-free",
+ "elapsed_s": 1838.4,
+ "prompt_tokens": 11319,
+ "completion_tokens": 12284,
+ "words": 1364,
+ "attempts": [
+  {
+   "model_id": "gemma-31b",
+   "ok": false,
+   "detail": "HTTPError: HTTP 429 : Provider returned error",
+   "elapsed_s": 0.1608647870000368
+  },
+  {
+   "model_id": "gemma-31b",
+   "ok": false,
+   "detail": "HTTPError: HTTP 429 : Provider returned error",
+   "elapsed_s": 0.12238971499982654
+  },
+  {
+   "model_id": "gemma-31b",
+   "ok": false,
+   "detail": "HTTPError: HTTP 429 : Provider returned error",
+   "elapsed_s": 0.13229002299999593
+  },
+  {
+   "model_id": "openrouter-auto-free",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : error)",
+   "elapsed_s": 120.94261376000009
+  },
+  {
+   "model_id": "openrouter-auto-free",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 103.43929420300014
+  }
+ ],
+ "quiet": false
+}

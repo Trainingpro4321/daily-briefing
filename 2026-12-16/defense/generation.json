@@ -1,0 +1,86 @@
+{
+ "briefing_id": "defense",
+ "date": "2026-12-16T05:52:10.295058+00:00",
+ "articles": 25,
+ "article_ids": [
+  "2de7d5915cb6",
+  "dda7439115a2",
+  "4b59feb4d1b9",
+  "eb03a558d7cd",
+  "16d752ee3e65",
+  "164f338296c9",
+  "dbf942b54266",
+  "35648ff62a10",
+  "dd92f6621361",
+  "eaa58b667592",
+  "8661dbfdc15d",
+  "8de5eec6d817",
+  "ad6145241080",
+  "d95d4a0b5e80",
+  "4431c2117bc4",
+  "310231c1cb74",
+  "63bb91d0e910",
+  "e78792c51e17",
+  "d9e38901ffb0",
+  "8b6045a870bf",
+  "a2dfce68c205",
+  "09d79b622883",
+  "3db1ea7a029f",
+  "8d64ff7c07ea",
+  "75f7dc03b3f7"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 6,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 13713,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1675,
+ "checks": {
+  "français": "ok",
+  "structure": "warn",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 22 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Les États-Unis passent à l’enregistrement automatique des hommes de 18 à 25 ans dans le fichier de conscriptio » — la source ne mentionne pas de signal d'une mobilisation de grande échelle",
+   "« La France confirme son retrait du programme européen de drone MALE EuroDrone, tandis que les pays clients se m » — la source ne dit pas que cela affaiblit la capacité MALE européenne indépendante",
+   "« La Russie aurait utilisé un nouveau drone à réaction Geran-5K « Pelargonia » avec une ogive de 441 livres cont » — la source ne présente pas l'information comme un indicateur à suivre de l'évolution des drones de frappe russes"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 337.7,
+ "prompt_tokens": 12666,
+ "completion_tokens": 11884,
+ "words": 1201,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 91.23242848400014
+  }
+ ],
+ "quiet": false
+}

@@ -1,0 +1,79 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "31% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 2 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1270 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "15 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Équateur » absent des articles cités — Des postes en Afrique du Sud, Zimbabwe, République démocratique du Congo et Équateur étaient visés, avec des p [7]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[19] « Artificial Intelligence Archives » (8 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "6 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Sam Altman (OpenAI) demande aux États-Unis une agence fédérale de régulation de l'IA et des normes de sécurité » — NSA ne soutient pas explicitement la proposition",
+   "« Dans le même temps, OpenAI, Anthropic et Meta révèlent une opération russe de recrutement de combattants à l'é » — source mentionne rôles non-combattants",
+   "« Sur le terrain industriel, TARSBOT et Aptiv déploient cent robots d'IA incarnée en Chine et visent dix mille u » — objectif 10 000 unités 2027 absent de la source",
+   "« TARSBOT vise des déploiements à l'échelle de dix mille unités d'ici 2027 . » — objectif 10 000 unités 2027 absent de la source",
+   "« Selon OpenAI, les dix pour cent d'entreprises les plus avancées génèrent 8,1 fois plus de tokens par utilisate » — source dit \"middle of the pack\" (médiane), pas \"moyenne\"",
+   "« Goodfire, auditeur de sécurité d'OpenAI, lève 200 millions de dollars et affirme avoir réduit les hallucinatio » — sources ne mentionnent pas vérification indépendante"
+  ]
+ }
+]

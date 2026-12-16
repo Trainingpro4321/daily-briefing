@@ -1,0 +1,87 @@
+{
+ "briefing_id": "sante",
+ "date": "2026-12-16T06:02:04.391520+00:00",
+ "articles": 25,
+ "article_ids": [
+  "064c1c4a77ca",
+  "06a7d5ac72e8",
+  "11d4014e235c",
+  "bc00cf716795",
+  "410c7212ce71",
+  "ef330287fc8e",
+  "93595f330ce0",
+  "ecd63e28ce59",
+  "8628644534b8",
+  "c94a3fea1427",
+  "cbba22698215",
+  "a10c6cc87908",
+  "9f4a539670ea",
+  "5ac1c28af7d4",
+  "00d2c062fc17",
+  "5cc753228c90",
+  "b58f0ca06d39",
+  "a1910004f198",
+  "01b273df33cc",
+  "3c2f76a27306",
+  "e05603cb8b6b",
+  "28796fc2bc24",
+  "6682df13a96d",
+  "9812ab39f552",
+  "09cbbdc658ee"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 8,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 15239,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1094,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 14 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« La FDA a approuvé le premier test sanguin capable de dépister plusieurs cancers à la fois et accepté l'examen  » — La source [2] indique que ce *serait* une première si approuvé (« would be the first »), pas que l'acceptation de l'exam",
+   "« Dans l'étude PATHFINDER 2 (plus de 25 400 personnes), la spécificité est de 99,85 %, mais la sensibilité globa » — La source [6] ne mentionne pas le nombre de participants (25 400) dans l'étude PATHFINDER 2.",
+   "« Le syndrome de libération de cytokines touche 92,3 % des patients et le neurotoxisme 11,5 % . » — La source [2] mentionne le syndrome de libération de cytokines (92,3 %) mais pas le neurotoxisme (11,5 %).",
+   "« Le dispositif combine des neurones dopaminergiques issus de cellules souches, rendus sensibles à la lumière, e » — La source [3] ne précise pas que les neurones sont « issus de cellules souches »."
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 243.5,
+ "prompt_tokens": 13440,
+ "completion_tokens": 8706,
+ "words": 746,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 83.39143756800013
+  }
+ ],
+ "quiet": false
+}

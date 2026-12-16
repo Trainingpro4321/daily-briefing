@@ -1,0 +1,77 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "31% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "warn",
+  "detail": "0 signaux faibles (attendu 1 à 3)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1201 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "9 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "4 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Léon » absent des articles cités — Deux faits dominent : des frappes de drones de l’armée soudanaise ont tué au moins 160 combattants RSF dans un [1, 22, 2]",
+   "« Addis-Abeba » absent des articles cités — Khartoum accuse l’Éthiopie de soutenir les RSF, accusation démentie par Addis-Abeba  . [1]",
+   "« Léon » absent des articles cités — Le pape Léon XIV a appelé, dans son message pour la Journée mondiale de la paix du 1er janvier, à une interdic [2]",
+   "« Journée » absent des articles cités — Le pape Léon XIV a appelé, dans son message pour la Journée mondiale de la paix du 1er janvier, à une interdic [2]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 22 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Les États-Unis passent à l’enregistrement automatique des hommes de 18 à 25 ans dans le fichier de conscriptio » — la source ne mentionne pas de signal d'une mobilisation de grande échelle",
+   "« La France confirme son retrait du programme européen de drone MALE EuroDrone, tandis que les pays clients se m » — la source ne dit pas que cela affaiblit la capacité MALE européenne indépendante",
+   "« La Russie aurait utilisé un nouveau drone à réaction Geran-5K « Pelargonia » avec une ogive de 441 livres cont » — la source ne présente pas l'information comme un indicateur à suivre de l'évolution des drones de frappe russes"
+  ]
+ }
+]

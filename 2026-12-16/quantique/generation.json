@@ -1,0 +1,84 @@
+{
+ "briefing_id": "quantique",
+ "date": "2026-12-16T05:57:47.974920+00:00",
+ "articles": 24,
+ "article_ids": [
+  "1be2c625ead8",
+  "edd3a050c37b",
+  "22622249a7fc",
+  "0773aee1873c",
+  "25855691250b",
+  "ecba3de9b834",
+  "b35eb486b4c5",
+  "2cc79149870f",
+  "b82ef75b07a9",
+  "e7e61aa03c1b",
+  "b88397bf851c",
+  "19c0cb73e233",
+  "820fb2897372",
+  "2b3de1b54237",
+  "90b710bf1c45",
+  "db3a71039621",
+  "fb6c3a01a161",
+  "dbb634d695f2",
+  "1137d7a310a5",
+  "678fcb07906c",
+  "cb82c51ab2c4",
+  "d765dd39ae41",
+  "1cb0792856f7",
+  "13d221f85a62"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 4,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 13050,
+ "title_only_dropped": 1,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 21 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« BCG évalue le coût de migration à 2,5 à 5 % des dépenses informatiques annuelles et recommande d'achever les s » — le texte [1] ne mentionne aucun pourcentage de coût (2,5 à 5 %)",
+   "« BCG recommande de migrer les systèmes de données critiques d'ici 2030, la majorité des systèmes restants d'ici » — le texte [1] s'arrête à « and » et ne donne pas d'échéance 2033-2035 pour le solde",
+   "« Le coût est estimé à 2,5 à 5 % des dépenses informatiques annuelles d'une entreprise . » — le texte [1] ne mentionne aucun pourcentage de coût"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 256.4,
+ "prompt_tokens": 11793,
+ "completion_tokens": 13589,
+ "words": 1060,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 119.5293980030001
+  }
+ ],
+ "quiet": false
+}

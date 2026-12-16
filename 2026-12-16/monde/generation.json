@@ -1,0 +1,88 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-16T05:34:23.306699+00:00",
+ "articles": 25,
+ "article_ids": [
+  "3229fd47e4ef",
+  "6dc6737cc770",
+  "122e02efcd80",
+  "3d5f3cd5afbe",
+  "094ee5708e6a",
+  "a87c3e0a6e7a",
+  "3c468241c2b3",
+  "5d7356cf4355",
+  "5af5c315240e",
+  "fdd856252ef2",
+  "82611cbd03a5",
+  "b507ba67303d",
+  "2339a4b90343",
+  "1e4e6bd88fdc",
+  "51b6b4981392",
+  "d01f8484c52b",
+  "3db9fcb818fd",
+  "54096f647fbc",
+  "ea03eca1a40f",
+  "8248adac35da",
+  "3235738c1f87",
+  "0226428f8320",
+  "c8f48f1a18bb",
+  "1dc1822bddb8",
+  "a0cf2da9fae2"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 11,
+  "TITRE SEUL": 3
+ },
+ "estimated_prompt_tokens": 13294,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 31 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Friedrich Merz a noté un changement de sentiment contre la Russie malgré l’absence de condamnation formelle . » — la source [11] ne mentionne pas Friedrich Merz",
+   "« SCMP (indépendant) relate le dîner Trump-Xi et la brève rencontre Xi-Takaichi ; CGTN (média d’État) relaie l’a » — la source [10] (SCMP) ne relate pas le dîner Trump-Xi, seulement la rencontre Xi-Takaichi",
+   "« Daily Maverick (indépendant) et Africanews (indépendant) relatent le soutien de Lula, de l’UA et de Macron au  » — la source [21] (Africanews) ne relate que le regret de l'UA, pas le soutien de Lula, Macron ni l'alignement Russie-Chine",
+   "« La trêve commerciale sino-américaine expire en janvier, sans garantie de prolongation . » — la source [8] mentionne l'expiration en janvier mais pas l'absence de garantie de prolongation",
+   "« La rencontre de 90 secondes entre Xi et Takaichi marque une tentative de dégel sino-japonais après le différen » — la source [10] décrit la rencontre mais ne la qualifie pas de « tentative de dégel »"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 275.5,
+ "prompt_tokens": 12912,
+ "completion_tokens": 14701,
+ "words": 1373,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 129.21799583899974
+  }
+ ],
+ "quiet": false
+}

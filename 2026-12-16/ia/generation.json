@@ -1,0 +1,94 @@
+{
+ "briefing_id": "ia",
+ "date": "2026-12-16T05:46:43.607411+00:00",
+ "articles": 25,
+ "article_ids": [
+  "28423f9ac44b",
+  "6d546248d5b4",
+  "b68be167f188",
+  "8d295b7ed0b6",
+  "8a34550bd4b2",
+  "6b7c831cfc98",
+  "54a51fd92b3e",
+  "2357a0a7ef08",
+  "8d47848fd503",
+  "3d6b6b1052e9",
+  "daddab636a1c",
+  "c5b7caed33a7",
+  "4103e071e299",
+  "8084db0a1cc2",
+  "4d96fd5f89c7",
+  "c431160b015c",
+  "b3c1ceea3d19",
+  "ac99828a9c42",
+  "f39c7ee0c9a3",
+  "fb560971a732",
+  "bf7dd12286b6",
+  "13dd6e58167a",
+  "331c7d37107a",
+  "71369b2ae2c7",
+  "b02caad2e404"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 8,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 12217,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "6 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Sam Altman (OpenAI) demande aux États-Unis une agence fédérale de régulation de l'IA et des normes de sécurité » — NSA ne soutient pas explicitement la proposition",
+   "« Dans le même temps, OpenAI, Anthropic et Meta révèlent une opération russe de recrutement de combattants à l'é » — source mentionne rôles non-combattants",
+   "« Sur le terrain industriel, TARSBOT et Aptiv déploient cent robots d'IA incarnée en Chine et visent dix mille u » — objectif 10 000 unités 2027 absent de la source",
+   "« TARSBOT vise des déploiements à l'échelle de dix mille unités d'ici 2027 . » — objectif 10 000 unités 2027 absent de la source",
+   "« Selon OpenAI, les dix pour cent d'entreprises les plus avancées génèrent 8,1 fois plus de tokens par utilisate » — source dit \"middle of the pack\" (médiane), pas \"moyenne\"",
+   "« Goodfire, auditeur de sécurité d'OpenAI, lève 200 millions de dollars et affirme avoir réduit les hallucinatio » — sources ne mentionnent pas vérification indépendante"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 326.7,
+ "prompt_tokens": 11255,
+ "completion_tokens": 12186,
+ "words": 1270,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 123.83715844300013
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 92.79545113299991
+  }
+ ],
+ "quiet": false
+}

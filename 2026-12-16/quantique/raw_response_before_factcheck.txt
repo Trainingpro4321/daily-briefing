@@ -1,0 +1,50 @@
+## 📌 L'essentiel
+
+La cryptographie post-quantique devient urgente : la NSA américaine a annoncé le 2 décembre que des chercheurs en IA ont découvert des faiblesses dans certains algorithmes cryptographiques, sans en dévoiler la nature [1]. BCG évalue le coût de migration à 2,5 à 5 % des dépenses informatiques annuelles et recommande d'achever les systèmes critiques d'ici 2030 [1]. Les États-Unis durcissent leurs contrôles à l'exportation sur les technologies quantiques et les semi-conducteurs [2]. Aucun article ne traite de l'Afrique ce jour.
+
+## 🔎 Analyse
+
+### ▶ Cryptographie post-quantique : l'IA raccourcit le délai de migration
+
+**Faits :** Le 2 décembre, la NSA américaine a annoncé que des chercheurs en IA avaient découvert des faiblesses dans certains algorithmes cryptographiques, sans préciser leur nature ni les algorithmes visés [1]. La NSA indique qu'il n'y a pas de menace immédiate [1]. NIST a finalisé en 2024 trois algorithmes post-quantiques, avec migration d'ici 2030 et élimination de certains algorithmes existants d'ici 2035 [1]. BCG recommande de migrer les systèmes de données critiques d'ici 2030, la majorité des systèmes restants d'ici 2032-2033, et le solde d'ici 2033-2035 [1]. Le coût est estimé à 2,5 à 5 % des dépenses informatiques annuelles d'une entreprise [1]. Zapata Quantum lance une horloge Q-Day estimant au 1er juillet 2030 la capacité de casser secp256k1 et au 1er juillet 2031 celle de casser RSA-2048 [6]. Cet outil est un produit commercial fondé sur la plateforme Quantum Pilot et l'expérience du programme DARPA Quantum Benchmarking [6].
+
+**Analyse :** Il s'agit d'une analyse de cabinet (BCG) et d'un outil commercial (Zapata), pas d'une démonstration technique indépendante de cassure cryptographique. La nature des faiblesses reste non divulguée, ce qui empêche d'évaluer leur gravité. L'annonce de l'NSA change le calcul du risque : la menace pourrait venir d'ordinateurs classiques assistés par IA, et non seulement d'ordinateurs quantiques à grande échelle.
+
+**Monde / Afrique :** Piste : les banques, opérateurs télécoms et États africains doivent réviser leurs calendriers de migration vers la cryptographie post-quantique, car le délai disponible se réduit.
+
+### ▶ Contrôles à l'exportation américains sur le quantique et les semi-conducteurs
+
+**Faits :** Le Bureau of Industry and Security (BIS) a publié une règle intérimaire entrée en vigueur le 15 décembre, avec période de commentaires jusqu'au 16 février 2027 [2]. Elle impose une licence mondiale pour l'exportation, la réexportation et le transfert intra-pays de systèmes de réfrigération à l'hélium à grande échelle (ECCN 3A004), de logiciels de conception électronique cryogénique (3D008), de cavités résonateurs ultra-stables (ECCN 6A004, 6A005, 6C004) et de semiconducteurs à distribution d'alimentation au dos (3D007, 3E005), invoquant la stabilité régionale [2].
+
+**Analyse :** Cette règle s'inscrit dans la compétition technologique entre grandes puissances, bien qu'aucun pays ne soit nommé dans l'article. Elle vise à freiner l'accès aux composants critiques des ordinateurs quantiques cryptographiquement pertinents et des puces militaires avancées. Les exceptions GOV et STA subsistent avec restrictions.
+
+**Monde / Afrique :** Piste : les pays africains n'étant pas visés nommément, l'impact direct est faible, mais toute coopération avec des fournisseurs américains sur ces équipements sera soumise à licence.
+
+### ▶ Qubits spin silicium intégrés à l'électronique classique en 28 nm
+
+**Faits :** Une étude publiée dans Nature Electronics (évaluée par les pairs) démontre des qubits spin en silicium sur la même puce que les circuits de contrôle classiques, utilisant un procédé commercial de gravure 28 nm [11]. Les auteurs sont Dumoulin Stuyck et Dzurak ; le PDG de Diraq déclare un intérêt financier [11].
+
+**Analyse :** C'est un résultat de laboratoire / démonstration de procédé, pas un produit commercial. L'intégration monolithe est une étape vers des ordinateurs quantiques compacts et manufacturables, mais les taux d'erreur, fidélité et temps de cohérence ne sont pas mentionnés dans l'article.
+
+**Monde / Afrique :** Piste : cette approche silicium repose sur l'infrastructure CMOS existante, ce qui pourrait la rendre plus transférable à des pays disposant de bases en microélectronique.
+
+### ▶ Détection des défauts de qubits et spins moléculaires à température ambiante
+
+**Faits :** Le SLAC (département américain de l'Énergie) a démontré une méthode aux rayons X (réflectivité résonante) pour sonder non destructivement la barrière d'oxyde d'aluminium des jonctions Josephson des qubits supraconducteurs, publiée dans Physical Review Applied [4]. Les qubits supraconducteurs actuels conservent leur état environ une milliseconde [4]. NVision Quantum Technologies (Ulm) a démontré, dans un préprint arXiv non relu par les pairs, la lecture optique de spin et le contrôle cohérent de molécules organiques conçues individuellement à température ambiante [5]. Cette approche est présentée comme une alternative aux centres NV dans le diamant, avec des applications en cartographie de fuites de courant sur wafers et en magnétométrie pour navigation sans satellite [5].
+
+**Analyse :** Le travail du SLAC est un résultat de laboratoire en matériaux ; le lien entre la structure de l'oxyde et la cohérence reste non vérifié [4]. Celui de NVision est un préprint associé à une annonce commerciale ; il faut distinguer la démonstration scientifique de la verticale commerciale.
+
+**Monde / Afrique :** Piste : les capteurs quantiques à température ambiante pourraient réduire les besoins en infrastructures cryogéniques coûteuses, un atout pour des environnements à ressources limitées.
+
+## 📡 Signaux faibles
+
+- Quantinuum investit 40 millions de dollars dans Monarch Quantum pour développer la fabrication photonique américaine destinée aux processeurs à ions piqués Apollo (2029) et Lumos (début 2030s) [7, 10].
+- Silicon Quantum Computing installera la plateforme ColdCloud de Maybell Quantum à Sydney en 2027 pour étendre sa capacité cryogénique modulaire, en vue d'un ordinateur tolérant aux pannes d'ici 2033 [12].
+- Atom Computing ouvre un bureau à Toronto dédié à la photonique et aux technologies optiques pour ses ordinateurs à atomes neutres [13].
+
+## 🎯 Recommandations
+
+- **Court terme :** Décider d'auditer les systèmes cryptographiques critiques (banques, télécoms, administrations) pour identifier les algorithmes exposés et planifier la migration hybride avant 2030 [1]. *À revoir si* : la NSA ou le NIST révèle la nature des faiblesses ou avance l'échéance de 2030.
+- **Moyen terme :** Engager des discussions avec les fournisseurs américains de matériel quantique et de semi-conducteurs pour anticiper les licences d'exportation imposées par le BIS [2]. *À revoir si* : la règle intérimaire est modifiée après la période de commentaires (16 février 2027).
+- **Long terme :** Investir dans la formation et la recherche quantiques en Afrique, notamment sur les spins en silicium et les capteurs à température ambiante, via des partenariats avec l'Allemagne et le Royaume-Uni [9, 3, 11]. *À revoir si* : aucun programme de coopération universitaire n'est lancé d'ici 2028.
+- **Court terme :** Positionner les banques et opérateurs télécoms africains sur la cryptographie post-quantique en intégrant le risque lié à l'IA dans leurs évaluations de menace [1, 6]. *À revoir si* : des vérifications indépendantes confirment ou infirment la vulnérabilité des algorithmes classiques.

@@ -1,0 +1,99 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-16T05:38:58.802165+00:00",
+ "articles": 25,
+ "article_ids": [
+  "1ec40c7f2778",
+  "ada14a1a315d",
+  "27e8e494cbef",
+  "c5c0d9c47a6d",
+  "5e674327f8ea",
+  "9e30000bec5d",
+  "fbe41f0d9d66",
+  "530ad0113687",
+  "f52475a52912",
+  "595d5d6b3d87",
+  "26f4e3434855",
+  "325698e9bc7a",
+  "e1287edc6016",
+  "3d1f290a01dc",
+  "6d81c4836560",
+  "e787252256cd",
+  "61e2ee1a5147",
+  "392856dcdd71",
+  "60a6e48e9c80",
+  "223349223dbd",
+  "66fbf5cc48ca",
+  "f86eb03addd7",
+  "ed3a4bfc53f5",
+  "68f77abfae13",
+  "6b60569090b8"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 6,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 14342,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Mobile » absent du titre cité) : L'annonce des Seychelles sur le direct-to-phone montre que l'Afrique est déjà un terrain d'expérimentation pou"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 27 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« SpaceX reçoit une licence nationale pour Starlink en Syrie, tandis que les Seychelles envisagent le direct-to- » — Source [20] indique « lance » et non « envisagent »",
+   "« Les résultats sont publiés dans The Astrophysical Journal et The Astrophysical Journal Letters (revue à comité » — Source [6] ne mentionne pas les revues de publication"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 464.8,
+ "prompt_tokens": 13328,
+ "completion_tokens": 10873,
+ "words": 1335,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 124.16221639099967
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 133.4546450830003
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 104.29345266000018
+  }
+ ],
+ "quiet": false
+}
