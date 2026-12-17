@@ -1,0 +1,75 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "5 sujets, 1 signal(aux) faible(s), 3 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1225 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "7 articles cités sur 22",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Sud » absent des articles cités — L’Afrique du Sud teste un nouveau drone cible électrique à décollage et atterrissage verticaux (Swift L) pour  [13]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 28 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Human Rights Watch documente une frappe de drone éthiopienne ayant tué 14 civils au Tigré le 30 octobre 2026 . » — la source qualifie la frappe d'« apparente » et l'attribue au gouvernement éthiopien, l'affirmation l'énonce comme un fa",
+   "« Le Pentagone étend son programme Drone Dominance à huit catégories, les « Elite 8 » : drones de frappe, drones » — la source détaille 8 catégories distinctes avec budgets, l'affirmation n'en liste que 5 en les présentant comme les 8",
+   "« Les pays du G7 expriment leur inquiétude face à un prétendu renforcement militaire à la frontière entre le Sou » — la source ne contient que le titre, qui ne mentionne pas la nature du média ni l'absence de détails",
+   "« La Biélorussie envisagerait de former des troupes indiennes à la guerre des drones à la frontière pakistanaise » — la source ne contient que le titre, qui ne mentionne pas l'absence de détails"
+  ]
+ }
+]

@@ -1,0 +1,44 @@
+{
+ "briefing_id": "developpement",
+ "date": "2026-12-17T06:00:25.155388+00:00",
+ "articles": 19,
+ "article_ids": [
+  "32dcb978caaa",
+  "145823118094",
+  "8d346dcdb998",
+  "4d55693e0ceb",
+  "07a930b7f3f6",
+  "cb426e037594",
+  "661d588299ea",
+  "e1586ece081e",
+  "7f5924c4b018",
+  "a0a790a23125",
+  "143ada53ef52",
+  "c221b2b4fec6",
+  "08250c0fb77c",
+  "36afb64cda5e",
+  "cb650961aedf",
+  "a3c160f463f5",
+  "4ed140df7db9",
+  "3eb1580fcaf3",
+  "4081bf56f9f5"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 1,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 9548,
+ "title_only_dropped": 6,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "status": "failed",
+ "error": "contrôles qualité échoués : français (13% de mots français courants)",
+ "elapsed_s": 938.6,
+ "quality_failed": true
+}

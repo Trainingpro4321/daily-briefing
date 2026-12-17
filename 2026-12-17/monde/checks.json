@@ -1,0 +1,97 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1426 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "19 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "6 nom(s) absent(s) des articles cités, 3 chiffre(s) sans source",
+  "items": [
+   "« Casques » absent des articles cités — Antonio Guterres et Jean-Pierre Lacroix ont confirmé la mort de Casques bleus népalais  . [5, 6]",
+   "« Casques » absent des articles cités — L'Inde condamne l'attaque, invoque la résolution 2589 du Conseil de sécurité sur la responsabilité pour crimes [3]",
+   "« Casques » absent des articles cités — L'Inde condamne l'attaque, invoque la résolution 2589 du Conseil de sécurité sur la responsabilité pour crimes [3]",
+   "« Kiev » absent des articles cités — Emmanuel Macron a affiché son soutien à Kiev, Zelensky n'ayant pas été invité au G20  . [17]",
+   "« Bola » absent des articles cités — Le président nigérian Bola Tinubu a également participé au sommet avant de rentrer à Abuja  . [20]",
+   "« Casques » absent des articles cités — The Hindu fait état de trois morts, condamne l'attaque, cite la résolution 2589 et rassure sur la sécurité des [3]",
+   "« 2589 » sans source (ligne d'analyse) — L'invocation de la résolution 2589 par l'Inde ouvre une voie diplomatique pour demander des comptes, mais dépe",
+   "« 2589 » sans source (ligne d'analyse) — Piste : les pays africains contributeurs de Casques bleus (par exemple le Rwanda, le Sénégal ou l'Éthiopie) pe",
+   "« 20 » sans source (ligne d'analyse) — La Chine mène une diplomatie bilatérale et transactionnelle au G20, offrant des débouchés marchands à un parte"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "warn",
+  "detail": "médias d'État cités sans être signalés",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (détail sans source) : Une frappe d'artillerie israélienne a touché un poste de l'ONU en Syrie méridionale, tuant des Casques bleus n"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 36 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le bilan est contradictoire : quatre morts et dix blessés selon The Guardian et TASS , au moins quatre morts s » — TASS ne mentionne pas « dix blessés », seulement « several injured »",
+   "« Zelensky, en visite à Paris, a répondu que l'objectif de Poutine était de briser l'Ukraine cet hiver en dévast » — Le texte ne contient pas cette déclaration précise de Zelensky sur l'objectif de Poutine de briser l'Ukraine cet hiver",
+   "« Le lendemain, des missiles russes ont tué au moins sept personnes à Kiev et blessé douze autres, perturbant le » — La source indique que les frappes ont eu lieu dans la nuit du mardi 15 décembre, pas « le lendemain » des déclarations d",
+   "« Tehran Times et IRNA critiquent le cadre trumpiste du sommet et annoncent un conseil de guerre économique face » — Tehran Times ne mentionne pas de conseil de guerre économique, IRNA ne critique pas le cadre du sommet"
+  ]
+ }
+]

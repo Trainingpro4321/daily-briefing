@@ -1,0 +1,28 @@
+## 📌 L'essentiel
+L'Inde raccorde 15,83 crore foyers ruraux à l'eau courante (Jal Jeevan Mission), avec 1,51 lakh crore ₹ et vérification terrain [1]. La Chine irrigue 60 M ha (300 Mrd m³) et stabilise sa consommation agricole d'eau depuis 2020 [2, 4]. Kenya et Chine actent un accord « Early Harvest » [11]. Des studios chinois de « gold farming » s'implantent en Afrique (Kenya, Nigeria, Madagascar) [10].
+
+## 🔎 Analyse
+
+### ▶ Mission eau potable en Inde : échelle, vérification, charge genrée
+**Faits :** JJM : 3,23 crore (2019) → 15,83 crore foyers. 1,51 lakh crore ₹ approuvés. MoU 16 États, vérification terrain [1].
+**Analyse :** Responsabilité finale aux États (state subject) ; levier : vérification terrain et MoU. Mobilisation des femmes = levier de gouvernance locale.
+**Monde / Afrique :** Piste : Sénégal, Rwanda peuvent s'inspirer du couplage financement central + vérification locale + implication femmes (ODD 6.1).
+
+### ▶ Sécurité alimentaire chinoise : irrigation de précision, mécanisation intelligente, stabilité hydrique
+**Faits :** Agri = 62 % conso eau, 60 % zones céréalières en pénurie. Heilongjiang : −16,4 % eau sur 2 M ha riz ; 84,61 Mt (+3,2 %). Conso agri stable depuis 2020 [2, 4].
+**Analyse :** Découplage croissance céréalière / prélèvement d'eau par numérique, agronomie, robotisation.
+**Monde / Afrique :** Piste : transférer modules allocation eau par télédétection et irrigation riz vers bassins Niger, Sénégal, Chari-Logone (FOCAC).
+
+### ▶ Partenariat Kenya‑Chine & économie numérique « gold farming » : infrastructure dure, travail mou
+**Faits :** Ruto-Xi (G20 Miami) : commerce, investissement, infrastructure, Early Harvest Agreement [11]. Studios chinois gold farming en Afrique (Kenya, Nigeria, Madagascar) [10].
+**Analyse :** Deux visages : infrastructures lourdes au sommet et services numériques précaires.
+**Monde / Afrique :** Piste : encadrer le travail de plateforme par conventions bilatérales de protection sociale.
+
+## 📡 Signaux faibles
+- Chine-USA : reprise dialogue agro-business (CGTN [12]).
+- Népal : Budhigandaki confié à une autorité de développement (Ratopati [13]).
+
+## 🎯 Recommandations
+- **Court terme :** Vérification terrain conditionnelle aux financements centraux dans les programmes eau ruraux africains, avec comités de femmes formées [1].
+- **Moyen terme :** Programme « Irrigation numérique partagée » au FOCAC pour 5 bassins africains, clause propriété locale des données [2, 4].
+- **Long terme :** Cadre bilatéral travail-plateforme Chine-Afrique (protection sociale, certification, portabilité droits) [10, 11].

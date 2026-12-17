@@ -1,0 +1,94 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "23% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 1 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1247 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "9 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "3 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 10 » — Les LRD seraient des trous noirs de 10⁶-10⁷ masses solaires en croissance rapide, enveloppés de gaz dense . [2]",
+   "« 10 » — Les LRD seraient des trous noirs de 10⁶-10⁷ masses solaires en croissance rapide, enveloppés de gaz dense . [2]",
+   "« 4,0 » — Métallicité [C/H] ≈ -4,0 (carbone 11 000 fois plus rare que dans le Système solaire) . [3, 9]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "2 nom(s) absent(s) des articles cités, 2 chiffre(s) sans source",
+  "items": [
+   "« Mds » absent des articles cités — Dans l’orbite basse, la FCC valide le rachat d’Iridium par Rocket Lab (8 Mds $) pour le Direct-to-Device, pend [6, 8, 19]",
+   "« Mds » absent des articles cités — FCC approuve l’acquisition d’Iridium par Rocket Lab (8 Mds $) pour convertir le réseau L-bande en Direct-to-De [6]",
+   "« 1,4 » sans source (ligne d'analyse) — Le débit de données (1,4 To/jour) impose une infrastructure d’analyse massive, opportunité pour l’IA et le clo",
+   "« 1 300 » sans source (ligne d'analyse) — OneWeb a des accords de distribution en Afrique ; l’expansion à 1 300 satellites améliorera la capacité."
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[1] « Canada’s Carney fined US$69 for not disclosing friendship with Telesat CEO » (11 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "warn",
+  "detail": "1 mention(s) interne(s) visible(s) par le lecteur",
+  "items": [
+   "- JWST détecte trois lunes candidates autour d’une exoplanète super-Terre [25, titre seul] : si confirmées, première détection d’exolunes pa"
+  ]
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "4 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (détail sans source) : IRIS² (UE) visé comme alternative à Starshield (militaire US) [19, titre seul].",
+   "phrase retirée (détail sans source) : Starlink obtient licence Syrie [21, titre seul].",
+   "phrase retirée (détail sans source) : AST SpaceMobile/AT&T démontrent un handoff voix satellite-terrestre vers FirstNet (réseau secours US) [24, tit",
+   "phrase retirée (détail sans source) : Lore Space (startup) annonce orbiteur Mars-1 100 % commercial pour 2028 [12, résumé] : premier pas vers explor"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 18 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Redshift z≈3,5 (∼1 milliard d’années après le Big Bang, lumière voyageant 12,6 milliards d’années) . » — le redshift z≈3,5 n’est pas indiqué dans les sources"
+  ]
+ }
+]

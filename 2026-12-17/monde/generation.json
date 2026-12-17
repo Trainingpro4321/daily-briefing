@@ -1,0 +1,91 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-17T05:11:31.412452+00:00",
+ "articles": 25,
+ "article_ids": [
+  "4968154318ad",
+  "a6a823e8fc79",
+  "cfa94d083029",
+  "a4ec17d6f68d",
+  "53426d2945eb",
+  "d939a78870d7",
+  "a690fa749561",
+  "6b90a53c7429",
+  "effd98da6895",
+  "d27e4613e762",
+  "9fd6ab0f7b44",
+  "21a41642d25f",
+  "99a0fd813530",
+  "394b5ade50df",
+  "8bdc0644cce4",
+  "8630b154a391",
+  "bfec7380b725",
+  "3e071cfba217",
+  "5952a987e2a7",
+  "f652fc56c972",
+  "143ada53ef52",
+  "97834357712e",
+  "6cbe1a05680d",
+  "c431200a9606",
+  "0ebd57faedfa"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 11,
+  "TITRE SEUL": 2
+ },
+ "estimated_prompt_tokens": 12086,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1634,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "warn",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (détail sans source) : Une frappe d'artillerie israélienne a touché un poste de l'ONU en Syrie méridionale, tuant des Casques bleus n"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 36 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le bilan est contradictoire : quatre morts et dix blessés selon The Guardian et TASS , au moins quatre morts s » — TASS ne mentionne pas « dix blessés », seulement « several injured »",
+   "« Zelensky, en visite à Paris, a répondu que l'objectif de Poutine était de briser l'Ukraine cet hiver en dévast » — Le texte ne contient pas cette déclaration précise de Zelensky sur l'objectif de Poutine de briser l'Ukraine cet hiver",
+   "« Le lendemain, des missiles russes ont tué au moins sept personnes à Kiev et blessé douze autres, perturbant le » — La source indique que les frappes ont eu lieu dans la nuit du mardi 15 décembre, pas « le lendemain » des déclarations d",
+   "« Tehran Times et IRNA critiquent le cadre trumpiste du sommet et annoncent un conseil de guerre économique face » — Tehran Times ne mentionne pas de conseil de guerre économique, IRNA ne critique pas le cadre du sommet"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 350.3,
+ "prompt_tokens": 11377,
+ "completion_tokens": 12472,
+ "words": 1426,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 121.91244737400007
+  }
+ ],
+ "quiet": false
+}

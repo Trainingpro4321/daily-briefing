@@ -1,0 +1,221 @@
+{
+ "date": "2026-12-17",
+ "started": "2026-12-17T05:03:23+00:00",
+ "mode": "normal",
+ "briefings": [
+  {
+   "id": "geopolitique",
+   "title": "🌍 Géopolitique – Crise Iran–Golfe",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1276,
+   "elapsed_s": 338.5,
+   "warnings": [
+    "détails sourcés",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/2",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "monde",
+   "title": "🌍 Géopolitique – Mondiale",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1426,
+   "elapsed_s": 350.3,
+   "warnings": [
+    "détails sourcés",
+    "points de vue",
+    "réparations",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": 1634,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "2/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "espace",
+   "title": "🚀 Espace",
+   "status": "ok",
+   "model": "nemotron-ultra",
+   "words": 1247,
+   "elapsed_s": 928.0,
+   "warnings": [
+    "chiffres sourcés",
+    "détails sourcés",
+    "sujets majeurs",
+    "jargon interne",
+    "réparations",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": 1659,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "ia",
+   "title": "🤖 IA & robotique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1324,
+   "elapsed_s": 520.6,
+   "warnings": [
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": 1572,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "defense",
+   "title": "🛡️ Défense & technologies militaires",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1225,
+   "elapsed_s": 275.7,
+   "warnings": [
+    "détails sourcés",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "quantique",
+   "title": "⚛️ Quantique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1185,
+   "elapsed_s": 699.7,
+   "warnings": [
+    "détails sourcés"
+   ],
+   "regenerated": false,
+   "condensed_from": 1618,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/2",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "sante",
+   "title": "🧬 Santé & sciences du vivant",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 788,
+   "elapsed_s": 159.4,
+   "warnings": [
+    "détails sourcés"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "1/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "developpement",
+   "title": "💧 Chine, Inde & développement",
+   "status": "failed",
+   "model": "",
+   "words": null,
+   "elapsed_s": null,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "QualityError: contrôles qualité échoués : français (13% de mots français courants)",
+   "delivered": "notice",
+   "benchmark": "",
+   "edition_hour": 5,
+   "update": false
+  }
+ ],
+ "sources_ok": 200,
+ "sources_total": 200,
+ "sources_failed": [],
+ "sources_rescued": [
+  "indian_express_sitemap (via Google site: ; principal : HTTP 403)",
+  "arxiv_cs_ai (via autre adresse ; principal : flux vide)",
+  "arxiv_cs_ro (via autre adresse ; principal : flux vide)",
+  "usine_digitale (via Google site: ; principal : HTTP 403)",
+  "arxiv_quant_ph (via autre adresse ; principal : flux vide)"
+ ],
+ "sources_to_fix": [],
+ "unique_articles": 2085,
+ "google_links": {
+  "decoded": 57,
+  "publisher": 6,
+  "bing": 2,
+  "own_collection": 0,
+  "title_only": 23,
+  "google_blocked": true
+ },
+ "fulltext": {
+  "ok": 84,
+  "rss": 15,
+  "disguise": 7,
+  "archive": 1,
+  "twin": 3,
+  "short": 6,
+  "errors": 6
+ },
+ "empty_topics": [],
+ "duration_s": 4404.4,
+ "fatal": "",
+ "benchmark_notes": [
+  "🌍 Géopolitique – Crise Iran–Golfe — 🟠 collecté, non retenu : « L’Iran affirme que des pétroliers sont en feu dans le détroit d’Ormuz et annonce une nouve »",
+  "🌍 Géopolitique – Crise Iran–Golfe — ❌ absent de nos sources : « Enquête Madagascar Le rapport secret du FBI sur les Boeing livrés à Téhéran sous immatricu »",
+  "🌍 Géopolitique – Mondiale — 🟡 retenu, pas écrit : « «Le spectacle de Trump» : la presse internationale raconte le G20 à Miami, du dîner de Mar »",
+  "🌍 Géopolitique – Mondiale — 🟠 collecté, non retenu : « À l’ONU, l’élection du prochain Secrétaire général dit tout de l’agonie de la coopération  »",
+  "🌍 Géopolitique – Mondiale — 🟠 collecté, non retenu : « Quand la Russie met en orbite sa guerre hybride »",
+  "🚀 Espace — 🟠 collecté, non retenu : « SpaceX to deorbit 1,000 Starlink satellites, sending them to a fiery end in Earth's atmosp »",
+  "🚀 Espace — 🟡 retenu, pas écrit : « NASA's next-generation Roman Space Telescope arrives at its orbital parking spot to start  »",
+  "🚀 Espace — ❌ absent de nos sources : « NASA Has Looked at Earth From Millions of Miles Away to See What an Alien Astronomer Might »",
+  "🚀 Espace — 🟠 collecté, non retenu : « Live coverage: SpaceX Falcon to launch data satellites for the U.S. Space Force »",
+  "🚀 Espace — ❌ absent de nos sources : « BepiColombo orbiters successfully separate at Mercury »",
+  "🤖 IA & robotique — 🟠 collecté, non retenu : « OpenAI’s Skydive hailed as new breakthrough in consumer AI »",
+  "🤖 IA & robotique — ❌ absent de nos sources : « Even AI agents get distracted by video games, study finds »",
+  "🤖 IA & robotique — ⏪ déjà envoyé : « Pour la première fois, Meta, Anthropic et OpenAI ont travaillé ensemble pour démanteler un »",
+  "🤖 IA & robotique — 🟠 collecté, non retenu : « Comment l'essor des agents IA personnels bouleverse le commerce en ligne en France »",
+  "🤖 IA & robotique — ❌ absent de nos sources : « A nouvelle ère, nouvelle voie de propagation: c'est quoi AI-Hulud, ce virus informatique q »",
+  "🛡️ Défense & technologies militaires — ⏪ déjà envoyé : « Pour la première fois, Meta, Anthropic et OpenAI ont travaillé ensemble pour démanteler un »",
+  "🛡️ Défense & technologies militaires — ❌ absent de nos sources : « La Corée du Nord tire plusieurs projectiles, dont des missiles balistiques, dans un contex »",
+  "🛡️ Défense & technologies militaires — ❌ absent de nos sources : « \"Des risques considérables de préjudice et de mort\" : Donald Trump invoque une \"urgence mi »",
+  "🛡️ Défense & technologies militaires — ❌ absent de nos sources : « Guerre en Ukraine : faute de missiles Patriot, l’Ukraine s’attaque aux lanceurs Iskander s »",
+  "🛡️ Défense & technologies militaires — ❌ absent de nos sources : « Le soutien logistique du drone européen «EuroMale» fait l’objet d’un consensus entre les p »",
+  "⚛️ Quantique — ❌ absent de nos sources : « Scientists Just Pushed The Largest Object Yet to The Edge of The Quantum World »",
+  "⚛️ Quantique — ❌ absent de nos sources : « ML-KEM : qu’est-ce que cette nouvelle technologie post-quantique qui débarque sur les Free »",
+  "🧬 Santé & sciences du vivant — ❌ absent de nos sources : « This Slime Mold Has No Brain but Can Solve Mathematical Problems. Scientists May Finally K »",
+  "🧬 Santé & sciences du vivant — ❌ absent de nos sources : « From brains in dishes to psychedelics for pain: 2026’s top 10 preclinical studies »",
+  "🧬 Santé & sciences du vivant — ❌ absent de nos sources : « Brain cells in space may hold the secret to new Alzheimer’s treatments »",
+  "🧬 Santé & sciences du vivant — 🟠 collecté, non retenu : « New antibiotic found in Canadian soil targets bacteria that causes tuberculosis »"
+ ],
+ "index": "/home/runner/work/daily-briefing/daily-briefing/output/2026-12-17/index.html",
+ "exit_code": 1
+}

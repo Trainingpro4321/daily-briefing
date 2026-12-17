@@ -1,0 +1,90 @@
+{
+ "briefing_id": "ia",
+ "date": "2026-12-17T05:32:49.750019+00:00",
+ "articles": 24,
+ "article_ids": [
+  "0c82aba41611",
+  "59439b35399e",
+  "f66132fca295",
+  "578819d0083c",
+  "37f2d6fb367a",
+  "ab7ff3151f6a",
+  "7f98f0741a24",
+  "faa0c20b17c3",
+  "8173df42b08e",
+  "8d8f4bdefa97",
+  "d6b15bd4c628",
+  "47cfb2afdcb5",
+  "c13fd1e3416f",
+  "c2c617c8ca26",
+  "4d4a97681b46",
+  "8ee5144ad9cf",
+  "576d1629e8c7",
+  "713b7c57e8cf",
+  "1e966d1e2416",
+  "997c73f8383d",
+  "fdbdcb785a9c",
+  "f823bdc24180",
+  "12f2b2d6b782",
+  "99e4739a0705"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 5,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 16279,
+ "title_only_dropped": 1,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1572,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 29 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Les tarifs API sont identiques à GPT-6.2 Astra, avec des limites d'usage triplées pour les abonnements . » — source [8] ne mentionne pas les tarifs API identiques à GPT-6.2 Astra ni les limites d'usage triplées",
+   "« Les inscriptions en informatique dans les collèges américains ont chuté de près de 20 % depuis leur pic de 202 » — source [9] ne mentionne pas les inscriptions en informatique dans les collèges américains"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 520.6,
+ "prompt_tokens": 14160,
+ "completion_tokens": 10984,
+ "words": 1324,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 163.00587419600015
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 121.62356760099965
+  }
+ ],
+ "quiet": false
+}

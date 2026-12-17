@@ -1,0 +1,89 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 1 signal(aux) faible(s), 3 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1276 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "21 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "8 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Bassora » absent des articles cités — Trois tankers ont été visés près de Bassora, dont un en feu, et quatre autres près d’Ormuz selon l’Iran  . [9, 20]",
+   "« Affaires » absent des articles cités — Son ministre des Affaires étrangères juge les sanctions vouées à l’échec  . [15]",
+   "« Affaires » absent des articles cités — Le ministre iranien des Affaires étrangères a visité trois pays africains dirigés par des juntes, jugés attrac [21]",
+   "« Bassora » absent des articles cités — Al Jazeera (média d’État) couvre en direct les attaques houthies, les interceptions saoudiennes et la hausse d [1, 9, 16]",
+   "« Affaires » absent des articles cités — Premium Times (indépendant) signale la visite du ministre iranien des Affaires étrangères dans trois pays afri [21, 23]",
+   "« Toronto » absent des articles cités — Al Jazeera (média d’État) rapporte le rejet iranien de la résolution canadienne aux droits humains à l’ONU, sa [1]",
+   "« Toronto » absent des articles cités — absent des articles du jour sur les accusations de Toronto ; IRNA et Tehran Times traitent d’autres sujets (Or [10, 15]",
+   "« Affaires » absent des articles cités — Le ministre iranien des Affaires étrangères a visité trois pays africains dirigés par des juntes, cherchant de [21]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "6 points de vue : african, arab_gulf, chinese, iranian, russian, western",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 34 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Une escalade militaire frappe le Golfe et la mer Rouge : les Houthis ont attaqué une centrale électrique à Jaz » — sources ne confirment pas que les Houthis ont visé les pétroliers à Djibouti, Bassora et Ormuz",
+   "« The Hindu (indépendant) confirme l’interception de deux missiles balistiques vers l’est du royaume ; Hindustan » — Hindustan Times ne lie pas l’escalade aux déclarations de Trump sur Xi",
+   "« Hindustan Times (indépendant) et The Hindu (indépendant, résumé) relaient l’avertissement de Carney et les lie » — The Hindu (résumé) ne relaie pas l’avertissement de Carney",
+   "« L’Iran et la Chine ont discuté du détroit d’Ormuz et des relations bilatérales, un levier potentiel sur les fl » — source n’évoque pas un « levier potentiel sur les flux pétroliers »",
+   "« La Somalie et le Qatar ont discuté de coopération sur le logement et les routes à Doha, signalant un engagemen » — source ne mentionne pas un « engagement du Golfe » comme signal"
+  ]
+ }
+]

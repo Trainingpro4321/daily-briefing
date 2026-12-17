@@ -1,0 +1,108 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-17T05:17:21.739227+00:00",
+ "articles": 25,
+ "article_ids": [
+  "45136016379b",
+  "00536d211af7",
+  "fb0367271890",
+  "0dedde7014af",
+  "217ba3150832",
+  "1caf9770bdbe",
+  "e8fde54b95ea",
+  "4746a6fabf05",
+  "19b5b19473f5",
+  "d015b48c39e4",
+  "8fb8fc187075",
+  "4e178a301419",
+  "0f8668faa47f",
+  "113c1fb575a8",
+  "897a31a6d21a",
+  "411b49fd5da6",
+  "a3562ca343ab",
+  "0abecb8154c6",
+  "4d1142888f07",
+  "aea17eeaea00",
+  "a80614028a8a",
+  "6e7686390d96",
+  "924e5b05512f",
+  "2ffe525788d1",
+  "1e3a863ea9da"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 8,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 12431,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1659,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "warn",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (détail sans source) : IRIS² (UE) visé comme alternative à Starshield (militaire US) [19, titre seul].",
+  "phrase retirée (détail sans source) : Starlink obtient licence Syrie [21, titre seul].",
+  "phrase retirée (détail sans source) : AST SpaceMobile/AT&T démontrent un handoff voix satellite-terrestre vers FirstNet (réseau secours US) [24, tit",
+  "phrase retirée (détail sans source) : Lore Space (startup) annonce orbiteur Mars-1 100 % commercial pour 2028 [12, résumé] : premier pas vers explor"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 18 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Redshift z≈3,5 (∼1 milliard d’années après le Big Bang, lumière voyageant 12,6 milliards d’années) . » — le redshift z≈3,5 n’est pas indiqué dans les sources"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-ultra",
+ "elapsed_s": 928.0,
+ "prompt_tokens": 11599,
+ "completion_tokens": 4106,
+ "words": 1247,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "TruncatedAnswer: réponse tronquée : limite de 16000 jetons atteinte (749 mots reçus)",
+   "elapsed_s": 170.81518992799988
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "TruncatedAnswer: réponse tronquée : limite de 16000 jetons atteinte (106 mots reçus)",
+   "elapsed_s": 161.61318626399998
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 233.1705618970002
+  },
+  {
+   "model_id": "nemotron-ultra",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 114.31193362600015
+  }
+ ],
+ "quiet": false
+}
