@@ -1,0 +1,104 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 1 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1298 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "warn",
+  "detail": "1 paragraphe(s) de faits sans citation",
+  "items": [
+   "- **Occidental :** absent des articles du jour.\n- **Chinois :** absent des artic"
+  ]
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "4 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Affaires » absent des articles cités — Le secrétaire britannique aux Affaires étrangères se rend à Berlin pour une conférence avec des partenaires eu [5, 12, 13]",
+   "« Ormuz » absent des articles cités — Washington maintient un blocus naval sur les ports iraniens et le détroit ; Ormuz avait rouvert en juin avant  [5]",
+   "« Affaires » absent des articles cités — Le secrétaire britannique aux Affaires étrangères se rend à Berlin pour des entretiens avec des partenaires eu [5, 12, 24]",
+   "« Affaires » absent des articles cités — Le ministre iranien des Affaires étrangères déclare qu’aucun processus de négociation sérieux n’est en cours,  [13]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "warn",
+  "detail": "seulement 2 point(s) de vue cité(s)",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "3 correction(s) automatique(s)",
+  "items": [
+   "« Al Jazeera » remplacé par « الجزيرة » devant [5]",
+   "phrase retirée (nom « Affaires » absent du titre cité) : Le ministère britannique des Affaires étrangères cherche une résolution diplomatique du conflit et le rétablis",
+   "phrase retirée (nom « Affaires » absent du titre cité) : Les ministres des Affaires étrangères saoudien et allemand discutent de la sécurité et de la stabilité régiona"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "12 phrase(s) sur 35 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Al-Monitor , indépendant, souligne que les attaques iraniennes contre le shipping commercial ont perturbé une  » — les sources ne qualifient pas Al-Monitor ni Middle East Eye d'« indépendants »",
+   "« Al Jazeera , média d’État, et Gulf News , proche du pouvoir, rapportent le bilan record de huit tankers touché » — les sources ne s'auto-qualifient pas de « média d'État » ni de « proche du pouvoir »",
+   "« Mehr News , proche du pouvoir, revendique la destruction de deux tankers par des mines navales et présente l’a » — les sources ne s'auto-qualifient pas de « proche du pouvoir » ni de « média d'État »",
+   "« RT , média d’État, signale le naufrage d’un tanker lié à l’Arabie saoudite au large de Djibouti dans une attaq » — les sources ne s'auto-qualifient pas de « médias d'État » et RT ne traite pas de l'illégalité de la guerre US",
+   "« absent des articles du jour (Hindustan Times sur les tankers est marqué déjà envoyé et n’apporte pas de fait n » — la source [18] est citée et ne mentionne pas être « déjà envoyée »",
+   "« Al-Monitor , indépendant, présente le déplacement du secrétaire britannique aux Affaires étrangères comme une  » — les sources ne qualifient pas Al-Monitor ni The Guardian d'« indépendants »",
+   "« CGTN , média d’État, titre que le gouvernement britannique cherche une résolution diplomatique du conflit et l » — pour une source TITRE SEUL, seul le titre compte ; il ne mentionne ni CGTN ni « média d'État »",
+   "« Al Jazeera , média d’État, et الجزيرة arabe , média d’État, rapportent la visite à Berlin et la poursuite de l » — Al Jazeera anglais [1] ne rapporte pas la visite à Berlin ; les sources ne s'auto-qualifient pas de « médias d'État »",
+   "« IRNA , média d’État, cite le ministre iranien des Affaires étrangères selon qui aucun processus de négociation » — les sources ne s'auto-qualifient pas de « média d'État » ni d'« indépendant »",
+   "« RT et TASS , médias d’État, donnent la parole à Téhéran sur l’illégalité de la guerre américaine et l’appel au » — les sources ne s'auto-qualifient pas de « médias d'État » et RT [16] ne traite pas de l'appel aux soldats US",
+   "« Hindustan Times , indépendant, se limite à la condamnation des deux espions iraniens au Royaume-Uni, sans abor » — la source ne se qualifie pas d'« indépendant »",
+   "« AllAfrica et Africanews , indépendants, ne couvrent pas cette initiative diplomatique ; Africanews traite seul » — les sources ne se qualifient pas d'« indépendants »"
+  ]
+ }
+]

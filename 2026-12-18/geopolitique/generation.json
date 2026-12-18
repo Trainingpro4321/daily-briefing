@@ -1,0 +1,101 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-18T07:39:25.781644+00:00",
+ "articles": 25,
+ "article_ids": [
+  "a37a5712591a",
+  "3fd9847fe8e8",
+  "726380349e97",
+  "50793f155363",
+  "578d87b72969",
+  "00066367a214",
+  "115b3088f1f0",
+  "e4e65e0ae31e",
+  "a16269bc7a08",
+  "129b29461952",
+  "d611f1ba16f7",
+  "e490f34e1889",
+  "a789cb3e328f",
+  "8cbfd6ba03d1",
+  "50408c6a6081",
+  "5c897291e190",
+  "f3458397dde5",
+  "3b7ff84b1205",
+  "4cf151b4448d",
+  "12a76f1e715c",
+  "085a29d4282d",
+  "1beddde9b74e",
+  "166b7996662b",
+  "fa5a1e6d920b",
+  "d39adfd1390b"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 9,
+  "TITRE SEUL": 4
+ },
+ "estimated_prompt_tokens": 13440,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1823,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "warn",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "warn",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "« Al Jazeera » remplacé par « الجزيرة » devant [5]",
+  "phrase retirée (nom « Affaires » absent du titre cité) : Le ministère britannique des Affaires étrangères cherche une résolution diplomatique du conflit et le rétablis",
+  "phrase retirée (nom « Affaires » absent du titre cité) : Les ministres des Affaires étrangères saoudien et allemand discutent de la sécurité et de la stabilité régiona"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "12 phrase(s) sur 35 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Al-Monitor , indépendant, souligne que les attaques iraniennes contre le shipping commercial ont perturbé une  » — les sources ne qualifient pas Al-Monitor ni Middle East Eye d'« indépendants »",
+   "« Al Jazeera , média d’État, et Gulf News , proche du pouvoir, rapportent le bilan record de huit tankers touché » — les sources ne s'auto-qualifient pas de « média d'État » ni de « proche du pouvoir »",
+   "« Mehr News , proche du pouvoir, revendique la destruction de deux tankers par des mines navales et présente l’a » — les sources ne s'auto-qualifient pas de « proche du pouvoir » ni de « média d'État »",
+   "« RT , média d’État, signale le naufrage d’un tanker lié à l’Arabie saoudite au large de Djibouti dans une attaq » — les sources ne s'auto-qualifient pas de « médias d'État » et RT ne traite pas de l'illégalité de la guerre US",
+   "« absent des articles du jour (Hindustan Times sur les tankers est marqué déjà envoyé et n’apporte pas de fait n » — la source [18] est citée et ne mentionne pas être « déjà envoyée »",
+   "« Al-Monitor , indépendant, présente le déplacement du secrétaire britannique aux Affaires étrangères comme une  » — les sources ne qualifient pas Al-Monitor ni The Guardian d'« indépendants »",
+   "« CGTN , média d’État, titre que le gouvernement britannique cherche une résolution diplomatique du conflit et l » — pour une source TITRE SEUL, seul le titre compte ; il ne mentionne ni CGTN ni « média d'État »",
+   "« Al Jazeera , média d’État, et الجزيرة arabe , média d’État, rapportent la visite à Berlin et la poursuite de l » — Al Jazeera anglais [1] ne rapporte pas la visite à Berlin ; les sources ne s'auto-qualifient pas de « médias d'État »",
+   "« IRNA , média d’État, cite le ministre iranien des Affaires étrangères selon qui aucun processus de négociation » — les sources ne s'auto-qualifient pas de « média d'État » ni d'« indépendant »",
+   "« RT et TASS , médias d’État, donnent la parole à Téhéran sur l’illégalité de la guerre américaine et l’appel au » — les sources ne s'auto-qualifient pas de « médias d'État » et RT [16] ne traite pas de l'appel aux soldats US",
+   "« Hindustan Times , indépendant, se limite à la condamnation des deux espions iraniens au Royaume-Uni, sans abor » — la source ne se qualifie pas d'« indépendant »",
+   "« AllAfrica et Africanews , indépendants, ne couvrent pas cette initiative diplomatique ; Africanews traite seul » — les sources ne se qualifient pas d'« indépendants »"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 594.1,
+ "prompt_tokens": 12613,
+ "completion_tokens": 14660,
+ "words": 1298,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 171.56040962999998
+  }
+ ],
+ "quiet": false
+}
