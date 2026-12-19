@@ -1,0 +1,40 @@
+## 📌 L'essentiel
+
+Des données du congrès ASH montrent que les options après rechute d'un myélome sous CAR T anti-BCMA s'enrichissent d'anticorps bispécifiques et de nouvelles CAR T, avec de meilleures réponses quand le changement d'antigène intervient tôt [1]. Une étude internationale valide une « horloge vocale » par IA pour détecter le vieillissement cérébral et la démence à bas coût [12]. Un essai pilote brésilien teste la photobiomodulation pour les troubles neurocognitifs liés au VIH [9].
+
+## 🔎 Analyse
+
+### ▶ Rechute du myélome après thérapie CAR T : de nouvelles options de ciblage
+
+**Faits :** Lors du congrès ASH, des données sur 1 793 patients traités par cilta-cel (Carvykti), CAR T ciblant le BCMA, montrent une survie sans progression médiane de 9,2 mois [1]. Environ 60 % des patients en rechute reçoivent un anticorps bispécifique en ligne suivante, avec moins de 50 % de réponses objectives et une PFS sous six mois [1]. Le changement d'antigène (GPRC5D plutôt que BCMA) améliore la PFS chez les patients rechutant avant 12 mois (5,1 contre 1,6 mois, P=0,03) [1]. Les combinaisons de bispécifiques et les nouvelles CAR T reposent sur de très petits effectifs [1]. Données de congrès ; produits approuvés pour certains, investigational pour les nouvelles CAR T [1].
+
+**Analyse :** Le timing du changement d'antigène et l'état des lymphocytes T deviennent des critères de choix. Les preuves restent partielles pour les combinaisons et les secondes CAR T. Le statut réglementaire varie : cilta-cel et plusieurs bispécifiques sont autorisés ; arlocabtagene et tunlucabtagene sont en développement.
+
+**Monde / Afrique :** Ces thérapies coûtent très cher et exigent des infrastructures quasi absentes en Afrique subsaharienne. Des centres de référence en Afrique du Sud ou en Égypte pourraient, à terme, adapter ces séquences si les prix baissent et si des partenariats de transfert de technologie sont conclus.
+
+### ▶ Une « horloge vocale » par IA pour le vieillissement cérébral et la démence
+
+**Faits :** Une étude internationale parue dans Science Advances a analysé la parole de 2 928 locuteurs espagnols en Argentine, au Chili, en Colombie, au Mexique et au Pérou, incluant des adultes sains et des personnes atteintes de troubles cognitifs ou de démences [12]. Un modèle de machine learning estime l'âge chronologique à partir de centaines de caractéristiques vocales ; l'écart entre l'âge vocal et l'âge réel est lié à l'âge cérébral par imagerie, à des horloges épigénétiques (méthylation de l'ADN), aux performances cognitives et, chez les malades d'Alzheimer, au taux sanguin de p-tau217 [12]. Un autre outil d'IA détecte des signes de démence en moins d'une minute à partir de transcripts de parole [4]. Études observationnelles et développement technologique ; revue à pairs pour Science Advances et les revues citées [4, 12].
+
+**Analyse :** L'apport est un dépistage non invasif, distant et peu coûteux, susceptible de compléter des examens coûteux. La validité reste à confirmer hors des populations et langues étudiées, et l'outil n'est pas encore un diagnostic clinique autonome.
+
+**Monde / Afrique :** Dans des pays où les gériatres sont rares, un tel outil pourrait être déployé à distance pour le dépistage des troubles cognitifs et du vieillissement, sous réserve de validation dans les langues locales et d'un cadre de gouvernance des données de santé.
+
+### ▶ Photobiomodulation crânienne pour les troubles neurocognitifs liés au VIH : un protocole d'essai pilote
+
+**Faits :** Un protocole publié en prépublication sur medRxiv décrit un essai randomisé, en double insu, contre sham, portant sur 60 adultes vivant avec le VIH sous traitement antirétroviral, présentant des troubles cognitifs (MoCA ≤19) [9]. L'intervention utilise un casque de photobiomodulation transcrânienne (lumière proche infrarouge, 810 nm, 40 Hz) en 18 séances sur six semaines [9]. L'essai est enregistré au Brésil (ReBEC) et doit commencer en janvier 2027 à Recife [9]. Il s'agit d'une preuve de concept ; les résultats ne sont pas encore disponibles et l'étude n'est pas encore relue par les pairs [9]. Un conflit d'intérêts est déclaré avec le fabricant du dispositif [9].
+
+**Analyse :** Cette approche cible un besoin non satisfait : aucun traitement spécifique n'existe pour le trouble neurocognitif associé au VIH. Le statut de protocole et le petit effectif limitent la portée ; l'efficacité reste à démontrer.
+
+**Monde / Afrique :** Le VIH est une maladie prioritaire en Afrique subsaharienne. Un essai similaire pourrait y être pertinent pour évaluer une intervention peu coûteuse et non invasive, sous réserve de financement, d'approbation réglementaire locale et d'indépendance vis-à-vis du fabricant.
+
+## 📡 Signaux faibles
+
+- La Food and Drug Administration propose une règle pour accélérer les essais cliniques et nomme neuf entreprises pour un programme pilote [13].
+- Drug Discovery News annonce des nanoparticules lipidiques pour la prochaine génération de thérapies cellulaires [17].
+
+## 🎯 Recommandations
+
+- **Court terme :** Prioriser l'évaluation des anticorps bispécifiques après CAR T dans deux centres de référence africains (Afrique du Sud, Égypte) [1]. *À revoir si* : pas de baisse des prix ou pas de centre candidat.
+- **Moyen terme :** Lancer une validation clinique de l'IA vocale de dépistage de la démence dans deux pays africains, avec adaptation linguistique [12]. *À revoir si* : performances non équivalentes dans les langues locales.
+- **Long terme :** Financer des essais indépendants de photobiomodulation pour les troubles neurocognitifs liés au VIH en Afrique subsaharienne [9]. *À revoir si* : l'essai brésilien ne montre pas d'effet cognitif.

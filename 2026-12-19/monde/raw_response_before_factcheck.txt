@@ -1,0 +1,62 @@
+## 📌 L'essentiel
+
+L’Ukraine a de nouveau attaqué le pont de Crimée, sans dégâts critiques selon Moscou, tandis que trois trêves de fin d’année doivent s’appliquer et que l’armée russe a été portée à 1 552 700 hommes [1, 4, 7, 9]. L’ONU a adopté une résolution française organisant le retrait progressif de l’UNIFIL au Liban jusqu’à fin 2027, avec l’abstention de la Russie et de la Chine [3, 8]. À Washington, Trump annonce une future rencontre avec Kim Jong-un et conteste la citation chinoise sur Taïwan, alors que des puces Nvidia volées à Taïwan ont été retrouvées en Chine et aux États-Unis [2, 5, 6]. Neuf pays de l’UE demandent un renouveau du dialogue avec les États du Sahel [11, 17].
+
+## 🔎 Analyse
+
+### ▶ Ukraine-Russie : nouvelle frappe sur le pont de Crimée et trêves de Noël
+
+**Faits :** Des drones ukrainiens ont attaqué le pont reliant la Russie à la Crimée occupée, suspendant le trafic ferroviaire avant sa reprise ; Moscou affirme qu’aucun dégât critique n’a été causé et qu’aucun blessé n’est à déplorer [1, 4]. Poutine a signé un décret portant l’armée russe à 1 552 700 membres, cinquième augmentation de l’année portant le total des renforts à plus de 50 000 soldats depuis mars [9]. Trois cessez-le-feu courts sont prévus pour Noël, le Nouvel An et le Noël orthodoxe, après un échange de 3 404 combattants supervisé par des émissaires américains [7, 9]. Zelensky dit voir dans ces trêves une « bonne chance » pour un cessez-le-feu plus long, mais accuse Moscou de ne pas être prêt à une désescalade avant le printemps [9, 23, 24].
+
+**Analyse :** La répétition des attaques sur le pont montre que Kiev maintient son objectif stratégique d’isoler la Crimée. L’augmentation des effectifs russes et les frappes sur Zaporijia signalent que Moscou prépare un hiver dur, rendant les trêves fragiles. L’implication directe de responsables américains dans l’échange de prisonniers illustre le rôle central de Washington dans toute issue négociée.
+
+**Monde / Afrique :** La perturbation de la route maritime de la mer Noire, où dix-huit cargos ont été frappés en dix semaines, pèse sur les exportations de céréales ukrainiennes et pourrait faire monter les prix des denrées pour les pays africains importateurs nets [1].
+
+### ▶ Liban : l’ONU acte le retrait progressif de l’UNIFIL jusqu’en 2027
+
+**Faits :** Le Conseil de sécurité de l’ONU a adopté une résolution portée par la France autorisant la Finul à poursuivre quatre missions jusqu’à sa liquidation à la fin de 2027, avec treize voix favorables et l’abstention de la Russie et de la Chine [3, 8]. La force entame un retrait progressif à partir du 31 décembre ; le Conseil se donne jusqu’au 31 mars 2027 pour définir le soutien multilatéral futur au Liban [3, 12, 14, 15]. Le texte maintient le déminage, l’appui à la marine libanaise, l’information sur les événements au sud du Litani et les contacts entre armées libanaise et israélienne [3]. Le Hezbollah dénonce une résolution qui ne demande pas clairement le retrait des troupes israéliennes et juge qu’elle occulte l’occupation d’une partie du sud du Liban [3].
+
+**Analyse :** Ce vote acte la fin d’un mandat de près de cinquante ans sans résoudre le contentieux frontalier entre Israël et le Liban, ni le désarmement du Hezbollah, condition posée par Israël pour son retrait [3, 8]. Le compromis français évite un vide sécuritaire immédiat mais reporte la question politique centrale.
+
+**Monde / Afrique :** De nombreux pays africains contribuent aux casques bleus de l’ONU ; la réduction de l’UNIFIL pourrait modifier les déploiements et les financements associés, bien qu’aucun article du jour ne précise quels contingents africains sont concernés.
+
+### ▶ Asie-Pacifique : ouverture vers la Corée du Nord, crispation sur Taïwan et vols de puces
+
+**Faits :** Donald Trump a déclaré qu’une rencontre avec Kim Jong-un serait programmée l’année prochaine, tout en menaçant de retirer les troupes américaines de Corée du Sud si Séoul ne paie pas davantage pour leur présence [2]. La Chine a attribué à Trump des propos sur Taïwan que le département d’État américain juge inexacts, affirmant que sa politique n’a pas changé [5]. Taïwan accuse Pékin de déformer les propos américains [5]. Des puces Nvidia avancées volées chez Foxconn à Taïwan ont été écoulées vers la Chine et Hong Kong ; deux Indiens ont été arrêtés aux États-Unis avec des puces d’une valeur de 200 millions de dollars [6].
+
+**Analyse :** La possible relance du dialogue Trump-Kim redessine les équilibres en Asie du Nord-Est, tandis que le désaccord sino-américain sur la formulation des propos de Trump montre la fragilité de la communication sur Taïwan. Les vols de puces illustrent la guerre technologique sous-jacente et les risques de transferts illicites vers la Chine.
+
+**Monde / Afrique :** La concurrence entre Washington et Pékin pour les technologies avancées et les alliances dans l’Indo-Pacifique se répercute sur les investissements chinois en Afrique et sur l’accès des pays africains aux équipements numériques, mais aucun article du jour ne quantifie ce lien.
+
+## 🧭 Lecture croisée des points de vue
+
+**Événement 1 : attaque du pont de Crimée et trêves en Ukraine**
+- **Occidental :** BBC rapporte l’attaque ukrainienne, les démentis russes sur les dégâts et les frappes sur navires marchands en mer Noire ; The Guardian souligne la dégradation des relations Europe-Russie [1, 13].
+- **Chinois :** South China Morning Post confirme l’attaque et la reprise du trafic ferroviaire ; CGTN relaie les propos de Zelensky sur une « bonne chance » de cessez-le-feu permanent [4, 24].
+- **Arabe et Golfe :** Al Jazeera met en avant la défense de l’invasion par Poutine au G20, le nouveau missile nucléaire, l’échange de 1 002 prisonniers et les trêves négociées par Trump [7].
+- **Iranien :** absent des articles du jour.
+- **Russe :** Meduza et The Insider traitent des répercussions occidentales (visas Schengen, sanctions visant l’ex-chancelier Schröder) plutôt que de l’attaque du pont elle-même [18, 25].
+- **Indien :** The Hindu détaille l’attaque par drones, l’augmentation de l’armée russe à 1 552 700 hommes et l’échange de 3 404 combattants supervisé par des émissaires américains [9].
+- **Africain :** absent des articles du jour.
+
+**Événement 2 : retrait de l’UNIFIL du Liban**
+- **Occidental :** Le Monde et BBC présentent la résolution française comme un compromis pour un retrait progressif et ordonné sur un an, avec treize voix pour et l’abstention de Moscou et Pékin ; Al-Monitor souligne le rôle des négociations avec les États-Unis [3, 8, 15].
+- **Chinois :** absent des articles du jour.
+- **Arabe et Golfe :** Al Jazeera annonce, titre seul, l’approbation du retrait de l’UNIFIL après près de cinquante ans ; détails non disponibles [22].
+- **Iranien :** absent des articles du jour.
+- **Russe :** absent des articles du jour.
+- **Indien :** The Hindu et Hindustan Times rapportent l’adoption de la résolution et le début du retrait le 31 décembre [12, 14].
+- **Africain :** absent des articles du jour.
+
+## 📡 Signaux faibles
+
+- Neuf pays de l’UE demandent un renouveau du dialogue avec l’Alliance des États du Sahel, contre l’isolement prôné par la France [11, 17].
+- La Russie porte son armée à 1 552 700 membres, cinquième augmentation de l’année, soit plus de 50 000 soldats supplémentaires depuis mars [9].
+- Des puces Nvidia haut de gamme sont volées à Taïwan et acheminées vers la Chine et Hong Kong, tandis que deux Indiens sont arrêtés aux États-Unis avec des puces d’une valeur de 200 millions de dollars [6].
+
+## 🎯 Recommandations
+
+- **Court terme :** Diversifier les sources d’approvisionnement en céréales et en engrais pour réduire l’exposition aux perturbations de la mer Noire liées à la guerre en Ukraine [1, 9]. *À revoir si* : les trêves de Noël et du Nouvel An tiennent et les exportations ukrainiennes reprennent normalement.
+- **Moyen terme :** Engager un dialogue diplomatique avec l’Alliance des États du Sahel pour préserver l’influence européenne face au retrait français et sécuriser les investissements [11, 17]. *À revoir si* : les juntes du Mali, du Burkina et du Niger conditionnent toute coopération à un départ complet des forces européennes.
+- **Long terme :** Réévaluer les dépendances technologiques aux puces avancées produites à Taïwan et renforcer la résilience des chaînes d’approvisionnement critiques [6]. *À revoir si* : les tensions entre les États-Unis et la Chine sur Taïwan s’apaisent et les ventes d’armes américaines à Taïwan sont débloquées.
+- **Moyen terme :** Soutenir le cadre multilatéral pour le Liban et préparer le retrait de l’UNIFIL sans créer de vide sécuritaire, en associant les contributeurs de casques bleus [3, 8]. *À revoir si* : Israël et le Hezbollah ne parviennent pas à un accord sur le désarmement et le retrait des troupes israéliennes.

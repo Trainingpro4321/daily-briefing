@@ -1,0 +1,85 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-19T06:19:58.162610+00:00",
+ "articles": 25,
+ "article_ids": [
+  "112960317f42",
+  "b99e73a03883",
+  "2342643da9e4",
+  "0e2a812e7e03",
+  "a1eaf7a91ec9",
+  "0724bb7635b9",
+  "bb5e09583d33",
+  "dfb2c7037466",
+  "3f695e3ca9c2",
+  "5de4573584ed",
+  "a6620e334fd1",
+  "75200b482c21",
+  "8a0f93637443",
+  "8391e9c580d0",
+  "8da2faa9150a",
+  "080f32015c49",
+  "0d674ff32d8e",
+  "4223c5fe1200",
+  "39ef830032cf",
+  "40a97fadfdac",
+  "0fd9a0f4d65f",
+  "0e0f29c2e499",
+  "b451e5a9d188",
+  "b8bcb94c1fb0",
+  "74ecf56118b7"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 9,
+  "TITRE SEUL": 5
+ },
+ "estimated_prompt_tokens": 12545,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1721,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "warn",
+  "attribution": "ok",
+  "points de vue": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 27 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« À Washington, Trump annonce une future rencontre avec Kim Jong-un et conteste la citation chinoise sur Taïwan, » — La source [5] attribue la contestation de la citation chinoise au département d'État américain, pas à Trump personnellem"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 422.2,
+ "prompt_tokens": 11853,
+ "completion_tokens": 14605,
+ "words": 1419,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 162.64824985199994
+  }
+ ],
+ "quiet": false
+}

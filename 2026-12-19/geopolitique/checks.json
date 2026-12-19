@@ -1,0 +1,92 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "26% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1314 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "17 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« Riyad » absent des articles cités — L'Allemagne affirme sa solidarité avec Riyad   ; l'E4+R4 condamne les frappes houthies  . [16, 20]",
+   "« 400 » sans source (ligne d'analyse) — Les Houthis ouvrent un front parallèle pressurisant les hubs d'exportation saoudiens (raffinerie de Jazan 400 "
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "warn",
+  "detail": "médias d'État cités sans être signalés",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "« Middle East Eye » remplacé par « Euronews » devant [17]"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "6 phrase(s) sur 33 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Khona & Co.) et trois dirigeants, plus des entités en Iran, Turquie, Chine, Pakistan, Oman, Émirats . » — Source [1] indique deux dirigeants pour Khona & Co (Harsh Jayant Lapsia et Jayant Laxmichand Lapsia), pas trois ; le tro",
+   "« Euronews et RFI rapportent les allégations iraniennes de minage et le rejet américain, sur la base des données » — Source [7] (RFI) traite des attaques houthies en Arabie saoudite, pas des allégations iraniennes de minage dans Hormuz n",
+   "« CGTN relaie la version iranienne (quatre pétroliers en feu, interception drone américain). » — Source [19] mentionne « multiple vessels » sans préciser le nombre « quatre ».",
+   "« Al Jazeera et Gulf News confirment l'incendie d'un pétrolier et la réunion de Berlin (E4+R4) pour la liberté d » — Le texte de Gulf News [3] fourni ne confirme pas explicitement l'incendie d'un pétrolier (il évoque des incidents mariti",
+   "« Middle East Eye liste les entités sanctionnées (indiennes, pakistanaises, turques) dans « Economic Outcast ». » — Le texte de Middle East Eye [4] fourni ne mentionne pas l'opération « Economic Outcast » (seule la source [1] la nomme).",
+   "« Iran International lie sanctions à l'échec des médiations et à l'affaire Srivastava. » — Le texte fourni de Iran International [9] ne mentionne pas les sanctions, se concentrant sur la médiation et l'affaire S"
+  ]
+ }
+]

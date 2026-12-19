@@ -1,0 +1,50 @@
+## 📌 L'essentiel
+
+L'Inde inaugure PRATHAM, son premier modèle d'IA militaire souverain, air-gapped et développé sous le programme iDEX ADITI 2.0 [1]. La Corée du Nord accélère sa doctrine de guerre par drones avec le soutien technologique de la Russie, tandis que Séoul renforce ses capacités counter-drone [3, 23]. La Colombie annonce un bouclier anti-drone avec l'Ukraine et envisage une production locale [2]. Un contrat de 500 millions de dollars pour des systèmes counter-drone de l'armée américaine est annoncé [20] ; détails non disponibles.
+
+## 🔎 Analyse
+
+### ▶ L'Inde se dote de PRATHAM, un LLM militaire souverain et air-gapped
+
+**Faits :** La présidente Droupadi Murmu a inauguré PRATHAM le 15 décembre 2026 lors des commémorations de Vijay Diwas. Il s'agit du premier « Sovereign Foundational Military Language Model » de l'armée indienne, un LLM de 10 milliards de paramètres utilisant une architecture Mixture-of-Experts, développé en environnement air-gapped sous l'initiative iDEX ADITI 2.0. Le projet, estimé à ₹50 crore, bénéficie de contributions égales du ministère de la Défense et de Neuralix AI. Il s'appuie sur la plateforme EKAM AI, qui compte plus de 3 000 utilisateurs actifs dans l'armée indienne. Les affirmations de performance (supériorité sur des modèles trois à dix fois plus gros sur certaines tâches) ne sont pas encore vérifiées indépendamment [1].
+
+**Analyse :** PRATHAM marque une rupture vers l'autonomie stratégique en intelligence artificielle militaire. En isolant le système de l'internet public, New Delhi cherche à protéger les données sensibles et à réduire sa dépendance aux plateformes étrangères. Reste à démontrer l'efficacité opérationnelle, la cybersécurité et l'intégration dans les systèmes de commandement. L'initiative illustre un modèle de partenariat public-privé avec des start-ups et des PME, plutôt qu'avec la seule recherche publique de défense.
+
+**Monde / Afrique :** Piste : un pays africain disposant d'un écosystème technologique naissant (Kenya, Nigeria, Afrique du Sud) pourrait s'inspirer du modèle iDEX/ADITI pour créer un hub civilo-militaire d'IA de défense. Cela suppose un financement public initial, des données d'entraînement propres et une infrastructure air-gapped, conditions rarement réunies aujourd'hui sur le continent.
+
+### ▶ La Corée du Nord accélère sa doctrine de guerre par drones avec le soutien de la Russie
+
+**Faits :** Depuis le renforcement de sa coopération militaire avec Moscou et l'envoi de brigades spéciales en Russie, Pyongyang a intégré les leçons de la guerre en Ukraine. Elle a exposé ses avancées lors de l'Unmanned Aeronautical Technology Development Exhibition en octobre 2026 et mené des exercices intégrant des drones en mars et septembre 2026. Ses arsenaux incluent des drones sous-marins et aériens (Haeil, Saetbyol-4, Saetbyol-9), des drones suicide de type Lancet (série Kumsong) et des drones de type Geran d'une portée potentiellement supérieure à 1 000 km. Moscou aurait offert cinq drones explosifs et un Geran-25 en septembre 2023, et Pyongyang aurait envoyé 12 000 travailleurs vers la zone économique d'Alabuga en novembre 2025, selon le renseignement ukrainien. La Corée du Sud a annoncé une politique drone et counter-drone en juin 2026 et créé un Defense Drone Headquarters en novembre 2026 [3]. Selon CGTN (média d'État chinois), plus de 400 unités auraient été formées au sein des forces sans équipage russes, leurs effectifs doublant en un an, d'après Gerasimov [23] ; détails non disponibles.
+
+**Analyse :** La Corée du Nord passe de quelques plates-formes haut de gamme à une logique de drones attritables et de frappes à haute-basse intensité, adaptée à la géographie de la péninsule. Ce transfert russo-nord-coréen illustre une prolifération de technologies de guerre par drones issue d'un conflit de haute intensité. Les affirmations sur la portée et les capacités restent des revendications nord-coréennes ou russes, non confirmées indépendamment.
+
+**Monde / Afrique :** Piste : la diffusion de drones bon marché et de longue portée vers des groupes armés ou des États africains (Sahel, Corne de l'Afrique, Grands Lacs) est un risque de prolifération à surveiller, notamment via des réseaux de transfert russo-nord-coréens ou iraniens. La transposition pour un pays africain passe par le renforcement de la surveillance des frontières aériennes et la coopération avec Séoul ou Washington sur le counter-drone, sous réserve d'un cadre juridique et de financements dédiés.
+
+### ▶ La Colombie s'allie à l'Ukraine pour un bouclier anti-drone
+
+**Faits :** Selon CGTN (média d'État chinois), le président colombien a eu un entretien téléphonique avec Volodymyr Zelenskyy et annoncé des progrès dans la coopération pour développer un bouclier anti-drone en Colombie, s'appuyant sur l'expertise et la technologie ukrainiennes, avec une éventuelle production locale. Les ministres de la Défense des deux pays doivent travailler sur l'initiative [2].
+
+**Analyse :** Il s'agit d'une première forme d'exportation de savoir-faire anti-drone issu du conflit en Ukraine vers l'Amérique du Sud. La revendication colombienne n'est pas encore confirmée de façon indépendante, et les détails techniques et financiers manquent. Cette coopération illustre la monétisation de l'expérience opérationnelle ukrainienne par des pays tiers.
+
+**Monde / Afrique :** Piste : un État africain confronté aux drones de groupes armés (Nigeria, Éthiopie, Burkina Faso) pourrait rechercher un partenariat similaire avec l'Ukraine ou d'autres pays engagés dans ce conflit. La condition est une volonté politique forte et un budget dédié, ainsi qu'une évaluation indépendante des systèmes proposés.
+
+### ▶ Le Japon révise sa stratégie de sécurité et mise sur la production de masse de drones
+
+**Faits :** Le Japon a révisé ses trois documents stratégiques de sécurité. Les dépenses liées à la sécurité devraient atteindre 3 % du PIB d'ici l'exercice 2031, avec un plan quinquennal de 66 300 milliards de yens (410 milliards de dollars), soit une hausse de 54 %. Tokyo vise une capacité de production de 80 000 drones par an d'ici 2030, d'abord pour un usage commercial, afin de se préparer à fabriquer des drones militaires en temps de guerre. Le pays entend porter à 75 % la part de ses armes produites nationalement et atteindre 1 000 milliards de yens (6,2 milliards de dollars) de ventes d'armes vers 2035. Une décision sur les sous-marins à propulsion nucléaire est attendue d'ici mars 2028 [12].
+
+**Analyse :** Le Japon opère un tournant historique de sa politique de défense, en misant sur les systèmes sans équipage et l'intelligence artificielle pour compenser ses contraintes démographiques et répondre à la Chine. La production de masse de drones en temps de paix pour un usage militaire en temps de guerre est une innovation doctrinale notable. Les critiques de Pékin et les tensions régionales restent fortes.
+
+**Monde / Afrique :** Piste : la planification budgétaire pluriannuelle et le développement d'équipements à double usage sont transposables pour un pays africain souhaitant structurer son industrie de défense. Cela suppose une stabilité macroéconomique et un cadre de passation de marchés transparent, des conditions rarement réunies actuellement.
+
+## 📡 Signaux faibles
+
+1. TIKR.com annonce qu'Ondas progresse de 9 % sur un contrat de 500 millions de dollars de l'armée américaine pour des systèmes counter-drone de son unité DZYNE ; détails non disponibles [20].
+2. Selon CGTN (média d'État chinois), plus de 400 unités auraient été formées au sein des forces sans équipage russes, leurs effectifs doublant en un an, d'après Gerasimov [23] ; détails non disponibles.
+3. The Economic Times rapporte que l'Inde lance un hub de fabrication de drones militaires à Kanpur, avec un investissement initial de 5 milliards de roupies ; l'importation représente encore 70 % de ses besoins en composants de propulsion [7].
+
+## 🎯 Recommandations
+
+- **Court terme :** Décider d'un programme national d'IA militaire souveraine, air-gapped, financé par le public et le privé [1] — enjeu : réduire la dépendance aux plateformes étrangères pour les données de défense. *À revoir si :* des benchmarks indépendants infirment les performances de PRATHAM.
+- **Moyen terme :** Négocier un partenariat anti-drone avec l'Ukraine pour un bouclier national et une production locale [2] — enjeu : protéger les infrastructures contre les drones de groupes armés. *À revoir si :* l'expertise n'est pas transférable ou les livraisons s'arrêtent.
+- **Long terme :** Investir dans une filière nationale de composants de drones (propulsion, capteurs, communications) pour briser la dépendance aux importations [7] — enjeu : garantir la disponibilité des systèmes sans équipage en cas de conflit. *À revoir si :* des capitaux patients se confirment ou des fournisseurs alternatifs émergent.
+- **Moyen terme :** Instaurer un mécanisme de contrôle des transferts de technologie drone entre la Russie, la Corée du Nord et les acteurs africains [3] — enjeu : éviter la prolifération de drones à longue portée vers des zones instables. *À revoir si :* des interceptions ou saisies de matériels nord-coréens sont signalées en Afrique.

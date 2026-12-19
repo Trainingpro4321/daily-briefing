@@ -1,0 +1,111 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-19T06:01:56.399838+00:00",
+ "articles": 25,
+ "article_ids": [
+  "5e56c9d892df",
+  "656c2fa9b555",
+  "3c0a77201d7e",
+  "55372e2ac405",
+  "57153dd85d9c",
+  "df6bd34ae885",
+  "6023baf20b9e",
+  "f5f5bcb7ddd0",
+  "abdb227411fb",
+  "07de60029f9e",
+  "a17a392df90f",
+  "01ab50542752",
+  "a2e71e911916",
+  "d215337a4230",
+  "d463ad5253e8",
+  "7b1a33d04723",
+  "571f1882fd8c",
+  "6a6c3ac4f942",
+  "df0ed47406a9",
+  "8c2d62855471",
+  "b78aa0481030",
+  "ae42bcfaa06a",
+  "df1766ed4f03",
+  "4635a601b3dc",
+  "c61c0a45dd47"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 10,
+  "TITRE SEUL": 3
+ },
+ "estimated_prompt_tokens": 13008,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1668,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "warn",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "« Middle East Eye » remplacé par « Euronews » devant [17]"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "6 phrase(s) sur 33 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Khona & Co.) et trois dirigeants, plus des entités en Iran, Turquie, Chine, Pakistan, Oman, Émirats . » — Source [1] indique deux dirigeants pour Khona & Co (Harsh Jayant Lapsia et Jayant Laxmichand Lapsia), pas trois ; le tro",
+   "« Euronews et RFI rapportent les allégations iraniennes de minage et le rejet américain, sur la base des données » — Source [7] (RFI) traite des attaques houthies en Arabie saoudite, pas des allégations iraniennes de minage dans Hormuz n",
+   "« CGTN relaie la version iranienne (quatre pétroliers en feu, interception drone américain). » — Source [19] mentionne « multiple vessels » sans préciser le nombre « quatre ».",
+   "« Al Jazeera et Gulf News confirment l'incendie d'un pétrolier et la réunion de Berlin (E4+R4) pour la liberté d » — Le texte de Gulf News [3] fourni ne confirme pas explicitement l'incendie d'un pétrolier (il évoque des incidents mariti",
+   "« Middle East Eye liste les entités sanctionnées (indiennes, pakistanaises, turques) dans « Economic Outcast ». » — Le texte de Middle East Eye [4] fourni ne mentionne pas l'opération « Economic Outcast » (seule la source [1] la nomme).",
+   "« Iran International lie sanctions à l'échec des médiations et à l'affaire Srivastava. » — Le texte fourni de Iran International [9] ne mentionne pas les sanctions, se concentrant sur la médiation et l'affaire S"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-ultra",
+ "elapsed_s": 1081.8,
+ "prompt_tokens": 11908,
+ "completion_tokens": 8120,
+ "words": 1314,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 185.7549675849998
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 183.4951468679999
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 187.09242335499994
+  },
+  {
+   "model_id": "nemotron-ultra",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 178.71735694100016
+  }
+ ],
+ "quiet": false
+}

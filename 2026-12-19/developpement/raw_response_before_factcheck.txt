@@ -1,0 +1,30 @@
+## 📌 L'essentiel
+
+L'Inde et la Chine révisent leurs politiques rurales avec des résultats contrastés : l'emploi progresse en moyenne en Inde mais recule dans près de la moitié des panchayats en sécheresse, tandis que la Chine fait de la sécurité alimentaire une priorité face à El Niño. La pénurie d'eau pousse Mumbai à des restrictions et le Golfe à un modèle de financement du dessalement.
+
+## 🔎 Analyse
+
+### ▶ Lutte contre la pauvreté et sécurité alimentaire : Inde et Chine à la croisée des chemins
+
+**Faits :** En Inde, le programme VB-G RAM G est comparé à MGNREGA ; en Karnataka, 2 420 gram panchayats (43,8 %) ont enregistré moins de jours de travail, soit une perte estimée de ₹218,6 crore de salaires [1]. Le programme PMAY-G a augmenté le revenu mensuel des bénéficiaires de 29 % et fait passer l'usage des toilettes à domicile de 26 % à 51 % [4]. En Chine, la conférence annuelle sur le travail rural (CGTN [2]) a fait de la stabilité des approvisionnements en grain et de la prévention des catastrophes des priorités pour 2027, face à un fort El Niño [3], tout en réaffirmant la ligne rouge de 120 millions d'hectares de terres arables et la prolongation des contrats fonciers ruraux de 30 ans [2].
+
+**Analyse :** Les filets de sécurité rurale peuvent progresser en moyenne tout en laissant des territoires spécifiques en retrait, notamment en zone de sécheresse. L'accent chinois sur la sécurité alimentaire et la maîtrise de l'eau s'inscrit dans une logique de long terme, tandis que l'Inde teste l'intégration logement, assainissement et inclusion financière.
+
+**Monde / Afrique :** Piste : un pays comme l'Éthiopie ou le Kenya pourrait adapter une garantie d'emploi rural ciblée sur les zones arides, à condition de disposer d'un registre social fiable et de données désagrégées par unité administrative, afin d'éviter que les moyennes nationales masquent des exclusions locales.
+
+### ▶ Eau, infrastructures et financement : restrictions à Mumbai, modèle du Golfe et métro de Bogota
+
+**Faits :** Mumbai interdit l'usage d'eau potable pour la construction, le jardinage et le lavage de véhicules jusqu'à la prochaine mousson, après une réduction de 10 % en vigueur depuis mai 2026, en raison de prévisions de pluviométrie inférieure à la moyenne liées à El Niño et à l'IOD [8]. Le Golfe a développé un modèle de financement du dessalement associant capitaux privés et institutionnels, notamment des centres de données [9]. En Colombie, la ligne 1 du métro de Bogota, portée par un consortium chinois, affiche une mise en service prévue en mars 2028 [11].
+
+**Analyse :** La pénurie d'eau devient un levier de restriction urbaine immédiate (Mumbai) et d'innovation financière (GCC), tandis que les infrastructures chinoises s'exportent avec des conditions de souveraineté et de données à surveiller.
+
+**Monde / Afrique :** Piste : des villes côtières africaines (Dakar, Lagos, Le Caire) pourraient s'inspirer du modèle de partenariat public-privé du Golfe pour le dessalement ou la réutilisation des eaux usées, à condition de garder le contrôle des actifs et des données. Le métro de Bogota illustre ce type de grand projet d'infrastructure chinoise en Afrique, avec les mêmes questions de dette et de transfert de technologie.
+
+## 📡 Signaux faibles
+
+Des parlementaires américains ont introduit un projet de loi pour restreindre les robots chinois dans les infrastructures critiques [19] ; détails non disponibles.
+
+## 🎯 Recommandations
+
+- **Court terme :** Engager une évaluation des garanties d'emploi rural dans les zones arides d'un pays africain, sur le modèle de l'Inde [1], pour éviter que les moyennes nationales ne masquent des exclusions locales. *À revoir si* : contradictions.
+- **Moyen terme :** Négocier un partenariat public-privé pour le dessalement ou la réutilisation des eaux usées dans une ville côtière africaine, sur le modèle du Golfe [9], avec garanties de souveraineté. *À revoir si* : retrait d'un bailleur, dette insoutenable.

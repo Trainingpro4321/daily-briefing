@@ -1,0 +1,93 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-19T06:27:00.404236+00:00",
+ "articles": 25,
+ "article_ids": [
+  "f3deb1dc76ea",
+  "80bf0ee9ffaf",
+  "f91745387655",
+  "fae28e42c08c",
+  "d887d5aae96d",
+  "ec6f62fed5d4",
+  "3a3bace21fb0",
+  "4fbcfff7e347",
+  "b7b845d3a5ad",
+  "f8f3c45b475b",
+  "f1bc40cef3a5",
+  "7563f1a472bc",
+  "0282cf992d07",
+  "f72aecdd5305",
+  "66c679743dee",
+  "cf3a88ab386d",
+  "276b7b6ecdc2",
+  "4bdce17af61c",
+  "e532eeaa96c4",
+  "b03c06829a16",
+  "1101d3516010",
+  "3a5945481ece",
+  "08ddd57ccac2",
+  "0f8f2f1ff858",
+  "decbe003e8a0"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 6,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 16071,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 24 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« SpaceX déplace son premier étage Starship sur le pas de tir floridien de LC-39A et prépare un vol d’essai le 2 » — Le vol du 20 décembre est depuis Starbase (Texas) avec Booster 23, pas depuis LC-39A (Floride) avec Booster 24",
+   "« Les observations reposent sur les spectres infrarouges de Webb et excluent d’autres explications comme les éto » — Les sources [4] et [6] ne mentionnent pas l'exclusion d'étoiles Wolf-Rayet ou d'un petit trou noir",
+   "« SpaceX a transféré le 18 décembre le premier étage Super Heavy Booster 24 sur le pas de tir LC-39A à Kennedy S » — La source [3] indique « early Thursday » et une arrivée le 12 décembre, pas explicitement le 18 décembre",
+   "« Aucun étage de la version V3 n’est encore retourné sur son pas de tir . » — La source [3] ne mentionne pas de « version V3 »",
+   "« La FAA a autorisé jusqu’à 44 lancements annuels depuis LC-39A et examine jusqu’à 76 depuis le complexe 37, dan » — La source [3] ne contient aucune information sur les autorisations FAA, le complexe 37 ou une limite de 120 lancements"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 456.7,
+ "prompt_tokens": 15173,
+ "completion_tokens": 13230,
+ "words": 1160,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 174.341182741
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 163.49768592700002
+  }
+ ],
+ "quiet": false
+}

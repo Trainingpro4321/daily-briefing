@@ -1,0 +1,80 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 2 signal(aux) faible(s), 3 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "770 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "6 articles cités sur 24",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 50 » — Environ 60 % des patients en rechute reçoivent un anticorps bispécifique en ligne suivante, avec moins de 50 % [1]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "3 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« MoCA » absent des articles cités — Un protocole publié en prépublication sur medRxiv décrit un essai randomisé, en double insu, contre sham, port [9]",
+   "« Food » absent des articles cités — La Food and Drug Administration propose une règle pour accélérer les essais cliniques et nomme neuf entreprise [13]",
+   "« Administration » absent des articles cités — La Food and Drug Administration propose une règle pour accélérer les essais cliniques et nomme neuf entreprise [13]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 19 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Des données du congrès ASH montrent que les options après rechute d'un myélome sous CAR T anti-BCMA s'enrichis » — source ne mentionne pas de nouvelles CAR T",
+   "« Une étude internationale valide une « horloge vocale » par IA pour détecter le vieillissement cérébral et la d » — source ne mentionne pas le coût bas",
+   "« Lors du congrès ASH, des données sur 1 793 patients traités par cilta-cel (Carvykti), CAR T ciblant le BCMA, m » — PFS de 9,2 mois pour 323 patients rechutés, pas 1 793 traités",
+   "« Les combinaisons de bispécifiques et les nouvelles CAR T reposent sur de très petits effectifs . » — source ne mentionne pas de nouvelles CAR T",
+   "« Données de congrès ; produits approuvés pour certains, investigational pour les nouvelles CAR T . » — source ne mentionne pas le statut de nouvelles CAR T"
+  ]
+ }
+]

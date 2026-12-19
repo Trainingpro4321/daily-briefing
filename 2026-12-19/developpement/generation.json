@@ -1,0 +1,82 @@
+{
+ "briefing_id": "developpement",
+ "date": "2026-12-19T06:51:53.433219+00:00",
+ "articles": 22,
+ "article_ids": [
+  "ada90cc50823",
+  "8d4b9c4ec3fd",
+  "f8f7a691bb93",
+  "8c85f7f6c2d1",
+  "5892d0da9ead",
+  "5e79b3982be7",
+  "48d31396f2cb",
+  "f744e08d2969",
+  "f1a51b672ccc",
+  "91388e64909f",
+  "40b1b360fff9",
+  "176240cacbb4",
+  "fed1c8147547",
+  "040ff7b80e38",
+  "ae62f225bff3",
+  "0a9a5510ee61",
+  "7b364baebe2a",
+  "49d8473b5337",
+  "0391c88a6d2e",
+  "57d71c162734",
+  "c5a2c1132df0",
+  "b8e2e8e22d17"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 2,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 11853,
+ "title_only_dropped": 3,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 740,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 7 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le programme PMAY-G a augmenté le revenu mensuel des bénéficiaires de 29 % et fait passer l'usage des toilette » — le texte indique une hausse de 10-11 % des dépenses de consommation, pas 29 % de revenu",
+   "« En Colombie, la ligne 1 du métro de Bogota, portée par un consortium chinois, affiche une mise en service prév » — la source ne donne pas de date de mise en service en mars 2028"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 288.6,
+ "prompt_tokens": 10733,
+ "completion_tokens": 10504,
+ "words": 588,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 162.7720915379996
+  }
+ ],
+ "quiet": false
+}

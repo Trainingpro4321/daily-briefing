@@ -1,0 +1,78 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "29% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1160 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "15 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "3 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 500 000 » — L’étage, d’environ 500 000 livres, subit des tests au sol et un chargement propergol visé vendredi, avant un p [3]",
+   "« 00 » — Le vol Starship 16 est programmé le 20 décembre à 21h00 GMT depuis Starbase, Texas, avec une fenêtre de 75 min [5]",
+   "« 19 » — Le vol Starship 16 est programmé le 20 décembre à 21h00 GMT depuis Starbase, Texas, avec une fenêtre de 75 min [5]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 24 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« SpaceX déplace son premier étage Starship sur le pas de tir floridien de LC-39A et prépare un vol d’essai le 2 » — Le vol du 20 décembre est depuis Starbase (Texas) avec Booster 23, pas depuis LC-39A (Floride) avec Booster 24",
+   "« Les observations reposent sur les spectres infrarouges de Webb et excluent d’autres explications comme les éto » — Les sources [4] et [6] ne mentionnent pas l'exclusion d'étoiles Wolf-Rayet ou d'un petit trou noir",
+   "« SpaceX a transféré le 18 décembre le premier étage Super Heavy Booster 24 sur le pas de tir LC-39A à Kennedy S » — La source [3] indique « early Thursday » et une arrivée le 12 décembre, pas explicitement le 18 décembre",
+   "« Aucun étage de la version V3 n’est encore retourné sur son pas de tir . » — La source [3] ne mentionne pas de « version V3 »",
+   "« La FAA a autorisé jusqu’à 44 lancements annuels depuis LC-39A et examine jusqu’à 76 depuis le complexe 37, dan » — La source [3] ne contient aucune information sur les autorisations FAA, le complexe 37 ou une limite de 120 lancements"
+  ]
+ }
+]

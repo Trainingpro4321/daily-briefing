@@ -1,0 +1,84 @@
+{
+ "briefing_id": "defense",
+ "date": "2026-12-19T06:38:19.413948+00:00",
+ "articles": 25,
+ "article_ids": [
+  "1fcc0fb64349",
+  "1a8a2a568a6e",
+  "eb2894d570a0",
+  "251d3b0c85eb",
+  "b4638cf8d094",
+  "a5890d62e795",
+  "1df1ed1e8662",
+  "5b356c10828d",
+  "1a79ff808a21",
+  "18dcbe8edd9d",
+  "13c1820a5c0c",
+  "73f32c3334a1",
+  "1951d2582e3b",
+  "32e647e5342e",
+  "7f089d06ba91",
+  "a783c99e2b65",
+  "43c657f591ad",
+  "df0dae9e6de8",
+  "1c2d20097cbe",
+  "8ab13ce8d77a",
+  "9fdc8746ac54",
+  "2f734cc20788",
+  "58de5074ba52",
+  "224fa68a288e",
+  "671c5e4cf1e3"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 13,
+  "RÉSUMÉ": 6,
+  "TITRE SEUL": 6
+ },
+ "estimated_prompt_tokens": 15996,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "ok"
+ },
+ "repairs": [
+  "phrase retirée (détail sans source) : Les dépenses liées à la sécurité devraient atteindre 3 % du PIB d'ici l'exercice 2031, avec un plan quinquenna"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "ok",
+  "detail": "12 phrases de faits vérifiées par nemotron-ultra : toutes soutenues",
+  "items": []
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 200.3,
+ "prompt_tokens": 14309,
+ "completion_tokens": 14592,
+ "words": 1376,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 172.1236544909998
+  }
+ ],
+ "quiet": false
+}
