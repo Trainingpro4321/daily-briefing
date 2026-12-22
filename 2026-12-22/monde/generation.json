@@ -1,0 +1,89 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-22T05:21:40.454952+00:00",
+ "articles": 25,
+ "article_ids": [
+  "52107c755ea5",
+  "823cb2eefa81",
+  "a3cedac32e94",
+  "d2281c995e37",
+  "c222cf6fa5ef",
+  "4627fdbea738",
+  "a66de18b7f60",
+  "fc6eb3e4c921",
+  "d57b13f1ee4e",
+  "077e3a302d28",
+  "d6e4631ee3af",
+  "1f3ea12b7684",
+  "73d25cc3dbd3",
+  "a1f67e2431e6",
+  "08bb37ec7745",
+  "a45af41454c0",
+  "95cfa896d12f",
+  "afde0b24cd76",
+  "cfd7a530aedf",
+  "fe0536d86bb6",
+  "2bc42ecd030e",
+  "d273f493dddc",
+  "7b44d8fafe6c",
+  "1c05ef68df6b",
+  "04cdf72654b2"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 12,
+  "TITRE SEUL": 3
+ },
+ "estimated_prompt_tokens": 11208,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1864,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 32 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le Conseil de sécurité de l’ONU a nommé Catherine Pollard secrétaire générale par intérim après onze échecs à  » — La source [2] indique que le Conseil a « recommandé » Pollard (sous réserve de ratification par l'AG), pas qu'il l'a « n",
+   "« À Gaza, le nouveau Premier ministre israélien Gadi Eisenkot rencontre le Board of Peace et Donald Trump tandis » — La source [3] précise qu'Eisenkot « will meet Trump » mardi (futur), l'affirmation utilise le présent « rencontre » comm",
+   "« Le ministre de la Défense Avigdor Lieberman a fixé un délai de trois mois pour ce désarmement, sous peine d’ac » — La source [3] ne mentionne pas Avigdor Lieberman, ni de délai de trois mois, ni la citation « par tous les moyens ».",
+   "« Israël conteste l’existence d’un blocus et affirme avoir laissé entrer plus de cent vingt mille tentes . » — La source [3] ne contient aucune déclaration israélienne contestant le blocus ni mentionnant 120 000 tentes.",
+   "« BBC détaille les frappes israéliennes à Gaza, la rencontre d’Eisenkot avec le Board of Peace et l’entrée symbo » — La source [3] (BBC) ne mentionne pas l'entrée de Jean-Noël Barrot à Gaza (couverte par les sources [7] et [12])."
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 393.2,
+ "prompt_tokens": 10634,
+ "completion_tokens": 14162,
+ "words": 1337,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 161.57175613100003
+  }
+ ],
+ "quiet": false
+}

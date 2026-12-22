@@ -1,0 +1,72 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "28% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "2 sujets, 1 signal(aux) faible(s), 2 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "527 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "8 articles cités sur 18",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "0 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« 15 » sans source (ligne d'analyse) — La Chine institutionalise une dépense sociale de masse dans son 15e plan quinquennal ; le Sénégal cherche à s'"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 12 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« En Chine, le réservoir de Quanmutang mobilise 10,243 milliards de yuans et 285 réservoirs interconnectés . » — chiffre d'investissement erroné (10,243 milliards au lieu de 10,243 milliards soit 10,243 milliard)"
+  ]
+ }
+]

@@ -1,0 +1,85 @@
+{
+ "briefing_id": "sante",
+ "date": "2026-12-22T05:41:27.674182+00:00",
+ "articles": 25,
+ "article_ids": [
+  "29f25cf4b867",
+  "2c5f1dbc0f1b",
+  "fb828354a717",
+  "385863aaa555",
+  "e47bea95d38f",
+  "62d13297dc9d",
+  "01a64524bd9b",
+  "8d0859d4bcc8",
+  "15e0b1077986",
+  "4c9d565df47f",
+  "f6da387d7b3f",
+  "6c60548c5273",
+  "7543899e568f",
+  "f911a62a980d",
+  "c22edf6447af",
+  "fafb3ea15cd9",
+  "edaf107ddc7d",
+  "6566b877f74d",
+  "d7885461b137",
+  "c11d3a9ab195",
+  "23aa07644a32",
+  "2734391ad18c",
+  "883926c41a96",
+  "7ec0ffe5aff2",
+  "f3dfa1a2a5c0"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 11,
+  "TITRE SEUL": 4
+ },
+ "estimated_prompt_tokens": 12352,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 946,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 10 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« La FDA a élargi l'éligibilité à l'essai clinique de l'interface cerveau-machine Connexus de Paradromics, désor » — la source [1] ne mentionne pas de première implantation humaine en juin 2026",
+   "« La première implantation humaine à long terme a eu lieu en juin 2026 à l'Université du Michigan . » — la source [1] ne mentionne pas de première implantation à long terme en juin 2026 à l'Université du Michigan"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 253.9,
+ "prompt_tokens": 11821,
+ "completion_tokens": 8843,
+ "words": 828,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 143.28182490899985
+  }
+ ],
+ "quiet": false
+}

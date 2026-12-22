@@ -1,0 +1,42 @@
+## 📌 L'essentiel
+
+SpaceX a lancé lundi son 16e Starship depuis le Texas et récupéré son propulseur Super Heavy sur la tour de lancement, une première étape vers la double récupération complète d’une fusée orbitale ; le vaisseau doit revenir mardi après avoir déployé 24 satellites Starlink V3 [2, 4]. Aux États-Unis, la coentreprise AT&T-T-Mobile-Verizon a choisi AST SpaceMobile comme premier partenaire direct-to-device satellitaire, faisant bondir l’action de plus de 16 % [1, 20]. La Chine a lancé le 32e lot de sa constellation Guowang, portant ce réseau rival de Starlink à 267 satellites [6, 8]. Aucun article du jour ne traite de l’Afrique.
+
+## 🔎 Analyse
+
+### ▶ Starship : SpaceX récupère le booster et tente la double récupération orbitale
+
+**Faits :** SpaceX a décollé lundi 21 décembre depuis Starbase, Texas, pour le 16e vol d’essai de Starship, après une annulation dimanche pour une fuite au sol [4, 5]. Le propulseur Super Heavy a été rattrapé par les bras mécaniques de la tour Mechazilla ; le vaisseau supérieur doit revenir mardi après avoir placé 24 satellites Starlink V3 sur une orbite basse à environ 275 km d’altitude [2, 4]. La fusée mesure 124 mètres. Il s’agit de la première tentative de récupération des deux étages sur un même vol orbital [4, 10]. La NASA dépend de Starship pour Artemis ; le transfert de propergol en orbite reste non résolu pour la Lune et Mars [2].
+
+**Analyse :** La réussite partielle valide la trajectoire vers une fusée entièrement et rapidement réutilisable, censée faire chuter le coût du lancement et soutenir la constellation Starlink V3 ainsi que les projets de centres de données orbitaux [2, 3]. SpaceX affiche un objectif de 10 000 lancements par an d’ici 2030, une projection de l’entreprise non encore réalisée [3]. La cadence actuelle reste loin de ce rythme, et la réutilisation complète n’est pas encore démontrée sur un seul vol.
+
+**Monde / Afrique :** Piste : un accès au lancement à bas coût pourrait réduire la barrière d’entrée pour les opérateurs de satellites de communication ciblant les zones rurales africaines, à condition que les régulateurs nationaux autorisent ces services et que des stations terriennes soient déployées localement.
+
+### ▶ AST SpaceMobile sélectionné par la coentreprise AT&T-T-Mobile-Verizon
+
+**Faits :** La coentreprise formée par AT&T, T-Mobile et Verizon a sélectionné AST SpaceMobile comme premier partenaire stratégique direct-to-device pour connecter des smartphones standards hors couverture cellulaire [1]. L’action AST SpaceMobile a gagné plus de 16 %, à 32,83 dollars [1]. L’entreprise dispose de 13 satellites en orbite, a démontré près de 100 Mbps directement vers des téléphones non modifiés, et vise un service commercial en 2027 sous réserve d’accords définitifs et d’approbations réglementaires [1, 19, 20].
+
+**Analyse :** Ce partenariat transforme un opérateur satellitaire en extension du cœur de réseau des opérateurs terrestres, sans nouveau matériel pour l’utilisateur. Il reste à concrétiser les accords définitifs et à lancer les satellites Block 2. C’est une menace directe pour Starlink sur le créneau du satellite-to-phone, qui contourne le besoin d’antenne dédiée.
+
+**Monde / Afrique :** Piste : ce modèle pourrait être transposable en Afrique pour couvrir les zones rurales sans antenne spécifique, sous réserve que les autorités de télécommunications attribuent le spectre nécessaire et autorisent les opérateurs étrangers à utiliser leurs fréquences.
+
+### ▶ Guowang : la Chine accélère sa constellation rivale de Starlink
+
+**Faits :** La Chine a lancé lundi neuf satellites Guowang supplémentaires depuis Wenchang, Hainan, sur une Long March 8A (14e vol de ce lanceur) [8]. La constellation compte désormais 267 satellites, tous construits par GalaxySpace pour ce lot ; l’entreprise a placé plus de 70 satellites en orbite au total [6, 8]. Chaque satellite pèse environ 695 kg. Le dépôt ITU porte sur 12 992 satellites ; la Chine doit en orbiter environ 1 300 (10 %) d’ici septembre 2029 pour conserver ses fréquences, soit plus de 100 lancements supplémentaires à neuf satellites par vol [8].
+
+**Analyse :** Pékin joue la montre contre les règles de l’Union internationale des télécommunications (UIT) pour verrouiller ses slots orbitaux et fréquences. Le rythme actuel est insuffisant pour l’échéance de 2029 sans montée en cadence des lancements. Cette course aux fréquences réduit l’espace spectrale disponible pour les autres constellations.
+
+**Monde / Afrique :** Piste : l’expansion de Guowang et de Qianfan offre aux pays africains une alternative non américaine pour l’internet par satellite, mais soulève des questions de souveraineté numérique et de dépendance vis-à-vis de la Chine pour les infrastructures critiques.
+
+## 📡 Signaux faibles
+
+- Le télescope James Webb publie une image du mois de l’amas NGC 602 dans le Petit Nuage de Magellan, prise avec l’instrument MIRI, montrant de jeunes étoiles de moins de 500 000 ans ; aucune publication scientifique n’est citée [9].
+- L’orbiteur Mars Odyssey de la NASA met fin à sa mission le 7 décembre 2026 après 25 ans, faute de propergol [7].
+- La constellation chinoise Qianfan doit achever son déploiement initial au premier semestre 2027 ; détails non disponibles [22].
+
+## 🎯 Recommandations
+
+- **Court terme :** Décider d’évaluer l’impact de la réutilisation totale de Starship sur les coûts de lancement et les calendriers concurrents [2, 4]. *À revoir si* : le vaisseau n’est pas récupéré mardi ou si le prochain vol glisse au-delà de janvier.
+- **Court terme :** Engager des discussions avec les opérateurs de télécoms sur le modèle direct-to-device d’AST SpaceMobile pour les zones rurales [1]. *À revoir si* : les accords définitifs ne sont pas signés ou si le service ne démarre pas en 2027.
+- **Moyen terme :** Anticiper dans les négociations de l’UIT et les autorisations nationales la montée en charge des constellations chinoises Guowang et Qianfan pour protéger fréquences et slots orbitaux [8, 22]. *À revoir si* : la Chine n’atteint pas environ 1 300 satellites d’ici septembre 2029.
+- **Long terme :** Positionner l’agence spatiale nationale ou les opérateurs sur des alliances avec des constellations LEO non américaines pour réduire la dépendance à un seul fournisseur d’accès par satellite [8, 1]. *À revoir si* : aucun cadre régulateur national n’autorise ces services d’ici 2028.

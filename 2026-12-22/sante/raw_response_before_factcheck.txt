@@ -1,0 +1,41 @@
+## 📌 L'essentiel
+
+La FDA a élargi l'éligibilité à l'essai clinique de l'interface cerveau-machine Connexus de Paradromics, désormais accessible à des personnes atteintes de SLA qui marchent encore ; une première implantation humaine a eu lieu en juin 2026 [1]. En Inde, upGrad investit 38 crore de roupies dans la start-up d'IA médicale Lymph Labs, sa première incursion dans la santé [2]. Aux États-Unis, un enfant atteint de drépanocytose déclare avoir été guéri par thérapie génique, tandis que le MIT publie une preuve de concept sur souris de nanoparticules lipidiques pour la dystrophie de Duchenne [7, 8].
+
+## 🔎 Analyse
+
+### ▶ Interface cerveau-machine : la FDA ouvre l'essai Connexus à des patients moins sévèrement atteints
+
+**Faits :** La FDA a élargi l'essai de Paradromics aux personnes atteintes de SLA ou d'autres troubles neurologiques même si elles marchent encore, supprimant l'exigence de fauteuil roulant et de paralysie des quatre membres [1]. L'essai évalue la sécurité et la faisabilité du dispositif Connexus, qui traduit l'activité neuronale du cortex moteur en parole, texte ou commandes informatiques via des électrodes sous le crâne, un émetteur thoracique et une IA externe. Il se déroule sur trois sites américains (UC Davis, Mass General Brigham, University of Michigan Health). La première implantation humaine à long terme a eu lieu en juin 2026 à l'Université du Michigan [1].
+
+**Analyse :** Essai clinique de phase précoce (sécurité/faisabilité), preuve de concept humaine en cours, non d'une application clinique validée ni d'un dispositif approuvé pour le marché. L'élargissement vise à intervenir plus tôt dans l'évolution des maladies neurodégénératives.
+
+**Monde / Afrique :** Piste : cette neurotechnologie pourrait concerner les séquelles d'AVC et la SLA, mais son coût, le besoin de neurochirurgie spécialisée et de suivi informatique rendent son déploiement en Afrique subsaharienne très limité à court terme. Elle ne devient transposable que dans quelques centres universitaires bien équipés (Afrique du Sud, Égypte, Kenya) et à condition d'une baisse drastique des coûts et d'une formation locale.
+
+### ▶ Intelligence artificielle médicale : upGrad entre au capital de Lymph Labs en Inde
+
+**Faits :** upGrad a investi 38 crore de roupies indiennes dans Lymph Labs, une start-up deep-tech développant une plateforme d'IA médicale pour les médecins indiens. C'est son premier investissement en capital-risque et son entrée dans la santé. La plateforme répond en langage naturel à des questions cliniques en s'appuyant sur des revues à comité de lecture, des essais cliniques et les recommandations de traitement indiennes, en citant ses sources [2].
+
+**Analyse :** Signal de marché et d'appropriation de l'IA par les systèmes de santé émergents, pas une avancée scientifique validée cliniquement. Aucune donnée sur la performance diagnostique, la taille d'échantillon ou le statut réglementaire (FDA, EMA ou autre) n'est fournie.
+
+**Monde / Afrique :** Piste : des plateformes d'aide à la décision clinique adossées aux recommandations nationales pourraient être transposables en Afrique pour soutenir les médecins généralistes confrontés au paludisme, à la tuberculose et au VIH, à condition d'intégrer les guides locaux de traitement et de fonctionner avec une connectivité limitée.
+
+### ▶ Thérapies géniques : guérison déclarée d'un enfant drépanocytaire et preuve de concept pour la Duchenne
+
+**Faits :** Un enfant de Baton Rouge atteint de drépanocytose a reçu une thérapie génique (infusion après chimiothérapie) le mois dernier et son équipe médicale déclare qu'il est guéri [7]. Parallèlement, des ingénieurs du MIT ont publié une étude sur souris montrant que des nanoparticules lipidiques délivrent de l'ARN à 70–90 % des fibres musculaires touchées par la dystrophie de Duchenne, restaurant jusqu'à 93 % de la force musculaire normale, via une microdystrophine ou un éditeur Cas9 [8, 12].
+
+**Analyse :** Le cas de l'enfant est une application clinique revendiquée, mais sans nom de produit, sans phase d'essai et sans publication dans une revue identifiée ; il s'agit d'un rapport isolé. L'étude du MIT est une preuve de concept animale (préclinique), non un essai clinique, et aucune autorisation réglementaire n'est mentionnée.
+
+**Monde / Afrique :** La drépanocytose est une maladie prioritaire en Afrique subsaharienne. Si la thérapie génique validée devient accessible, son coût et la nécessité d'une chimiothérapie conditionnante limiteront fortement son accès continental. La plateforme de nanoparticules lipidiques du MIT est transposable à d'autres maladies génétiques africaines uniquement si une capacité de production locale et des essais cliniques de phase I sur le continent sont développés.
+
+## 📡 Signaux faibles
+
+Nature annonce un nanorobot contrôlé par infrarouge ciblant la nucléoline pour l'immunothérapie mécanique des tumeurs solides [22] ; détails non disponibles.
+
+Down To Earth cite le chef de l'OMS estimant que la paix est essentielle pour mettre fin à Ebola en RDC [24] ; détails non disponibles.
+
+## 🎯 Recommandations
+
+- **Court terme :** décider d'évaluer le coût et l'éligibilité des interfaces cerveau-machine dans les centres de neurochirurgie universitaires africains (SLA, séquelles d'AVC) [1]. *À revoir si* : les coûts d'implantation et de suivi ne baissent pas.
+- **Moyen terme :** engager un partenariat avec des plateformes d'IA médicale adossées aux guides nationaux pour soutenir le diagnostic des maladies prioritaires (paludisme, tuberculose, VIH) [2]. *À revoir si* : aucune validation clinique indépendante n'est publiée.
+- **Long terme :** investir dans la production locale de nanoparticules lipidiques pour thérapies géniques ciblant les maladies prioritaires africaines [7, 8]. *À revoir si* : aucun essai clinique de phase I en Afrique ne démontre l'innocuité de ces plateformes.

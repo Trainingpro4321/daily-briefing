@@ -1,0 +1,82 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1348 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "20 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "2 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Washington » absent des articles cités — Bahreïn condamne les attaques houthises contre l’Arabie saoudite, tandis que Washington approuve une vente d’a [2, 9]",
+   "« Abou » absent des articles cités — IRNA   et  , média d’État, annoncent que Téhéran poursuivra Abou Dhabi devant le Conseil de sécurité et exiger [14, 19]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "warn",
+  "detail": "1 mention(s) interne(s) visible(s) par le lecteur",
+  "items": [
+   "- **Chinois :** CGTN [23], média d’État, titre seul sur la saisie par le ministère iranien des Affaires étrangères de l’aveu d’un conseiller"
+  ]
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "5 points de vue : arab_gulf, chinese, iranian, russian, western",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 26 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Des déclarations contradictoires circulent sur l’annulation d’une frappe israélienne contre l’Iran . » — Source [1] ne mentionne pas d’annulation de frappe israélienne ni de déclarations contradictoires à ce sujet",
+   "« The Indian Express détaille la revendication de l’IRGC, la localisation de la base et le contexte de la guerre » — Source [9] (Hindustan Times) ne relaie pas l’attaque contre la base koweïtienne ni les déclarations koweïtiennes ; elle "
+  ]
+ }
+]

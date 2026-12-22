@@ -1,0 +1,21 @@
+## 📌 L'essentiel
+La Chine consacre 12,4 trillion yuan (41,3 % de son budget) à l'éducation, la santé, le logement et la protection sociale en 2026 [5]. PIB annonce plus de 16,01 crore de branchements d'eau au robinet ruraux [11] ; détails non disponibles. Le média arabe شبكة يافا الإخبارique signale quatre protocoles d'accord égyptiens pour deux milliards de dollars de dessalement [12] ; détails non disponibles.
+
+## 🔎 Analyse
+
+### ▶ Eau et hydraulique : branchements, dessalement et gestion numérique
+**Faits :** À Chennai, l'usine de Nemmeli doit passer de 100 à 120-125 millions de litres par jour en janvier 2027 [1]. À Tambaram, l'approvisionnement tombe de 78 à 62 millions de litres par jour [7]. En Chine, le réservoir de Quanmutang mobilise 10,243 milliards de yuans et 285 réservoirs interconnectés [3]. IIT Madras met au point un dessalement compact faisant passer l'eau de mer de 36 000 ppm à 10-15 ppm [8].
+**Analyse :** La numérisation des réseaux et les unités de dessalement décentralisées visent à sécuriser l'eau face à des mousson défaillantes. Les échelles diffèrent : méga-projets chinois contre solutions locales indiennes.
+**Monde / Afrique :** Piste : le modèle sénégalais de puits ruraux (18 000 ménages visés [2]) et le dessalement pourraient être adaptés en Afrique de l'Ouest, à condition de sécuriser le financement et l'entretien.
+
+### ▶ Lutte contre la pauvreté : budgets sociaux chinois et coopération sino-sénégalaise
+**Faits :** La Chine alloue 12,4 trillion yuan (41,3 % des 30,01 trillion yuan du budget général) à l'éducation, la sécurité sociale, la santé et le logement en 2026, en hausse de 5,4 % [5]. Ce budget couvre 25 millions de familles avec jeunes enfants, 24 millions d'enfants d'âge préscolaire, près de 2 millions de personnes âgées handicapées et 44 millions de bénéficiaires d'aide de base [5]. Lors d'un symposium à Dakar le 16 décembre 2026, Pékin et Dakar prévoient de renforcer en 2027 la formation, l'emploi et la réduction de la pauvreté [2]. Les échanges sino-sénégalais ont atteint 4,884 milliards de dollars de janvier à octobre 2026 (+11,6 %) [2]. 85 % des autoroutes sénégalaises sont construites par des entreprises chinoises [2].
+**Analyse :** La Chine institutionalise une dépense sociale de masse dans son 15e plan quinquennal ; le Sénégal cherche à s'inspirer de ce modèle de développement communautaire.
+**Monde / Afrique :** Piste : pour l'Afrique, la transposition repose sur des transferts de compétences en formation et en hydraulique rurale, sous réserve de maîtriser la dette liée aux infrastructures chinoises.
+
+## 📡 Signaux faibles
+L'Inde relève son taux directeur de 50 points de base à 6 % le 4 décembre, avec une inflation alimentaire à 8,94 % et une inflation rurale à 6,63 %, ce qui pèse sur les ménages sans crédit bancaire [4].
+
+## 🎯 Recommandations
+- **Court terme :** Engager un dialogue avec Pékin sur le financement de forages ruraux et de petits dessalateurs, en conditionnant les prêts à des clauses de maintenance locale [2, 12]. *À revoir si* : les conditions de dette deviennent insoutenables.
+- **Moyen terme :** Créer un fonds public de subvention à l'eau potable ciblé sur les ménages ruraux, inspiré du budget livelihood chinois [5]. *À revoir si* : l'inflation alimentaire indienne dépasse 9 % et réduit les marges budgétaires [4].

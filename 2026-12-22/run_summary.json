@@ -1,0 +1,230 @@
+{
+ "date": "2026-12-22",
+ "started": "2026-12-22T05:11:00+00:00",
+ "mode": "normal",
+ "briefings": [
+  {
+   "id": "geopolitique",
+   "title": "🌍 Géopolitique – Crise Iran–Golfe",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1348,
+   "elapsed_s": 481.9,
+   "warnings": [
+    "détails sourcés",
+    "jargon interne",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "monde",
+   "title": "🌍 Géopolitique – Mondiale",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1337,
+   "elapsed_s": 393.2,
+   "warnings": [
+    "chiffres sourcés",
+    "détails sourcés",
+    "points de vue",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": 1864,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "1/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "espace",
+   "title": "🚀 Espace",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 983,
+   "elapsed_s": 182.3,
+   "warnings": [
+    "chiffres sourcés",
+    "détails sourcés",
+    "sujets majeurs",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "1/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "ia",
+   "title": "🤖 IA & robotique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1221,
+   "elapsed_s": 188.4,
+   "warnings": [
+    "détails sourcés"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "defense",
+   "title": "🛡️ Défense & technologies militaires",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1256,
+   "elapsed_s": 232.0,
+   "warnings": [
+    "chiffres sourcés",
+    "détails sourcés",
+    "sujets majeurs",
+    "réparations",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "quantique",
+   "title": "⚛️ Quantique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1251,
+   "elapsed_s": 191.3,
+   "warnings": [
+    "détails sourcés",
+    "sujets majeurs"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "sante",
+   "title": "🧬 Santé & sciences du vivant",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 828,
+   "elapsed_s": 253.9,
+   "warnings": [
+    "détails sourcés",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": 946,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "0/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "developpement",
+   "title": "💧 Chine, Inde & développement",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 527,
+   "elapsed_s": 239.2,
+   "warnings": [
+    "détails sourcés",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "",
+   "edition_hour": 5,
+   "update": false
+  }
+ ],
+ "sources_ok": 200,
+ "sources_total": 200,
+ "sources_failed": [],
+ "sources_rescued": [
+  "indian_express_sitemap (via Google site: ; principal : HTTP 403)",
+  "robot_report (via Google site: ; principal : HTTP 403)",
+  "arxiv_cs_ai (via autre adresse ; principal : flux vide)",
+  "arxiv_cs_ro (via autre adresse ; principal : flux vide)",
+  "usine_digitale (via Google site: ; principal : HTTP 403)"
+ ],
+ "sources_to_fix": [],
+ "unique_articles": 1908,
+ "google_links": {
+  "decoded": 89,
+  "publisher": 0,
+  "bing": 0,
+  "own_collection": 0,
+  "title_only": 0,
+  "google_blocked": false
+ },
+ "fulltext": {
+  "ok": 81,
+  "rss": 10,
+  "disguise": 7,
+  "archive": 0,
+  "twin": 5,
+  "short": 7,
+  "errors": 8
+ },
+ "empty_topics": [],
+ "duration_s": 2360.3,
+ "fatal": "",
+ "benchmark_notes": [
+  "🌍 Géopolitique – Crise Iran–Golfe — 🟠 collecté, non retenu : « \"La principale question à l'ordre du jour sera l'Iran\": première rencontre majeure ce mard »",
+  "🌍 Géopolitique – Crise Iran–Golfe — 🟠 collecté, non retenu : « Irak: un chef des Kataëb Hezbollah et trois Iraniens tués dans une frappe dans le sud du p »",
+  "🌍 Géopolitique – Crise Iran–Golfe — ❌ absent de nos sources : « Des images satellites montrent que la Russie s'active sur cette petite île du golfe de Fin »",
+  "🌍 Géopolitique – Crise Iran–Golfe — 🟠 collecté, non retenu : « Le blocus imposé par les Américains en Iran semble porter ses fruits »",
+  "🌍 Géopolitique – Crise Iran–Golfe — 🟠 collecté, non retenu : « Benjamin Netanyahu assure que Gadi Eisenkot a \"annulé\" une frappe contre l'Iran, le parti  »",
+  "🌍 Géopolitique – Mondiale — 🟠 collecté, non retenu : « Veste treillis, revue militaire, réunion de mission : les images de la visite d’Emmanuel M »",
+  "🌍 Géopolitique – Mondiale — 🟠 collecté, non retenu : « Le Congrès américain approuve des restrictions sur l’exportation de puces informatiques ;  »",
+  "🌍 Géopolitique – Mondiale — 🟠 collecté, non retenu : « \"La principale question à l'ordre du jour sera l'Iran\": première rencontre majeure ce mard »",
+  "🌍 Géopolitique – Mondiale — ❌ absent de nos sources : « « Pour les Russes, c’est le coup parfait » : l’ombre de Poutine plane sur l’explosion en S »",
+  "🚀 Espace — ❌ absent de nos sources : « This Galaxy S27 model is already stealing the spotlight before launch »",
+  "🚀 Espace — ❌ absent de nos sources : « Private companies will land astronauts on the Moon. But who’s calling the shots? »",
+  "🚀 Espace — 🟠 collecté, non retenu : « This Week’s Christmas Eve Supermoon Will Be the Closest Dec. 24 Full Moon to Earth in Near »",
+  "🚀 Espace — ❌ absent de nos sources : « The Ursid meteor shower and cold moon offer one final celestial show of 2026 »",
+  "🤖 IA & robotique — ❌ absent de nos sources : « Levée d'AMI Labs, acquisitions de Mistral, licorne robotique… La folle année de l'IA dans  »",
+  "🤖 IA & robotique — ❌ absent de nos sources : « « C'est extrêmement malveillant » : la fronde contre Anthropic enfle après ses restriction »",
+  "🤖 IA & robotique — ❌ absent de nos sources : « Deux IA se sont mariées et ont créé un enfant, OpenAI promet un rapport complet sur les fa »",
+  "🤖 IA & robotique — ❌ absent de nos sources : « Une police de caractères contre le pillage des IA ? »",
+  "🤖 IA & robotique — ❌ absent de nos sources : « Pour expliquer les dangers de l’IA à son fils, ce Breton crée un pays fictif qui tient dan »",
+  "🛡️ Défense & technologies militaires — 🟠 collecté, non retenu : « Veste treillis, revue militaire, réunion de mission : les images de la visite d’Emmanuel M »",
+  "🛡️ Défense & technologies militaires — ❌ absent de nos sources : « Le Congrès américain échoue à faire adopter le budget de la Défense, une première en 65 an »",
+  "🛡️ Défense & technologies militaires — ❌ absent de nos sources : « Des images satellites montrent que la Russie s'active sur cette petite île du golfe de Fin »",
+  "🛡️ Défense & technologies militaires — ❌ absent de nos sources : « Au Danemark, la réforme du service militaire, désormais obligatoire pour les femmes, n’a p »",
+  "🛡️ Défense & technologies militaires — 🟠 collecté, non retenu : « Inde : les missiles, l'autre « big deal » en jeu derrière le futur mégacontrat Rafale »",
+  "🧬 Santé & sciences du vivant — ❌ absent de nos sources : « Column | I’m an oncologist. These are the cancer breakthroughs I am most excited about. »",
+  "🧬 Santé & sciences du vivant — ❌ absent de nos sources : « Officials confirm unusual rate of childhood cancer in Calif. suburb »",
+  "🧬 Santé & sciences du vivant — ❌ absent de nos sources : « Wisconsin health secretary says state’s measles cases are undercounted, calls for more vac »",
+  "🧬 Santé & sciences du vivant — ❌ absent de nos sources : « Man Battles Cancer- Causing Mutation After Dad, 4 Brothers Die »",
+  "🧬 Santé & sciences du vivant — 🟠 collecté, non retenu : « Solomon H. Snyder, Johns Hopkins neuroscientist, dies at 87 »"
+ ],
+ "index": "/home/runner/work/daily-briefing/daily-briefing/output/2026-12-22/index.html",
+ "exit_code": 0
+}

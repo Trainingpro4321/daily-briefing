@@ -1,0 +1,75 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "29% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1251 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "15 articles cités sur 23",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "3 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« Royaume-Uni » absent des articles cités — Les autorités des États-Unis, du Royaume-Uni, d’Allemagne et d’Australie appellent à une migration précoce  . [7]",
+   "« MoU » absent des articles cités — L’Inde dévoile le 21 décembre sa première puce quantique conçue localement à Amaravati, avec 13 protocoles d’a [9]",
+   "« États-Unis » absent des articles cités — L’Inde dévoile le 21 décembre sa première puce quantique conçue localement à Amaravati, avec 13 protocoles d’a [9]",
+   "« 140 » sans source (ligne d'analyse) — Le contrat Pasqal-FPT est un produit commercial annoncé (communiqué de presse), pas encore un système installé"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[2] « Guest Post: Why Post-Quantum Cryptography Needs an AI Stress Test » (3 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "ok",
+  "detail": "20 phrases de faits vérifiées par nemotron-ultra : toutes soutenues",
+  "items": []
+ }
+]

@@ -1,0 +1,81 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-22T05:28:13.635326+00:00",
+ "articles": 23,
+ "article_ids": [
+  "1c45102e4216",
+  "4e1d83d6b63a",
+  "cbea2045cfda",
+  "31d809f140a2",
+  "15b26c79a535",
+  "b468886f54eb",
+  "ecc8963207ed",
+  "0d0799f6a38e",
+  "a579ce09ee5c",
+  "fb72a4488ef5",
+  "96ff0349f35e",
+  "83dd844b6007",
+  "ef6ab5d83d9e",
+  "fd558de5d91d",
+  "da2308f469b0",
+  "37bfb4e6eaa9",
+  "efde6c4ce2c8",
+  "8dce5360587d",
+  "2ae3ed7c02e8",
+  "473a0937aa38",
+  "dc5b80c11cf7",
+  "9af59162fec0",
+  "59865cf3b270"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 5,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 12529,
+ "title_only_dropped": 2,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 16 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« SpaceX a décollé lundi 21 décembre depuis Starbase, Texas, pour le 16e vol d’essai de Starship, après une annu » — « Starbase » non mentionné dans les sources [4] et [5] (seule une « base au Texas » est citée dans [5])"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 182.3,
+ "prompt_tokens": 12215,
+ "completion_tokens": 8054,
+ "words": 983,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 145.7837940039999
+  }
+ ],
+ "quiet": false
+}

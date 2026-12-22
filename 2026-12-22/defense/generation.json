@@ -1,0 +1,88 @@
+{
+ "briefing_id": "defense",
+ "date": "2026-12-22T05:34:24.396354+00:00",
+ "articles": 25,
+ "article_ids": [
+  "686a10cb10f9",
+  "8e2e918c8046",
+  "eb34859ed314",
+  "6450359a8259",
+  "83808882bc3f",
+  "312018ee764e",
+  "59611e96a29a",
+  "fecc2169218e",
+  "645f3f0dad2d",
+  "d346ca7c1452",
+  "75dc9d1e0434",
+  "517ded81fa60",
+  "75b93dde8cfb",
+  "a4bbfe49f35a",
+  "5cc0c35c6b78",
+  "47445f20f206",
+  "7c634d60ed5c",
+  "5e412f481c61",
+  "ec4390ec738b",
+  "250bb7558b97",
+  "45bee8744bbc",
+  "55eb4ef1da49",
+  "3b733c767afb",
+  "266ad6cd33a4",
+  "597c78af7b0a"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 6,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 12994,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Qaïda » absent du titre cité) : ClashReport affirme que l'Ukraine fournit des drones à des rebelles maliens alliés d'al-Qaïda, selon le Post ;"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 28 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Selon le média d'État chinois CGTN, qui relaie une déclaration de la force aérospatiale des Gardiens de la rév » — la source [4] ne mentionne pas que l'allégation n'est pas confirmée indépendamment",
+   "« Cela met fin à une série de 65 ans d'adoption ininterrompue . » — la source dit « appears poised to break » et non que la série est terminée",
+   "« Des troupes burundaises sont déployées en République démocratique du Congo aux côtés des forces gouvernemental » — la source [10] ne contient pas la date du 6 mars 2023 (texte coupé)"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 232.0,
+ "prompt_tokens": 12018,
+ "completion_tokens": 13570,
+ "words": 1256,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 182.03025334200015
+  }
+ ],
+ "quiet": false
+}

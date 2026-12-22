@@ -1,0 +1,76 @@
+{
+ "briefing_id": "developpement",
+ "date": "2026-12-22T05:45:41.624747+00:00",
+ "articles": 18,
+ "article_ids": [
+  "65d4b234f8e3",
+  "8d6bc3aeca45",
+  "df1b2313948f",
+  "f68f62f2bbae",
+  "bca781222f31",
+  "25c5aafbf564",
+  "45500fa71148",
+  "cb539abc4fdb",
+  "30dc803af084",
+  "508ccbf064c1",
+  "ddb1180107ba",
+  "47de95463366",
+  "87a9d98737e4",
+  "b5dda9caa008",
+  "71bdccdd35b7",
+  "c0bfa9f2caa1",
+  "94c812004d40",
+  "367ba0ce2b99"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 8,
+  "RÉSUMÉ": 2,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 10280,
+ "title_only_dropped": 7,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 12 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« En Chine, le réservoir de Quanmutang mobilise 10,243 milliards de yuans et 285 réservoirs interconnectés . » — chiffre d'investissement erroné (10,243 milliards au lieu de 10,243 milliards soit 10,243 milliard)"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 239.2,
+ "prompt_tokens": 9704,
+ "completion_tokens": 12135,
+ "words": 527,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 197.3171602399998
+  }
+ ],
+ "quiet": false
+}

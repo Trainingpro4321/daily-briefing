@@ -1,0 +1,89 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "31% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 1 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1337 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "19 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 10 » — Le nouveau Premier ministre israélien Gadi Eisenkot, en fonction depuis onze jours après avoir évincé Benjamin [3, 8, 11]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "6 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Kiev » absent des articles cités — En Ukraine, Kiev dit avoir stoppé le trafic ferroviaire vers la Crimée après des frappes sur le pont de Kertch [9]",
+   "« Kertch » absent des articles cités — En Ukraine, Kiev dit avoir stoppé le trafic ferroviaire vers la Crimée après des frappes sur le pont de Kertch [9]",
+   "« Affaires » absent des articles cités — Le ministre français Jean-Noël Barrot est entré brièvement à Gaza, première visite d’un ministre des Affaires  [7, 12]",
+   "« États-Unis » absent des articles cités — South China Morning Post   souligne l’impasse des grandes puissances, les coupes budgétaires des principaux do [4]",
+   "« Dabi » absent des articles cités — Al Jazeera   met en avant le refus du Royaume-Uni d’accepter la candidate émiratie Lana Nusseibeh en raison du [2]",
+   "« Casques » absent des articles cités — Emmanuel Macron souhaite créer une mission militaire au Liban pour remplacer les Casques bleus de l’ONU (UNIFI [18]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "warn",
+  "detail": "médias d'État cités sans être signalés",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 32 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le Conseil de sécurité de l’ONU a nommé Catherine Pollard secrétaire générale par intérim après onze échecs à  » — La source [2] indique que le Conseil a « recommandé » Pollard (sous réserve de ratification par l'AG), pas qu'il l'a « n",
+   "« À Gaza, le nouveau Premier ministre israélien Gadi Eisenkot rencontre le Board of Peace et Donald Trump tandis » — La source [3] précise qu'Eisenkot « will meet Trump » mardi (futur), l'affirmation utilise le présent « rencontre » comm",
+   "« Le ministre de la Défense Avigdor Lieberman a fixé un délai de trois mois pour ce désarmement, sous peine d’ac » — La source [3] ne mentionne pas Avigdor Lieberman, ni de délai de trois mois, ni la citation « par tous les moyens ».",
+   "« Israël conteste l’existence d’un blocus et affirme avoir laissé entrer plus de cent vingt mille tentes . » — La source [3] ne contient aucune déclaration israélienne contestant le blocus ni mentionnant 120 000 tentes.",
+   "« BBC détaille les frappes israéliennes à Gaza, la rencontre d’Eisenkot avec le Board of Peace et l’entrée symbo » — La source [3] (BBC) ne mentionne pas l'entrée de Jean-Noël Barrot à Gaza (couverte par les sources [7] et [12])."
+  ]
+ }
+]

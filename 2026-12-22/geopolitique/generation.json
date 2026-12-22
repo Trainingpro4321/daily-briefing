@@ -1,0 +1,91 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-22T05:13:38.584035+00:00",
+ "articles": 25,
+ "article_ids": [
+  "0965d44dad6e",
+  "333cc1ae5b98",
+  "f523b628f3d5",
+  "b308dde6d815",
+  "ed8789b00c0e",
+  "17a6a5fc397b",
+  "0d4ba4678fdd",
+  "48401c764b1d",
+  "091443e6da24",
+  "ead4d1d39130",
+  "fb55423e7d22",
+  "d4039057e0c5",
+  "d6f40f92d7fd",
+  "8e902dd943aa",
+  "d11541708638",
+  "37fa30b010d2",
+  "c9acca53df15",
+  "79e36261ee87",
+  "aba7cf473ed9",
+  "729e13a2a57c",
+  "39560a44fac1",
+  "188f5ce61088",
+  "2356eff2aed4",
+  "ac8d194ee243",
+  "0c0c9a9afd1a"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 12,
+  "TITRE SEUL": 3
+ },
+ "estimated_prompt_tokens": 10249,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "warn",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 26 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Des déclarations contradictoires circulent sur l’annulation d’une frappe israélienne contre l’Iran . » — Source [1] ne mentionne pas d’annulation de frappe israélienne ni de déclarations contradictoires à ce sujet",
+   "« The Indian Express détaille la revendication de l’IRGC, la localisation de la base et le contexte de la guerre » — Source [9] (Hindustan Times) ne relaie pas l’attaque contre la base koweïtienne ni les déclarations koweïtiennes ; elle "
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 481.9,
+ "prompt_tokens": 9781,
+ "completion_tokens": 13374,
+ "words": 1348,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "TruncatedAnswer: réponse tronquée : limite de 16000 jetons atteinte (573 mots reçus)",
+   "elapsed_s": 229.61138338900003
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 184.64201285699994
+  }
+ ],
+ "quiet": false
+}

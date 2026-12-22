@@ -1,0 +1,86 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "33% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 2 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1256 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "14 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 1 150 » — Le texte porte sur 1 150 milliards de dollars . [5]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Kertch » absent des articles cités — En Ukraine, Fire Point a testé des drones kamikazes avec des ogives conçues pour sectionner le pont de Kertch  [15]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[1] « A sweeping veterans bill heads to Trump’s desk | Defense News Weekly Full Episode 12.22.26 » (3 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (nom « Qaïda » absent du titre cité) : ClashReport affirme que l'Ukraine fournit des drones à des rebelles maliens alliés d'al-Qaïda, selon le Post ;"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 28 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Selon le média d'État chinois CGTN, qui relaie une déclaration de la force aérospatiale des Gardiens de la rév » — la source [4] ne mentionne pas que l'allégation n'est pas confirmée indépendamment",
+   "« Cela met fin à une série de 65 ans d'adoption ininterrompue . » — la source dit « appears poised to break » et non que la série est terminée",
+   "« Des troupes burundaises sont déployées en République démocratique du Congo aux côtés des forces gouvernemental » — la source [10] ne contient pas la date du 6 mars 2023 (texte coupé)"
+  ]
+ }
+]

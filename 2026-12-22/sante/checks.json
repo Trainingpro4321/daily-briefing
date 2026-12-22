@@ -1,0 +1,73 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "29% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 1 signal(aux) faible(s), 3 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "828 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "7 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« États-Unis » absent des articles cités — Aux États-Unis, un enfant atteint de drépanocytose déclare avoir été guéri par thérapie génique, tandis que le [7, 8]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 10 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« La FDA a élargi l'éligibilité à l'essai clinique de l'interface cerveau-machine Connexus de Paradromics, désor » — la source [1] ne mentionne pas de première implantation humaine en juin 2026",
+   "« La première implantation humaine à long terme a eu lieu en juin 2026 à l'Université du Michigan . » — la source [1] ne mentionne pas de première implantation à long terme en juin 2026 à l'Université du Michigan"
+  ]
+ }
+]
