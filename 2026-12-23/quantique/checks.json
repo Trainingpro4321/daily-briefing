@@ -1,0 +1,74 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "28% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s), 3 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1290 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "11 articles cités sur 22",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "2 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 48 411,44 » — Bitcoin a bondi de 8 % à 48 411,44 dollars selon Coin Metrics ; Zcash a grimpé de 22,27 % à 756,50 dollars . [2]",
+   "« 18 » — **Long terme :** Investir dans des partenariats de recherche sur les capteurs quantiques et les architectures  [3, 5, 7]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« Bâle » absent des articles cités — L'Université de Bâle a démontré qu'un laser peut modifier de façon permanente les surfaces de diamant pour aju [14]",
+   "« 18 » sans source (ligne d'analyse) — *À revoir si* : aucun accord de coopération n'est signé dans 18 mois."
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "ok",
+  "detail": "21 phrases de faits vérifiées par nemotron-ultra : toutes soutenues",
+  "items": []
+ }
+]

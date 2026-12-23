@@ -1,0 +1,83 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "31% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1427 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "19 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "angle africain",
+  "status": "warn",
+  "detail": "« aucun article/fait africain » répété 3 fois (une fois suffit)",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "7 points de vue : african, arab_gulf, chinese, indian, iranian, russian, western",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 27 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Dans le même temps, l’Iran a frappé une base américaine au Koweït en représailles à une frappe en Irak qui a t » — Les sources indiquent que l'Iran a revendiqué la frappe sur le Koweït comme réponse à une attaque US sur Jask, et non ex",
+   "« Al Jazeera , média d’État, souligne que Trump exclut une action immédiate contre l’Iran et évoque le retour de » — L'article Al Jazeera cite un sondage montrant la baisse de popularité d'Israël (42% contre 66%), ce qui ne constitue pas"
+  ]
+ }
+]

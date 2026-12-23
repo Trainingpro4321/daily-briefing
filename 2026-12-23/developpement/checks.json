@@ -1,0 +1,75 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "2 sujets, 1 signal(aux) faible(s), 2 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "549 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "4 articles cités sur 20",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« New » absent des articles cités — Le projet est présenté par New Delhi comme une réponse au méga-barrage chinois sur le Yarlung Tsangpo, en amon [2, 3]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[13] « Critically analyse the role of Panchayati Raj Institutions in ensuring the long-term susta » (3 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2/5 phrases contestées par nemotron-ultra — trop pour être fiable : rien retiré, à relire",
+  "items": [
+   "« La Chine passe d’un plan transitoire de lutte contre la pauvreté (achevé en 2025) à des mécanismes permanents  » — la source [1] ne mentionne pas le chiffre de « 160 comtés de l’ouest »",
+   "« La Chine instaure désormais des mécanismes réguliers et ciblés pour éviter les rechutes, avec un suivi numériq » — la source [1] ne mentionne pas le chiffre de « 160 comtés clés de l’ouest »"
+  ]
+ }
+]

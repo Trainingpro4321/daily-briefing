@@ -1,0 +1,93 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-23T05:32:26.165930+00:00",
+ "articles": 25,
+ "article_ids": [
+  "121e77b18a11",
+  "6e9fd7f7e5ef",
+  "153977180d2f",
+  "307acb7401a7",
+  "f3a99ce8ada6",
+  "f89cb80e2689",
+  "dffe4a943142",
+  "db36c0eed5a2",
+  "91705197cb86",
+  "7b06ccdb71aa",
+  "1398cec1c209",
+  "3d9eb9351b91",
+  "0958cfd38a45",
+  "24d37ed23cf0",
+  "b3a12702cf79",
+  "d9123f68decc",
+  "56e3e634443a",
+  "0fde95d46f18",
+  "daebf2d5043c",
+  "adb14501cebb",
+  "77e0613bf37d",
+  "7c7fb361a78b",
+  "73c7eda87bae",
+  "77f8586f4233",
+  "0756f48a875c"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 7,
+  "TITRE SEUL": 6
+ },
+ "estimated_prompt_tokens": 16866,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 21 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« SpaceX a réalisé la première récupération complète des deux étages d’un lanceur orbital avec Starship Flight 1 » — les sources [1,2,3] ne mentionnent pas le débit de 1 Tbps par satellite",
+   "« La Chine a testé un missile depuis un satellite (Shiyan-33), qualifié de « Sputnik moment » par un responsable » — la citation « Sputnik moment » vient d'un PDG de firme de défense (Even Rogers), pas d'un responsable gouvernemental amé",
+   "« Des astronomes ont identifié 352 trous noirs supermassifs radio-bruyants dans l’univers jeune, publiés dans Th » — la source [11] parle de 352 « candidats » (candidates), pas de trous noirs confirmés",
+   "« Un responsable de la défense américaine parle de « Sputnik moment » . » — Even Rogers est PDG d'une entreprise de défense, pas un « responsable de la défense américaine » (fonctionnaire)"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 414.5,
+ "prompt_tokens": 15764,
+ "completion_tokens": 11281,
+ "words": 1054,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 206.90418465999983
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 145.1088509399999
+  }
+ ],
+ "quiet": false
+}

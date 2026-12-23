@@ -1,0 +1,85 @@
+{
+ "briefing_id": "defense",
+ "date": "2026-12-23T05:44:42.399455+00:00",
+ "articles": 25,
+ "article_ids": [
+  "71b8e7191fc4",
+  "63596f577613",
+  "d5ff21df5d98",
+  "671620c7f311",
+  "ec5e91feae96",
+  "8cc382f487d4",
+  "2ec5aefe3f51",
+  "d94c6569491c",
+  "87e76cb1e64a",
+  "92082ba6bbcf",
+  "3b733c767afb",
+  "24e147f34676",
+  "fa3f3a359351",
+  "ad79b007553c",
+  "cb9e640db7dd",
+  "04874692b388",
+  "053bd0e80670",
+  "6623e571bb94",
+  "13957465b5d1",
+  "acc36e0d18f1",
+  "d9e38901ffb0",
+  "9eaa6b098cb0",
+  "df0799e9b0a4",
+  "d5e6f35c5837",
+  "bd6391a1a1b7"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 9,
+  "TITRE SEUL": 5
+ },
+ "estimated_prompt_tokens": 13191,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 21 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« En Afrique du Sud, le CSIR fait passer un radar embarqué sur drone aux essais de terrain . » — la source ne mentionne pas l'Afrique du Sud",
+   "« Le Danemark dépensera 8 milliards de couronnes danoises (1,1 milliard de dollars) de 2026 à 2035 pour renforce » — la source ne précise pas les domaines de coopération (production et maintenance de missiles), le texte est tronqué",
+   "« En Afrique du Sud, le CSIR fait passer un radar compact embarqué sur drone des tests de vol de février 2026 au » — la source ne mentionne pas l'Afrique du Sud"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 199.5,
+ "prompt_tokens": 12022,
+ "completion_tokens": 9320,
+ "words": 1260,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 145.4139594799999
+  }
+ ],
+ "quiet": false
+}

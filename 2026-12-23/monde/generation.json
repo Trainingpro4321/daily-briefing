@@ -1,0 +1,100 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-23T05:20:33.940395+00:00",
+ "articles": 25,
+ "article_ids": [
+  "de92621f382c",
+  "2aae759255d3",
+  "69f979f88ed8",
+  "dded12f9e01e",
+  "804d0bc51b7d",
+  "414fa7bb008c",
+  "ff99ccae21cc",
+  "ea2076cd63ad",
+  "a651a0b595a6",
+  "b314b8bd846c",
+  "49370240cfcf",
+  "c56009e7d12e",
+  "0ea0db09e1fc",
+  "d9040a6ed117",
+  "63c09453d57c",
+  "5a72cbe3f3ff",
+  "95eee4295bd6",
+  "5f01478dfaae",
+  "97e5e5afdd4e",
+  "a012027ce272",
+  "6c06da762dc4",
+  "732cf8b46c83",
+  "9391da12011d",
+  "97bad4066fad",
+  "41a682786896"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 10,
+  "TITRE SEUL": 4
+ },
+ "estimated_prompt_tokens": 15306,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 24 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le Conseil de sécurité de l'ONU, incapable de choisir un successeur à Antonio Guterres, nomme la Guyanienne Ca » — les sources indiquent que le Conseil « recommande » la nomination, pas qu'il « nomme » directement",
+   "« L'Union européenne « regrette » cette décision ; Ursula von der Leyen la qualifie de « préjudiciable » . » — la source attribue « préjudiciable » au Premier ministre néerlandais, pas à Ursula von der Leyen",
+   "« The Guardian (indépendant) met en avant la revendication non vérifiée de Zelenskyy, la dette insoutenable et l » — The Guardian rapporte les frappes russes sur Kyiv et Zaporijia, ne les passe pas sous silence",
+   "« The Hindu et Hindustan Times lient le missile FP-7 à la dette et au financement du FMI, en insistant sur le co » — The Hindu ne mentionne pas le FMI/dette, Hindustan Times ne mentionne pas le missile FP-7",
+   "« Des enquêteurs allemands surveillent l'implication de puissances étrangères derrière une tentative d'incendie  » — les sources [3] et [7] ne contiennent aucune information sur des enquêteurs allemands, une tentative d'incendie ou une e"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 712.2,
+ "prompt_tokens": 14452,
+ "completion_tokens": 11337,
+ "words": 1170,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 218.541839902
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "TruncatedAnswer: réponse tronquée : limite de 16000 jetons atteinte (1182 mots reçus)",
+   "elapsed_s": 223.1863778390001
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 132.48408210399998
+  }
+ ],
+ "quiet": false
+}

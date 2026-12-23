@@ -1,0 +1,64 @@
+## 📌 L'essentiel
+
+Donald Trump a déclaré qu’il n’avait « aucun plan immédiat » pour une nouvelle action contre l’Iran après sa rencontre avec le nouveau Premier ministre israélien Gadi Eisenkot [1, 8, 9, 11]. Dans le même temps, l’Iran a frappé une base américaine au Koweït en représailles à une frappe en Irak qui a tué trois Iraniens, tandis que le Parlement arabe condamnait ces attaques [2, 4, 6, 20]. Washington a par ailleurs notifié au Congrès une vente d’armement de 12 milliards de dollars à l’Arabie saoudite [7].
+
+## 🔎 Analyse
+
+### ▶ Trump et Eisenkot excluent pour l’instant une nouvelle action contre l’Iran
+
+**Faits :** Donald Trump a rencontré Gadi Eisenkot à Mar-a-Lago pour plus d’une heure et a déclaré qu’il n’y avait « aucun plan immédiat » d’action contre l’Iran, ajoutant que Téhéran allait « très mal » sur le plan militaire et économique [1, 8, 9, 11]. Il a aussi dit qu’Israël n’obtiendrait plus les 3,8 milliards de dollars d’aide militaire annuelle [8, 9]. Eisenkot a qualifié Trump de « meilleur ami d’Israël » et a fait de la prévention de l’arme nucléaire iranienne une priorité, évoquant la saisie de 440 kg d’uranium enrichi, tout en excluant un changement de régime à Téhéran [9]. Benjamin Netanyahu a appelé à de nouvelles frappes contre l’Iran [1, 11].
+
+**Analyse :** La rencontre marque une rupture tactique avec l’approche de Netanyahu : Washington privilégie la pression maximale sans reprise des combats majeurs, dix mois après des frappes conjointes qui avaient fermé le détroit d’Ormuz [9]. Cette désescalade affichée fragilise la dissuasion israélienne tout en offrant à Téhéran une fenêtre de répit, sous condition de « comportement » selon Trump [8].
+
+**Monde / Afrique :** Piste : une détente relative dans le Golfe pourrait stabiliser les prix de l’énergie et sécuriser les routes de transit utilisées par les importateurs africains, tandis qu’une reprise des tensions menacerait les approvisionnements en carburant et les investissements des pays du Golfe sur le continent. Aucun article du jour ne traite directement de l’impact africain.
+
+### ▶ Escalade militaire entre l’Iran, les États-Unis et leurs alliés dans le Golfe
+
+**Faits :** Une frappe de drone dans la province de Dhi Qar, en Irak, a tué au moins quatre personnes lundi, dont trois Iraniens selon le consulat d’Iran à Bassora ; Kataib Hezbollah accuse les États-Unis et Israël [2, 6]. En réponse, les Gardiens de la révolution iraniens ont tiré des missiles sol-sol sur le système Patriot de la base américaine d’Ali Al Salem, au Koweït, citant une attaque américaine contre la zone de Jask en Iran [2, 20]. L’Iran promet une « douloureuse vengeance » et dénonce un « terrorisme » américain [6, 14, 18]. Le Parlement arabe condamne les attaques iraniennes contre le Koweït et appelle le Conseil de sécurité de l’ONU à agir [4]. Le Yémen exprime sa solidarité avec le Koweït [5]. Les défenses saoudiennes ont intercepté un missile et des drones houthis visant l’Est du royaume, Riyad et l’ouest [3].
+
+**Analyse :** Téhéran change ses règles d’engagement en répondant rapidement contre des installations américaines, ce qui augmente le risque de confrontation directe dans le Golfe et fragilise la sécurité maritime [2]. Les accusations non vérifiées sur l’explosion de voiture à Téhéran montrent la difficulté d’attribuer les responsabilités dans un environnement de guerre de l’ombre [2, 6].
+
+**Monde / Afrique :** Piste : toute fermeture du détroit d’Ormuz ou escalade en mer Rouge perturberait le transport maritime et ferait grimper les prix de l’énergie pour les pays africains importateurs, tout en exposant les diasporas africaines résidant dans les pays du Golfe. Aucun article du jour ne documente cet impact africain.
+
+### ▶ Renforcement de la défense saoudienne et contournement des sanctions technologiques
+
+**Faits :** Le département d’État américain a notifié au Congrès son intention de vendre à l’Arabie saoudite un système d’alerte précoce balistique et de communications par satellite pour 12 milliards de dollars, incluant satellites, stations de contrôle et unités de chiffrement [7]. Par ailleurs, des drones iraniens ayant attaqué des forces américaines dans le Golfe contenaient des puces Nvidia Jetson Orin et Jetson Thor, introduites en 2022 et 2025, acheminées via l’Asie du Sud-Est et la Chine malgré l’interdiction américaine de vente de puces à l’Iran depuis 1995 [12].
+
+**Analyse :** Cette vente d’armement confirme le soutien militaire américain à Ryad face aux menaces houthises et iraniennes, même si Trump réduit l’aide à Israël [8, 9]. La découverte de composants occidentaux dans les drones iraniens révèle les limites du régime de sanctions et la capacité de Téhéran à contourner les contrôles à l’aide de réseaux intermédiaires [12].
+
+**Monde / Afrique :** Piste : le renforcement militaire du Golfe pourrait rediriger une partie des investissements et des capacités de défense vers la région, au détriment d’autres partenariats, tandis que la prolifération de drones armés pose un risque pour la sécurité des installations africaines si ces technologies se diffusent. Aucun article du jour ne traite de ce volet africain.
+
+## 🧭 Lecture croisée des points de vue
+
+**Événement 1 : Rencontre Trump-Eisenkot et absence de plan immédiat contre l’Iran**
+
+- **Occidental :** The Guardian [9], indépendant, met l’accent sur la fin probable de l’aide militaire américaine à Israël et sur l’exclusion d’un changement de régime à Téhéran, sans détailler les divisions de la coalition israélienne.
+- **Chinois :** South China Morning Post [1], indépendant, rapporte les propos de Trump sur l’absence de plan immédiat et les liens chaleureux avec Eisenkot, sans analyser les réactions des capitales arabes.
+- **Arabe et Golfe :** Al Jazeera [8], média d’État, souligne que Trump exclut une action immédiate contre l’Iran et évoque le retour de territoires à la Syrie, tout en minimisant l’impopularité d’Israël aux États-Unis.
+- **Iranien :** absent des articles du jour.
+- **Russe :** absent des articles du jour.
+- **Indien :** The Hindu [11], indépendant, présente la rencontre comme un test de la nouvelle coalition d’Eisenkot et de la mise en œuvre du plan de paix pour Gaza, avec l’Iran en haut de l’agenda.
+- **Africain :** absent des articles du jour.
+
+**Événement 2 : Frappe en Irak et riposte iranienne sur la base américaine du Koweït**
+
+- **Occidental :** Euronews [2], indépendant, relate la frappe en Irak, la riposte iranienne et les accusations croisées sans pouvoir vérifier indépendamment les versions ; Le Figaro [6], indépendant, insiste sur la promesse de « douloureuse vengeance » de Mohsen Rezaï et l’accusation de terrorisme américain.
+- **Chinois :** absent des articles du jour.
+- **Arabe et Golfe :** Saudi Gazette [3], proche du pouvoir, et Asharq Al-Awsat [4], proche du pouvoir, rapportent les interceptions saoudiennes de missiles et drones houthis et la condamnation par le Parlement arabe des attaques iraniennes contre le Koweït, en appelant l’ONU à agir.
+- **Iranien :** Iran International [18], indépendant, relate la promesse de représailles des Gardiens de la révolution et la pression des durs pour une action militaire rapide, sans détailler les preuves de l’implication américaine.
+- **Russe :** TASS [19], média d’État, relate l’audition du chef du Pentagone au Sénat américain sur l’Iran, sans détail sur la frappe elle-même.
+- **Indien :** absent des articles du jour.
+- **Africain :** Africanews [20], indépendant, annonce la revendication iranienne d’une frappe de représailles contre une base américaine au Koweït.
+
+## 📡 Signaux faibles
+
+- La fermeture du détroit d’Ormuz, la sortie des Émirats arabes unis de l’Opep et les attaques contre les infrastructures du Golfe ont bouleversé les marchés pétroliers et gaziers en 2026 [16].
+- Des puces Nvidia américaines ont été retrouvées dans des drones iraniens ayant attaqué des forces américaines dans le Golfe, acheminées via l’Asie du Sud-Est et la Chine [12].
+- Un navire panaméen a été désactivé par un avion de guerre américain dans le Golfe d’Oman après avoir tenté de fuir les eaux régionales et d’enfreindre un blocus naval [13, 17].
+
+## 🎯 Recommandations
+
+- **Court terme :** Lancer une initiative de désescalade avec Téhéran et les capitales du Golfe pour protéger le détroit d’Ormuz, faute de plan américain d’action contre l’Iran [1, 8, 9]. *À revoir si* : une frappe iranienne contre une base américaine au Golfe est revendiquée [2, 20].
+- **Moyen terme :** Réévaluer les dépendances énergétiques et maritimes des pays africains importateurs face aux attaques sur les infrastructures du Golfe [16, 3, 10]. *À revoir si* : le détroit d’Ormuz est rouvert et les flux pétroliers se normalisent.
+- **Long terme :** Négocier un cadre régional de contrôle des composants à usage double avec les partenaires du Golfe et d’Asie pour endiguer le contournement des sanctions visant l’Iran [12]. *À revoir si* : de nouveaux composants occidentaux sont découverts dans des drones interceptés.
+- **Court terme :** Suspendre ou réorienter les investissements du Golfe en Afrique dans l’énergie et les ports si la tension persiste en mer Rouge et dans le Golfe [10, 3]. *À revoir si* : les attaques contre les infrastructures saoudiennes et yéménites cessent.

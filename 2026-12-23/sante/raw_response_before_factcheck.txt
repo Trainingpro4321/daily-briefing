@@ -1,0 +1,40 @@
+## 📌 L'essentiel
+
+La FDA a approuvé le CAR-T Zenddmya de Gilead pour le myélome multiple, au prix de 618 000 dollars, face à Carvykti [1, 5]. Une étude rétrospective associe ce type de thérapie à une bronchiectasie chez 8,5 % des patients [2]. Par ailleurs, Novo Nordisk demande l'approbation de l'etavopivat, un traitement oral de la drépanocytose, après un essai de phase 3 sur 385 participants [10].
+
+## 🔎 Analyse
+
+### ▶ Approbation du CAR-T anti-myelome et surveillance des complications pulmonaires
+
+**Faits :** La FDA a accordé une approbation accélérée à l'anito-cel (Zenddmya) de Gilead pour le myélome multiple chez les patients ayant reçu au moins trois traitements antérieurs. Prix affiché : 618 000 dollars. Une étude rétrospective portant sur 887 patients ayant reçu une thérapie CAR-T rapporte une bronchiectasie chez 8,5 % d'entre eux ; l'incidence à quatre ans est estimée à 9,1 %. L'étude montre une association, pas une causalité, et porte sur un seul centre [2].
+
+**Analyse :** Il s'agit d'une rupture thérapeutique majeure dans les cancers du sang, mais son déploiement est limité par un coût très élevé et par des complications immunologiques et infectieuses encore mal documentées après l'autorisation. L'approbation accélérée repose sur des preuves encore partielles.
+
+**Monde / Afrique :** Piste : aucun article ne mentionne d'essai ou de déploiement de ces thérapies en Afrique ; à 618 000 dollars le traitement, l'accès sur le continent reste exclu à court terme sans mécanisme de financement ou de transfert de technologie.
+
+### ▶ Demande d'approbation de l'etavopivat pour la drépanocytose
+
+**Faits :** Novo Nordisk a déposé une demande d'autorisation auprès de Santé Canada, après des dépôts aux États-Unis et en Europe. Les décisions sont attendues en 2027. L'essai de phase 3 a inclus 385 participants randomisés entre etavopivat et placebo pendant environ un an. L'etavopivat a réduit le taux annuel de crises vaso-occlusives (VOC) de 2,1 à 1,6 (baisse de 27 %), retardé la première crise et augmenté l'hémoglobine de 1,37 g/dL contre 0,01 g/dL à 52 semaines. Les résultats ont été présentés à la conférence ASH et doivent être publiés dans The Lancet [10].
+
+**Analyse :** C'est une preuve de concept clinique de phase 3 pour une thérapie orale modifiant la maladie, encore en attente de décision réglementaire. L'innovation réside dans l'activation de la pyruvate kinase des globules rouges pour réduire la drépanocytose.
+
+**Monde / Afrique :** La drépanocytose est une maladie prioritaire sur le continent. Si l'etavopivat est approuvé en 2027, son coût et son accès détermineront son impact. Piste : négocier dès maintenant des essais cliniques locaux et une tarification différenciée avec les autorités sanitaires africaines et l'entreprise, conditionné par les décisions réglementaires à venir.
+
+### ▶ Autorisation d'essai clinique pour une thérapie cellulaire du diabète sans immunosuppression
+
+**Faits :** La FDA a autorisé l'IND de SC451, un produit dérivé de cellules souches pluripotentes induites modifié génétiquement pour échapper au système immunitaire, destiné au diabète de type 1. L'essai de phase 1/2 doit inclure environ 12 adultes. Le critère principal est la variation du peptide C entre les jours 90 et 180. Une preuve de concept antérieure sur un seul patient, avec des cellules de donneur modifiées, a montré l'absence de réponse immunitaire à 12 semaines [6].
+
+**Analyse :** Il s'agit d'une approche disruptive visant à supprimer l'immunosuppression chronique après transplantation d'îlots, mais les données cliniques restent très préliminaires (un seul patient, dose faible).
+
+**Monde / Afrique :** Piste : aucune donnée africaine n'est disponible ; la transférabilité dépendra de la réussite de la phase 1/2 et de la capacité de production locale.
+
+## 📡 Signaux faibles
+
+- Le South China Morning Post rapporte des avancées chinoises dans les interfaces cerveau-machine, la plaçant en tête d'une course technologique ; détails non disponibles [15].
+- L'action Nanobiotix atteint un plancher de 150 séances malgré un financement de 21 millions de dollars ; détails non disponibles [22].
+
+## 🎯 Recommandations
+
+- **Court terme :** Ne pas inscrire immédiatement le nouveau CAR-T anti-myelome dans les programmes d'achat publics en raison de son prix (618 000 dollars) et du risque de bronchiectasie (8,5 %) [1, 2]. *À revoir si* : le prix baisse ou des données à long terme montrent un bénéfice supérieur aux thérapies existantes.
+- **Moyen terme :** Engager des discussions avec le laboratoire et les agences de santé (Canada, États-Unis, Europe) pour anticiper l'accès à l'etavopivat en Afrique via des essais cliniques locaux et une tarification adaptée à la drépanocytose [10]. *À revoir si* : les décisions réglementaires sont défavorables.
+- **Long terme :** Soutenir le développement de thérapies cellulaires sans immunosuppression pour le diabète et d'autres maladies, en partenariat avec des centres de recherche africains, une fois les résultats de phase 1/2 disponibles [6]. *À revoir si* : cet essai échoue à démontrer l'absence de réponse immunitaire.

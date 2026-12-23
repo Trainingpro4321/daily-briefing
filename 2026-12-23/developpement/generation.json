@@ -1,0 +1,79 @@
+{
+ "briefing_id": "developpement",
+ "date": "2026-12-23T06:09:43.302293+00:00",
+ "articles": 20,
+ "article_ids": [
+  "66de6fcd5339",
+  "64ce52451154",
+  "33a0d762ff17",
+  "8673c1866dd9",
+  "12d1481221f8",
+  "2ed2ef7f7b14",
+  "bcc86bd1cdfd",
+  "f9eec180c8ee",
+  "508ccbf064c1",
+  "15c1e79a5667",
+  "16fa9950cbff",
+  "9acf51130ca3",
+  "3496326307bb",
+  "f44a5d645476",
+  "6a546fc7d7fb",
+  "92ecf3903693",
+  "67f4f4c5fd85",
+  "96e48e0c29a8",
+  "e21dd8557fb6",
+  "80f43939ba89"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 2,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 11171,
+ "title_only_dropped": 5,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2/5 phrases contestées par nemotron-ultra — trop pour être fiable : rien retiré, à relire",
+  "items": [
+   "« La Chine passe d’un plan transitoire de lutte contre la pauvreté (achevé en 2025) à des mécanismes permanents  » — la source [1] ne mentionne pas le chiffre de « 160 comtés de l’ouest »",
+   "« La Chine instaure désormais des mécanismes réguliers et ciblés pour éviter les rechutes, avec un suivi numériq » — la source [1] ne mentionne pas le chiffre de « 160 comtés clés de l’ouest »"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 93.1,
+ "prompt_tokens": 9905,
+ "completion_tokens": 4673,
+ "words": 549,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 67.55788793600004
+  }
+ ],
+ "quiet": false
+}

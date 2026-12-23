@@ -1,0 +1,87 @@
+{
+ "briefing_id": "sante",
+ "date": "2026-12-23T05:59:53.098366+00:00",
+ "articles": 22,
+ "article_ids": [
+  "fd571559a502",
+  "9ce496a1cf1c",
+  "385863aaa555",
+  "966fc509d8e0",
+  "d41d329af2c3",
+  "4277df966fc4",
+  "15fd3150aaf3",
+  "0fccbef5716f",
+  "7a276cc9a89c",
+  "42a3ead465ee",
+  "f02bffc896e9",
+  "1b0c948c1684",
+  "43733575d925",
+  "309f42300c6b",
+  "f0dccb9088e9",
+  "bfb74d9a5971",
+  "07f533be1d02",
+  "b13f20c16ef4",
+  "bda95a53e536",
+  "c39a5330ede9",
+  "936b98b20bb1",
+  "6749dcca6c1b"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 3,
+  "TITRE SEUL": 9
+ },
+ "estimated_prompt_tokens": 12272,
+ "title_only_dropped": 3,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 912,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 8 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L'action Nanobiotix atteint un plancher de 150 séances malgré un financement de 21 millions de dollars ; détai » — le titre indique « enfonce » (brise un plancher), l'affirmation dit « atteint » ce qui change le sens"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 590.2,
+ "prompt_tokens": 12364,
+ "completion_tokens": 8141,
+ "words": 774,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 284.15718682700026
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 122.76008653100007
+  }
+ ],
+ "quiet": false
+}

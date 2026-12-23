@@ -1,0 +1,88 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 2 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1170 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "17 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 26 » — **Court terme :** Sécuriser les approvisionnements en céréales et engrais pour les pays dépendants de la mer N [3, 5]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "3 nom(s) absent(s) des articles cités, 2 chiffre(s) sans source",
+  "items": [
+   "« Nouvel » absent des articles cités — Les trois cessez-le-feux de 48 heures commencent à partir du 24 décembre, puis Nouvel An et Noël orthodoxe  . [5, 6]",
+   "« Moscou » absent des articles cités — Meduza   (indépendant) confirme seulement l'utilisation du FP-7 par l'Ukraine, sans réaction de Moscou ; TASS  [13, 18]",
+   "« Corne » absent des articles cités — La guerre au Soudan pourrait entraîner l'Éthiopie dans un conflit plus large et déstabiliser la Corne de l'Afr [21]",
+   "« 26 » sans source (ligne d'analyse) — *À revoir si* : la trêve de Noël tient au-delà du 26 décembre.",
+   "« 28 » sans source (ligne d'analyse) — *À revoir si* : Catherine Pollard est confirmée au-delà du 28 février."
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "5 points de vue : african, arab_gulf, chinese, russian, western",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 24 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le Conseil de sécurité de l'ONU, incapable de choisir un successeur à Antonio Guterres, nomme la Guyanienne Ca » — les sources indiquent que le Conseil « recommande » la nomination, pas qu'il « nomme » directement",
+   "« L'Union européenne « regrette » cette décision ; Ursula von der Leyen la qualifie de « préjudiciable » . » — la source attribue « préjudiciable » au Premier ministre néerlandais, pas à Ursula von der Leyen",
+   "« The Guardian (indépendant) met en avant la revendication non vérifiée de Zelenskyy, la dette insoutenable et l » — The Guardian rapporte les frappes russes sur Kyiv et Zaporijia, ne les passe pas sous silence",
+   "« The Hindu et Hindustan Times lient le missile FP-7 à la dette et au financement du FMI, en insistant sur le co » — The Hindu ne mentionne pas le FMI/dette, Hindustan Times ne mentionne pas le missile FP-7",
+   "« Des enquêteurs allemands surveillent l'implication de puissances étrangères derrière une tentative d'incendie  » — les sources [3] et [7] ne contiennent aucune information sur des enquêteurs allemands, une tentative d'incendie ou une e"
+  ]
+ }
+]

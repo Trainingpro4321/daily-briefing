@@ -1,0 +1,86 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-23T05:16:06.989159+00:00",
+ "articles": 25,
+ "article_ids": [
+  "1872dc654416",
+  "c36ff9e11bcb",
+  "e1a92eaa8154",
+  "705b36dddbff",
+  "f528b5d3605a",
+  "fb74fee16bdd",
+  "d0fb525fde0a",
+  "9ccbe5c9071f",
+  "e6d397d11fc6",
+  "0a3e76661714",
+  "6148e53a8951",
+  "b7f2bf675e16",
+  "54cbc872c54f",
+  "379f74c80a83",
+  "9252d23d275d",
+  "0566576d7171",
+  "ce481ba261e2",
+  "1cef64e08bbb",
+  "d34c743a5fc2",
+  "282abe8c65f4",
+  "28cf9b7147c3",
+  "d4be0d193201",
+  "54c77b24e23a",
+  "caa0a140114e",
+  "364ff9d51771"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 9,
+  "TITRE SEUL": 5
+ },
+ "estimated_prompt_tokens": 13389,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 27 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Dans le même temps, l’Iran a frappé une base américaine au Koweït en représailles à une frappe en Irak qui a t » — Les sources indiquent que l'Iran a revendiqué la frappe sur le Koweït comme réponse à une attaque US sur Jask, et non ex",
+   "« Al Jazeera , média d’État, souligne que Trump exclut une action immédiate contre l’Iran et évoque le retour de » — L'article Al Jazeera cite un sondage montrant la baisse de popularité d'Israël (42% contre 66%), ce qui ne constitue pas"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 266.9,
+ "prompt_tokens": 12494,
+ "completion_tokens": 12805,
+ "words": 1427,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 169.54863850499999
+  }
+ ],
+ "quiet": false
+}

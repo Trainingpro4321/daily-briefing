@@ -1,0 +1,69 @@
+# 🧬 Santé & sciences du vivant — mercredi 23 décembre 2026
+
+## 📌 L'essentiel
+
+La FDA a approuvé le CAR-T Zenddmya de Gilead pour le myélome multiple, au prix de 618 000 dollars, face à Carvykti [[STAT News](https://www.statnews.com/2026/12/22/gilead-cart-anito-cel-multiple-myeloma-zenddmya/?utm_campaign=rss), [STAT News 2](https://www.statnews.com/pharmalot/2026/12/22/gilead-zenddyma-approved-multiple-myeloma-gsk-pauses-trial-enrollment/?utm_campaign=rss)]. Une étude rétrospective associe ce type de thérapie à une bronchiectasie chez 8,5 % des patients [[EMJ](https://www.emjreviews.com/respiratory/news/bronchiectasis-common-after-car-t-cell-therapy-study-finds/)]. Par ailleurs, Novo Nordisk demande l'approbation de l'etavopivat, un traitement oral de la drépanocytose, après un essai de phase 3 sur 385 participants [[Sickle Cell Disease News](https://sicklecellanemianews.com/news/canadian-approval-sought-oral-therapy-sickle-cell-disease/)].
+
+## 🔎 Analyse
+
+### ▶ Approbation du CAR-T anti-myelome et surveillance des complications pulmonaires
+
+**Faits :** La FDA a accordé une approbation accélérée à l'anito-cel (Zenddmya) de Gilead pour le myélome multiple chez les patients ayant reçu au moins trois traitements antérieurs. Prix affiché : 618 000 dollars. Une étude rétrospective portant sur 887 patients ayant reçu une thérapie CAR-T rapporte une bronchiectasie chez 8,5 % d'entre eux ; l'incidence à quatre ans est estimée à 9,1 %. L'étude montre une association, pas une causalité, et porte sur un seul centre [[EMJ](https://www.emjreviews.com/respiratory/news/bronchiectasis-common-after-car-t-cell-therapy-study-finds/)].
+
+**Analyse :** Il s'agit d'une rupture thérapeutique majeure dans les cancers du sang, mais son déploiement est limité par un coût très élevé et par des complications immunologiques et infectieuses encore mal documentées après l'autorisation. L'approbation accélérée repose sur des preuves encore partielles.
+
+**Monde / Afrique :** Piste : aucun article ne mentionne d'essai ou de déploiement de ces thérapies en Afrique ; à 618 000 dollars le traitement, l'accès sur le continent reste exclu à court terme sans mécanisme de financement ou de transfert de technologie.
+
+### ▶ Demande d'approbation de l'etavopivat pour la drépanocytose
+
+**Faits :** Novo Nordisk a déposé une demande d'autorisation auprès de Santé Canada, après des dépôts aux États-Unis et en Europe. Les décisions sont attendues en 2027. L'essai de phase 3 a inclus 385 participants randomisés entre etavopivat et placebo pendant environ un an. L'etavopivat a réduit le taux annuel de crises vaso-occlusives (VOC) de 2,1 à 1,6 (baisse de 27 %), retardé la première crise et augmenté l'hémoglobine de 1,37 g/dL contre 0,01 g/dL à 52 semaines. Les résultats ont été présentés à la conférence ASH et doivent être publiés dans The Lancet [[Sickle Cell Disease News](https://sicklecellanemianews.com/news/canadian-approval-sought-oral-therapy-sickle-cell-disease/)].
+
+**Analyse :** C'est une preuve de concept clinique de phase 3 pour une thérapie orale modifiant la maladie, encore en attente de décision réglementaire. L'innovation réside dans l'activation de la pyruvate kinase des globules rouges pour réduire la drépanocytose.
+
+**Monde / Afrique :** La drépanocytose est une maladie prioritaire sur le continent. Si l'etavopivat est approuvé en 2027, son coût et son accès détermineront son impact. Piste : négocier dès maintenant des essais cliniques locaux et une tarification différenciée avec les autorités sanitaires africaines et l'entreprise, conditionné par les décisions réglementaires à venir.
+
+### ▶ Autorisation d'essai clinique pour une thérapie cellulaire du diabète sans immunosuppression
+
+**Faits :** La FDA a autorisé l'IND de SC451, un produit dérivé de cellules souches pluripotentes induites modifié génétiquement pour échapper au système immunitaire, destiné au diabète de type 1. L'essai de phase 1/2 doit inclure environ 12 adultes. Le critère principal est la variation du peptide C entre les jours 90 et 180. Une preuve de concept antérieure sur un seul patient, avec des cellules de donneur modifiées, a montré l'absence de réponse immunitaire à 12 semaines [[BioPharm International](https://www.biopharminternational.com/view/fda-clears-ind-for-sana-s-sc451-islet-cell-therapy-in-type-1-diabetes)].
+
+**Analyse :** Il s'agit d'une approche disruptive visant à supprimer l'immunosuppression chronique après transplantation d'îlots, mais les données cliniques restent très préliminaires (un seul patient, dose faible).
+
+**Monde / Afrique :** Piste : aucune donnée africaine n'est disponible ; la transférabilité dépendra de la réussite de la phase 1/2 et de la capacité de production locale.
+
+## 📡 Signaux faibles
+
+- Le South China Morning Post rapporte des avancées chinoises dans les interfaces cerveau-machine, la plaçant en tête d'une course technologique ; détails non disponibles [[South China Morning Post](https://news.google.com/rss/articles/CBMivgFBVV95cUxNTXRVQnRFZVYteTR6NlhENnphMzhfakR2azNWU2pXd0I1QU9VTmFrY1J2SEE2SVlBSWswRkpTM3VxcEpNWl9rMmpObUdxVG1jbkplVG9iajJvaE1kY0tLaUY5bEVDc3R6TGZnVUJ1clRDZ21hakczdFFuT1lLRFU3MFZieWFOTHV0OC1iem1pRTJNU2hlVFhWVzltdVpzenNZUExTMHdwcXV6MzAxT09ESUJaUk1QbExpWGxZbW9n?oc=5)].
+
+## 🎯 Recommandations
+
+- **Court terme :** Ne pas inscrire immédiatement le nouveau CAR-T anti-myelome dans les programmes d'achat publics en raison de son prix (618 000 dollars) et du risque de bronchiectasie (8,5 %) [[STAT News](https://www.statnews.com/2026/12/22/gilead-cart-anito-cel-multiple-myeloma-zenddmya/?utm_campaign=rss), [EMJ](https://www.emjreviews.com/respiratory/news/bronchiectasis-common-after-car-t-cell-therapy-study-finds/)]. *À revoir si* : le prix baisse ou des données à long terme montrent un bénéfice supérieur aux thérapies existantes.
+- **Moyen terme :** Engager des discussions avec le laboratoire et les agences de santé (Canada, États-Unis, Europe) pour anticiper l'accès à l'etavopivat en Afrique via des essais cliniques locaux et une tarification adaptée à la drépanocytose [[Sickle Cell Disease News](https://sicklecellanemianews.com/news/canadian-approval-sought-oral-therapy-sickle-cell-disease/)]. *À revoir si* : les décisions réglementaires sont défavorables.
+- **Long terme :** Soutenir le développement de thérapies cellulaires sans immunosuppression pour le diabète et d'autres maladies, en partenariat avec des centres de recherche africains, une fois les résultats de phase 1/2 disponibles [[BioPharm International](https://www.biopharminternational.com/view/fda-clears-ind-for-sana-s-sc451-islet-cell-therapy-in-type-1-diabetes)]. *À revoir si* : cet essai échoue à démontrer l'absence de réponse immunitaire.
+
+---
+_Synthèse générée automatiquement par une IA à partir des articles cités. Vérifiez les sources avant de citer un fait._
+
+## Sources
+
+1. **STAT News** (western, independent) — TEXTE COMPLET — [STAT+: FDA approves Gilead’s multiple myeloma cell therapy Zenddmya](https://www.statnews.com/2026/12/22/gilead-cart-anito-cel-multiple-myeloma-zenddmya/?utm_campaign=rss)
+2. **EMJ** (other, independent) — TEXTE COMPLET — [Bronchiectasis Common After CAR-T Cell Therapy, Study Finds](https://www.emjreviews.com/respiratory/news/bronchiectasis-common-after-car-t-cell-therapy-study-finds/)
+3. **Science et Vie** (western, independent) — TEXTE COMPLET — [Alzheimer : le vaccin contre la grippe à forte dose serait associé à un risque de diagnostic inférieur de 55 %, sans preuve pour autant d’un effet protecteur](https://www.science-et-vie.com/corps-et-sante/alzheimer-le-vaccin-contre-la-grippe-a-forte-dose-est-associe-a-un-risque-de-diagnostic-inferieur-de-55-sans-preuve-dun-effet-protecteur-266974.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown)
+4. **bioRxiv** (western, independent) — RÉSUMÉ — [Return to Childhood Memories? Hippocampal-vmPFC Reorganization Accompanies the Loss of Autobiographical Memory Recency in Alzheimer's Disease](https://www.biorxiv.org/content/10.64898/2026.12.19.775480v1?rss=1)
+5. **STAT News** (western, independent) — TEXTE COMPLET — [STAT+: Pharmalittle: We’re reading about a Gilead CAR-T approval, GSK pausing enrollment in ADC trials, and more](https://www.statnews.com/pharmalot/2026/12/22/gilead-zenddyma-approved-multiple-myeloma-gsk-pauses-trial-enrollment/?utm_campaign=rss)
+6. **BioPharm International** (other, independent) — TEXTE COMPLET — [FDA Clears IND for Sana's SC451 Islet Cell Therapy in Type 1 Diabetes](https://www.biopharminternational.com/view/fda-clears-ind-for-sana-s-sc451-islet-cell-therapy-in-type-1-diabetes)
+7. **medRxiv** (western, independent) — TEXTE COMPLET — [Robust cancer outcome prediction across tumor types with bulk gene expression embeddings](https://www.medrxiv.org/content/10.64898/2026.12.22.26371247v1?rss=1)
+8. **medRxiv** (western, independent) — TEXTE COMPLET — [Functional subsets of regulatory T cells predict the rate of cognitive decline in Alzheimer's disease](https://www.medrxiv.org/content/10.64898/2026.12.22.26371168v1?rss=1)
+9. **STAT News** (western, independent) — TEXTE COMPLET — [Opinion: Smokers barely get lung cancer screening — and it’s not their fault](https://www.statnews.com/2026/12/22/lung-cancer-screening-smokers-policy-research-efficacy-incentives/?utm_campaign=rss)
+10. **Sickle Cell Disease News** (other, independent) — TEXTE COMPLET — [Approval sought in Canada for oral sickle cell disease therapy](https://sicklecellanemianews.com/news/canadian-approval-sought-oral-therapy-sickle-cell-disease/)
+11. **bioRxiv** (western, independent) — RÉSUMÉ — [Low-frequency spike-phase coupling in the human amygdala and hippocampus tracks stimulus anxiogenicity](https://www.biorxiv.org/content/10.64898/2026.12.15.774415v1?rss=1)
+12. **Science et Vie** (western, independent) — TEXTE COMPLET — [Écrire à la main serait bon pour le cerveau : une étude norvégienne affirme que l’écriture au stylo et l’écriture cursive améliorent la mémoire et l’apprentissage](https://www.science-et-vie.com/cerveau-et-intelligence/ecrire-main-serait-bon-pour-le-cerveau-une-etude-norvegienne-affirme-que-lecriture-au-stylo-et-lecriture-cursive-ameliorent-la-memoire-et-lapprentissage-258556.html?utm_source=rss_feed&utm_medium=link&utm_campaign=unknown)
+13. **ScienceDaily** (western, independent) — RÉSUMÉ — [Stanford scientists discover a surprising seafood that may reverse signs of aging](https://www.sciencedaily.com/releases/2026/12/261221061308.htm)
+14. **WVU Medicine** (other, independent) — TITRE SEUL — [Two WVU Rockefeller Neuroscience Institute mental health facilities named among America’s best by Newsweek](https://news.google.com/rss/articles/CBMijAJBVV95cUxQdUpZeGE2MUM2UmxoMTNYa2dremlGbW5MVjFjbW96ejlrWlo1djhPd1R6dlFLbGJoOGpTcjZWZkpNUzdmZzR3cGZHdnpFTm12Sk9uVU1MeWp2ZlhXRWIzN29ONFlsY0h0bUJyVkJNVGtrRWhwdEQyeklpSVlRWUpVZkFfVlF1NklndkZYclotanVOMnFVanM4U1h1OWpZQl9QTFVvZGNWZm83X0xXa0hRREJleXMyZVJ0TmM1SThGVkNiSmhTU2l3WDhDeHptMWZtR0l5UXJUamROMVg2bG5ZWGNjUXdaT2JPc1ZxdUFpSEt1bGR6SzhpOHEwYlVMbTduYThrYml3cUFteXpj?oc=5)
+15. **South China Morning Post** (chinese, independent) — TITRE SEUL — [Biomedicine | China’s brain-computer interface gains put it ahead in tech race](https://news.google.com/rss/articles/CBMivgFBVV95cUxNTXRVQnRFZVYteTR6NlhENnphMzhfakR2azNWU2pXd0I1QU9VTmFrY1J2SEE2SVlBSWswRkpTM3VxcEpNWl9rMmpObUdxVG1jbkplVG9iajJvaE1kY0tLaUY5bEVDc3R6TGZnVUJ1clRDZ21hakczdFFuT1lLRFU3MFZieWFOTHV0OC1iem1pRTJNU2hlVFhWVzltdVpzenNZUExTMHdwcXV6MzAxT09ESUJaUk1QbExpWGxZbW9n?oc=5)
+16. **Yahoo** (other, independent) — TITRE SEUL — [How gene therapy could help an SD boy](https://news.google.com/rss/articles/CBMijgFBVV95cUxOUFc5bzlQcWdFa25Eeld3ejhLWkZEQ1RvZTNGQTNwOVBJcVNvTWpDdkQxNi1fZzZyQkdWeEpCU3JWM1EwSi00UkNPbDZlbkNVU2UwN0RxMTVWaFJ0QTloeHMwYnNNUkVocmxZc3RlRUxlODVOb1F0MGdKQ1dONGhLd3Z0SDdycU5SeVZyazh3?oc=5)
+17. **Nature** (western, independent) — TITRE SEUL — [A framework for building a sustainable ecosystem for medical AI implementation in healthcare institutes](https://news.google.com/rss/articles/CBMiX0FVX3lxTFA3TEhDYkpQRjI4NjN1Qm16RkVpdm5ZZEVhbzVfd1B4QXNGZy12eWNjUGc4MUhGbnEwU2cxOTZqWkFld1E1X09hZFJ6UnNkZlM5Ql90cFV5YXdFTTV6M2tF?oc=5)
+18. **Nature** (western, independent) — TITRE SEUL — [Schwann cells convert mechanical stress from nerve-invading cancer into pain](https://news.google.com/rss/articles/CBMiX0FVX3lxTE5kbWNqS0hIV2ZyS1VhY1pNbGxrdE8zVjZvT0Iwd0dqRXJRSS1jWk8ybERlekZwWWtKTlkxQjJ1VXE3TFhkNk9jUzc2d1p3Ymh3QjIxbFJwcEtBVkdFSGZN?oc=5)
+19. **BW Healthcare World** (other, independent) — TITRE SEUL — [Aarthi Scans Invests In Biocliq AI For AI Diagnostics](https://news.google.com/rss/articles/CBMipAFBVV95cUxONlpvOXNWVUZwcWZlVTgtbUZyWmlZQ3FTX2VTVDFWQnRGUVNqYnNnRGhVc1lFT0hvNEROZDBrRjBVSE1ZSWU0YmpZb3MzWlN2ZTJhM1oxVDFqQktOSmotV3NVZGtTOTZZQUpQY0kwWW5YNWZJZmw1T1NuaWFJSDYzcm56TFZiamlrWmtUZEtWNmpsRUxLeDdkdFluZkMyRmVCSENrWQ?oc=5)
+20. **FirstWord Pharma** (other, independent) — TITRE SEUL — [Insilico Medicine rolls out closed-loop AI drug discovery system, setting sights on cyclic peptides](https://news.google.com/rss/articles/CBMiU0FVX3lxTFB2ZFo4MVJnZ2x5ZU1Eell1bDktSUhGaVJRMFpGSndaeE1rWDdRUmMwUXUtRlhVUEUwNlk5OFRTRy1TbzktYnpCTGRjdVRUWUs3amc4?oc=5)
+21. **Rochester Institute of Technology** (other, independent) — TITRE SEUL — [RIT Research Minute: Stem Cell Therapy for Degenerative Disc Disease](https://news.google.com/rss/articles/CBMimgFBVV95cUxQNHpFLTZoTXlpcUxlVzFrTXZyTWlhbkRiYkpqRWhrc1IyM1FQakZIY3M4b2RfWjUwdHVBeGZ4X2dPRXROd2FfMjFlZlJYQ1NRSWJPcjRPQmlwYTJ1enNaTWgxenRfbHp0OXBYeEZQNTZ6V0tnX3drcDc2NFJwZk1pbkJzd1RvWWlLdzh0OHZtNkpFYjJBOGRaVGhR?oc=5)
+22. **Idéal Investisseur** (other, independent) — TITRE SEUL — [L'action Nanobiotix enfonce son plancher de 150 séances malgré 21 M$ de financement](https://www.ideal-investisseur.fr/actions-b/laction-nanobiotix-enfonce-son-plancher-de-150-seances-malgre-21-m-de-financement/32298.html)

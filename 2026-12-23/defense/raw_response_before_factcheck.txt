@@ -1,0 +1,42 @@
+## 📌 L'essentiel
+
+L'USS Zumwalt devient le premier navire de combat occidental armé de missiles hypersoniques, portant à quatre le nombre de pays déployant cette capacité sur navires de combat [11]. L'OTAN renforce la Roumanie contre les drones en mer Noire, tandis que des services de renseignement occidentaux imputent à Moscou une frappe par drone sur une usine d'armement serbe [2, 3]. L'Inde commande deux systèmes de guerre électronique Shakti à BEL pour sa marine, dans le cadre de son autonomie industrielle [1]. En Afrique du Sud, le CSIR fait passer un radar embarqué sur drone aux essais de terrain [15].
+
+## 🔎 Analyse
+
+### ▶ Les États-Unis déploient le premier navire de combat occidental hypersonique
+
+**Faits :** L'USS Zumwalt est revenu à San Diego après une modernisation de trois ans, équipé du système Conventional Prompt Strike (CPS) : quatre modules emportant trois missiles chacun, soit douze missiles hypersoniques. C'est le premier navire de combat occidental, et le quatrième au monde après la Chine, la Russie et la Corée du Nord, à opérer cette capacité [11]. Le coût approche 10 milliards de dollars par navire, dont 2 milliards pour la modernisation ; le programme initial de 32 navires s'est arrêté à trois, avec 24 mois de retard [11]. Les trois navires seront basés à Pearl Harbor [11].
+**Analyse :** Cette étape marque une rupture capacitaire : l'hypersonique naval américain rattrape le retard sur la Chine (YJ-20), la Russie (Zircon) et la Corée du Nord. Les retards, les coûts et la réduction drastique de la flotte interrogent la viabilité industrielle et la doctrine d'emploi dans le Pacifique.
+**Monde / Afrique :** La priorité accordée au Pacifique confirme le recentrage naval américain sur la Chine. Pour l'Afrique, l'enjeu est indirect : une présence accrue à Pearl Harbor peut réduire l'attention navale américaine sur d'autres théâtres, y compris le Golfe de Guinée et l'océan Indien occidental. Piste : les pays africains de l'océan Indien (Maurice, Seychelles, Kenya) pourraient voir leurs partenariats de sécurité maritime réévalués à l'aune de ce basculement — à condition que Washington maintienne ses engagements régionaux, ce qui n'est pas garanti par les articles.
+
+### ▶ Drones : escalade en mer Noire et frappe présumée en Serbie
+
+**Faits :** L'OTAN a envoyé à la Roumanie, ces deux dernières semaines, des équipements d'interception et de brouillage de drones, devant devenir opérationnels en janvier 2027 [2]. La Roumanie affirme avoir abattu sept drones en 2026 et dénonce des attaques contre trois navires commerciaux dans ses eaux territoriales le 18 décembre ; dix-huit navires ont été attaqués au large de la Roumanie et de la Bulgarie depuis octobre, principalement près du canal de Sulina [2]. Le président roumain désigne la Russie comme responsable [2]. Par ailleurs, des drones tirés sur ordre de Moscou sont probablement à l'origine de l'explosion du 12 décembre dans une usine d'armement près de Belgrade (20 morts, 1 700 blessés), selon des services de renseignement occidentaux cités par le New York Times via franceinfo [3]. Moscou réfute toute implication [3].
+**Analyse :** Le drone devient un outil d'escalade en dessous du seuil de la guerre ouverte, ciblant le commerce maritime et l'industrie de défense de pays tiers. L'absence de preuve publique indépendante et les démentis russes limitent la certitude, mais la répétition des incidents montre une banalisation de l'emploi offensif de drones contre des infrastructures civiles et militaires.
+**Monde / Afrique :** Ce mode d'action est directement transposable aux détroits et golfe africains (Bab el-Mandeb, Golfe de Guinée), où des groupes armés ou des États pourraient recourir à des drones contre le trafic commercial. Piste : les marines africaines doivent intégrer la détection et le brouillage de drones dans la sécurisation des routes de transit, à condition d'en disposer — détail non disponible dans les articles pour les capacités actuelles.
+
+### ▶ Inde : commande de systèmes de guerre électronique Shakti pour la marine
+
+**Faits :** Le ministère indien de la Défense a signé le 22 décembre un contrat de 440 crores de roupies avec Bharat Electronics Limited (BEL) pour deux systèmes de guerre électronique Shakti, développés et fabriqués en Inde, destinés à la marine [1]. Le projet doit générer 3 200 heures-homme et impliquer 75 PME [1]. Il s'inscrit dans l'initiative Aatmanirbhar Bharat d'autonomie industrielle de défense [1].
+**Analyse :** L'Inde poursuit l'équipement de ses navires en capacités électroniques propres, réduisant sa dépendance aux fournisseurs étrangers et intégrant les PME dans la chaîne de valeur militaire. C'est une étape de plus dans la montée en puissance navale indienne dans l'océan Indien.
+**Monde / Afrique :** Ce modèle de co-développement avec des PME locales est transposable aux industries de défense africaines souhaitant monter en gamme sans dépendre exclusivement des importations. Piste : un pays comme l'Afrique du Sud ou le Nigeria pourrait adapter ce schéma à ses propres PME de défense, sous réserve d'un financement public stable et d'une commande publique garantie — éléments non confirmés par les articles pour ces pays.
+
+### ▶ Europe : relance des défenses aériennes et production de drones sous tension
+
+**Faits :** La Suisse achète huit systèmes de défense aérienne courte portée Skyranger de Rheinmetall (35 mm, montés sur camions) pour 400 à 600 millions de francs suisses, avec livraisons de 2028 à 2030, et deux unités supplémentaires IRIS-T SLM de Diehl [7]. Le Danemark dépensera 8 milliards de couronnes danoises (1,1 milliard de dollars) de 2026 à 2035 pour renforcer sa commande SAMP/T, et coopérera avec la France sur la production et la maintenance de missiles [7]. Au Royaume-Uni, l'entreprise Rotron Aerospace, rachetée par le groupe américain Ondas, produit des drones et missiles de croisière pour l'Ukraine dans le village de Semley ; la Russie a placé ses dirigeants sur une liste d'interdiction et un blog russe a publié l'adresse du site [8].
+**Analyse :** L'Europe reconstruit ses défenses aériennes négligées depuis la fin de la guerre froide, avec un accent sur la lutte contre les drones et les missiles de croisière. La multiplication des programmes (Suisse, Danemark, France) montre une fragmentation persistante malgré des coopérations bilatérales. La production de drones sur le sol européen expose les industriels à des menaces directes de la Russie.
+**Monde / Afrique :** Cette dynamique offre des opportunités de partenariat industriel aux pays africains cherchant des systèmes de défense aérienne ou des drones de surveillance, mais à des coûts élevés. Piste : les pays du Sahel ou de la Corne de l'Afrique pourraient négocier des transferts de technologie ou des assemblages locaux avec des industriels européens, sous réserve de lever les embargos et les contraintes politiques — non détaillés dans les articles.
+
+## 📡 Signaux faibles
+
+En Afrique du Sud, le CSIR fait passer un radar compact embarqué sur drone des tests de vol de février 2026 aux essais de terrain [15].
+Des puces Nvidia auraient été retrouvées dans des drones iraniens, selon un rapport cité par Gulf News [16].
+L'Ukraine revendique une première strike à 100 % d'efficacité de son missile balistique FP-7, trois mois après son premier usage annoncé au combat [17].
+
+## 🎯 Recommandations
+
+- **Court terme :** Décider d'intégrer la détection et le brouillage de drones dans la sécurisation des routes maritimes africaines, face à l'escalade observée en mer Noire et en Serbie [2, 3]. *À revoir si* : des attaques similaires ciblent les ports ou détroits africains.
+- **Moyen terme :** Engager un programme de défense aérienne inspiré des achats suisses et danois, en privilégiant la coopération régionale plutôt que des achats nationaux isolés [7]. *À revoir si* : les coûts dépassent les budgets de défense disponibles.
+- **Long terme :** Investir dans une industrie de défense électronique sur le modèle indien Shakti, associant commande publique et PME locales, pour réduire la dépendance aux importations [1]. *À revoir si* : aucun financement public ni commande garantie n'est identifié.
+- **Court terme :** Protéger physiquement et numériquement les sites de production de drones et de missiles sur le sol africain, compte tenu des menaces revendiquées contre les industriels européens [8]. *À revoir si* : des menaces directes ciblent des sites africains.

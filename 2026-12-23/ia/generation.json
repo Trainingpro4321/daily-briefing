@@ -1,0 +1,85 @@
+{
+ "briefing_id": "ia",
+ "date": "2026-12-23T05:39:20.676467+00:00",
+ "articles": 25,
+ "article_ids": [
+  "32cc563b3e49",
+  "b1d67b49e115",
+  "b19952c67729",
+  "b830f4f045aa",
+  "3b75b98a5e5e",
+  "65ca90ea887c",
+  "9347fa48f65b",
+  "6606eeebaff6",
+  "40c26db05d73",
+  "dfcd266b5033",
+  "5c29342e155c",
+  "be9ae078c43e",
+  "82b0939ebf9f",
+  "0af6fde59d3d",
+  "45c337c07293",
+  "7950cb9cabc9",
+  "d1f6ef17e145",
+  "e4d754d211e2",
+  "ac6b87540c65",
+  "2ef035cd3a05",
+  "e2939ca00162",
+  "bd9933a8325d",
+  "f8a443a49e7c",
+  "cc0bff70f019",
+  "1b33f2a26071"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 6,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 14660,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1562,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 27 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Mistral 5 Nano et Flash ont produit quatre solutions à des problèmes d'Erdős pour moins de trois dollars, selo » — la source indique que seul le plus petit des deux modèles (Nano) a produit les quatre solutions, pas les deux modèles",
+   "« Le CERN et Mistral ont signé une déclaration d'intention pour une IA entraînée sur des simulations de collisio » — la source ne mentionne pas le CERN ni le LHC"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 321.7,
+ "prompt_tokens": 13126,
+ "completion_tokens": 10744,
+ "words": 1407,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 136.73617983300005
+  }
+ ],
+ "quiet": false
+}

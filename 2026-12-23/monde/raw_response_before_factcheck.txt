@@ -1,0 +1,64 @@
+## 📌 L'essentiel
+
+L'Ukraine revendique sa première frappe au missile balistique de fabrication locale (FP-7) sur une cible russe, tandis que la Russie intensifie ses frappes sur Kyiv et Zaporizhzhia avant la trêve de Noël ; le FMI juge sa dette insoutenable [1, 3, 5, 6, 10]. Le Conseil de sécurité de l'ONU, incapable de choisir un successeur à Antonio Guterres, nomme la Guyanienne Catherine Pollard secrétaire générale par intérim pour deux mois [2, 19]. La loi américaine sur les restrictions d'exportation de puces vers la Chine inquiète l'Europe et menace ses entreprises technologiques [9, 16].
+
+## 🔎 Analyse
+
+### ▶ Ukraine : premier missile balistique local et escalade avant la trêve de Noël
+
+**Faits :** Volodymyr Zelenskyy revendique le premier strike « 100 % efficace » avec un missile balistique ukrainien, le FP-7 de Fire Point, sur une cible militaire russe ; la frappe n'est pas vérifiée indépendamment et la Russie ne commente pas [1, 3, 4, 7, 13]. La Russie bombarde Kyiv (au moins un mort, quatorze blessés, infrastructures et électricité perturbées) et Zaporizhzhia (au moins six morts, neuf blessés, près de 60 000 foyers sans électricité) [1, 5, 6, 12]. Les trois cessez-le-feux de 48 heures commencent à partir du 24 décembre, puis Nouvel An et Noël orthodoxe [5, 6]. Un échange de 700 prisonniers est attendu après un échange de plus de 2 000 la semaine dernière [1, 3, 6]. Le FMI approuve 1,6 milliard de dollars mais estime la dette ukrainienne « insoutenable » sans restructuration : 127,2 % du PIB en 2027, 131,7 % en 2028 ; le gap de financement 2026-2029 passe à 165,5 milliards de dollars [1, 10].
+
+**Analyse :** L'acquisition d'un missile balistique propre constitue une rupture technologique pour l'Ukraine, qui compense en partie la diminution des intercepteurs américains, mais reste une revendication non démontrée. Les frappes russes sur les infrastructures civiles et énergétiques avant la trêve signalent une stratégie de pression maximale. La dette insoutenable et le gap de financement posent la question de la viabilité économique de l'Ukraine au-delà de 2028.
+
+**Monde / Afrique :** Piste : si les attaques sur les ponts et les corridors de la mer Noire se poursuivent, les pays africains importateurs de céréales ukrainiennes ou russes pourraient subir des perturbations d'approvisionnement et des hausses de prix ; aucun article africain ne traite ce sujet aujourd'hui, donc il s'agit d'une hypothèse à vérifier.
+
+### ▶ ONU : blocage de la succession de Guterres, intérim de Catherine Pollard
+
+**Faits :** Divisé sur le choix du dixième secrétaire général, le Conseil de sécurité de l'ONU recommande Catherine Pollard, Guyanienne et sous-secrétaire générale, pour un intérim de deux mois à compter du 1er janvier 2027 [2, 19]. Africanews précise que la nomination a été faite « par acclamation » [19].
+
+**Analyse :** Ce blocage révèle une crise de gouvernance onusienne : l'incapacité des grandes puissances à s'entendre affaiblit l'Organisation alors que les conflits se multiplient. L'intérim très court prolonge l'incertitude plutôt qu'il ne résout le problème de légitimité.
+
+**Monde / Afrique :** Piste : les pays africains pourraient utiliser cette vacance pour pousser une réforme du mode de désignation du secrétaire général et exiger une représentation du Sud global ; cela suppose un consensus au Conseil de sécurité, aujourd'hui absent.
+
+### ▶ Rivalité technologique États-Unis – Chine et contrecoup sur l'Europe
+
+**Faits :** Le Congrès américain a voté le 21 décembre une loi restreignant les exportations de puces électroniques vers la Chine, sous réserve d'un éventuel veto de Donald Trump [9, 16]. Pékin promet des « contre-mesures » [16]. L'Union européenne « regrette » cette décision ; Ursula von der Leyen la qualifie de « préjudiciable » [9]. L'entreprise néerlandaise ASML, qui réalise un tiers de son chiffre d'affaires en Chine, est directement affectée [9].
+
+**Analyse :** L'extraterritorialité de la législation américaine place l'Europe en position de dépendance vis-à-vis de Washington dans la guerre technologique. Cela risque d'accélérer la bifurcation des chaînes d'approvisionnement en semi-conducteurs et de pousser l'Europe vers une souveraineté technologique accélérée.
+
+**Monde / Afrique :** Piste : les investissements chinois dans les infrastructures numériques en Afrique pourraient être redirigés si Pékin subit des restrictions sévères ; les pays africains auraient intérêt à diversifier leurs partenariats technologiques pour éviter toute dépendance exclusive, condition : que des alternatives européennes ou américaines soient effectivement accessibles sur le continent.
+
+## 🧭 Lecture croisée des points de vue
+
+Événement 1 : Ukraine – premier missile balistique local et frappes avant la trêve de Noël
+
+- **Occidental :** The Guardian [1] (indépendant) met en avant la revendication non vérifiée de Zelenskyy, la dette insoutenable et les frappes russes sur Kyiv ; passe sous silence la riposte russe.
+- **Chinois :** South China Morning Post [4] (indépendant) se concentre sur l'annonce de Zelenskyy et le caractère symbolique du FP-7, sans commenter les frappes russes ni la dette ukrainienne.
+- **Arabe et Golfe :** Al Jazeera [6] (MÉDIA D'ÉTAT) insiste sur les frappes russes meurtrières à Kyiv et Zaporizhzhia et sur l'approche de la trêve de Noël ; Asharq Al-Awsat [7] (proche du pouvoir) ajoute les interceptions russes de drones et l'impact sur les ponts de Crimée.
+- **Iranien :** absent des articles du jour.
+- **Russe :** Meduza [13] (indépendant) confirme seulement l'utilisation du FP-7 par l'Ukraine, sans réaction de Moscou ; TASS [18] ne traite pas de cet événement spécifique.
+- **Indien :** The Hindu [3] et Hindustan Times [10] lient le missile FP-7 à la dette et au financement du FMI, en insistant sur le coût de la guerre.
+- **Africain :** absent des articles du jour.
+
+Événement 2 : ONU – succession de Guterres et intérim de Catherine Pollard
+
+- **Occidental :** Le Figaro [2] (indépendant) présente le blocage du Conseil de sécurité et la nomination intérimaire comme une crise de l'ONU, sans détailler les positions des membres du Conseil.
+- **Chinois :** absent des articles du jour.
+- **Arabe et Golfe :** absent des articles du jour.
+- **Iranien :** absent des articles du jour.
+- **Russe :** absent des articles du jour.
+- **Indien :** absent des articles du jour.
+- **Africain :** Africanews [19] (indépendant) rapporte la nomination « par acclamation » de la Guyanienne Catherine Pollard pour un intérim de deux mois, sans critiquer le blocage du Conseil de sécurité.
+
+## 📡 Signaux faibles
+
+- La Corée du Nord exclut tout gel de son programme nucléaire et promet de renforcer ses forces nucléaires, même en cas de rencontre avec Donald Trump en 2027 [17].
+- La guerre au Soudan pourrait entraîner l'Éthiopie dans un conflit plus large et déstabiliser la Corne de l'Afrique [21].
+- Des enquêteurs allemands surveillent l'implication de puissances étrangères derrière une tentative d'incendie contre une entreprise fabriquant des composants de drones pour l'Ukraine [3, 7].
+
+## 🎯 Recommandations
+
+- **Court terme :** Sécuriser les approvisionnements en céréales et engrais pour les pays dépendants de la mer Noire, face aux attaques sur les ponts et ports ukrainiens [3, 5]. *À revoir si* : la trêve de Noël tient au-delà du 26 décembre.
+- **Court terme :** Protéger les corridors humanitaires à Gaza face au blocage israélien et à l'hiver qui tue des enfants [8]. *À revoir si* : Israël ouvre de nouveaux points de passage.
+- **Moyen terme :** Engager avec les pays africains et du Sud global une réforme du mode de désignation du secrétaire général de l'ONU pour sortir du blocage du Conseil de sécurité [2, 19]. *À revoir si* : Catherine Pollard est confirmée au-delà du 28 février.
+- **Long terme :** Investir dans la souveraineté technologique et industrielle en semi-conducteurs pour réduire la dépendance aux restrictions américaines ou chinoises [9, 16]. *À revoir si* : Donald Trump oppose son veto à la loi sur les puces.
