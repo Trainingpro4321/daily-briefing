@@ -1,0 +1,210 @@
+{
+ "date": "2026-12-25",
+ "started": "2026-12-25T07:46:26+00:00",
+ "mode": "normal",
+ "briefings": [
+  {
+   "id": "geopolitique",
+   "title": "🌍 Géopolitique – Crise Iran–Golfe",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1342,
+   "elapsed_s": 420.8,
+   "warnings": [
+    "détails sourcés",
+    "points de vue",
+    "réparations",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": 1536,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "1/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "monde",
+   "title": "🌍 Géopolitique – Mondiale",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1134,
+   "elapsed_s": 772.4,
+   "warnings": [
+    "détails sourcés",
+    "angle africain",
+    "points de vue",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": 1607,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "1/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "espace",
+   "title": "🚀 Espace",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1200,
+   "elapsed_s": 695.8,
+   "warnings": [
+    "détails sourcés",
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "2/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "ia",
+   "title": "🤖 IA & robotique",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1176,
+   "elapsed_s": 229.9,
+   "warnings": [
+    "vérification IA"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "1/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "defense",
+   "title": "🛡️ Défense & technologies militaires",
+   "status": "ok",
+   "model": "nemotron-super",
+   "words": 1188,
+   "elapsed_s": 340.4,
+   "warnings": [
+    "détails sourcés",
+    "angle africain"
+   ],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "",
+   "delivered": "sent",
+   "benchmark": "1/5",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "quantique",
+   "title": "⚛️ Quantique",
+   "status": "failed",
+   "model": "",
+   "words": null,
+   "elapsed_s": null,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "LLMError: aucun modèle d'IA n'a répondu — openrouter-auto-free: HTTPError: HTTP 429 : Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit; openrouter-auto-free: HTTPEr",
+   "delivered": "notice",
+   "benchmark": "",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "sante",
+   "title": "🧬 Santé & sciences du vivant",
+   "status": "failed",
+   "model": "",
+   "words": null,
+   "elapsed_s": null,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "LLMError: aucun modèle d'IA n'a répondu — openrouter-auto-free: HTTPError: HTTP 429 : Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit; openrouter-auto-free: HTTPEr",
+   "delivered": "notice",
+   "benchmark": "",
+   "edition_hour": 5,
+   "update": false
+  },
+  {
+   "id": "developpement",
+   "title": "💧 Chine, Inde & développement",
+   "status": "failed",
+   "model": "",
+   "words": null,
+   "elapsed_s": null,
+   "warnings": [],
+   "regenerated": false,
+   "condensed_from": null,
+   "error": "LLMError: aucun modèle d'IA n'a répondu — openrouter-auto-free: HTTPError: HTTP 429 : Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit; openrouter-auto-free: HTTPEr",
+   "delivered": "notice",
+   "benchmark": "",
+   "edition_hour": 5,
+   "update": false
+  }
+ ],
+ "sources_ok": 200,
+ "sources_total": 200,
+ "sources_failed": [],
+ "sources_rescued": [
+  "politico_europe (via Google site: ; principal : HTTP 403)",
+  "indian_express_sitemap (via Google site: ; principal : HTTP 403)",
+  "robot_report (via Google site: ; principal : HTTP 403)",
+  "usine_digitale (via Google site: ; principal : HTTP 403)",
+  "nature_medicine (via Google site: ; principal : HTTP 503)"
+ ],
+ "sources_to_fix": [],
+ "unique_articles": 1700,
+ "google_links": {
+  "decoded": 9,
+  "publisher": 30,
+  "bing": 8,
+  "own_collection": 0,
+  "title_only": 56,
+  "google_blocked": true
+ },
+ "fulltext": {
+  "ok": 88,
+  "rss": 12,
+  "disguise": 8,
+  "archive": 0,
+  "twin": 8,
+  "short": 2,
+  "errors": 3
+ },
+ "empty_topics": [
+  "sante › Nanobiologie"
+ ],
+ "duration_s": 3558.0,
+ "fatal": "",
+ "benchmark_notes": [
+  "🌍 Géopolitique – Crise Iran–Golfe — 🟠 collecté, non retenu : « Trump gives Eisenkot the reins on Hamas, checks him on Syria and leaves Iran in a holding  »",
+  "🌍 Géopolitique – Crise Iran–Golfe — 🟡 retenu, pas écrit : « Four oil tankers hit mines and catch fire in Strait of Hormuz: Iran »",
+  "🌍 Géopolitique – Crise Iran–Golfe — 🟠 collecté, non retenu : « From ‘shareholder’ to mere neighbour? Why Iran is lashing out at Iraq »",
+  "🌍 Géopolitique – Crise Iran–Golfe — 🟠 collecté, non retenu : « Attacks hit Gaza and Saudi Arabia, Beirut's Christmas tree is replaced, and other Mideast  »",
+  "🌍 Géopolitique – Mondiale — 🟡 retenu, pas écrit : « China Uses Spies, Front Companies and Smugglers in Its Hunt for Taiwan’s Chips »",
+  "🌍 Géopolitique – Mondiale — 🟠 collecté, non retenu : « Guyana's Catherine Pollard sworn in as caretaker UN secretary-general »",
+  "🌍 Géopolitique – Mondiale — ⏪ déjà envoyé : « Trump gives Eisenkot the reins on Hamas, checks him on Syria and leaves Iran in a holding  »",
+  "🌍 Géopolitique – Mondiale — 🟠 collecté, non retenu : « Zelenskyy on Christmas Eve: Russia can't steal our Christmas »",
+  "🚀 Espace — ⏪ déjà envoyé : « SpaceX just took a big step toward reusable rockets with historic double catch. Here's wha »",
+  "🚀 Espace — 🟠 collecté, non retenu : « Biggest supermoon of 2026 dazzles skywatchers as December's full Cold Moon lights up the s »",
+  "🚀 Espace — 🟠 collecté, non retenu : « The angelic galaxies of ‘It’s a Wonderful Life’ »",
+  "🤖 IA & robotique — ⏪ déjà envoyé : « Anthropic can’t keep up with its AI agents’ lies, study says »",
+  "🤖 IA & robotique — 🟠 collecté, non retenu : « OpenAI On How ChatGPT Search Ranks Web Results With Personalization »",
+  "🤖 IA & robotique — 🟠 collecté, non retenu : « Anthropic : une \"entreprise fantôme\" où les agents IA font presque tout le travail »",
+  "🤖 IA & robotique — ❌ absent de nos sources : « « Un ordinateur portable d’étudiant » : Mistral nous invite à vérifier les prouesses de so »",
+  "🛡️ Défense & technologies militaires — ❌ absent de nos sources : « Drones operated by Defense Intelligence strike road bridge in south of Kherson Region. Vid »",
+  "🛡️ Défense & technologies militaires — ⏪ déjà envoyé : « Soldiers allowed to shoot down any drone near bases for first time »",
+  "🛡️ Défense & technologies militaires — ⏪ déjà envoyé : « Ukraine’s FP-7: The homegrown ballistic missile that gives Kyiv much-needed boost »",
+  "🛡️ Défense & technologies militaires — ❌ absent de nos sources : « The US military just released a new counter-drone handbook. Here are the highlights. »"
+ ],
+ "index": "/home/runner/work/daily-briefing/daily-briefing/output/2026-12-25/index.html",
+ "exit_code": 1
+}

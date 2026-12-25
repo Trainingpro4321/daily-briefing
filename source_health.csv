@@ -2962,7 +2962,7 @@ date,source,status,via,items,detail
 2026-12-25,france24_afrique,ok,primary,30,
 2026-12-25,bbc_afrique,ok,primary,35,
 2026-12-25,guardian_world,ok,primary,45,
-2026-12-25,nyt_world,ok,primary,55,
+2026-12-25,nyt_world,ok,primary,52,
 2026-12-25,wapo_world,ok,primary,15,
 2026-12-25,npr_world,ok,primary,10,
 2026-12-25,dw_world,ok,primary,11,
@@ -2972,20 +2972,20 @@ date,source,status,via,items,detail
 2026-12-25,foreign_affairs,ok,primary,20,
 2026-12-25,the_diplomat,ok,primary,96,
 2026-12-25,economist_latest,ok,primary,300,
-2026-12-25,politico_europe,plan_b,google_site,10,HTTP 403
+2026-12-25,politico_europe,plan_b,google_site,8,HTTP 403
 2026-12-25,le_grand_continent,ok,primary,10,
 2026-12-25,middle_east_eye,ok,primary,20,
 2026-12-25,al_monitor,ok,primary,20,
 2026-12-25,middle_east_monitor,ok,primary,50,
 2026-12-25,scmp,ok,primary,50,
 2026-12-25,cgtn_world,ok,primary,50,
-2026-12-25,cgtn_sitemap,ok,primary,306,
+2026-12-25,cgtn_sitemap,ok,primary,319,
 2026-12-25,aljazeera,ok,primary,25,
 2026-12-25,aljazeera_arabic,ok,primary,25,
 2026-12-25,the_national,ok,primary,100,
 2026-12-25,asharq_al_awsat,ok,primary,300,
-2026-12-25,aljazeera_sitemap,ok,primary,177,
-2026-12-25,gulf_news,ok,primary,25,
+2026-12-25,aljazeera_sitemap,ok,primary,183,
+2026-12-25,gulf_news,ok,primary,28,
 2026-12-25,saudi_gazette,ok,primary,50,
 2026-12-25,tehran_times,ok,primary,30,
 2026-12-25,irna_en,ok,primary,30,
@@ -3001,7 +3001,7 @@ date,source,status,via,items,detail
 2026-12-25,the_hindu_intl,ok,primary,60,
 2026-12-25,hindustan_times_world,ok,primary,100,
 2026-12-25,indian_express_sitemap,plan_b,google_site,100,HTTP 403
-2026-12-25,the_hindu_sitemap,ok,primary,493,
+2026-12-25,the_hindu_sitemap,ok,primary,484,
 2026-12-25,toi_world,ok,primary,20,
 2026-12-25,ndtv_world,ok,primary,20,
 2026-12-25,economic_times,ok,primary,76,
@@ -3031,7 +3031,7 @@ date,source,status,via,items,detail
 2026-12-25,pour_la_science,ok,primary,250,
 2026-12-25,mit_tech_review,ok,primary,10,
 2026-12-25,ieee_spectrum_robotics,ok,primary,30,
-2026-12-25,robot_report,plan_b,google_site,41,HTTP 403
+2026-12-25,robot_report,plan_b,google_site,40,HTTP 403
 2026-12-25,arxiv_cs_ai,ok,primary,401,
 2026-12-25,arxiv_cs_ro,ok,primary,134,
 2026-12-25,ieee_spectrum_ai,ok,primary,30,
@@ -3045,7 +3045,7 @@ date,source,status,via,items,detail
 2026-12-25,wired_ai,ok,primary,10,
 2026-12-25,actuia,ok,primary,15,
 2026-12-25,lemonde_pixels,ok,primary,20,
-2026-12-25,usine_digitale,plan_b,google_site,50,HTTP 403
+2026-12-25,usine_digitale,plan_b,google_site,51,HTTP 403
 2026-12-25,siecle_digital,ok,primary,20,
 2026-12-25,defense_news,ok,primary,10,
 2026-12-25,breaking_defense,ok,primary,15,

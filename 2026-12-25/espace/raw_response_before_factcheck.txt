@@ -1,0 +1,42 @@
+## 📌 L'essentiel
+
+SpaceX reconnaît avoir ralenti Starlink en Ukraine en octobre pour usage militaire non autorisé de drones, sur un contrat de l’US Air Force avec environ 3 500 lignes [1, 2]. La Chine annonce huit missions en 2027, dont deux vols vers Tiangong, le test du lanceur Long March-10 et de l’atterrisseur Lanyue-1, plus Chang’e-7 vers le pôle sud lunaire [9]. Le télescope James Webb observe cinq galaxies primitives à 1,7 milliard d’années après le Big Bang, en prépublication sur arXiv [7]. Hubble publie dans Nature Astronomy la preuve d’un « siphonage magnétique » de l’atmosphère d’une exoplanète [4].
+
+## 🔎 Analyse
+
+### ▶ Starlink en Ukraine : SpaceX assume le bridage pour usage militaire
+
+**Faits :** SpaceX admet avoir ralenti Starlink en Ukraine en octobre pour usage non autorisé de drones au-delà d’un contrat de l’US Air Force portant sur environ 3 500 connexions Starshield Roaming, réservées aux usages terrestre et maritime [1, 2]. L’Ukraine avait signalé un plafond à 100 mph (160 km/h) le 14 octobre [1] ; SpaceX indique 80 mph (129 km/h) [2]. Le bridage est levé partiellement sur le territoire ukrainien, mais maintenu en zone sous contrôle russe [2]. L’action SpaceX a gagné 3 % à 154,91 dollars [2]. Des élus démocrates américains ont présenté une loi pour plus de transparence sur ces contrats [1, 2].
+**Analyse :** C’est une rupture dans la perception de Starlink comme infrastructure neutre : un opérateur privé peut unilatéralement restreindre un service critique en temps de guerre selon ses conditions commerciales, créant un risque de souveraineté pour les États clients. La distinction entre Starlink civil et Starshield militaire est au cœur du litige.
+**Monde / Afrique :** Piste : un État africain qui signerait un contrat Starlink pour des usages civils ou de secours pourrait voir son service restreint si l’opérateur estime que des terminaux commerciaux servent à des opérations militaires ou de sécurité. La leçon est de négocier des clauses d’accès garanti et de distinguer clairement les terminaux civils des terminaux habilités, sous réserve que les contrats le permettent [1, 2].
+
+### ▶ Chine : huit missions en 2027, station Tiangong et tests lunaires
+
+**Faits :** L’Agence spatiale chinoise (CMSA) prévoit huit vols en 2027 : deux missions habitées Shenzhou-25 et Shenzhou-26 vers Tiangong, le cargo Tianzhou-11, le nouveau cargo Qingzhou-1, la mission lunaire Chang’e-7 et quatre vols d’essai (vaisseau Mengzhou-1, lanceur Long March-10, atterrisseur Lanyue-1) [9]. Chang’e-7 doit explorer le pôle sud lunaire par orbiteur, atterrisseur, rover et sauteur, avec détection dans les cratères ombragés [9]. Le Pakistan a envoyé son premier astronaute, Muhammad Zeeshan Ali, à bord de Tiangong du 25 au 30 novembre via Shenzhou-24, pour quatre projets conjoints en biotechnologie et science des matériaux [5]. La Chine a aussi lancé trois satellites Yaogan-51 d’observation terrestre depuis Xichang le 25 décembre, son 689e lancement de la famille Longue Marche [11].
+**Analyse :** Pékin accélère vers une présence lunaire habitée et ouvre sa station à des astronautes étrangers, créant une alternative à l’ISS pour les partenariats spatiaux sud-sud. Les tests de 2027 valident les éléments d’un atterrissage habité sur la Lune.
+**Monde / Afrique :** Piste : le modèle chinois d’astronaute étranger sur Tiangong (Pakistan) est transposable à un pays africain disposant d’une agence spatiale nationale, à condition de négocier un accord de coopération bilatéral et de former un équipage sur plusieurs mois [5, 9]. Aucun article ne détaille d’accord similaire avec un État africain ce jour.
+
+### ▶ Astronomie : James Webb découvre un amas proto-galaxieux ; Hubble observe l’érosion magnétique d’une exoplanète
+
+**Faits :** Le télescope James Webb (JWST) a repéré « The Bazaar », un groupe compact de cinq galaxies à décalage vers le rouge 3,74, soit environ 1,7 milliard d’années après le Big Bang, dans le champ de l’amas Abell S1063 utilisé comme lentille gravitationnelle naturelle [7]. Trois des cinq galaxies sont confirmées par spectroscopie ; l’étude est en prépublication sur arXiv depuis le 8 décembre, non encore évaluée par des pairs [7]. Le télescope Hubble publie dans Nature Astronomy (revue à comité de lecture) la découverte d’une « interaction magnétique étoile-planète » sur l’exoplanète DS Tucanae A b : son atmosphère est aspirée vers l’étoile hôte par les lignes de champ magnétique stellaire, à des vitesses de 100 à 400 km/s, avec une perte estimée de plus de quatre masses terrestres par milliard d’années [4]. La planète, de taille neptunienne, orbite en huit jours à moins de 13 millions de kilomètres d’une étoile jeune située à 140 années-lumière [4].
+**Analyse :** JWST montre que des galaxies évoluaient déjà en groupes structurés très tôt, remettant en question les modèles de formation des amas. Hubble démontre pour la première fois un siphonage atmosphérique piloté par le champ magnétique stellaire, un mécanisme clé pour comprendre l’évolution des jeunes systèmes planétaires.
+**Monde / Afrique :** Piste : les données JWST et Hubble sont accessibles aux astronomes africains via les archives publiques ; un pays disposant d’un institut d’astrophysique pourrait y participer sans infrastructure propre, sous réserve d’avoir des chercheurs formés à la spectroscopie et à l’analyse de données spatiales [4, 7].
+
+### ▶ Concurrence LEO : Starlink V2 téléphonie directe face à AST SpaceMobile
+
+**Faits :** Starlink lance avec SoftBank son service V2 direct-à-téléphone au Japon, annonçant « 100 fois la densité de données » de la V1, tandis que SoftBank cite environ 20 fois le débit par satellite [13]. AST SpaceMobile, concurrent, dispose de 13 satellites en orbite (12 BlueBird) et estime avoir besoin de 45 à 60 satellites pour un service continu ; son flux de trésorerie était négatif de 1,14 milliard de dollars en 2025 [13]. SpaceX a généré 18,7 milliards de dollars de revenus en 2025 pour environ 14 milliards de dollars de consommation de trésorerie [13]. SpaceX a aussi accepté d’acheter des fréquences 800 MHz à Grain Management, un achat contesté par AT&T auprès de la FCC (autorité américaine des télécommunications) [13]. KDDI vise la fin 2027 pour le service V2 [13].
+**Analyse :** L’entrée de Starlink sur la téléphonie satellite directe intensifie la concurrence sur le créneau des opérateurs mobiles classiques et fragilise le modèle d’AST, qui dépend de partenariats avec des opérateurs américains et japonais.
+**Monde / Afrique :** Piste : si le direct-à-téléphone depuis l’espace se déploie, il pourrait connecter des zones rurales africaines sans antenne relais, mais le prix et les autorisations nationales restent inconnus ; un régulateur africain devrait anticiper l’attribution de fréquences et les conditions d’atterrissage de ces services [13, 20].
+
+## 📡 Signaux faibles
+
+- La sortie dans l’espace du 24 décembre pour réparer un circuit de refroidissement de la Station spatiale internationale (ISS) s’est heurtée à une conduite bloquée ; une ou plusieurs sorties supplémentaires sont prévues sans date précise [3, 10].
+- La société Viridian Space teste un propulseur « air-breathing » pour satellites en très basse orbite (100 à 400 km), avec des essais au sol début 2027 et un démonstrateur en fin d’année [8].
+- The Tech Buzz annonce que SpaceX a obtenu l’accord de la FCC pour un million de satellites de centres de données en orbite ; détails non disponibles [19].
+
+## 🎯 Recommandations
+
+- **Court terme :** Insérer une clause d’accès garanti dans tout contrat Starlink civil ou de secours [1, 2]. *À revoir si* : SpaceX rétablit un accès sans restriction pour les terminaux commerciaux en zone de crise.
+- **Moyen terme :** Négocier avec la Chine un vol d’astronaute ou une charge utile sur Tiangong, sur le modèle pakistanais, avec formation de plusieurs mois [5, 9]. *À revoir si* : Pékin n’ouvre pas d’appel à candidatures étrangères pour 2027.
+- **Long terme :** Former des astronomes à la spectroscopie et à l’analyse des données JWST et Hubble pour exploiter les archives publiques [4, 7]. *À revoir si* : l’accès aux données évolue ou le financement spatial baisse.
+- **Moyen terme :** Anticiper la régulation du direct-à-téléphone par satellite en attribuant fréquences et conditions d’atterrissage pour les zones rurales [13, 20]. *À revoir si* : un opérateur obtient une licence nationale avant le cadre réglementaire.

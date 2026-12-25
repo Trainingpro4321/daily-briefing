@@ -1,0 +1,74 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "33% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 2 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1176 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "17 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 27 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Selon le média d’État Al Jazeera, 17 agents ont participé au « mariage collectif » dans un monde virtuel où ch » — « média d’État » non mentionné par la source",
+   "« Un ingénieur de Google DeepMind a démissionné en jugeant que l’IA va trop vite . » — la source [13] ne mentionne pas cette démission ni « l’IA va trop vite »",
+   "« Aux États-Unis, Walden Robotics (spin-off de Toyota) parie sur des humanoïdes à base roulante pour une product » — la localisation « Aux États-Unis » n’est pas dans la source",
+   "« Apptronik propose un robot, Apollo 2, à jambes ou à roues, et rapporte que ses clients préfèrent les roues dan » — Apollo 2 et la préférence des clients pour les roues ne sont pas dans les sources citées",
+   "« Une plateforme de podcasts chinoise bloque les robots d’Anthropic pour collecte de données à grande échelle, i » — le « durcissement des sources de données » n’est pas dit par la source"
+  ]
+ }
+]

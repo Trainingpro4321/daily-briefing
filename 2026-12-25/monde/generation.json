@@ -1,0 +1,92 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-25T07:58:48.825632+00:00",
+ "articles": 25,
+ "article_ids": [
+  "9119d6f84203",
+  "95c111cd5925",
+  "d07eb95b338e",
+  "d0031d2da7f4",
+  "f2c1a8b681aa",
+  "7b9d4152c998",
+  "4a267a2584dc",
+  "68c394b46a67",
+  "03c50ec984d5",
+  "f0a2e263d1ea",
+  "95df012caf67",
+  "99f1da95c6f8",
+  "dc3c90c5e9f0",
+  "c6ac37cb4de8",
+  "616d6447ba4d",
+  "9756bea5a0e5",
+  "1395dcfdffbf",
+  "3e87a6c26aaa",
+  "91518856dc7e",
+  "39d3c5c36076",
+  "b34dac0982aa",
+  "ca9efde1fa74",
+  "054c3b3344b1",
+  "cb615755a180",
+  "833d85dc0398"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 12,
+  "TITRE SEUL": 3
+ },
+ "estimated_prompt_tokens": 13907,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1607,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "points de vue": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "7 phrase(s) sur 28 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Une trêve de Noël négociée par les États-Unis entre la Russie et l'Ukraine est entrée en vigueur le 24 décembr » — la trêve a commencé le 23 décembre, pas le 24 (sources [3,5,10])",
+   "« Pékin envisage déjà de nouvelles restrictions à l'exportation de terres rares, y compris une interdiction tota » — la source [1] ne mentionne pas l'initiative législative ni la date du 16 décembre (sources [1])",
+   "« Une initiative législative américaine, l'Ukraine Satellite Communications Accountability Act, a été déposée le » — la source [1] ne mentionne pas l'Acte législatif ni la date du 16 décembre (sources [1])",
+   "« Al Jazeera détaille les accusations des deux camps et le refus du Kremlin d'envisager une extension, tout en c » — Al Jazeera ne cite pas Kaja Kallas (source [10])",
+   "« The Moscow Times et Meduza signalent les échanges d'accusations sur les violations du cessez-le-feu, sans rela » — Meduza ne détaille pas les accusations du cessez-le-feu (sources [12,17])",
+   "« The Economist lie cette trêve à la compétition technologique et militaire plus large, sans détailler l'accord  » — The Economist ne lie pas la trêve à la compétition technologique (source [16])",
+   "« Le dépôt de l'Ukraine Satellite Communications Accountability Act aux États-Unis pourrait déboucher sur une ré » — la source [1] ne mentionne pas le dépôt de l'Acte législatif (sources [1])"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 772.4,
+ "prompt_tokens": 13041,
+ "completion_tokens": 13259,
+ "words": 1134,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 148.356574743
+  }
+ ],
+ "quiet": false
+}

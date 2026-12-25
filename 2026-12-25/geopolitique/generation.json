@@ -1,0 +1,91 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-25T07:51:48.017825+00:00",
+ "articles": 25,
+ "article_ids": [
+  "9ee49152f5f5",
+  "d936c15e8f6e",
+  "6a4cc952e954",
+  "28996a1b4353",
+  "57b9096c5469",
+  "52d26064e343",
+  "cc9f48d4a86a",
+  "54e8e5d0b0d0",
+  "273d9b229b71",
+  "ea0a417bfd54",
+  "8b025098c7d7",
+  "a30ec6767063",
+  "85b5d32bb4bb",
+  "a1ed49466cbe",
+  "1fb64ab77c22",
+  "9829c8500655",
+  "1365af1716cd",
+  "b5ca013c222f",
+  "ede0f4baae0a",
+  "e9c986372174",
+  "830122739721",
+  "0209b578fc03",
+  "0ef5f6b33517",
+  "9b728673dcb3",
+  "4a002a4fca59"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 7,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 11571,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1536,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "warn",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Pezeshkian » absent du titre cité) : Chinois : CGTN  se limite à rapporter le rejet des accusations par Pezeshkian, sans reprendre le cadrage franç"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Au large d'Oman, un projectile a touché un pétrolier panaméen ; deux marins indiens sont portés disparus, troi » — le pétrolier concerné par ces pertes est présenté comme nicaraguayen dans [11], pas panaméen",
+   "« Arabe et Golfe : Asharq Al-Awsat reprend la revendication de l'IRGC ; Gulf News rapporte l'attaque au large d' » — [8] ne rapporte pas explicitement les menaces de Trump",
+   "« L'IRGC revendique la destruction de 61 drones MQ-9 américains et de plusieurs navires sans équipage, signalant » — « montée en puissance de la guerre électronique et navale asymétrique » est une interprétation absente des sources",
+   "« Les alertes sécuritaires brèves en Arabie saoudite et à Bahreïn le 24 décembre, sans origine identifiée, tradu » — [8] ne mentionne pas d’alertes en Arabie saoudite et à Bahreïn le 24 décembre"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 420.8,
+ "prompt_tokens": 11192,
+ "completion_tokens": 12827,
+ "words": 1342,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 170.07428955199998
+  }
+ ],
+ "quiet": false
+}

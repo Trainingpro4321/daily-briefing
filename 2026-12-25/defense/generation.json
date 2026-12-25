@@ -1,0 +1,80 @@
+{
+ "briefing_id": "defense",
+ "date": "2026-12-25T08:27:07.009498+00:00",
+ "articles": 23,
+ "article_ids": [
+  "bd3f224a7e8f",
+  "e1fa7072aa38",
+  "e29e6e42ee6f",
+  "f98f8f57e601",
+  "09a253a564d9",
+  "c5e9a5a8deb4",
+  "783adc33a253",
+  "7228101f3d8b",
+  "934e078f9496",
+  "955d8b778378",
+  "24d20f5ae84a",
+  "d6e90d3724ac",
+  "4baa938f7426",
+  "7cd2c05ed91b",
+  "925eaf6ce60f",
+  "c92da252831b",
+  "21cd2bd379e4",
+  "c1badc3ef909",
+  "f4dab45c4d52",
+  "98c1b1acb9d5",
+  "7f2b663c081d",
+  "13df64792e6a",
+  "bba236d19e61"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 3,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 14785,
+ "title_only_dropped": 2,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "vérification IA": "ok"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "ok",
+  "detail": "24 phrases de faits vérifiées par openrouter-auto-free : toutes soutenues",
+  "items": []
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 340.4,
+ "prompt_tokens": 13257,
+ "completion_tokens": 12865,
+ "words": 1188,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 170.27689314999998
+  }
+ ],
+ "quiet": false
+}

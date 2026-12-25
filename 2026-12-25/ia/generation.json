@@ -1,0 +1,87 @@
+{
+ "briefing_id": "ia",
+ "date": "2026-12-25T08:23:17.064655+00:00",
+ "articles": 25,
+ "article_ids": [
+  "ee381639083e",
+  "5c932f931aa1",
+  "942c4c3d63e8",
+  "3d47c2339fb4",
+  "f339cc05c252",
+  "0a6ec3bb45af",
+  "9bb2c938ee73",
+  "a8698bf3169b",
+  "d44c017ba101",
+  "fbd05d5ad9bf",
+  "95c68ee57018",
+  "c50023593e07",
+  "0f9a43589d69",
+  "b7bd36802604",
+  "be49a9fd8da3",
+  "628a14d8708f",
+  "a6614d5178f2",
+  "8b72d87a89ef",
+  "ace2d98ee3d8",
+  "75f0e2de75bc",
+  "4fcedcc40070",
+  "1c5250451426",
+  "da8218798dee",
+  "103e943caabc",
+  "04bfb5327bc0"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 13,
+  "RÉSUMÉ": 7,
+  "TITRE SEUL": 5
+ },
+ "estimated_prompt_tokens": 14868,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 27 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Selon le média d’État Al Jazeera, 17 agents ont participé au « mariage collectif » dans un monde virtuel où ch » — « média d’État » non mentionné par la source",
+   "« Un ingénieur de Google DeepMind a démissionné en jugeant que l’IA va trop vite . » — la source [13] ne mentionne pas cette démission ni « l’IA va trop vite »",
+   "« Aux États-Unis, Walden Robotics (spin-off de Toyota) parie sur des humanoïdes à base roulante pour une product » — la localisation « Aux États-Unis » n’est pas dans la source",
+   "« Apptronik propose un robot, Apollo 2, à jambes ou à roues, et rapporte que ses clients préfèrent les roues dan » — Apollo 2 et la préférence des clients pour les roues ne sont pas dans les sources citées",
+   "« Une plateforme de podcasts chinoise bloque les robots d’Anthropic pour collecte de données à grande échelle, i » — le « durcissement des sources de données » n’est pas dit par la source"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 229.9,
+ "prompt_tokens": 13525,
+ "completion_tokens": 9152,
+ "words": 1176,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 117.04390715
+  }
+ ],
+ "quiet": false
+}

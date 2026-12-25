@@ -1,0 +1,76 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "28% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 2 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1200 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "12 articles cités sur 23",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "2 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Longue » absent des articles cités — La Chine a aussi lancé trois satellites Yaogan-51 d’observation terrestre depuis Xichang le 25 décembre, son 6 [11]",
+   "« Marche » absent des articles cités — La Chine a aussi lancé trois satellites Yaogan-51 d’observation terrestre depuis Xichang le 25 décembre, son 6 [11]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Le télescope Hubble publie dans Nature Astronomy (revue à comité de lecture) la découverte d’une « interaction » — détail de perte de masse non mentionné",
+   "« La planète, de taille neptunienne, orbite en huit jours à moins de 13 millions de kilomètres d’une étoile jeun » — détail de perte de masse non mentionné",
+   "« SpaceX a aussi accepté d’acheter des fréquences 800 MHz à Grain Management, un achat contesté par AT&T auprès  » — information non mentionnée dans source",
+   "« The Tech Buzz annonce que SpaceX a obtenu l’accord de la FCC pour un million de satellites de centres de donné » — source ne parle pas de SpaceX ni d’accord FCC"
+  ]
+ }
+]

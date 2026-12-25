@@ -1,0 +1,90 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-25T08:11:41.202731+00:00",
+ "articles": 23,
+ "article_ids": [
+  "9119d6f84203",
+  "3f6621fbe0e2",
+  "71e746b7413b",
+  "9b8d615d4f78",
+  "400ee247c54c",
+  "61fe751070a0",
+  "9a2c4ab75065",
+  "fd5042438a44",
+  "97d42ee53c48",
+  "c1cda3d10322",
+  "50b57828433b",
+  "6077b2464c1e",
+  "691ad6bd15bd",
+  "6823e550be00",
+  "7e12973735f6",
+  "49b3690cad23",
+  "1f93a530ff88",
+  "99f446794805",
+  "5aa6c686bc63",
+  "107547258b0c",
+  "14f8bb718ca7",
+  "9bf5baeb3cd6",
+  "270e49f50e41"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 13,
+  "RÉSUMÉ": 2,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 17000,
+ "title_only_dropped": 2,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Le télescope Hubble publie dans Nature Astronomy (revue à comité de lecture) la découverte d’une « interaction » — détail de perte de masse non mentionné",
+   "« La planète, de taille neptunienne, orbite en huit jours à moins de 13 millions de kilomètres d’une étoile jeun » — détail de perte de masse non mentionné",
+   "« SpaceX a aussi accepté d’acheter des fréquences 800 MHz à Grain Management, un achat contesté par AT&T auprès  » — information non mentionnée dans source",
+   "« The Tech Buzz annonce que SpaceX a obtenu l’accord de la FCC pour un million de satellites de centres de donné » — source ne parle pas de SpaceX ni d’accord FCC"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 695.8,
+ "prompt_tokens": 15812,
+ "completion_tokens": 14604,
+ "words": 1200,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 200.6926304399999
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 178.828573001
+  }
+ ],
+ "quiet": false
+}
