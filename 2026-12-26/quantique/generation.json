@@ -1,0 +1,42 @@
+{
+ "briefing_id": "quantique",
+ "date": "2026-12-26T08:15:47.635812+00:00",
+ "articles": 17,
+ "article_ids": [
+  "a02303a4cc6b",
+  "579d594f55e6",
+  "480f17708d5e",
+  "b577168196da",
+  "c65c48576a20",
+  "ad98929d0d26",
+  "48964fa96505",
+  "b7d4c375eefe",
+  "6f8697b32fd5",
+  "189d95231211",
+  "5572e1de1fa4",
+  "ac3ab6708d83",
+  "469ac4e5c843",
+  "d3f3cf19f8b9",
+  "e29bcb2ae30e",
+  "4d925a8d2c20",
+  "0b9eb887df7d"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 9,
+  "RÉSUMÉ": 0,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 12162,
+ "title_only_dropped": 8,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "status": "failed",
+ "error": "aucun modèle d'IA n'a répondu — openrouter-auto-free: HTTPError: HTTP 429 : Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit; openrouter-auto-free: HTTPError: HTTP 429 : Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit; openrouter-auto-free: HTTPError: HTTP 429 : Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+ "elapsed_s": 160.7,
+ "quality_failed": false
+}

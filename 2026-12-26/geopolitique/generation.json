@@ -1,0 +1,108 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-26T07:36:07.804248+00:00",
+ "articles": 25,
+ "article_ids": [
+  "567c4f1a8896",
+  "b021da95e20a",
+  "0a109d417f3a",
+  "dfa5073037d1",
+  "399a49b33a8c",
+  "b354059a5a39",
+  "1ea8ff7b268f",
+  "399feaa86f00",
+  "94ddc7ce8b81",
+  "7be73155fb7f",
+  "2cd97a16de12",
+  "8ab16d0c1956",
+  "73193b2e64ec",
+  "0c797ea56333",
+  "24b2a89677a3",
+  "96bb13b1587e",
+  "eec03f8842e4",
+  "71f8a7d2a258",
+  "f28d57c725ef",
+  "ef21d9ffcd38",
+  "d2a3e8ee2b32",
+  "3455cade1e70",
+  "85395fdb961b",
+  "2a6b6895bb64",
+  "d1f011e3cfe7"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 11,
+  "TITRE SEUL": 2
+ },
+ "estimated_prompt_tokens": 11601,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1853,
+ "checks": {
+  "français": "ok",
+  "structure": "warn",
+  "longueur": "ok",
+  "citations": "warn",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (détail sans source) : L'IRGC iranien revendique par ailleurs quatre pétroliers touchés par des mines dans le détroit d'Ormuz en ving",
+  "phrase retirée (détail sans source) : Le Koweït a demandé à Bagdad d'empêcher l'usage du territoire irakien comme base d'attaques [Asharq Al-Awsat, ",
+  "phrase retirée (détail sans source) : L'IRGC affirme que quatre pétroliers ont heurté des mines navales dans le détroit d'Ormuz depuis vendredi, don",
+  "phrase retirée (détail sans source) : Mehr News décrit ces navires comme des tankers \"violants\" tentant de dissimuler leur position [Mehr News, 11].",
+  "phrase retirée (détail sans source) : L'Iran dit contrôler le détroit, l'avoir fermé après les frappes américano-israéliennes du 28 février, l'avoir",
+  "phrase retirée (détail sans source) : L'IRGC menace de détruire les infrastructures liées à l'intelligence artificielle américaines au Moyen-Orient "
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 14 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Al Jazeera (média d'État) couvre le sujet dans un live plus large sur la guerre . » — le texte ne mentionne pas l'attaque au Koweït",
+   "« Gulf News (proche du pouvoir) détaille les condamnations de Bahreïn et de Jordanie et cite la résolution 2817  » — la Jordanie n'est pas mentionnée",
+   "« Arabe et Golfe : Gulf News (proche du pouvoir) détaille les quatre tankers, la lettre du Qatar à l'ONU sur le  » — le texte ne détaille pas les quatre tankers",
+   "« Iranien : Mehr News (proche du pouvoir) revendique les explosions de tankers \"non conformes\", décrit la destru » — la justification de la fermeture du détroit est absente"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 1120.7,
+ "prompt_tokens": 11006,
+ "completion_tokens": 12826,
+ "words": 1230,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "TruncatedAnswer: réponse tronquée : limite de 16000 jetons atteinte (693 mots reçus)",
+   "elapsed_s": 224.28338535400002
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "TruncatedAnswer: réponse tronquée : limite de 16000 jetons atteinte (1203 mots reçus)",
+   "elapsed_s": 188.44609027200005
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 148.699337216
+  }
+ ],
+ "quiet": false
+}

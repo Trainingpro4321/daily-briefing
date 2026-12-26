@@ -1,0 +1,92 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-26T07:54:48.483262+00:00",
+ "articles": 25,
+ "article_ids": [
+  "782e001ea927",
+  "5d70f9026aee",
+  "5eef3a477eb8",
+  "c7d151172c2a",
+  "08888292bf77",
+  "1011d8de2a5d",
+  "0a3c3929589a",
+  "bfae282903a1",
+  "5b3cd98304f5",
+  "49580e34554d",
+  "de2f4de7ff5b",
+  "e22f6e788958",
+  "89003be2d09c",
+  "c6d104b0e451",
+  "affb19723e41",
+  "25462fcef554",
+  "c39147ee31c1",
+  "c36ccd93702b",
+  "5d1030279ffd",
+  "e11de8a60c3d",
+  "cbdb251bea99",
+  "8ae861494a0e",
+  "7ca1ea3e5f80",
+  "951285b6e35a",
+  "3e311a170db7"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 10,
+  "TITRE SEUL": 4
+ },
+ "estimated_prompt_tokens": 13646,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 27 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Chaque partie s'accuse de milliers de violations, et le Kremlin a rejeté la demande de prolongation . » — l'Ukraine ne rapporte qu'environ une centaine de violations, pas des milliers",
+   "« Volodymyr Zelenskyy a annoncé le mardi 22 décembre le premier tir opérationnel réussi d'un missile balistique  » — le lieu (Kherson) vient du constructeur, pas de l'annonce de Zelenskyy selon [8]",
+   "« Kiev souligne que cette arme réduit sa dépendance aux livraisons occidentales, parfois assorties de restrictio » — les restrictions d'usage sur le sol russe ne figurent pas dans l'extrait de [8]"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 582.6,
+ "prompt_tokens": 13051,
+ "completion_tokens": 13664,
+ "words": 1381,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 254.22632617499994
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 143.8731677610001
+  }
+ ],
+ "quiet": false
+}

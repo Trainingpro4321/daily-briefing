@@ -1,0 +1,100 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "31% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "warn",
+  "detail": "2 sujets (attendu 3 à 7)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1230 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "warn",
+  "detail": "3 paragraphe(s) de faits sans citation",
+  "items": [
+   "**Faits :** Vendredi, les Kataeb Hezbollah ont revendiqué l'attaque de drones de",
+   "**Faits :** Le Qatar a envoyé deux lettres identiques au secrétaire général de l",
+   "- Le Premier ministre irakien tente de placer les groupes armés pro-Iran sous co"
+  ]
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "2 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« Golfe » absent des articles cités — Chinois : CGTN (média d'État) résume l'attaque de Kata'ib Hezbollah contre une base américaine au Koweït sans  [20]",
+   "« Bagdad » absent des articles cités — Iran International (indépendant) cite un historien selon qui Washington ne voudrait pas attendre que Bagdad dé [18]",
+   "« 23 » sans source (ligne d'analyse) — Les diasporas africaines dans le Golfe, notamment les travailleurs sénégalais au Koweït et en Arabie saoudite "
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "7 points de vue : african, arab_gulf, chinese, indian, iranian, russian, western",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "6 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (détail sans source) : L'IRGC iranien revendique par ailleurs quatre pétroliers touchés par des mines dans le détroit d'Ormuz en ving",
+   "phrase retirée (détail sans source) : Le Koweït a demandé à Bagdad d'empêcher l'usage du territoire irakien comme base d'attaques [Asharq Al-Awsat, ",
+   "phrase retirée (détail sans source) : L'IRGC affirme que quatre pétroliers ont heurté des mines navales dans le détroit d'Ormuz depuis vendredi, don",
+   "phrase retirée (détail sans source) : Mehr News décrit ces navires comme des tankers \"violants\" tentant de dissimuler leur position [Mehr News, 11].",
+   "phrase retirée (détail sans source) : L'Iran dit contrôler le détroit, l'avoir fermé après les frappes américano-israéliennes du 28 février, l'avoir",
+   "phrase retirée (détail sans source) : L'IRGC menace de détruire les infrastructures liées à l'intelligence artificielle américaines au Moyen-Orient "
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 14 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Al Jazeera (média d'État) couvre le sujet dans un live plus large sur la guerre . » — le texte ne mentionne pas l'attaque au Koweït",
+   "« Gulf News (proche du pouvoir) détaille les condamnations de Bahreïn et de Jordanie et cite la résolution 2817  » — la Jordanie n'est pas mentionnée",
+   "« Arabe et Golfe : Gulf News (proche du pouvoir) détaille les quatre tankers, la lettre du Qatar à l'ONU sur le  » — le texte ne détaille pas les quatre tankers",
+   "« Iranien : Mehr News (proche du pouvoir) revendique les explosions de tankers \"non conformes\", décrit la destru » — la justification de la fermeture du détroit est absente"
+  ]
+ }
+]

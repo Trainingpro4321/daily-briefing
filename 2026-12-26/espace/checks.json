@@ -1,0 +1,83 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "28% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 2 signal(aux) faible(s), 3 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "943 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "11 articles cités sur 20",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 25 » — Lancé le 25 décembre 2021 par Ariane 5 depuis Kourou, le télescope de 10 milliards de dollars fête ses cinq an [1, 3]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "0 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« 10 » sans source (ligne d'analyse) — La Chine accélère son calendrier lunaire habité, mais la Long March 10 reste à démontrer en vol complet."
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "angle africain",
+  "status": "warn",
+  "detail": "« aucun article/fait africain » répété 4 fois (une fois suffit)",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 24 retirée(s) : non soutenues par leurs sources (gemma-31b)",
+  "items": [
+   "« Les « little red dots » apparaissent 600 millions d'années après le Big Bang et disparaissent vers 1,5 à 2 mil » — la source [1] ne mentionne pas la date de disparition (1,5 à 2 milliards d'années)",
+   "« Zhu Yangzhu (Shenzhou 23) a battu le record national de séjour spatial avec 216 jours consécutifs à bord de Ti » — lancé le 24 mai (source [6] dit 24 mai, mais l'affirmation dit 24 mai, c'est correct. Attente : vérification date. Sourc",
+   "« La Chine prévoit huit missions spatiales en 2027, dont Chang'e 7 (pole sud lunaire, glace d'eau) et Lanyue 1 . » — prévoit huit missions \"l'année prochaine\" (2025 selon source [5]), pas en 2027",
+   "« Amazon accuse un retard croissant sur Starlink dans l'Internet par satellite ; détails non disponibles. » — le titre dit qu'Amazon est en retard, pas qu'Amazon accuse un retard"
+  ]
+ }
+]

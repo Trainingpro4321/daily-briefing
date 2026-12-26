@@ -1,0 +1,49 @@
+## 📌 L'essentiel
+
+Le télescope James Webb fête ses cinq ans avec des découvertes qui bousculent l'astrophysique : exomoons potentiels, trous noirs supermassifs précoces et galaxies anciennes [1, 3, 4]. En Inde, Starlink détient une licence mais attend le spectre pour lancer son service, dans un cadre défendu comme non discriminatoire [2]. La Chine programme un alunisseur en 2027 et bat un record de séjour à Tiangong (216 jours) [5, 6]. Starlink compte 11 164 satellites en orbite [8]. Aucun article du jour ne concerne directement l'Afrique.
+
+## 🔎 Analyse
+
+### ▶ James Webb : cinq ans de découvertes qui bousculent l'astrophysique
+
+**Faits :** Lancé le 25 décembre 2021 par Ariane 5 depuis Kourou, le télescope de 10 milliards de dollars fête ses cinq ans [1, 3]. Il a détecté ce qui pourrait être les trois premiers exomoons autour d'une planète jovienne jeune dans la nébuleuse d'Orion, via la méthode des transits (baisses de lumière) [1]. Il a observé CAPERS-LRD-z9, trou noir supermassif de 38 millions de masses solaires vu 500 millions d'années après le Big Bang [1]. Les « little red dots » apparaissent 600 millions d'années après le Big Bang et disparaissent vers 1,5 à 2 milliards d'années [1, 4]. La galaxie MoM-z14 existe 280 millions d'années après le Big Bang, avec une teneur élevée en azote, suggérant des étoiles exceptionnellement massives [3, 4]. Deux galaxies poussiéreuses, AzTECC63 et S2COS-84, forment des étoiles à 1 000 et 2 300 masses solaires par an avant le milliard d'années de l'univers [10]. Le groupe « The Bazaar » (cinq galaxies à 1,7 milliard d'années après le Big Bang) a été trouvé par lentille gravitationnelle sur l'amas Abell S1063 ; l'étude est publiée sur arXiv, donc en prépublication [9].
+
+**Analyse :** Ces résultats remettent en cause les modèles de croissance rapide des trous noirs supermassifs et de formation des premières galaxies. La détection d'exomoons, si confirmée, ouvrirait un nouveau champ. L'étude sur arXiv n'est pas encore évaluée par les pairs.
+
+**Monde / Afrique :** Piste : la capacité de JWST à caractériser des atmosphères d'exoplanètes par spectroscopie pourrait inspirer des programmes d'astronomie africains, mais aucun article du jour ne traite de retombées directes pour le continent.
+
+### ▶ Starlink en Inde : licence obtenue, spectre bloqué
+
+**Faits :** Starlink (SpaceX) détient une licence en Inde mais attend le spectre pour lancer son service commercial [2]. Le gouvernement indien défend un cadre « fair and non-discriminatory » ; le spectre est attribué administrativement, sans enchère, conformément au Telecommunications Act, 2023 [2]. Eutelsat-OneWeb et Jio Satellite (Reliance) sont dans la même situation. Elon Musk a accusé Mukesh Ambani de bloquer la concurrence ; Reliance dénie [2]. L'IPO de Jio Platforms, la plus importante d'Inde, s'est achevée récemment [2].
+
+**Analyse :** Le retard n'est pas technique mais régulateur et politique. L'attribution administrative du spectre évite une enchère mais laisse place à des arbitrages de sécurité et à des pressions industrielles.
+
+**Monde / Afrique :** Piste : les pays africains qui autorisent ou interdisent Starlink peuvent s'inspirer du modèle indien d'attribution administrative du spectre, sous réserve d'adapter aux enjeux de souveraineté numérique et de couverture rurale. Aucun article ne donne de prix ou d'autorisation pour un pays africain ce jour.
+
+### ▶ Chine : alunissage habité visé avant 2030, record de durée à Tiangong
+
+**Faits :** La Chine a programmé pour 2027 le premier vol de l'alunisseur Lanyue sur la Long March 10 complète, un an plus tôt que les diapositives d'octobre qui prévoyaient 2028 [5]. Lanyue-1 (26 tonnes avec son étage de propulsion) doit se poser, redécoller et retourner en orbite ; le vol est sans équipage [5]. La Long March 10 doit envoyer au moins 27 tonnes vers la Lune ; son premier vol complet n'a pas encore eu lieu [5]. Zhu Yangzhu (Shenzhou 23) a battu le record national de séjour spatial avec 216 jours consécutifs à bord de Tiangong, lancé le 24 mai [6]. La Chine prévoit huit missions spatiales en 2027, dont Chang'e 7 (pole sud lunaire, glace d'eau) et Lanyue 1 [6].
+
+**Analyse :** La Chine accélère son calendrier lunaire habité, mais la Long March 10 reste à démontrer en vol complet. Le record de durée à Tiangong valide l'exploitation de la station pour des séjours longs.
+
+**Monde / Afrique :** Piste : les coopérations spatiales avec la Chine (lune, station) pourraient concerner des pays africains partenaires, mais aucun article du jour ne nomme de pays africain ni d'accord concret.
+
+### ▶ Starlink : une constellation de 11 164 satellites en orbite
+
+**Faits :** Au 25 décembre 2026, 11 164 satellites Starlink sont en orbite sur 13 146 lancés depuis mai 2019 ; 1 982 ont déjà désorbité ou rentré dans l'atmosphère ; 11 145 sont opérationnels [8]. SpaceX lance plusieurs lots par semaine.
+
+**Analyse :** Starlink reste de loin la plus grande constellation LEO jamais déployée, avec un turnover rapide (lancements et désorbitages quotidiens).
+
+**Monde / Afrique :** Piste : cette densité de satellites pose la question de l'accès à Internet dans les zones rurales africaines, mais aucun article ne donne de couverture ou de prix pour un pays africain ce jour.
+
+## 📡 Signaux faibles
+
+- Amazon accuse un retard croissant sur Starlink dans l'Internet par satellite [14] ; détails non disponibles.
+- Un litige autour de Starlink en Ukraine oppose Musk à Panetta [17] ; détails non disponibles.
+- SoftBank s'associe à SpaceX pour Starlink Mobile V2, promettant un gain de performance de 20 fois [19] ; détails non disponibles.
+
+## 🎯 Recommandations
+
+- **Court terme :** Engager un dialogue avec les régulateurs indiens sur l'attribution administrative du spectre satellite pour sécuriser un déploiement LEO [2]. *À revoir si* : l'Inde passe aux enchères ou bloque Starlink.
+- **Moyen terme :** Préparer des partenariats avec les agences spatiales nationales et l'Agence spatiale africaine sur l'astronomie infrarouge, en s'appuyant sur les méthodes de JWST [1, 3, 9]. *À revoir si* : aucun financement africain n'est annoncé.
+- **Long terme :** Positionner des acteurs africains sur les constellations LEO pour l'accès Internet rural, en étudiant le déploiement de Starlink et ses conditions de licence [8]. *À revoir si* : des interdictions de Starlink se multiplient en Afrique.

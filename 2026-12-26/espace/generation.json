@@ -1,0 +1,82 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-26T08:04:31.086498+00:00",
+ "articles": 20,
+ "article_ids": [
+  "0545f7c77ca8",
+  "2bdb6d617d21",
+  "b5d08437622f",
+  "f00229ac0f23",
+  "997e69213072",
+  "197ef881f2b2",
+  "43cb95fb7219",
+  "6af7975b9a47",
+  "b08c78c224f7",
+  "6e1ff5cfe957",
+  "c786187c5126",
+  "e3bedd877d4f",
+  "b866a75c56bf",
+  "f73ab91c8423",
+  "5986283c3c7f",
+  "a5b916fd001a",
+  "f246b8ee68a3",
+  "cc314a4d7e6d",
+  "e5473bcac15b",
+  "378691cb717c"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 9,
+  "RÉSUMÉ": 3,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 11627,
+ "title_only_dropped": 5,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 24 retirée(s) : non soutenues par leurs sources (gemma-31b)",
+  "items": [
+   "« Les « little red dots » apparaissent 600 millions d'années après le Big Bang et disparaissent vers 1,5 à 2 mil » — la source [1] ne mentionne pas la date de disparition (1,5 à 2 milliards d'années)",
+   "« Zhu Yangzhu (Shenzhou 23) a battu le record national de séjour spatial avec 216 jours consécutifs à bord de Ti » — lancé le 24 mai (source [6] dit 24 mai, mais l'affirmation dit 24 mai, c'est correct. Attente : vérification date. Sourc",
+   "« La Chine prévoit huit missions spatiales en 2027, dont Chang'e 7 (pole sud lunaire, glace d'eau) et Lanyue 1 . » — prévoit huit missions \"l'année prochaine\" (2025 selon source [5]), pas en 2027",
+   "« Amazon accuse un retard croissant sur Starlink dans l'Internet par satellite ; détails non disponibles. » — le titre dit qu'Amazon est en retard, pas qu'Amazon accuse un retard"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 162.6,
+ "prompt_tokens": 11147,
+ "completion_tokens": 11873,
+ "words": 943,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 143.924593985
+  }
+ ],
+ "quiet": false
+}
