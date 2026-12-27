@@ -1,0 +1,50 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-27T07:53:10.443230+00:00",
+ "articles": 25,
+ "article_ids": [
+  "8a104fe883a4",
+  "e3c38fde5920",
+  "2f94df7d0055",
+  "13c82937c27d",
+  "d9ea2377a259",
+  "cb5afbeec898",
+  "779df54bbd48",
+  "0bcc8cc6eb69",
+  "c4f221c74178",
+  "e0c9851d3d74",
+  "f80cd409322f",
+  "fbc780ed93c5",
+  "220bd6ebd3ce",
+  "7751ec3fe99e",
+  "97ddd9879b5a",
+  "69c1a5a72fec",
+  "93f3bb9310ba",
+  "f674b9a4b76f",
+  "f5e3a622c550",
+  "62ea45d56983",
+  "8c24dcdb7be5",
+  "8c2ecd6be332",
+  "ab372b6a890d",
+  "ff0e6e9b5a65",
+  "eb58e4d97fa6"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 11,
+  "TITRE SEUL": 3
+ },
+ "estimated_prompt_tokens": 13430,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "status": "failed",
+ "error": "aucun modèle d'IA n'a répondu — openrouter-auto-free: EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length); openrouter-auto-free: EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length); openrouter-auto-free: EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+ "elapsed_s": 1319.1,
+ "quality_failed": false
+}

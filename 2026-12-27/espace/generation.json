@@ -1,0 +1,94 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-27T08:15:09.556154+00:00",
+ "articles": 24,
+ "article_ids": [
+  "6a5cf222830f",
+  "f66c206890bc",
+  "b81dc48a2018",
+  "83b7b7721392",
+  "d2dfee0691da",
+  "3f21ccb00e2d",
+  "1d08f5134a71",
+  "57f56fdbb0cc",
+  "f930bd7b7a59",
+  "ddda7390252e",
+  "cbbdef0ff284",
+  "2b70cc1ef64b",
+  "f0dfdfc71005",
+  "76e7ba65f1c0",
+  "aac78e6b0da4",
+  "790749ec7b5d",
+  "68c27134e635",
+  "f38843baf49c",
+  "f5fdeba7d778",
+  "d648205b953f",
+  "0c1d3e4291f7",
+  "268ccd556cbe",
+  "d375c55131ff",
+  "dd9c27b319e7"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 4,
+  "TITRE SEUL": 9
+ },
+ "estimated_prompt_tokens": 14616,
+ "title_only_dropped": 1,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 23 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Son trou noir central pèserait plusieurs centaines de millions de masses solaires et se nourrit actuellement e » — source [5] ne mentionne pas la limite d'Eddington"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 790.5,
+ "prompt_tokens": 13870,
+ "completion_tokens": 11413,
+ "words": 956,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "TruncatedAnswer: réponse tronquée : limite de 16000 jetons atteinte (503 mots reçus)",
+   "elapsed_s": 171.3239796759999
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "TruncatedAnswer: réponse tronquée : limite de 16000 jetons atteinte (1134 mots reçus)",
+   "elapsed_s": 174.26949517899993
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 204.373032469
+  }
+ ],
+ "quiet": false
+}

@@ -1,0 +1,41 @@
+## 📌 L'essentiel
+
+SpaceX a lancé 27 nouveaux satellites Starlink depuis Vandenberg le 26 décembre, portant sa constellation active à plus de 11 000 unités [1, 2, 3]. Amazon, avec plus de 450 satellites Leo en orbite, accuse un retard croissant faute de lanceurs suffisants [2, 3]. Le télescope James Webb a confirmé le quasar le plus lointain jamais observé, 630 millions d'années après le Big Bang [5]. La Chine a placé six nouveaux satellites Yaogan-56 en orbite [11].
+
+## 🔎 Analyse
+
+### ▶ Starlink creuse l'écart sur Amazon dans l'Internet par satellite
+
+**Faits :** SpaceX a lancé 27 satellites Starlink V2 Mini Optimized depuis Vandenberg le 26 décembre, selon Spaceflight Now [1, 9]. Le booster B1095 en était à son dixième vol et s'est posé sur un navire drone [1]. La constellation Starlink compte plus de 11 000 satellites actifs [2, 3]. Amazon Leo a placé plus de 450 satellites en orbite, sur plus de vingt lancements prévus en 2026, dont seulement dix ont eu lieu et un a échoué (Vulcan, 15 novembre, perte de 40 satellites) selon The Times of India et The Next Web [2, 3]. Amazon dépend fortement de Blue Origin (144 lancements prévus) et d'ULA, dont la fusée Vulcan est au sol [2, 3]. SpaceX a effectué plus de 130 lancements en 2026, dont quatre sur cinq pour Starlink [2]. La licence fédérale américaine impose à Amazon de déployer ses 3 232 satellites de première génération d'ici juillet 2029 ; le service n'est pas encore ouvert au public [3].
+
+**Analyse :** l'avantage décisif de SpaceX réside dans l'intégration lanceur-constellation, tandis qu'Amazon subit une pénurie de capacité de lancement qui repousse son déploiement à 2029 selon le cabinet Capstone [2, 3].
+
+**Monde / Afrique :** Piste : un régulateur africain pourrait diversifier ses autorisations entre plusieurs opérateurs LEO pour éviter la dépendance à un seul acteur et préserver la souveraineté numérique des zones rurales, sous réserve que ces opérateurs obtiennent des licences locales.
+
+### ▶ James Webb repousse les limites de l'univers primordial
+
+**Faits :** Cinq ans après son lancement le 25 décembre 2021 par Ariane 5 depuis la Guyane française, le télescope James Webb a confirmé le quasar le plus lointain jamais observé, J1504+6252 (surnommé Dún Aonghasa), dont la lumière a été émise 630 millions d'années après le Big Bang, à un décalage vers le rouge z = 8,13, selon ScienceDaily citant l'Institut Max Planck d'astronomie [5]. C'est le premier quasar connu avec un décalage supérieur à huit, devançant de 40 millions d'années le précédent record [5]. L'objet a été identifié dans l'étude Euclid Wide Survey, puis confirmé par l'observatoire Keck, Hubble, le télescope à grands binoculaires et James Webb [5]. Son trou noir central pèserait plusieurs centaines de millions de masses solaires et se nourrit actuellement en dessous de la limite d'Eddington [5]. La revue de publication n'est pas précisée : détails non disponibles. Webb avait déjà détecté les galaxies JADES-GS-z14-0 (290 millions d'années après le Big Bang) et MoM-z14 (280 millions d'années) [4].
+
+**Analyse :** cette découverte remet en cause les modèles de croissance rapide des trous noirs supermassifs et relance l'hypothèse de l'effondrement direct d'un nuage de gaz [5].
+
+**Monde / Afrique :** Piste : les données publiques de James Webb et d'Euclid sont accessibles aux chercheurs ; un observatoire ou une université africaine pourrait les exploiter pour des travaux sur l'univers primordial, à condition de disposer de puissance de calcul et de formations spécialisées.
+
+### ▶ Chine et Russie avancent leurs constellations et présence orbitale
+
+**Faits :** La Chine a lancé six satellites du groupe Yaogan-56 (numéros 04 à 09) le 26 décembre à 19h40 depuis le centre de Jiuquan, à bord d'une Long March-4B ; c'était le 690e vol de la famille des lanceurs Long March, selon CGTN [11]. La Russie a annoncé vouloir achever d'ici 2028 le déploiement de Rassvet, sa constellation de plus de 250 satellites en orbite basse développée par Bureau 1440 ; 46 satellites sont déjà en orbite, avec des lancements le 23 mars, le 20 juillet et le 3 décembre 2026, selon AzerNews [10]. Un conseiller de la présidence ukrainienne affirme que 13 satellites supplémentaires ont été lancés, portant la couverture potentielle sur l'Ukraine à une heure et quinze minutes [10]. La Chine a également indiqué que la mission Shenzhou-24 dépasse un mois en orbite avec des expériences en cours [24].
+
+**Analyse :** ces développements montrent la multiplication des alternatives à Starlink, avec une dimension militaire explicite pour Rassvet dans le contexte ukrainien [10].
+
+**Monde / Afrique :** Piste : un pays africain pourrait négocier une coopération spatiale avec la Chine pour l'accès à des données d'observation terrestre ou le déploiement de terminaux, sous réserve d'accords bilatéraux et de garanties sur la souveraineté des données.
+
+## 📡 Signaux faibles
+
+- SpaceX a récupéré le propulseur Super Heavy après le 16e lancement de la fusée Starship [13].
+- La NASA a éteint définitivement la sonde Mars Odyssey en épuisant ses réserves internes [14].
+- Les États-Unis auraient autorisé SpaceX à déployer jusqu'à un million de satellites de centres de données, sans précision supplémentaire [20].
+
+## 🎯 Recommandations
+
+- **Court terme :** Diversifier les autorisations de constellations Internet par satellite entre plusieurs opérateurs pour éviter la dépendance à un seul fournisseur et protéger la souveraineté numérique [1, 2, 10]. *À revoir si* : un pays africain accorde une exclusivité ou interdit un opérateur.
+- **Moyen terme :** Ouvrir l'accès aux données de James Webb, Euclid et Roman aux chercheurs africains via des partenariats avec des observatoires européens [4, 5, 8]. *À revoir si* : aucun programme de formation ou d'accès aux données n'est proposé.
+- **Long terme :** Réduire la dépendance aux lancements américains pour les satellites nationaux en soutenant des capacités de lancement régionales ou des partenariats avec plusieurs lanceurs étrangers [1, 2, 11]. *À revoir si* : un lanceur africain ou régional devient opérationnel.

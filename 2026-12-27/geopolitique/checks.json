@@ -1,0 +1,91 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 3 signal(aux) faible(s), 3 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1446 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "18 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "7 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« Golfe » absent des articles cités — Dans le Golfe, l'Iran affirme que deux pétroliers ont heurté des mines navales à l'est du détroit d'Ormuz et q [12, 14, 20]",
+   "« Saoudiens » absent des articles cités — Les victimes étaient une Égyptienne et une Syrienne ; parmi les blessés figurent huit Saoudiens et des ressort [4, 10, 11]",
+   "« Corps » absent des articles cités — L'IRCG (Corps des gardiens de la révolution islamique) avertit les propriétaires de navires et les compagnies  [12, 14]",
+   "« Affaires » absent des articles cités — Le ministre iranien des Affaires étrangères, Seyyed Abbas Araghchi, déclare à Tachkent que la politique de l'I [9]",
+   "« Tachkent » absent des articles cités — Le ministre iranien des Affaires étrangères, Seyyed Abbas Araghchi, déclare à Tachkent que la politique de l'I [9]",
+   "« Guide » absent des articles cités — Il cite une fatwa du Guide suprême interdisant les armes nucléaires et affirme que l'Iran attend de l'Europe q [9]",
+   "« Golfe » absent des articles cités — Arabe et Golfe : Asharq Al-Awsat (proche du pouvoir) insiste sur le bilan à Riyad et sur la responsabilité de  [6, 11]",
+   "« 300 » sans source (ligne d'analyse) — La durée du conflit (300 jours) indique une guerre de haute intensité prolongée qui redessine les alliances ré"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "7 points de vue : african, arab_gulf, chinese, indian, iranian, russian, western",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (nom « Golfe » absent du titre cité) : Arabe et Golfe : Al Jazeera (média d'État) titre sur un pétrolier en feu après collision avec une mine marine "
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "réponse illisible (25/32 verdicts, openrouter-auto-free) : texte conservé",
+  "items": []
+ }
+]

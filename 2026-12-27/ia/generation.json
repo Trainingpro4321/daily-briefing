@@ -1,0 +1,83 @@
+{
+ "briefing_id": "ia",
+ "date": "2026-12-27T08:28:20.044875+00:00",
+ "articles": 23,
+ "article_ids": [
+  "19b30275559b",
+  "70870b3e5192",
+  "6f49d475bfdc",
+  "3abaee978a0a",
+  "73a7db192338",
+  "7c0345da6465",
+  "0107b45aa4bc",
+  "8fd4f9183638",
+  "3fd423ca29c1",
+  "0da7b55dceac",
+  "fa4eff6f873f",
+  "62186e649009",
+  "637c230c06d4",
+  "3bd2369a7208",
+  "4f31a417f18d",
+  "6e9ff65ffdc1",
+  "cbfc8ddd9745",
+  "bffe3dc2d9ff",
+  "08875da964a1",
+  "caac8c44ef82",
+  "95390d460aec",
+  "422928767b2a",
+  "919e1379a740"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 4,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 12911,
+ "title_only_dropped": 2,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 24 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Unitree valorise son introduction en bourse à Shanghai à 619 millions de dollars, affiche 335 % de croissance  » — chiffres et FCC absents de [3]",
+   "« Dans un test, GitHub Copilot n'a passé que 30 vérifications sur 80 pour mettre à jour un projet SharePoint . » — absent de [2]",
+   "« Un dirigeant de Microsoft indique que ses ingénieurs passent désormais la plupart de leur temps à superviser c » — absent de [2]"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 734.7,
+ "prompt_tokens": 12013,
+ "completion_tokens": 13779,
+ "words": 1178,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 142.297393714
+  }
+ ],
+ "quiet": false
+}

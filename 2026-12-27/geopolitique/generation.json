@@ -1,0 +1,97 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-27T07:39:58.326713+00:00",
+ "articles": 25,
+ "article_ids": [
+  "a7d606e57bae",
+  "6902c77a36c7",
+  "e435853f0c2e",
+  "f71634d4d8df",
+  "cecb9cbee33d",
+  "dc7b404735e7",
+  "92421482b697",
+  "c4bf8eca2d00",
+  "b7aab7276a9a",
+  "75bc4da4def0",
+  "ef6cf7c1b6f2",
+  "17321b7999dd",
+  "c35897824d73",
+  "859a59b977bf",
+  "2e5628080cb7",
+  "9e543586708d",
+  "bce41f8107cf",
+  "6abd619f89d4",
+  "209c7a4bc430",
+  "628bb852b278",
+  "d6af86e38f0c",
+  "838251ea67d4",
+  "a59bcae1c2bd",
+  "5d0f3ac9f6b4",
+  "d9040b6f3a98"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 8,
+  "TITRE SEUL": 6
+ },
+ "estimated_prompt_tokens": 9566,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Golfe » absent du titre cité) : Arabe et Golfe : Al Jazeera (média d'État) titre sur un pétrolier en feu après collision avec une mine marine "
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "réponse illisible (25/32 verdicts, openrouter-auto-free) : texte conservé",
+  "items": []
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 792.1,
+ "prompt_tokens": 9420,
+ "completion_tokens": 13603,
+ "words": 1446,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "TruncatedAnswer: réponse tronquée : limite de 16000 jetons atteinte (387 mots reçus)",
+   "elapsed_s": 197.14341990100002
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 197.96529943800005
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 157.450107956
+  }
+ ],
+ "quiet": false
+}

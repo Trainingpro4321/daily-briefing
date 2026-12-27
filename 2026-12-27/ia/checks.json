@@ -1,0 +1,76 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "33% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 1 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1178 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "10 articles cités sur 23",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 10 » — **Moyen terme :** Tester des robots spécialisés pour la maintenance industrielle sur un site pilote en Afrique [3, 7]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "0 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« 10 » sans source (ligne d'analyse) — *À revoir si* : si moins de 10 % des humanoïdes expédiés font du travail payé."
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 24 retirée(s) : non soutenues par leurs sources (openrouter-auto-free)",
+  "items": [
+   "« Unitree valorise son introduction en bourse à Shanghai à 619 millions de dollars, affiche 335 % de croissance  » — chiffres et FCC absents de [3]",
+   "« Dans un test, GitHub Copilot n'a passé que 30 vérifications sur 80 pour mettre à jour un projet SharePoint . » — absent de [2]",
+   "« Un dirigeant de Microsoft indique que ses ingénieurs passent désormais la plupart de leur temps à superviser c » — absent de [2]"
+  ]
+ }
+]
