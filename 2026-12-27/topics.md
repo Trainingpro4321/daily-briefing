@@ -4,29 +4,29 @@ Candidats = articles du sujet avec un score ≥ 1.0 ; retenus = envoyés à l'IA
 
 | | Thème | Sujet | Candidats | Retenus |
 |---|---|---|---:|---:|
-| 🟢 | 🌍 geopolitique | Crise Iran – pays du Golfe | 219 | 24 |
-| 🟢 | 🌍 monde | Ukraine – Russie | 80 | 8 |
-| 🟢 | 🌍 monde | Proche-Orient (Israël, Gaza, Liban, Syrie) | 103 | 9 |
-| 🟢 | 🌍 monde | Asie-Pacifique (Chine, Taïwan, Corées) | 11 | 2 |
-| 🟢 | 🌍 monde | Afrique et Sahel | 39 | 2 |
-| 🟢 | 🌍 monde | Diplomatie, sommets et organisations internationales | 36 | 2 |
+| 🟢 | 🌍 geopolitique | Crise Iran – pays du Golfe | 218 | 24 |
+| 🟢 | 🌍 monde | Ukraine – Russie | 82 | 7 |
+| 🟢 | 🌍 monde | Proche-Orient (Israël, Gaza, Liban, Syrie) | 101 | 11 |
+| 🟢 | 🌍 monde | Asie-Pacifique (Chine, Taïwan, Corées) | 11 | 3 |
+| 🟢 | 🌍 monde | Afrique et Sahel | 40 | 2 |
+| 🟢 | 🌍 monde | Diplomatie, sommets et organisations internationales | 33 | 2 |
 | 🟢 | 🚀 espace | Télescope James Webb | 7 | 2 |
-| 🟢 | 🚀 espace | Astronomie | 35 | 4 |
-| 🟢 | 🚀 espace | SpaceX | 28 | 8 |
-| 🟢 | 🚀 espace | Starlink | 26 | 9 |
+| 🟢 | 🚀 espace | Astronomie | 36 | 4 |
+| 🟢 | 🚀 espace | SpaceX | 29 | 6 |
+| 🟢 | 🚀 espace | Starlink | 26 | 8 |
 | 🟢 | 🚀 espace | Internet par satellites en orbite basse (hors Starlink) | 8 | 4 |
-| 🟢 | 🚀 espace | Programmes spatiaux chinois | 7 | 2 |
-| 🟢 | 🤖 ia | Intelligence artificielle générale (AGI) | 10 | 2 |
-| 🟢 | 🤖 ia | IA agentique | 30 | 6 |
+| 🟢 | 🚀 espace | Programmes spatiaux chinois | 9 | 2 |
+| 🟢 | 🤖 ia | Intelligence artificielle générale (AGI) | 8 | 2 |
+| 🟢 | 🤖 ia | IA agentique | 31 | 6 |
 | 🟢 | 🤖 ia | Robots dotés d'IA | 30 | 8 |
-| 🟢 | 🛡️ defense | Drones | 36 | 18 |
-| 🟢 | 🛡️ defense | Nouvelles technologies militaires | 17 | 10 |
-| 🟢 | ⚛️ quantique | Usages des technologies quantiques | 31 | 19 |
+| 🟢 | 🛡️ defense | Drones | 32 | 17 |
+| 🟢 | 🛡️ defense | Nouvelles technologies militaires | 17 | 9 |
+| 🟢 | ⚛️ quantique | Usages des technologies quantiques | 30 | 19 |
 | 🟢 | ⚛️ quantique | Physique quantique | 6 | 3 |
-| 🟢 | 🧬 sante | Applications des neurosciences | 18 | 9 |
+| 🟢 | 🧬 sante | Applications des neurosciences | 9 | 7 |
 | 🟡 | 🧬 sante | Nanobiologie | 1 | 1 |
-| 🟢 | 🧬 sante | Technologies de santé disruptives | 10 | 9 |
+| 🟢 | 🧬 sante | Technologies de santé disruptives | 12 | 11 |
 | 🟡 | 💧 developpement | Innovation agricole en Chine | 4 | 2 |
-| 🟢 | 💧 developpement | Technologies de l'eau et hydrauliques | 16 | 7 |
-| 🟢 | 💧 developpement | Infrastructures et technologies chinoises | 8 | 4 |
-| 🟢 | 💧 developpement | Lutte contre la pauvreté (Chine, Inde) | 14 | 10 |
+| 🟢 | 💧 developpement | Technologies de l'eau et hydrauliques | 16 | 6 |
+| 🟢 | 💧 developpement | Infrastructures et technologies chinoises | 7 | 4 |
+| 🟢 | 💧 developpement | Lutte contre la pauvreté (Chine, Inde) | 16 | 10 |

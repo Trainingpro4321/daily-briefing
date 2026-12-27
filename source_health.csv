@@ -3226,7 +3226,7 @@ date,source,status,via,items,detail
 2026-12-26,lemonde_economie,ok,primary,20,
 2026-12-27,bbc_world,ok,primary,31,
 2026-12-27,france24_fr,ok,primary,24,
-2026-12-27,rfi_afrique,ok,primary,27,
+2026-12-27,rfi_afrique,ok,primary,25,
 2026-12-27,lemonde_international,ok,primary,20,
 2026-12-27,franceinfo_monde,ok,primary,20,
 2026-12-27,rfi_monde,ok,primary,30,
@@ -3238,7 +3238,7 @@ date,source,status,via,items,detail
 2026-12-27,france24_afrique,ok,primary,30,
 2026-12-27,bbc_afrique,ok,primary,35,
 2026-12-27,guardian_world,ok,primary,45,
-2026-12-27,nyt_world,ok,primary,53,
+2026-12-27,nyt_world,ok,primary,51,
 2026-12-27,wapo_world,ok,primary,10,
 2026-12-27,npr_world,ok,primary,10,
 2026-12-27,dw_world,ok,primary,13,
@@ -3255,12 +3255,12 @@ date,source,status,via,items,detail
 2026-12-27,middle_east_monitor,ok,primary,50,
 2026-12-27,scmp,ok,primary,50,
 2026-12-27,cgtn_world,ok,primary,50,
-2026-12-27,cgtn_sitemap,ok,primary,224,
+2026-12-27,cgtn_sitemap,ok,primary,234,
 2026-12-27,aljazeera,ok,primary,25,
 2026-12-27,aljazeera_arabic,ok,primary,25,
-2026-12-27,the_national,ok,primary,79,
+2026-12-27,the_national,ok,primary,76,
 2026-12-27,asharq_al_awsat,ok,primary,300,
-2026-12-27,aljazeera_sitemap,ok,primary,151,
+2026-12-27,aljazeera_sitemap,ok,primary,153,
 2026-12-27,gulf_news,ok,primary,14,
 2026-12-27,saudi_gazette,ok,primary,50,
 2026-12-27,tehran_times,ok,primary,30,
@@ -3277,7 +3277,7 @@ date,source,status,via,items,detail
 2026-12-27,the_hindu_intl,ok,primary,60,
 2026-12-27,hindustan_times_world,ok,primary,100,
 2026-12-27,indian_express_sitemap,plan_b,google_site,100,HTTP 403
-2026-12-27,the_hindu_sitemap,ok,primary,439,
+2026-12-27,the_hindu_sitemap,ok,primary,434,
 2026-12-27,toi_world,ok,primary,20,
 2026-12-27,ndtv_world,ok,primary,20,
 2026-12-27,economic_times,ok,primary,76,
@@ -3307,7 +3307,7 @@ date,source,status,via,items,detail
 2026-12-27,pour_la_science,ok,primary,250,
 2026-12-27,mit_tech_review,ok,primary,10,
 2026-12-27,ieee_spectrum_robotics,ok,primary,30,
-2026-12-27,robot_report,plan_b,google_site,13,HTTP 403
+2026-12-27,robot_report,plan_b,google_site,15,HTTP 403
 2026-12-27,arxiv_cs_ai,plan_b,fallback_url,100,flux vide
 2026-12-27,arxiv_cs_ro,plan_b,fallback_url,100,flux vide
 2026-12-27,ieee_spectrum_ai,ok,primary,30,
@@ -3347,7 +3347,7 @@ date,source,status,via,items,detail
 2026-12-27,nature_medicine,plan_b,google_site,100,HTTP 503
 2026-12-27,medrxiv,ok,primary,30,
 2026-12-27,biorxiv_neuro,ok,primary,30,
-2026-12-27,down_to_earth_sitemap,ok,primary,11,
+2026-12-27,down_to_earth_sitemap,ok,primary,5,
 2026-12-27,inserm,ok,primary,30,
 2026-12-27,lefigaro_sciences,ok,primary,20,
 2026-12-27,theconversation_fr,ok,primary,50,
