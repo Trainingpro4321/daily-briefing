@@ -1,0 +1,83 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "33% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "warn",
+  "detail": "2 sujets (attendu 3 à 7)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1223 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "22 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "4 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Affaires » absent des articles cités — L'Iran et les Émirats arabes unis ont tenu un appel téléphonique entre leurs ministres des Affaires étrangères [11, 24]",
+   "« Séoul » absent des articles cités — Occidental : Middle East Eye (indépendant) rapporte l'avertissement de l'Iran à Séoul sur l'expansion navale p [9, 5]",
+   "« Téhéran » absent des articles cités — Occidental : Middle East Eye (indépendant) cite l'avertissement de Téhéran à Séoul sur la violation du droit i [9]",
+   "« Séoul » absent des articles cités — Occidental : Middle East Eye (indépendant) cite l'avertissement de Téhéran à Séoul sur la violation du droit i [9]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "warn",
+  "detail": "point(s) de vue ni cité(s) ni signalé(s) absent(s) : chinese, russian, african",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Ils affirment avoir mené 238 frappes en 24 heures, faisant 35 morts à Mocha . » — la source indique que les Houthis affirment que les forces saoudiennes ont mené 238 frappes, pas qu'ils les ont menées e",
+   "« Africain : Africanews (indépendant) rapporte la condamnation conjointe égyptienne et syrienne des attaques hou » — la source ne mentionne que la condamnation syrienne, pas une condamnation conjointe égyptienne",
+   "« Iranien : Mehr News (proche du pouvoir) et IRNA (média d'État) rapportent l'avertissement de Baghaei et la res » — la source [11] (IRNA) ne traite pas de l'avertissement à Séoul"
+  ]
+ }
+]

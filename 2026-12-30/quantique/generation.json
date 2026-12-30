@@ -1,0 +1,86 @@
+{
+ "briefing_id": "quantique",
+ "date": "2026-12-30T05:38:37.064952+00:00",
+ "articles": 18,
+ "article_ids": [
+  "c696f40ebc26",
+  "2f43d7239c49",
+  "66084f342c1b",
+  "127d2e41569f",
+  "b578d613a764",
+  "992a1b4e35c2",
+  "d6c2e0694c2a",
+  "087d2a2e1a4b",
+  "e1c7e82eadff",
+  "0b2492cbd7e8",
+  "8078ae8e04cb",
+  "2ea70677bb1d",
+  "cacfc8eac362",
+  "c18ced5b479f",
+  "add1036e5945",
+  "49e199262693",
+  "30f61a4801b3",
+  "9f381111a11a"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 0,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 13786,
+ "title_only_dropped": 7,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "warn",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Institut » absent du titre cité) : Intégrer la cryptographie post-quantique dans les schémas directeurs des systèmes d'information critiques (ban"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 15 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L'algorithme utilise le code de surface et une contrainte physique : un atome ne peut être perdu qu'une fois p » — Source ne mentionne pas que l'algorithme utilise le code de surface",
+   "« Le centre donnera accès à des ressources quantiques à Fresno State et à la vallée centrale . » — Fresno State et vallée centrale non mentionnés dans la source"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 346.9,
+ "prompt_tokens": 12094,
+ "completion_tokens": 10284,
+ "words": 1373,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 196.01087111499987
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 128.47940250500005
+  }
+ ],
+ "quiet": false
+}

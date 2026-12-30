@@ -1,0 +1,87 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-30T05:19:34.223593+00:00",
+ "articles": 25,
+ "article_ids": [
+  "c650a95efb1a",
+  "967a6890a0bf",
+  "f68d447ff735",
+  "d83fa89eaa79",
+  "0dcf17fed8cd",
+  "5b8363869229",
+  "670a7ec938a9",
+  "820a0c7b8198",
+  "23aff73a5c00",
+  "34b048b29b5a",
+  "6b4e5933731d",
+  "82e6e17ea085",
+  "04a052e214fe",
+  "e19d18d03b31",
+  "44a57a86487f",
+  "af088126f34b",
+  "2dd8a32c8001",
+  "f8bd8675cd53",
+  "54ca823b9076",
+  "c1f078965b8f",
+  "68cb2a0e8047",
+  "6f9419770fb6",
+  "a20471b8b798",
+  "b0e6b52c41b8",
+  "da0d46ec659d"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 12,
+  "TITRE SEUL": 3
+ },
+ "estimated_prompt_tokens": 10563,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1676,
+ "checks": {
+  "français": "ok",
+  "structure": "warn",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Ils affirment avoir mené 238 frappes en 24 heures, faisant 35 morts à Mocha . » — la source indique que les Houthis affirment que les forces saoudiennes ont mené 238 frappes, pas qu'ils les ont menées e",
+   "« Africain : Africanews (indépendant) rapporte la condamnation conjointe égyptienne et syrienne des attaques hou » — la source ne mentionne que la condamnation syrienne, pas une condamnation conjointe égyptienne",
+   "« Iranien : Mehr News (proche du pouvoir) et IRNA (média d'État) rapportent l'avertissement de Baghaei et la res » — la source [11] (IRNA) ne traite pas de l'avertissement à Séoul"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 254.2,
+ "prompt_tokens": 10265,
+ "completion_tokens": 15078,
+ "words": 1223,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 159.360989984
+  }
+ ],
+ "quiet": false
+}

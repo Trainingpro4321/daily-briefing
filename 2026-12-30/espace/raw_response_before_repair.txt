@@ -1,0 +1,50 @@
+## 📌 L'essentiel
+
+SpaceX a demandé à la FCC l'autorisation de déployer Lunarlink, une constellation de 605 satellites pour relier la Terre, la Lune et l'espace cislunaire, s'appuyant sur la technologie Starlink. La Chine a réalisé 99 lancements spatiaux en 2026, dont 66 commerciaux, et vise des vols habités sur la Lune d'ici 2030. Le télescope James Webb a observé la galaxie la plus lointaine jamais détectée. Starlink se déploie en direct-to-mobile au Kazakhstan et fait l'objet de restrictions en Russie et de controverses en Ukraine. Aucun article ne traite directement de l'espace africain.
+
+## 🔎 Analyse
+
+### ▶ SpaceX dévoile Lunarlink, une constellation de 605 satellites pour la Lune et l'espace cislunaire
+
+**Faits :** SpaceX a déposé le 28 décembre 2026 une demande auprès de la Commission fédérale des communications (FCC) pour Lunarlink, jusqu'à 605 satellites : 288 en orbite autour de la Lune (300 à 1 800 km d'altitude, inclinaison 50 à 90°) pour desservir la surface, et 317 relais dans l'espace cislunaire (orbites cyclers de neuf jours, points de Lagrange, orbites rétrogrades lointaines) pour les vaisseaux en transit Terre-Lune. Chaque satellite pèse 2 500 kg avec une durée de vie de cinq ans. Ils seraient lancés par Starship depuis l'orbite basse sous 300 km. Les données principales transiteront par liaisons optiques vers la constellation Starlink en orbite basse ; les liens radio S, Ka et Ku serviront au suivi, au contrôle et aux utilisateurs. Le réseau doit fournir haut débit, positionnement, navigation et synchronisation, ainsi qu'une imagerie quasi temps réel de la surface lunaire via une coque de dix satellites sous 300 km. SpaceX demande des dérogations pour utiliser des fréquences hors des allocations actuelles. Statut : demande de licence, constellation non encore déployée [1, 2].
+
+**Analyse :** Lunarlink transforme une constellation terrestre en infrastructure de communications interplanétaire. Le passage d'une démonstration ponctuelle (terminaux laser pour Artemis III, mission C2D2 en 2028) à une constellation de plusieurs centaines de satellites marque une rupture vers une présence humaine permanente sur la Lune. L'approbation de la FCC et la capacité de Starship à déployer ces engins restent à démontrer.
+
+**Monde / Afrique :** Piste : une infrastructure lunaire de positionnement et de communications pourrait devenir une référence pour les agences spatiales nationales, y compris l'Agence spatiale africaine, qui souhaiteraient développer des services de navigation ou d'observation. La transposition dépendrait d'accords de coordination spectrale et de partenariats avec des opérateurs de satellites.
+
+### ▶ Chine : 99 lancements spatiaux en 2026, record commercial, objectif Lune habité en 2030
+
+**Faits :** La Chine a effectué 99 lancements spatiaux en 2026, dont deux tiers commerciaux (66 lancements, record), selon les médias d'État citant Shan Zhongde, chef de l'Administration nationale de l'espace chinoise (CNSA), rapporté par Asharq Al-Awsat [5]. Les missions Shenzhou-23 et Shenzhou-24 ont emmené des astronautes, dont le pilote pakistanais Zeeshan Ali, à la station Tiangong. La startup LandSpace a récupéré le premier étage de sa fusée réutilisable Zhuque-3 en août. La Chine prévoit plus de 100 lancements en 2027, le refly de fusées réutilisables, le développement de lanceurs lourds, et maintient l'objectif d'envoyer des humains sur la Lune d'ici 2030, deux ans après la date visée par la NASA pour Artemis IV. La mission lunaire sans équipage Chang'e-7 a été reportée en août [5].
+
+**Analyse :** La montée en cadence commerciale et la réutilisation des lanceurs rapprochent la Chine des capacités américaines. Le vol d'un astronaute pakistanais à Tiangong illustre une coopération spatiale Sud-Sud active. Le report de Chang'e-7 révèle des contraintes techniques malgré l'ambition affichée.
+
+**Monde / Afrique :** Piste : des pays africains disposant d'agences spatiales (Nigeria, Égypte, Afrique du Sud) pourraient explorer des coopérations similaires avec la Chine pour envoyer des astronautes ou développer des satellites, sous réserve d'accords bilatéraux et de financement.
+
+### ▶ Astronomie : JWST observe la galaxie la plus lointaine et des exocomètes en prépublication
+
+**Faits :** Le télescope James Webb a détecté MoM-z14, galaxie la plus lointaine jamais observée, telle qu'elle existait 280 millions d'années après le Big Bang, avec un décalage vers le rouge de 14,44, battant le précédent record JADES-GS-z14-0 (14,32, 300 millions d'années). Sa masse est inférieure à celle du Petit Nuage de Magellan, avec une formation d'étoiles intense. L'article ne précise pas si l'étude est parue dans une revue scientifique ou seulement en prépublication [7]. Le JWST a aussi fourni les premières images infrarouges d'Uranus, montrant ses anneaux verticaux et neuf de ses vingt-neuf lunes [12]. Une étude en prépublication sur arXiv, utilisant le satellite TESS et la photométrie de transit, a doublé le nombre de systèmes d'exocomètes connus, autour des étoiles WISE J045959.96-084136.7 et TYC 8830-410-1, avec 76 exocomètes détectées autour de la première [10].
+
+**Analyse :** MoM-z14 rapproche l'observation de l'aube cosmique, mais la nature exacte de l'objet et la méthode spectroscopique restent à confirmer par la publication complète. L'étude sur les exocomètes est une prépublication : ses résultats sont préliminaires.
+
+**Monde / Afrique :** Piste : les données publiques du JWST et de TESS sont accessibles à la communauté scientifique mondiale ; des universités africaines disposant de programmes d'astrophysique pourraient exploiter ces archives pour des recherches sur les exoplanètes ou les objets transneptuniens, à condition d'avoir accès à la puissance de calcul et à la formation adéquates.
+
+### ▶ Starlink : direct-to-mobile au Kazakhstan, restrictions en Russie, bridage en Ukraine et licence simplifiée à Hong Kong
+
+**Faits :** Au Kazakhstan, Starlink est disponible directement sur iPhone 13 et modèles plus récents (iOS 27.3) sans équipement supplémentaire, gratuit jusqu'au 31 janvier 2027, via l'opérateur Beeline (11,8 millions d'abonnés, 3,5 millions de connexions satellites enregistrées). Le service existait déjà pour Android depuis fin septembre 2026. Starlink est opérationnel au Kirghizistan depuis mai 2026 et au Tadjikistan plus tôt, mais interdit en Russie, où les autorités ont durci en 2026 les restrictions à l'importation et à la vente d'équipements de réseaux satellites étrangers ; le projet russe "Rassvet" n'est pas encore lancé commercialement [9]. SpaceX a reconnu le 23 décembre avoir bridé les connexions Starlink au-delà de 129 km/h pour les terminaux utilisés par des drones ukrainiens, via 3 500 lignes "Starshield Roaming" contractées avec l'US Air Force ; la levée est effective sur près de 80 % du territoire tenu par Kiev, maintenue dans les zones occupées. Starshield doit être pleinement opérationnel en Ukraine dans les prochaines semaines ou au plus tard au premier trimestre 2027 [11]. Hong Kong simplifie dès début 2027 ses licences satellites en orbite basse, passant d'une paire de licences par satellite à une paire par constellation [4, média d'État China Daily].
+
+**Analyse :** Le direct-to-mobile sans antenne change la donne pour l'accès Internet dans les zones rurales, mais la gratuité est temporaire. Le bridage en Ukraine illustre le contrôle unilatéral d'un opérateur privé sur une infrastructure critique en temps de guerre, soulevant des questions de souveraineté numérique. La simplification à Hong Kong vise à attirer les opérateurs de constellations en orbite basse.
+
+**Monde / Afrique :** Piste : le modèle direct-to-mobile testé au Kazakhstan pourrait être pertinent pour les zones rurales africaines sans couverture terrestre, sous réserve d'autorisations nationales et d'accords avec les opérateurs mobiles locaux. La question des autorisations et des prix reste nationale.
+
+## 📡 Signaux faibles
+
+- Le report météo du lancement USSF-494 au 3 janvier 2027 illustre la transition de SpaceX vers Starship pour les missions Starlink depuis la côte Est américaine [3].
+- Le déplacement du premier étage du SLS d'Artemis 3 sur le pas de tir le 28 décembre prépare les tests du système de quick disconnect pour les futures missions lunaires habitées [8].
+- Selon un résumé, SpaceX serait devenue cotée en bourse en 2026 et aurait tiré plus de revenus de l'IA que de ses activités spatiales ; détails non disponibles [20].
+
+## 🎯 Recommandations
+
+- **Court terme :** Engager des discussions avec les autorités de télécommunications pour autoriser le direct-to-mobile par satellite dans les zones rurales non couvertes, en s'inspirant du modèle kazakh [9]. *À revoir si* : un pays interdit ou restreint ces services comme la Russie.
+- **Moyen terme :** Prioriser un partenariat avec l'agence spatiale chinoise ou pakistanaise pour envoyer un astronaute africain à bord de Tiangong, avant l'objectif lunaire de 2030 [5]. *À revoir si* : les coopérations spatiales sino-africaines restent limitées aux satellites d'observation.
+- **Long terme :** Investir dans l'exploitation des données publiques du JWST et de TESS par les universités et l'Agence spatiale africaine pour développer l'astrophysique locale [7, 10]. *À revoir si* : l'accès à la puissance de calcul et à la formation reste insuffisant.
+- **Court terme :** Réguler l'utilisation des terminaux satellitaires étrangers sur le sol national pour protéger la souveraineté numérique, en encadrant les services type Starlink et Starshield [11]. *À revoir si* : les opérateurs refusent de se conformer aux cadres de licence locaux.

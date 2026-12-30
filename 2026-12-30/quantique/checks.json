@@ -1,0 +1,86 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1373 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "warn",
+  "detail": "1 paragraphe(s) de faits sans citation",
+  "items": [
+   "**Faits :** L'Université de Californie à San Diego reçoit 6 millions de dollars "
+  ]
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 18 » — **Moyen terme :** Allouer un budget à la formation en photonique quantique et correction d'erreurs dans les un [7, 8]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "0 nom(s) absent(s) des articles cités, 2 chiffre(s) sans source",
+  "items": [
+   "« 108 » sans source (ligne d'analyse) — Le passage de 9 qubits (Novera) à 108 qubits (Cepheus) montre une montée en puissance progressive, mais le tau",
+   "« 18 » sans source (ligne d'analyse) — *À revoir si* : aucun accord de coopération n'est signé dans les 18 mois."
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (nom « Institut » absent du titre cité) : Intégrer la cryptographie post-quantique dans les schémas directeurs des systèmes d'information critiques (ban"
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 15 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L'algorithme utilise le code de surface et une contrainte physique : un atome ne peut être perdu qu'une fois p » — Source ne mentionne pas que l'algorithme utilise le code de surface",
+   "« Le centre donnera accès à des ressources quantiques à Fresno State et à la vallée centrale . » — Fresno State et vallée centrale non mentionnés dans la source"
+  ]
+ }
+]

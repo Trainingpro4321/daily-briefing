@@ -1,0 +1,40 @@
+## 📌 L'essentiel
+
+Une étude parue dans Nature révèle que le glioblastome suit des trajectoires moléculaires prévisibles, ouvrant la voie à des thérapies ciblées [6]. En Afrique rurale, un essai clinique va tester un test rapide de biomarqueur pour mieux trier les enfants fébriles [8]. Enfin, une enquête auprès de 51 soignants montre une ouverture conditionnée à la thérapie génique dans un trouble neurodéveloppemental ultra-rare [1].
+
+## 🔎 Analyse
+
+### ▶ Glioblastome : un atlas moléculaire révèle des trajectoires tumorales prévisibles
+
+**Faits :** Des chercheurs du Wellcome Sanger Institute et de l'EMBL Heidelberg ont publié dans Nature (novembre 2026) un atlas moléculaire du glioblastome basé sur l'ADN, l'épigénétique et l'ARN de tumeurs de 12 patients, validé sur organoïdes et souris [6]. L'outil d'apprentissage profond scDORI a identifié des régulateurs comme MYT1L qui réduisent la plasticité et la malignité tumorale. Il s'agit d'une preuve de concept préclinique, pas d'un essai clinique chez l'homme.
+
+**Analyse :** Cette découverte transforme la compréhension du glioblastome, considéré comme chaotique, en un système organisé par niches cellulaires. Elle ouvre la voie à des thérapies de reprogrammation cellulaire, mais reste au stade préclinique.
+
+**Monde / Afrique :** Piste : transposer cette approche d'atlas moléculaire aux cancers à forte charge en Afrique, à condition de disposer de plateformes de séquençage et de bioinformatique locales et de financement durable.
+
+### ▶ Triage des enfants fébriles en Afrique rurale : un test de biomarqueur en essai clinique
+
+**Faits :** Le protocole EChiLiBRiST Trial 1, publié en prépublication sur medRxiv, décrit un essai clinique randomisé multicentre au Mozambique (Mopeia) et au Gabon (Lambarene) [8]. Il doit inclure 5 212 enfants de 2 à moins de 60 mois fébriles, randomisés entre triage IMCI standard et triage complété par une mesure rapide de suPAR (résultat en 20 minutes). Le seuil d'admission est suPAR >4 ng/mL (>6 ng/mL si paludisme confirmé). L'essai est enregistré sous NCT06422338 et a reçu des approbations éthiques ; les résultats ne sont pas encore disponibles.
+
+**Analyse :** Ce trial évalue si un biomarqueur de réponse de l'hôte améliore la sécurité des décisions de sortie d'hôpital dans des contextes à ressources limitées. C'est une application de technologie de santé disruptive directement ciblée sur les systèmes de santé africains.
+
+**Monde / Afrique :** Conséquence : si le bénéfice est confirmé, le test pourrait être intégré aux guides IMCI en Afrique subsaharienne pour réduire les décès par renvoi à tort à domicile. Opportunité : produire ou distribuer le test localement pour en abaisser le coût. Condition : démonstration d'un effet sur la mortalité et les réadmissions.
+
+### ▶ Thérapie génique dans les troubles du neurodéveloppement : ce que pensent les soignants
+
+**Faits :** Une enquête transversale publiée en prépublication sur medRxiv a recueilli les réponses de 51 soignants d'enfants atteints du syndrome neurodéveloppemental d'Okur-Chung (CSNK2A1) [1]. 53 % sont prêts à envisager une thérapie génique, 43 % sont incertains, et 71 % accepteraient un traitement qui stoppe la progression sans inverser les symptômes. La voie intraveineuse est la plus acceptable (71 %). Les préoccupations dominent : sécurité (88 %), risques à long terme (84 %). L'étude n'est pas un essai clinique mais une évaluation de la readiness aux essais.
+
+**Analyse :** Dans les maladies ultra-rares, l'acceptabilité des soignants conditionne la faisabilité des essais et le consentement. Ces résultats doivent guider la conception des protocoles et la communication avec les familles.
+
+**Monde / Afrique :** Piste : mener des enquêtes similaires auprès des soignants avant tout essai de thérapie génique ciblant la drépanocytose ou d'autres maladies prioritaires en Afrique, afin d'adapter le consentement et le design des essais. Condition : existence d'un cadre éthique et de financements pour les thérapies géniques sur le continent.
+
+## 📡 Signaux faibles
+
+- Technology Org annonce 15 millions de dollars pour la recherche sur les interfaces cerveau-machine [15] ; détails non disponibles.
+- 조선일보 annonce une thérapie génique en injection unique atteignant la moelle osseuse au-delà du foie [17] ; détails non disponibles.
+
+## 🎯 Recommandations
+
+- **Court terme :** Soutenir le déploiement du test de triage par suPAR dans les cliniques pédiatriques rurales d'Afrique subsaharienne pour réduire les renvois à tort à domicile [8]. *À revoir si* : le trial EChiLiBRiST ne montre pas de baisse des réadmissions ou des décès.
+- **Moyen terme :** Conduire des enquêtes auprès des soignants avant tout essai de thérapie génique ciblant la drépanocytose ou d'autres maladies prioritaires en Afrique, afin d'adapter le consentement et la conception des protocoles [1]. *À revoir si* : aucun programme de thérapie génique n'est autorisé sur le continent.
+- **Long terme :** Investir dans des partenariats nord-sud sur les atlas moléculaires de tumeurs et l'intelligence artificielle en oncologie, en ciblant les cancers à forte charge en Afrique [6]. *À revoir si* : le coût du séquençage et de la bioinformatique reste inaccessible aux laboratoires publics africains.

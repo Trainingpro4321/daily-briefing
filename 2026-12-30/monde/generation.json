@@ -1,0 +1,88 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-30T05:23:48.436024+00:00",
+ "articles": 25,
+ "article_ids": [
+  "7e656593e9e2",
+  "a6973388e1e2",
+  "a0063892f42f",
+  "9b1afb883986",
+  "fb6340286f4d",
+  "0839e72c4cc8",
+  "7cc116f35315",
+  "73f7e6d3c51f",
+  "80f7164983d4",
+  "db90663c337b",
+  "364bc7975cc6",
+  "97bd47921bce",
+  "7c9a58ec12ab",
+  "a0363f2750a6",
+  "568c9a9c704b",
+  "8c23eec828cf",
+  "64b832effc05",
+  "be6c7e796e07",
+  "dd65f8ca9690",
+  "ca0e8ceb74af",
+  "b5b272449bb3",
+  "5fcbd81205ec",
+  "7d79dff1f2e2",
+  "c35f6703dc5a",
+  "ff538678de1b"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 11,
+  "TITRE SEUL": 4
+ },
+ "estimated_prompt_tokens": 14767,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 28 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Cuba a rompu ses relations diplomatiques avec Washington . » — La source [2] ne mentionne pas de rupture des relations diplomatiques par Cuba",
+   "« La Colombie et l’Argentine ont soutenu les États-Unis . » — La source [6] ne mentionne que la Colombie comme soutien clair, pas l'Argentine",
+   "« The Guardian , France 24 (média public) et BBC (média public) mettent en avant l’isolement des États-Unis, le  » — Les sources [4,5,6,7] ne mentionnent pas toutes le soutien de l'Argentine (seule la source [6] cite la Colombie)",
+   "« Asharq Al-Awsat (proche du pouvoir) rapporte la réunion d’urgence demandée par Moscou et Pékin, les détails de » — La source [2] ne mentionne pas de rupture des relations diplomatiques par Cuba",
+   "« The Washington Post (indépendant, résumé) salue l’échange de prisonniers et le cessez-le-feu de Noël brokeré p » — La source [8] indique que Trump salue l'échange, pas que le Washington Post le salue"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 232.2,
+ "prompt_tokens": 13500,
+ "completion_tokens": 15923,
+ "words": 1325,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 206.709170578
+  }
+ ],
+ "quiet": false
+}

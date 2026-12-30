@@ -1,0 +1,75 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 2 signal(aux) faible(s), 3 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "764 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "warn",
+  "detail": "1 paragraphe(s) de faits sans citation",
+  "items": [
+   "**Faits :** L'outil d'apprentissage profond scDORI a identifié des régulateurs c"
+  ]
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "2 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 51 » — Enfin, une enquête auprès de 51 soignants montre une ouverture conditionnée à la thérapie génique dans un trou [1]",
+   "« 51 » — Une enquête transversale publiée en prépublication sur medRxiv a recueilli les réponses de 51 soignants d'enfa [1]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 8 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Des chercheurs du Wellcome Sanger Institute et de l'EMBL Heidelberg ont publié dans Nature (novembre 2026) un  » — la source ne mentionne pas de validation sur organoïdes"
+  ]
+ }
+]

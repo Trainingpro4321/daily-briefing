@@ -1,0 +1,79 @@
+{
+ "briefing_id": "developpement",
+ "date": "2026-12-30T05:46:12.757562+00:00",
+ "articles": 21,
+ "article_ids": [
+  "b959e9907cae",
+  "cae760cfcb30",
+  "648252208487",
+  "ef577932cf93",
+  "ea9e2fb8be95",
+  "acdcc579d8a4",
+  "f52c2c349192",
+  "c02651e4a40b",
+  "d4a681cad94e",
+  "8600b34e0cf9",
+  "b97d70d60bf6",
+  "14fd3564f312",
+  "dad99097352e",
+  "28bd501144fa",
+  "764032ff3a2d",
+  "b6548506b19f",
+  "ce66218a52aa",
+  "65c0814dd50c",
+  "d8c838aa8ddd",
+  "a2a6f8729193",
+  "3a8dce486ce3"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 2,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 11866,
+ "title_only_dropped": 4,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 9 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« The Hindu décerne le 3e prix zone Sud à Belagavi. » — The Hindu rapporte la remise du prix par le ministre, ne le décerne pas"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 124.5,
+ "prompt_tokens": 11053,
+ "completion_tokens": 8266,
+ "words": 512,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 117.83092768000006
+  }
+ ],
+ "quiet": false
+}

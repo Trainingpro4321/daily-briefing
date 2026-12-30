@@ -1,0 +1,80 @@
+{
+ "briefing_id": "sante",
+ "date": "2026-12-30T05:44:23.937135+00:00",
+ "articles": 22,
+ "article_ids": [
+  "f4a2223e6250",
+  "6733de38469b",
+  "e6f4cb88422f",
+  "ced73cdd6718",
+  "f39d72f7c6cb",
+  "9820ef362b9e",
+  "b59814264366",
+  "8645e88d9920",
+  "c00d4756742c",
+  "d822931263e3",
+  "8d47e5508b6e",
+  "1e2d49b3da4c",
+  "45f9ee557f5f",
+  "08faacb6820e",
+  "7b6078a04629",
+  "6b1d79e101df",
+  "0c1e5162964e",
+  "85f2a11138c4",
+  "2d5f8814188d",
+  "707554150515",
+  "16c7ba51fc33",
+  "5f20f20cfd9d"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 3,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 14889,
+ "title_only_dropped": 3,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "warn",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 8 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Des chercheurs du Wellcome Sanger Institute et de l'EMBL Heidelberg ont publié dans Nature (novembre 2026) un  » — la source ne mentionne pas de validation sur organoïdes"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 108.8,
+ "prompt_tokens": 13104,
+ "completion_tokens": 7803,
+ "words": 764,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 101.36220629199988
+  }
+ ],
+ "quiet": false
+}

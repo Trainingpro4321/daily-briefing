@@ -1,0 +1,30 @@
+## 📌 L'essentiel
+
+L'Inde déploie massivement le Jal Jeevan Mission (eau potable rurale) mais fait face à des grèves de contractors impayés. Parallèlement, sa production hydroélectrique chute sous l'effet d'El Niño, tandis que Chypre valide une usine de dessalement contestée.
+
+## 🔎 Analyse
+
+### ▶ Jal Jeevan Mission : 82,73 % de ménages ruraux connectés, tensions de paiement
+
+**Faits :** Eastern Mirror [3] rapporte que 16,01 crore (82,73 %) des 19,35 crore de ménages ruraux indiens disposent d'un robinet au 15 décembre 2026, contre 3,24 crore (16,72 %) en 2019 ; 11 États et territoires atteignent 100 %. Nagaland atteint 97,21 % (3,53,670 ménages sur 3,63,829) [3]. The Hindu [1] décerne le 3e prix zone Sud à Belagavi. À l'inverse, Pioneer Edge [8] signale une grève illimitée des contractors de l'Uttarakhand pour des paiements en attente depuis le 13 octobre, malgré Rs 281 crore reçus et Rs 300 crore annoncés. ThePrint [10] indique que le Centre a approuvé Rs 512,45 crore pour 46 schémas au Chhattisgarh (partage 50:50).
+
+**Analyse :** La mission atteint une échelle nationale, mais sa durabilité dépend du règlement des dettes aux entrepreneurs et de la maintenance post-connexion. L'extension jusqu'à 2028 [3] laisse le temps de corriger ces failles.
+
+**Monde / Afrique :** Piste : le modèle JJM (standard de 55 litres par personne et jour, norme de qualité BIS:10500, suivi numérique centralisé) est transposable à des programmes d'eau rurale en Afrique (Sénégal, Éthiopie) à condition de sécuriser les flux de paiement aux contractors et d'assurer la maintenance.
+
+### ▶ Eau et énergie : chute hydroélectrique en Inde, dessalement à Chypre
+
+**Faits :** The New Indian Express [11] indique que la grande hydroélectricité indienne a chuté de 13,99 % d'avril à novembre 2026 (de 1,33,419,84 MU à 1,14,758,89 MU), avec des baisses de 77,2 % au Telangana et 55,4 % au Tamil Nadu, liées à un mousson inférieur à la normale. Mint [7] note une inflation retail à 6,09 % en octobre, tirée par l'alimentaire. Cyprus Mail [2] rapporte que le conseil de Mazotos a rejeté la suspension d'une usine de dessalement mobile de €92 millions produisant 40 000 m3/jour pendant sept ans, malgré l'opposition des riverains et des écologistes.
+
+**Analyse :** La vulnérabilité climatique des systèmes hydrauliques pèse sur l'approvisionnement électrique et les prix alimentaires. Le dessalement reste une option coûteuse et socialement contestée.
+
+**Monde / Afrique :** Piste : pour l'Afrique de l'Est et australe, la diversification du mix électrique (solaire, stockage) et la gestion de la demande sont transposables ; le dessalement ne concerne que les zones côtières en stress hydrique sévère.
+
+## 📡 Signaux faibles
+
+- THISDAYLIVE [21] annonce la préparation de la 10e conférence FOCAC au Congo ; détails non disponibles.
+
+## 🎯 Recommandations
+
+- **Court terme :** Décider d'auditer les délais de paiement des contractors des missions d'eau rurale pour éviter l'arrêt des chantiers [8, 10]. *À revoir si* : les paiements reprennent sous 30 jours.
+- **Moyen terme :** Engager un programme de diversification électrique (solaire et stockage) dans les États indiens dépendants de l'hydro pour réduire la vulnérabilité climatique [11]. *À revoir si* : les pluies de mousson reviennent à la normale.

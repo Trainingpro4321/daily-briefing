@@ -1,0 +1,77 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "29% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "2 sujets, 1 signal(aux) faible(s), 2 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "512 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "7 articles cités sur 21",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 3 chiffre(s) sans source",
+  "items": [
+   "« États » absent des articles cités — Eastern Mirror   rapporte que 16,01 crore (82,73 %) des 19,35 crore de ménages ruraux indiens disposent d'un r [3]",
+   "« 55 » sans source (ligne d'analyse) — Piste : le modèle JJM (standard de 55 litres par personne et jour, norme de qualité BIS:10500, suivi numérique",
+   "« 10500 » sans source (ligne d'analyse) — Piste : le modèle JJM (standard de 55 litres par personne et jour, norme de qualité BIS:10500, suivi numérique",
+   "« 30 » sans source (ligne d'analyse) — *À revoir si* : les paiements reprennent sous 30 jours."
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[1] « Belagavi district receives 3rd prize in ‘Jal Jeevan Mission’ » (7 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 9 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« The Hindu décerne le 3e prix zone Sud à Belagavi. » — The Hindu rapporte la remise du prix par le ministre, ne le décerne pas"
+  ]
+ }
+]

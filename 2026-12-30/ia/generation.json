@@ -1,0 +1,86 @@
+{
+ "briefing_id": "ia",
+ "date": "2026-12-30T05:30:33.939314+00:00",
+ "articles": 25,
+ "article_ids": [
+  "66182b22795a",
+  "e95bd9d008a2",
+  "3893ff1c073a",
+  "fbad5300e651",
+  "6da21194ba12",
+  "4bc96458fac7",
+  "b933559fd7d7",
+  "325a24da1939",
+  "88ec38f2cd0a",
+  "5fa257f7d219",
+  "0cba41e2736d",
+  "f27342a4de75",
+  "214b72a1f478",
+  "a791ff3d5bfa",
+  "c3aebc7b0fb4",
+  "4ac39f63b94e",
+  "fb6def88c90e",
+  "07279d342653",
+  "2dda68318d97",
+  "b47c4b5a34dd",
+  "b8584b30bccc",
+  "adcda7e8995c",
+  "916f77f0a65b",
+  "8709a3c24a16",
+  "c2dbb5c876f3"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 8,
+  "TITRE SEUL": 5
+ },
+ "estimated_prompt_tokens": 15243,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 27 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Un code similaire existait sur iPhone et Android . » — source ne mentionne pas iPhone ni Android",
+   "« IRON est conçu pour des tâches sans téléopération, avec support de 30 à 40 langues hors ligne au premier trime » — source ne mentionne pas support de 30-40 langues hors ligne au T1 2027",
+   "« He Xiaopeng reconnaît que le matériel est plus complexe que l'automobile et que des emplois disparaîtront sur  » — source ne mentionne pas disparition d'emplois sur vingt ans",
+   "« En Éthiopie, iCog Labs a contribué au logiciel de Sophia et Gheero enrichit les ressources numériques en cinq  » — source ne dit pas que Gheero enrichit ressources numériques en cinq langues locales"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 133.1,
+ "prompt_tokens": 13329,
+ "completion_tokens": 8981,
+ "words": 1238,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 109.37463566899999
+  }
+ ],
+ "quiet": false
+}

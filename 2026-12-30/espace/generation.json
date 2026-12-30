@@ -1,0 +1,87 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-30T05:27:40.657106+00:00",
+ "articles": 25,
+ "article_ids": [
+  "a6ffd65fc0d2",
+  "99ee49babadf",
+  "e1a5df15f934",
+  "3ac2b5043b8f",
+  "e5f7c0f0c4a1",
+  "046761d8595e",
+  "f6d85c5d9c39",
+  "658ce6b49fb8",
+  "7079f2b52bfc",
+  "be9d2fa0fb94",
+  "0c8567474247",
+  "dfc860be40df",
+  "adbfdb882c6d",
+  "686c47a62431",
+  "5624b740583e",
+  "53f8c81a4747",
+  "447266ee9590",
+  "b887486138a9",
+  "0b59436b3a57",
+  "ad403b07c103",
+  "4de195fd9df0",
+  "72435a6fdbfb",
+  "2485ca9819ba",
+  "675e3648a6bc",
+  "72c86172eb14"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 8,
+  "TITRE SEUL": 5
+ },
+ "estimated_prompt_tokens": 14596,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (détail sans source) : Sa masse est inférieure à celle du Petit Nuage de Magellan, avec une formation d'étoiles intense.",
+  "phrase retirée (détail sans source) : Hong Kong simplifie dès début 2027 ses licences satellites en orbite basse, passant d'une paire de licences pa"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "1 phrase(s) sur 11 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le report météo du lancement USSF-494 au 3 janvier 2027 illustre la transition de SpaceX vers Starship pour le » — La source mentionne le report météo et la transition vers Starship comme deux faits distincts, sans présenter le report "
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 173.3,
+ "prompt_tokens": 14433,
+ "completion_tokens": 13665,
+ "words": 1390,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 159.74965886999996
+  }
+ ],
+ "quiet": false
+}
