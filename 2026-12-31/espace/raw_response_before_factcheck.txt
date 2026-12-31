@@ -1,0 +1,58 @@
+## 📌 L'essentiel
+
+L'Inde autorise Starlink, Jio Satellite et OneWeb à fournir l'internet par satellite après validation de leurs capacités techniques et de sécurité [1]. Moscou avertit Elon Musk que Starlink pourrait devenir une cible légitime si l'Ukraine l'utilise pour frapper des forces russes [2]. SpaceX dépose auprès de la FCC un projet de 605 satellites lunaires et cislunaires (Lunarlink), face aux 5 satellites de l'ESA Moonlight [3]. Au Nigeria, Starlink devient le plus grand fournisseur d'accès internet du pays avec 108 072 abonnés fin septembre 2026 [7]. Une étude parue dans The Astrophysical Journal Letters explique les « petits points rouges » de James Webb par des étoiles géantes contenant des trous noirs [9].
+
+## 🔎 Analyse
+
+### ▶ Starlink obtient ses licences en Inde
+
+**Faits :** Le ministère indien des Communications a accordé des licences d'internet par satellite à Starlink, Jio Satellite et OneWeb le 24 décembre 2026, après validation de leurs capacités techniques et de sécurité, y compris sur les investissements étrangers directs [1]. L'attribution du spectre satellite se fait par attribution administrative, conformément à la loi sur les télécommunications de 2023 et à la coordination de l'Union internationale des télécommunications (UIT), et non par enchères [1]. L'Autorité de régulation des télécoms indienne (TRAI) a rendu ses recommandations le 9 mai 2025 et répondu à une demande complémentaire le 8 décembre 2025 [1]. Le lancement commercial dépend encore de l'attribution des fréquences et du respect des conditions techniques [1].
+
+**Analyse :** L'Inde ouvre l'un des plus grands marchés émergents à la concurrence satellitaire. Le choix de l'attribution administrative évite une enchère controversée et aligne New Delhi sur les pratiques internationales de l'UIT [1]. Starlink, Jio et OneWeb doivent encore obtenir les fréquences avant de démarrer leurs services.
+
+**Monde / Afrique :** Piste : ce modèle d'attribution administrative du spectre satellite pourrait inspirer les régulateurs africains qui hésitent encore entre enchères et attribution directe, sous réserve d'adapter le cadre à leurs lois nationales.
+
+### ▶ Moscou menace de cibler les satellites Starlink
+
+**Faits :** Des responsables du Kremlin ont averti Elon Musk à la fin de l'été 2026 que Starlink pourrait devenir une cible légitime si l'Ukraine continue de l'utiliser pour mener des frappes, selon deux anciens responsables russes cités par le Wall Street Journal via Meduza [2]. Moscou accuse Kyiv d'utiliser Starlink pour frapper des forces russes en territoire occupé et de tuer des civils [2]. Le porte-parole du Kremlin, Dmitri Peskov, démente toute pression [2]. L'armée ukrainienne a signalé mi-octobre des restrictions sur Starshield, la version militaire de Starlink [2]. Musk a accusé l'armée ukrainienne d'avoir utilisé Starlink pour des frappes de drones offensives [2].
+
+**Analyse :** Starlink bascule d'infrastructure civile à enjeu de guerre électronique et de ciblage potentiel. La menace russe transforme la constellation en actif stratégique exposé, avec des conséquences pour sa neutralité perçue et sa sécurité opérationnelle.
+
+**Monde / Afrique :** Piste : les pays africains qui autorisent Starlink doivent anticiper que ce réseau peut être instrumentalisé ou ciblé dans des crises géopolitiques, ce qui affecte la continuité des services critiques (santé, administration) dans les zones rurales.
+
+### ▶ Lunarlink : SpaceX lance un réseau de 605 satellites autour de la Lune
+
+**Faits :** SpaceX a déposé le 29 décembre 2026 une demande auprès de la Commission fédérale des communications américaine (FCC) pour Lunarlink, un réseau de 605 satellites répartis entre orbites lunaires (288 engins, 300 à 1 800 km d'altitude) et espace cislunaire (317 engins), avec relais laser vers Starlink et communications radio en bandes S, Ka et Ku [3]. Le projet vise la connectivité, la navigation, la géolocalisation et la synchronisation horaire lunaire, avec jusqu'à dix satellites de cartographie sous 300 km [3]. L'Agence spatiale européenne (ESA) développe Moonlight avec cinq satellites (quatre navigation, un télécom), premier service commercial européen prévu pour fin 2028 et capacité complète en 2030 [3]. Le précurseur Lunar Pathfinder (SSTL) est retardé à 2027 au plus tôt par Firefly [3].
+
+**Analyse :** SpaceX propose une infrastructure lunaire 121 fois plus dense que celle de l'ESA, mais sans calendrier ni date de lancement [3]. L'interopérabilité avec LunaNet (NASA, ESA, JAXA) est posée, tandis que la compatibilité avec les programmes russe et chinois reste incertaine [3].
+
+**Monde / Afrique :** Piste : les agences spatiales africaines pourraient coopérer avec la NASA ou l'ESA dans le cadre de LunaNet pour accéder à la navigation lunaire, à condition de développer leurs propres compétences en orbites et en spectre.
+
+### ▶ James Webb : les « petits points rouges » seraient des étoiles géantes avec trous noirs
+
+**Faits :** Une étude parue dans The Astrophysical Journal Letters propose que les mystérieux points rouges lointains observés par James Webb soient des étoiles géantes (environ 100 masses solaires) contenant des trous noirs en leur cœur [9]. Ces objets brillent fortement tout en émettant peu de rayons X, suggérant que les couches externes de l'étoile bloquent le rayonnement de l'accrétion [9]. L'équipe de Yanlong Shi (Université de Toronto) a simulé l'interaction et évoque la possible coexistence de deux trous noirs dans une même étoile, puis leur fusion [9].
+
+**Analyse :** Cette hypothèse, publiée dans une revue à comité de lecture, offre une piste pour expliquer la formation précoce des trous noirs supermassifs, mais les modèles nécessitent des raffinements [9]. Elle illustre la capacité de JWST à détecter des objets dont la nature reste débattue.
+
+**Monde / Afrique :** Piste : les instituts de recherche africains en astrophysique peuvent s'appuyer sur les données publiques de JWST pour développer des compétences en modélisation, sans infrastructure lourde.
+
+### ▶ Afrique : Starlink domine au Nigeria ; le Sénégal valide une constellation de 14 satellites
+
+**Faits :** Au Nigeria, Starlink compte 108 072 abonnés actifs fin septembre 2026 et dépasse Spectranet (83 615), devenant le plus grand fournisseur d'accès internet du pays [7]. Le Sénégal a validé institutionnellement NINKI-NANKA, une constellation prévue de 14 satellites d'observation de la Terre [11]. La Chine vise plus de 100 lancements de fusées en 2027 [25] ; détails non disponibles.
+
+**Analyse :** Starlink confirme sa montée en puissance sur le marché africain de l'accès internet, malgré des capacités réseau saturées dans les grandes villes et des tarifs élevés [7]. Le projet sénégalais montre une volonté nationale de souveraineté en observation terrestre. L'objectif chinois de plus de 100 lancements confirme une cadence industrielle soutenue.
+
+**Monde / Afrique :** L'Agence spatiale africaine et les agences nationales peuvent tirer parti de ces dynamiques : partenariat avec des opérateurs en orbite basse pour le haut débit rural, développement de constellations nationales d'observation, et coopération avec la Chine sur les lanceurs, sous réserve de préserver l'autonomie décisionnelle.
+
+## 📡 Signaux faibles
+
+- SpaceX tente un double rattrapage (étage supérieur et booster) de Starship pour la réutilisation orbitale complète [5].
+- Eutelsat a vendu à l'Ukraine toute sa capacité OneWeb disponible, mais son dirigeant admet ne pas être Starshield [22].
+- Des astronomes détectent trois lunes solides autour d'une exoplanète géante grâce à James Webb [18].
+
+## 🎯 Recommandations
+
+- **Court terme :** Décider d'ouvrir le spectre satellite par attribution administrative plutôt qu'enchères, pour accélérer l'accès internet rural [1]. *À revoir si* : un opérateur conteste devant les tribunaux ou l'UIT modifie ses règles.
+- **Moyen terme :** Engager un dialogue avec la NASA et l'ESA sur LunaNet pour intégrer les besoins africains en navigation et synchronisation lunaire [3]. *À revoir si* : SpaceX ne garantit pas l'interopérabilité avec les programmes non américains.
+- **Long terme :** Investir dans une constellation nationale d'observation terrestre de type NINKI-NANKA (14 satellites) pour renforcer la souveraineté des données [11]. *À revoir si* : le financement ou le partenariat technique ne sont pas sécurisés.
+- **Court terme :** Protéger les infrastructures critiques contre une éventuelle mise hors service de Starlink en cas de crise géopolitique [2]. *À revoir si* : Moscou confirme ou exécute des menaces de ciblage des satellites.

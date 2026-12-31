@@ -1,0 +1,74 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "29% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "2 sujets, 2 signal(aux) faible(s), 3 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "622 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "5 articles cités sur 22",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« Moyen-Orient » absent des articles cités — C'est la première autorisation de ce produit au Moyen-Orient et la première thérapie CAR-T d'origine chinoise  [1]",
+   "« 19 » sans source (ligne d'analyse) — La part importante de résultats « Likely Positive » (19 %) limite encore son autonomie diagnostique."
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "1 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 14 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L'édition génique de la drépanocytose progresse au Royaume-Uni mais reste inaccessible au Nigeria, où 150 000  » — la source ne dit pas explicitement que le traitement reste inaccessible au Nigeria (texte coupé)",
+   "« Le test donne un résultat clair pour 81 % des participants, avec 94 % de fiabilité pour les positifs et 92 % p » — les chiffres 81 %, 94 % et 92 % ne figurent pas dans la source"
+  ]
+ }
+]

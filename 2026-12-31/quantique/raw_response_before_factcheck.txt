@@ -1,0 +1,50 @@
+## 📌 L'essentiel
+
+La NSA américaine accélère la migration vers la cryptographie post-quantique, désormais justifiée par des cyberattaques assistées par IA et non plus seulement par la menace quantique future [1, 2]. À Hong Kong, un réseau de distribution de clés quantiques sur puce atteint 150 km sur fibre commerciale et entre en test réel [6]. Des physiciens du MIT démontrent une lecture non destructive d'atomes Rydberg, plus de cent fois plus rapide, publiée dans Physical Review X [10]. Le Japon ouvre une consultation pour noter les constructeurs d'ordinateurs quantiques fabriqués localement [5].
+
+## 🔎 Analyse
+
+### ▶ Cryptographie post-quantique : la NSA passe à la vitesse supérieure
+
+**Faits :** La NSA appelle à une migration accélérée vers la cryptographie post-quantique (PQC), soutenue par OpenAI, Anthropic et Microsoft, face à des cyberattaques assistées par IA dont l'incident Hugging Face (juillet 2026) et des vulnérabilités dans PHP (octobre 2026) [1]. L'agence identifie quatre familles d'algorithmes à risque : DSA, les groupes Diffie-Hellman dépréciés, la cryptographie à couplages sur courbes elliptiques, et la cryptographie sur courbes elliptiques sur corps premier (à l'exception de P-384 et P-521), citant ECDH P-256, ECDSA P-256 et Ed25519 [2]. Le président Donald Trump a signé l'Executive Order 14412 en juin 2026 ; Microsoft avance sa cible de transition hybride de 2029 à fin 2027 [2]. Le NIST a publié trois standards en août 2024 : FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA) [1]. Les ordinateurs quantiques cryptographiquement pertinents nécessiteraient des millions de qubits physiques et ne sont pas attendus avant longtemps, mais le risque « harvest now, decrypt later » est immédiat [1].
+
+**Analyse :** Le basculement est notable : la PQC cesse d'être une préparation contre une menace quantique hypothétique pour devenir une défense contre des cyberattaques IA actuelles. Aucun avantage quantique pour casser RSA n'est démontré ; la revendication repose sur l'algorithme de Shor en principe. Les standards NIST existent, mais le déploiement opérationnel à grande échelle reste à prouver.
+
+**Monde / Afrique :** Piste : les banques centrales, les opérateurs télécoms et les États africains doivent inventorier leur usage de RSA et ECC et planifier une migration vers FIPS 203, 204 et 205, sous réserve de disposer d'experts locaux et de référentiels adaptés. Aucun article ne traite directement de l'Afrique sur ce sujet.
+
+### ▶ Un réseau quantique de 150 km entre en test réel à Hong Kong
+
+**Faits :** Le Research Institute for Quantum Technology de l'université polytechnique de Hong Kong (PolyU), avec China Mobile Hong Kong et Hong Kong Broadband Network, a développé le premier réseau de distribution de clés quantiques (QKD) sur puce fonctionnant sur 150 km (93 miles) de fibre optique commerciale [6]. Il comprend cinq ports centraux, dont des data centers à Tseung Kwan O, Tuen Mun et sur le campus de Hung Hom, et tourne à une fréquence d'horloge de 6,7 GHz [6]. L'année précédente, les mêmes chercheurs avaient opéré un réseau d'essai de 55 km [6]. Le réseau supporte aussi la PQC et le chiffrement AES sur la même infrastructure, et entre en phase de test réel [6].
+
+**Analyse :** Il s'agit d'un prototype ou d'une pré-série en test réel, pas d'un produit commercial généralisé. L'intégration QKD + PQC + AES sur un même réseau montre une approche par couches, mais la distance de 150 km reste limitée pour des liaisons intercontinentales sans relais ou satellite.
+
+**Monde / Afrique :** Piste : ce modèle de partenariat université-opérateurs télécoms pour une infrastructure de chiffrement sécurisé est transposable à des places financières africaines, par exemple Lagos, Nairobi ou Le Caire, à condition que des opérateurs locaux acceptent d'héberger des ports quantiques et que des ingénieurs soient formés à la maintenance de tels liens.
+
+### ▶ Le MIT lit l'état d'un atome quantique sans lumière directe
+
+**Faits :** Des chercheurs du MIT, dont Shai Tsesses et Vladan Vuletić, ont publié dans Physical Review X une technique de lecture non destructive de l'état quantique d'un atome de Rydberg placé dans un nuage de rubidium, en sondant un nuage voisin par polaritons [10]. La détection est plus de cent fois plus rapide que les méthodes habituelles et se fait à une distance optimale de 20 micromètres [10]. Le système n'est pas encore assez fiable pour équiper un ordinateur quantique, mais il cible le goulot d'étranglement de la lecture rapide et non destructive pour la correction d'erreurs [10].
+
+**Analyse :** C'est un résultat de laboratoire publié dans une revue à comité de lecture, donc plus solide qu'une prépublication arXiv. Il concerne l'architecture des atomes neutres et des qubits Rydberg, et non les supraconducteurs ou les ions piégés. L'applicabilité à grande échelle reste à démontrer.
+
+**Monde / Afrique :** Piste : des coopérations de recherche entre universités africaines et le MIT ou des laboratoires européens pourraient permettre d'accéder à cette compétence en lecture de qubits, à condition d'établir des programmes de doctorat et de postes de recherche en physique quantique sur le continent.
+
+### ▶ Le Japon veut noter les constructeurs d'ordinateurs quantiques fabriqués sur son sol
+
+**Faits :** Le ministère japonais de l'Économie, du Commerce et de l'Industrie (METI) a ouvert le 28 décembre une consultation sur un scorecard réservé aux ordinateurs quantiques dont la conception, la fabrication et l'approvisionnement sont majoritairement réalisés au Japon, avec une base d'exploitation et de maintenance sur place [5]. Pas de condition de nationalité. Deux notes sur cinq (technologie et industrie) sont multipliées ; l'évaluation aurait lieu environ une fois par an à partir de l'exercice fiscal d'avril 2027 [5]. Le Japon vise, vers 2030, des ordinateurs domestiques de plus de 10 000 qubits physiques (supraconducteurs) ou une tolérance aux fautes à petite échelle [5]. L'agence NEDO gérerait le budget et recruterait un organisme d'évaluation neutre ; le Japon manque de spécialistes quantiques [5]. Le METI compare avec le programme DARPA QBI aux États-Unis, dont le plafond de la dernière étape est d'environ 47,7 milliards de yens par entreprise [5].
+
+**Analyse :** Il s'agit d'une politique industrielle de souveraineté technologique, pas d'un résultat scientifique. L'exigence de fabrication locale et la pénurie d'experts sont des contraintes majeures. La multiplication des notes et l'ouverture aux normes IEC/ISO JTC 3 visent une acceptation internationale.
+
+**Monde / Afrique :** Piste : les gouvernements africains pourraient définir des critères d'achat public d'équipements quantiques et des conditions de contenu local, à condition de disposer d'évaluateurs indépendants et de spécialistes en nombre suffisant.
+
+## 📡 Signaux faibles
+
+- La Commission européenne a attribué un contrat de 25 millions d'euros à un consortium dirigé par Thales Alenia Space pour tester la distribution de clés quantiques par satellite dans le cadre du programme IRIS² [7].
+- digitimes rapporte un projet d'investissement de Fujitsu dans l'informatique quantique accompagné d'une demande d'aide gouvernementale pour stimuler la demande ; détails non disponibles [16].
+- HiTech.Expert annonce une protection cryptographique quantique par Google pour Android 12 et versions ultérieures ; détails non disponibles [22].
+
+## 🎯 Recommandations
+
+- **Court terme :** Décider d'auditer l'exposition aux algorithmes RSA et ECC dans les systèmes bancaires et télécoms africains, et planifier la migration vers les standards PQC NIST [1, 2]. *À revoir si* : une preuve indépendante de casse de RSA-2048 par ordinateur quantique.
+- **Court terme :** Exiger des banques et opérateurs télécoms africains l'adoption de cryptographie hybride classique et post-quantique contre les attaques « harvest now, decrypt later » [1, 2]. *À revoir si* : les standards PQC sont invalidés par de nouvelles avancées mathématiques.
+- **Moyen terme :** Négocier un partenariat de recherche avec des laboratoires d'atomes neutres pour développer des lecteurs de qubits non destructifs et rapides, utiles à la correction d'erreurs [10]. *À revoir si* : la fidélité de lecture ne progresse pas vers le seuil tolérant aux fautes.
+- **Long terme :** Investir dans la formation de spécialistes quantiques et dans des critères d'achat publics d'équipements quantiques, sur le modèle du scorecard japonais, pour réduire la dépendance technologique [5]. *À revoir si* : aucun poste d'enseignant-chercheur en physique quantique n'est créé en Afrique.

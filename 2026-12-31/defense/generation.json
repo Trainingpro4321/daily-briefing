@@ -1,0 +1,88 @@
+{
+ "briefing_id": "defense",
+ "date": "2026-12-31T06:58:29.734503+00:00",
+ "articles": 23,
+ "article_ids": [
+  "3d46c151d53e",
+  "087cb87d5f4c",
+  "9d1f1e8cdf2b",
+  "a6cc89579503",
+  "e71492b7fde3",
+  "15446f2013b4",
+  "94f64a23a900",
+  "d6504c21bee3",
+  "5bd7bb04f62d",
+  "f5731b33f6e4",
+  "3b02e86a8923",
+  "f31e4ad83991",
+  "efdefaf7f344",
+  "15b4e6c9afc4",
+  "1a5a9ef1389b",
+  "de0c38144790",
+  "9072f393d19c",
+  "5b87e83e45f8",
+  "e41bdbb3cb53",
+  "364afc02ef99",
+  "f4349d349bb4",
+  "4b923575d364",
+  "6549adb17f0c"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 8,
+  "RÉSUMÉ": 7,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 12255,
+ "title_only_dropped": 2,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (nom « Moyen-Orient » absent du titre cité) : Une entreprise américaine a remporté un contrat de 22,3 millions de dollars pour protéger des infrastructures "
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 28 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Il atteint près de 320 km/h, a une portée d'engagement de 15 km et cible les drones jusqu'à catégorie 3 (1 300 » — la source indique 300 km/h, pas 320 km/h",
+   "« L'entreprise revendique un déploiement au combat avant la fin de 2026, sans confirmation indépendante . » — la source ne mentionne pas l'absence de confirmation indépendante",
+   "« L'Armée américaine a déjà acheté environ 13 000 intercepteurs MEROPS à 15 000 dollars pièce auprès de Perennia » — informations absentes de la source (MEROPS, Perennial Autonomy, 13 000 unités, 15 000 $)",
+   "« L'UE a approuvé 31,7 milliards d'euros de prêts de défense pour 2027, dont environ la moitié est déjà allouée  » — la source ne précise pas les pays bloquant le prêt (Hongrie, Slovaquie, Tchéquie)",
+   "« Les Pays-Bas financent directement les drones FPV et les drones bombardiers, représentant plus de 80 % des fra » — la source ne mentionne pas le chiffre de 80 % des frappes"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 147.2,
+ "prompt_tokens": 11376,
+ "completion_tokens": 12986,
+ "words": 1213,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 95.39102509600002
+  }
+ ],
+ "quiet": false
+}

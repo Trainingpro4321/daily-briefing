@@ -1,0 +1,83 @@
+{
+ "briefing_id": "quantique",
+ "date": "2026-12-31T07:00:56.978933+00:00",
+ "articles": 22,
+ "article_ids": [
+  "1614ed76be8c",
+  "27dd7524fef5",
+  "6236e1c144a7",
+  "12e522957132",
+  "5f3ccaf5ab03",
+  "2a7b6d18bc15",
+  "064f43022708",
+  "66b902dbaa2a",
+  "069fcfe0febf",
+  "f997f1471be9",
+  "8798cd829aa1",
+  "6d9b11a02791",
+  "8a569a1d3b89",
+  "712494c76dfa",
+  "f75f2aa84f34",
+  "2a65b1794662",
+  "46ca89e39069",
+  "645bdd5a3d3f",
+  "c2723c46fa5c",
+  "01a2284d3f2f",
+  "4e4f5c3f4176",
+  "dab01d1c29c8"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 4,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 12774,
+ "title_only_dropped": 3,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 24 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Des physiciens du MIT démontrent une lecture non destructive d'atomes Rydberg, plus de cent fois plus rapide,  » — la source ne mentionne pas la revue Physical Review X",
+   "« La NSA appelle à une migration accélérée vers la cryptographie post-quantique (PQC), soutenue par OpenAI, Anth » — la source ne précise pas les mois (juillet 2026, octobre 2026) pour les incidents",
+   "« Le NIST a publié trois standards en août 2024 : FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA) . » — la source [1] ne mentionne pas ces standards NIST ni leur date de publication",
+   "« Des chercheurs du MIT, dont Shai Tsesses et Vladan Vuletić, ont publié dans Physical Review X une technique de » — la source ne mentionne pas la revue Physical Review X"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 148.1,
+ "prompt_tokens": 11398,
+ "completion_tokens": 12002,
+ "words": 1203,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 118.93673992200002
+  }
+ ],
+ "quiet": false
+}

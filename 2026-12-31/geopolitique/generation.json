@@ -1,0 +1,91 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2026-12-31T06:34:13.439262+00:00",
+ "articles": 25,
+ "article_ids": [
+  "ffff3c646429",
+  "6e6d28a1e3e5",
+  "1e1f7dfc06ca",
+  "6519d0a27d37",
+  "4ef80c1b1e81",
+  "fbc02edfe771",
+  "0e5e6cb1192f",
+  "17ed36c44008",
+  "b940a20b0990",
+  "3daa5af7aaac",
+  "6e237c9ba6d5",
+  "c2dcf3b1dc8b",
+  "1a7221086ca7",
+  "4339b32acfa9",
+  "bb8fd4ba17bf",
+  "b4a44f4efe2f",
+  "4c8b1a9fe4a5",
+  "7c1e9975a928",
+  "22a3681e0fda",
+  "b48204231124",
+  "e41bdbb3cb53",
+  "b174d45d0e38",
+  "7c39ac1334d9",
+  "8a63198a8a94",
+  "18efc4b50b5b"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 7,
+  "RÉSUMÉ": 11,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 9609,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 28 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Les Houthis revendiquent des frappes contre un pétrolier à Jazan, des ports et Riyad . » — les sources ne mentionnent pas de revendication houthie sur Riyad",
+   "« Les Houthis, présentés comme soutenus par l’Iran, ont revendiqué quatre opérations contre l’Arabie saoudite, d » — le soutien iranien aux Houthis n'est pas indiqué dans les sources citées"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 375.8,
+ "prompt_tokens": 9351,
+ "completion_tokens": 14364,
+ "words": 1186,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 142.76469411800002
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 172.59294520500004
+  }
+ ],
+ "quiet": false
+}

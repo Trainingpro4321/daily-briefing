@@ -1,0 +1,72 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "warn",
+  "detail": "0 signaux faibles (attendu 1 à 3)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "502 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "7 articles cités sur 22",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 11 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le Maroc affirme que ses réserves barragiques couvrent plus de deux ans d'eau potable . » — la source indique « au moins deux ans en moyenne » avec des variations selon les bassins, pas « plus de deux ans » sans ",
+   "« Pékin a adopté en 2025 des directives « AI Plus » pour l'agriculture . » — la source [6] ne mentionne pas de directives nationales « AI Plus » adoptées par Pékin en 2025, seulement un système de ",
+   "« Le Malawi signe un accord de 90 millions de dollars avec la Zambie pour 230 000 tonnes de maïs, révélant une d » — la source [12] rapporte l'accord et la difficulté d'approvisionnement local, mais ne contient pas l'analyse « révélant u"
+  ]
+ }
+]

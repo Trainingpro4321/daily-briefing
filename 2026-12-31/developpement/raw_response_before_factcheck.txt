@@ -1,0 +1,21 @@
+## 📌 L'essentiel
+La Chine déploie un hub d'IA pour accélérer la sélection des semences (Huawei/Yazhou Bay) [6]. L'Inde autorise les forages dans son programme rural de 6 000 crores face à la sécheresse [1] et inaugure un projet hydroélectrique de 15 MW [2]. Un rapport américain alerte sur le barrage chinois du Yarlung Tsangpo [4]. Le Maroc affirme que ses réserves barragiques couvrent plus de deux ans d'eau potable [5].
+
+## 🔎 Analyse
+
+### ▶ Chine : intelligence artificielle et sélection des semences
+**Faits :** Le Yazhou Bay National Laboratory (Hainan) et Huawei ont lancé en novembre 2025 le « Future Agriculture Intelligent Hub ». Il agrège les données de 16 sites (ADN, ARN, littérature) et a réduit l'analyse de gènes du riz de trois-quatre semaines à 12 heures, soit plus de 10 fois d'efficacité [6]. Un atlas 3D cellulaire du riz (850 000+ données, 61 stades) a été publié dans Cell en octobre 2026 [6]. Pékin a adopté en 2025 des directives « AI Plus » pour l'agriculture [6].
+**Analyse :** Rupture méthodologique : l'agriculture passe de l'empirisme à la recherche pilotée par l'IA, avec standardisation des données et agents autonomes. Cela renforce la sécurité alimentaire chinoise et crée un modèle exportable, mais dépend de la qualité des données et de la gouvernance.
+**Monde / Afrique :** Piste : un institut africain de recherche agricole pourrait répliquer ce hub avec un partenaire technologique, à condition de disposer de collections de semences documentées et d'un financement récurrent. Aucun article ne mentionne de projet africain en cours sur ce modèle.
+
+### ▶ Inde : hydraulique rurale, sécheresse et limites de la maintenance
+**Faits :** Le Karnataka modifie son programme CM RDS (6 000 crores de roupies) pour autoriser les forages de puits face à la sécheresse sévère, sous condition d'évaluer la ressource [1]. L'Uttarakhand inaugure un projet hydroélectrique de 15 MW (352,53 crores, plus de 100 villages) [2]. Le gouvernement indien promeut Jal Jeevan 2.0 avec tableaux de bord et solaire [9], mais The Sentinel - of this Land, for its People rapporte l'arrêt du Jal Jeevan Mission à Bokakhat après trois mois, faute de maintenance [7].
+**Analyse :** L'Inde investit massivement dans l'eau et l'énergie rurales, mais la durabilité des ouvrages reste inégale. La gouvernance locale et l'entretien conditionnent l'impact sur la pauvreté plus que les montants alloués.
+**Monde / Afrique :** Au Maroc, les réserves des barrages assurent plus de deux ans d'eau potable (taux de remplissage 64,5 %) et plus de 3,2 milliards de m³ sont alloués à l'irrigation [5]. Cette gestion préventive des stocks hydriques est transposable en Afrique, à condition de disposer de données fiables par bassin et de protéger les ouvrages contre le défaut d'entretien observé en Inde.
+
+## 📡 Signaux faibles
+Le Malawi signe un accord de 90 millions de dollars avec la Zambie pour 230 000 tonnes de maïs, révélant une dépendance aux importations régionales pour la sécurité alimentaire [12].
+
+## 🎯 Recommandations
+- **Court terme :** Décider d'un audit de maintenance des ouvrages hydrauliques ruraux financés par des bailleurs, pour éviter les arrêts prématurés [7]. *À revoir si :* un nouveau rapport confirme des défaillances généralisées.
+- **Long terme :** Engager un partenariat entre un institut africain de recherche agricole et un opérateur technologique pour un hub de sélection variicole par IA [6]. *À revoir si :* aucun financement pluriannuel n'est sécurisé.

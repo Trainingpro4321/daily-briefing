@@ -1,0 +1,78 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "31% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1203 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "8 articles cités sur 22",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "0 nom(s) absent(s) des articles cités, 4 chiffre(s) sans source",
+  "items": [
+   "« 203 » sans source (ligne d'analyse) — Piste : les banques centrales, les opérateurs télécoms et les États africains doivent inventorier leur usage d",
+   "« 204 » sans source (ligne d'analyse) — Piste : les banques centrales, les opérateurs télécoms et les États africains doivent inventorier leur usage d",
+   "« 205 » sans source (ligne d'analyse) — Piste : les banques centrales, les opérateurs télécoms et les États africains doivent inventorier leur usage d",
+   "« 150 » sans source (ligne d'analyse) — L'intégration QKD + PQC + AES sur un même réseau montre une approche par couches, mais la distance de 150 km r"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 24 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Des physiciens du MIT démontrent une lecture non destructive d'atomes Rydberg, plus de cent fois plus rapide,  » — la source ne mentionne pas la revue Physical Review X",
+   "« La NSA appelle à une migration accélérée vers la cryptographie post-quantique (PQC), soutenue par OpenAI, Anth » — la source ne précise pas les mois (juillet 2026, octobre 2026) pour les incidents",
+   "« Le NIST a publié trois standards en août 2024 : FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA) . » — la source [1] ne mentionne pas ces standards NIST ni leur date de publication",
+   "« Des chercheurs du MIT, dont Shai Tsesses et Vladan Vuletić, ont publié dans Physical Review X une technique de » — la source ne mentionne pas la revue Physical Review X"
+  ]
+ }
+]

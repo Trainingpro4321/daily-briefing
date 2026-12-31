@@ -1,0 +1,83 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "30% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1186 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "18 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "5 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Jazeera » absent des articles cités — Al Jazeera (الجزière)  , média d’État, cite un responsable américain sur la participation de Hegseth et du che [12, 19]",
+   "« Hegseth » absent des articles cités — Al Jazeera (الجزière)  , média d’État, cite un responsable américain sur la participation de Hegseth et du che [12, 19]",
+   "« Riyad » absent des articles cités — TASS  , média d’État, rapporte l’abattage d’un missile lancé depuis le Yémen et l’alerte à la population de Ri [15]",
+   "« Washington » absent des articles cités — Des dizaines de passagers iraniens bloqués en Thaïlande sont au centre d’une querelle entre Washington et Téhé [10]",
+   "« Téhéran » absent des articles cités — Des dizaines de passagers iraniens bloqués en Thaïlande sont au centre d’une querelle entre Washington et Téhé [10]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "5 points de vue : arab_gulf, chinese, indian, russian, western",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 28 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Les Houthis revendiquent des frappes contre un pétrolier à Jazan, des ports et Riyad . » — les sources ne mentionnent pas de revendication houthie sur Riyad",
+   "« Les Houthis, présentés comme soutenus par l’Iran, ont revendiqué quatre opérations contre l’Arabie saoudite, d » — le soutien iranien aux Houthis n'est pas indiqué dans les sources citées"
+  ]
+ }
+]

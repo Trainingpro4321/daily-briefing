@@ -1,0 +1,90 @@
+{
+ "briefing_id": "espace",
+ "date": "2026-12-31T06:46:30.534528+00:00",
+ "articles": 25,
+ "article_ids": [
+  "c0f54c57e1d5",
+  "47e6c76547a3",
+  "736ada3900d6",
+  "2c384af69a95",
+  "7c68cae60d4e",
+  "ec70370d1660",
+  "faf27822920a",
+  "00d73147ed15",
+  "6b4e4762074c",
+  "45f850b7e644",
+  "e0d1186d2fa3",
+  "da55de13f7e8",
+  "495e74505b11",
+  "4259382a72a7",
+  "815d844324b5",
+  "8877b6e91f8e",
+  "279077c1128c",
+  "60ff8644ae46",
+  "e25485ea6e54",
+  "0fcb8a70634e",
+  "45c5e166108c",
+  "5e6eadd0aba8",
+  "0b4086915f5c",
+  "be448d11c5f5",
+  "a40e3979e780"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 8,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 13900,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 27 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le ministère indien des Communications a accordé des licences d'internet par satellite à Starlink, Jio Satelli » — la source mentionne « December 24 » sans année ; le contexte (recommandations TRAI mai/déc 2025) suggère 2025, pas 2026",
+   "« SpaceX a déposé le 29 décembre 2026 une demande auprès de la Commission fédérale des communications américaine » — la source ne mentionne pas les bandes radio S, Ka et Ku"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 285.5,
+ "prompt_tokens": 13139,
+ "completion_tokens": 11478,
+ "words": 1213,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 135.42915095299986
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 110.24391167499994
+  }
+ ],
+ "quiet": false
+}

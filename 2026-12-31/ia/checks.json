@@ -1,0 +1,80 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 1 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1147 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "14 articles cités sur 24",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "2 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 130 000 » — Grok est entraîné sur environ 130 000 milliards de tokens ; les exemples de code Anthropic représenteraient en [2, 3]",
+   "« 0,1 » — **Long terme :** Soutenir l'intégration de robots industriels fiables dans les zones de montage africaines, à  [7, 11]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "0 nom(s) absent(s) des articles cités, 2 chiffre(s) sans source",
+  "items": [
+   "« 99,9 » sans source (ligne d'analyse) — Piste : les zones d'assemblage automobile ou de logistique en Afrique du Nord ou en Égypte pourraient s'inspir",
+   "« 0,1 » sans source (ligne d'analyse) — *À revoir si :* les taux d'échec en production restent supérieurs à 0,1 %."
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le New York Times rapporte que des ingénieurs de SpaceX ont utilisé les réponses du modèle Claude d'Anthropic  » — les sources indiquent que SpaceX a suspendu l'accès en interne après notification d'Anthropic, et non qu'Anthropic a dir",
+   "« Anyware Robotics (Californie) a déployé ses manipulateurs mobiles Pixmo dans cinq applications (automobile, co » — la source mentionne un écart théorique (facteur 100 sur le taux d'échec) mais ne rapporte pas une chute effective des in",
+   "« Xiaomi présente un modèle de robotique généraliste ayant plié 3 294 boîtes en 20 heures en usine et ouvert à l » — la source indique que Xiaomi « prévoit » d'ouvrir le modèle en open-source (« plans to open-source »), pas qu'il l'est d",
+   "« Le responsable IA de Microsoft prédit l'arrivée de la superintelligence d'ici fin 2027, une prévision non étay » — le titre seul ne mentionne pas l'absence de démonstration technique pour étayer la prévision",
+   "« Un dirigeant de Meta affirme que l'IA rendra les humains obsolètes et qu'un petit nombre d'entreprises contrôl » — les sources rapportent les propos du dirigeant mais ne les qualifient pas de « sans incidence technique immédiate »"
+  ]
+ }
+]

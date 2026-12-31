@@ -1,0 +1,82 @@
+{
+ "briefing_id": "developpement",
+ "date": "2026-12-31T07:09:08.528904+00:00",
+ "articles": 22,
+ "article_ids": [
+  "483036b01d32",
+  "2b5dc20d7750",
+  "f6912b933fb5",
+  "048248a308a6",
+  "d04f302757e4",
+  "cbbf9c30fa12",
+  "2d45141f1d5d",
+  "a0b938d592e5",
+  "5081cabc678c",
+  "a6d519c79f39",
+  "82252d07e611",
+  "2df03addb8be",
+  "a52c9d7bb29f",
+  "9b90cb57b2c8",
+  "edf2e4890a36",
+  "5a19e7a183fb",
+  "d86636710772",
+  "ea2d424e9781",
+  "64150af92005",
+  "efc08b0251fe",
+  "b078a2029783",
+  "00bf3610c96a"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 3,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 11083,
+ "title_only_dropped": 3,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "warn",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 11 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le Maroc affirme que ses réserves barragiques couvrent plus de deux ans d'eau potable . » — la source indique « au moins deux ans en moyenne » avec des variations selon les bassins, pas « plus de deux ans » sans ",
+   "« Pékin a adopté en 2025 des directives « AI Plus » pour l'agriculture . » — la source [6] ne mentionne pas de directives nationales « AI Plus » adoptées par Pékin en 2025, seulement un système de ",
+   "« Le Malawi signe un accord de 90 millions de dollars avec la Zambie pour 230 000 tonnes de maïs, révélant une d » — la source [12] rapporte l'accord et la difficulté d'approvisionnement local, mais ne contient pas l'analyse « révélant u"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 151.3,
+ "prompt_tokens": 10306,
+ "completion_tokens": 11493,
+ "words": 502,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 108.19155226199973
+  }
+ ],
+ "quiet": false
+}

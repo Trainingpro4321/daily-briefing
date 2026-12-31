@@ -1,0 +1,88 @@
+{
+ "briefing_id": "sante",
+ "date": "2026-12-31T07:03:25.062606+00:00",
+ "articles": 22,
+ "article_ids": [
+  "079cfa43cdce",
+  "25ec7bda1fef",
+  "4e7970c99930",
+  "46dc3028d346",
+  "575395e0a6d9",
+  "b7f830ace030",
+  "a4e42698dc84",
+  "6609ed8eb512",
+  "9460604e99d1",
+  "0eebfcf96e3e",
+  "14ccb687a91a",
+  "da192a6a0ef2",
+  "ee39dd06f51a",
+  "9eee5a10dfd4",
+  "90ccba51c488",
+  "d489da6a9b25",
+  "2613685df2dc",
+  "d9ce1840e46b",
+  "ba274c3b47ab",
+  "5c8eb3aad175",
+  "4423a55da16e",
+  "707554150515"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 2,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 16313,
+ "title_only_dropped": 3,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1012,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "2 phrase(s) sur 14 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L'édition génique de la drépanocytose progresse au Royaume-Uni mais reste inaccessible au Nigeria, où 150 000  » — la source ne dit pas explicitement que le traitement reste inaccessible au Nigeria (texte coupé)",
+   "« Le test donne un résultat clair pour 81 % des participants, avec 94 % de fiabilité pour les positifs et 92 % p » — les chiffres 81 %, 94 % et 92 % ne figurent pas dans la source"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 343.5,
+ "prompt_tokens": 14496,
+ "completion_tokens": 11854,
+ "words": 622,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "TruncatedAnswer: réponse tronquée : limite de 16000 jetons atteinte (994 mots reçus)",
+   "elapsed_s": 160.25442781499987
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 105.99361245099999
+  }
+ ],
+ "quiet": false
+}

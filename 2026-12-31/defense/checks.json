@@ -1,0 +1,89 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "5 sujets, 1 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1213 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "12 articles cités sur 23",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 3 chiffre(s) sans source",
+  "items": [
+   "« Pékin » absent des articles cités — Des images satellites suggèrent la construction d'un quatrième porte-avions chinois à Dalian, non confirmée of [3]",
+   "« 35 » sans source (ligne d'analyse) — Piste : une Turquie réintégrée dans le programme F-35 pourrait modifier les équilibres d'armement en Méditerra",
+   "« 25 » sans source (ligne d'analyse) — *À revoir si* : l'UE débloque les 25 milliards d'euros.",
+   "« 400 » sans source (ligne d'analyse) — *À revoir si* : la destination du S-400 est révélée ou si le Congrès bloque la réadmission."
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "warn",
+  "detail": "1 sujet(s) majeur(s) du jour absent(s) de la synthèse",
+  "items": [
+   "[16] « EJDERHA AD Counter-Drone System Photos » (4 médias)"
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (nom « Moyen-Orient » absent du titre cité) : Une entreprise américaine a remporté un contrat de 22,3 millions de dollars pour protéger des infrastructures "
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 28 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Il atteint près de 320 km/h, a une portée d'engagement de 15 km et cible les drones jusqu'à catégorie 3 (1 300 » — la source indique 300 km/h, pas 320 km/h",
+   "« L'entreprise revendique un déploiement au combat avant la fin de 2026, sans confirmation indépendante . » — la source ne mentionne pas l'absence de confirmation indépendante",
+   "« L'Armée américaine a déjà acheté environ 13 000 intercepteurs MEROPS à 15 000 dollars pièce auprès de Perennia » — informations absentes de la source (MEROPS, Perennial Autonomy, 13 000 unités, 15 000 $)",
+   "« L'UE a approuvé 31,7 milliards d'euros de prêts de défense pour 2027, dont environ la moitié est déjà allouée  » — la source ne précise pas les pays bloquant le prêt (Hongrie, Slovaquie, Tchéquie)",
+   "« Les Pays-Bas financent directement les drones FPV et les drones bombardiers, représentant plus de 80 % des fra » — la source ne mentionne pas le chiffre de 80 % des frappes"
+  ]
+ }
+]

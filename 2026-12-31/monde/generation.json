@@ -1,0 +1,96 @@
+{
+ "briefing_id": "monde",
+ "date": "2026-12-31T06:40:29.203811+00:00",
+ "articles": 25,
+ "article_ids": [
+  "f5ecb868c137",
+  "471c0dda87ee",
+  "ef822f10581f",
+  "6c6267ca88be",
+  "41d4c30afebd",
+  "6b18b30fe950",
+  "87944d533d39",
+  "e5c5f09a5be3",
+  "605f22ef096d",
+  "02723cc80c8e",
+  "8d39d6203499",
+  "965e99dfda1d",
+  "f892d13745dc",
+  "5f862160b4b4",
+  "9d42be8bc2d2",
+  "59900a5c9dcd",
+  "4786412d01f3",
+  "36e8e33e032f",
+  "1a66c5a8ff70",
+  "0765644709cb",
+  "f1939f7db4a2",
+  "eeff662e6e24",
+  "14a861fc4446",
+  "de7e933d7347",
+  "a8684c74d274"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 12,
+  "TITRE SEUL": 3
+ },
+ "estimated_prompt_tokens": 12019,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1543,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "warn",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "« Al Jazeera » remplacé par « The Hindu » devant [10]"
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 33 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« The Hindu relate la discussion Poutine–Trump sur Cuba et la position russe . » — la source [9] est Asharq Al-Awsat, pas The Hindu",
+   "« Les pourparlers à Abu Dhabi en janvier, après un premier round infructueux en novembre, pourraient révéler si  » — les sources [8,9] ne mentionnent pas de « positions maximalistes »",
+   "« Le rejet par l’Éthiopie de la résolution de la Ligue arabe sur le Soudan signale une fracture diplomatique dan » — la source [20] ne contient pas l’analyse sur une « fracture diplomatique à surveiller »"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 361.3,
+ "prompt_tokens": 11512,
+ "completion_tokens": 12817,
+ "words": 1231,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "TruncatedAnswer: réponse tronquée : limite de 16000 jetons atteinte (1921 mots reçus)",
+   "elapsed_s": 127.95270755599995
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 108.473962196
+  }
+ ],
+ "quiet": false
+}

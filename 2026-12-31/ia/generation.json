@@ -1,0 +1,98 @@
+{
+ "briefing_id": "ia",
+ "date": "2026-12-31T06:51:16.023525+00:00",
+ "articles": 24,
+ "article_ids": [
+  "581bfdcf3e4c",
+  "387312aeeba1",
+  "9448e2746709",
+  "abc98c8b9715",
+  "fc07d4e41188",
+  "5c734c533d01",
+  "86fb83ed88eb",
+  "f93d0f85aba6",
+  "4262952c5968",
+  "a791ff3d5bfa",
+  "81ec6ef16367",
+  "ec78378b6f60",
+  "219c00dd9b3a",
+  "2bb39e2f20a1",
+  "143d3d56a950",
+  "28e01a6c68ab",
+  "ed10c3993003",
+  "6f227623ad2a",
+  "dc71a20ffad8",
+  "16d02335d1e9",
+  "e9987126b673",
+  "3a8a052dcbe8",
+  "e5bb9b2f67fe",
+  "37602d8fd8d5"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 4,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 14987,
+ "title_only_dropped": 1,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 25 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Le New York Times rapporte que des ingénieurs de SpaceX ont utilisé les réponses du modèle Claude d'Anthropic  » — les sources indiquent que SpaceX a suspendu l'accès en interne après notification d'Anthropic, et non qu'Anthropic a dir",
+   "« Anyware Robotics (Californie) a déployé ses manipulateurs mobiles Pixmo dans cinq applications (automobile, co » — la source mentionne un écart théorique (facteur 100 sur le taux d'échec) mais ne rapporte pas une chute effective des in",
+   "« Xiaomi présente un modèle de robotique généraliste ayant plié 3 294 boîtes en 20 heures en usine et ouvert à l » — la source indique que Xiaomi « prévoit » d'ouvrir le modèle en open-source (« plans to open-source »), pas qu'il l'est d",
+   "« Le responsable IA de Microsoft prédit l'arrivée de la superintelligence d'ici fin 2027, une prévision non étay » — le titre seul ne mentionne pas l'absence de démonstration technique pour étayer la prévision",
+   "« Un dirigeant de Meta affirme que l'IA rendra les humains obsolètes et qu'un petit nombre d'entreprises contrôl » — les sources rapportent les propos du dirigeant mais ne les qualifient pas de « sans incidence technique immédiate »"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 433.7,
+ "prompt_tokens": 13746,
+ "completion_tokens": 14152,
+ "words": 1147,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 117.76909717299986
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 126.89208299999996
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 102.39585388699993
+  }
+ ],
+ "quiet": false
+}
