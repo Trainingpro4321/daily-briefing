@@ -1,0 +1,72 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "29% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 1 signal(aux) faible(s), 3 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1011 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "13 articles cités sur 22",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 22 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L'argument du \"harvest now, decrypt later\" est avancé : les données sensibles volées aujourd'hui pourraient re » — la source [1] ne mentionne pas explicitement l'argument « harvest now, decrypt later » (texte coupé)",
+   "« Une étude publiée dans Nature Machine Intelligence décrit un décodeur neuronal récurrent de type transformateu » — la source [2] ne nomme pas le processeur « Zuchongzhi 3.2 », elle dit « a superconducting quantum processor »",
+   "« Le Royaume-Uni confie à IQM un consortium de 14 millions de livres pour un testbed supraconducteur de 150 qubi » — la source [5] ne mentionne pas l'année 2027 pour l'ouverture du hub R&D à Édimbourg"
+  ]
+ }
+]

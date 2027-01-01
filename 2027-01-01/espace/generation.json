@@ -1,0 +1,92 @@
+{
+ "briefing_id": "espace",
+ "date": "2027-01-01T07:24:01.089363+00:00",
+ "articles": 23,
+ "article_ids": [
+  "9a153fdc6575",
+  "340b791e20fe",
+  "899df29df000",
+  "3827498cf5c4",
+  "e0d335fc166b",
+  "299d2be9d9f7",
+  "70b90b277173",
+  "2c26a305b544",
+  "c7c4a695542b",
+  "e3eee54a2ba3",
+  "475d5a025833",
+  "c088e93d137d",
+  "4801ea7099cc",
+  "fd3274f3bddf",
+  "f980994d84b9",
+  "cd3021799b8b",
+  "29d98f60d68c",
+  "8e1e582977ce",
+  "cd0e0f855399",
+  "4215ecb55ed5",
+  "a9e94fa3900c",
+  "1ac852aa1d92",
+  "dcc3e748d0df"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 3,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 16618,
+ "title_only_dropped": 2,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1562,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 30 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Starlink et sa version militaire Starshield subissent des interruptions et du brouillage russe en Ukraine, pou » — La source [3] ne mentionne pas IRIS² ni GOVSATCOM (texte coupé à « Several European initiatives »)",
+   "« L'UE a réservé 22 lancements pour IRIS², constellation de 348 satellites, dont le premier lancement n'est pas  » — La source [3] ne contient pas ces détails sur IRIS² (texte coupé)",
+   "« L'Ukraine pourrait rejoindre GOVSATCOM début 2027 . » — La source [3] ne mentionne pas GOVSATCOM ni 2027",
+   "« ICEYE et Nokia ont signé une lettre d'intention avec le ministère ukrainien de la Défense pour un système alla » — La source [3] ne mentionne pas Nokia, lettre d'intention, 50 satellites/an ni 2028",
+   "« Le gouvernement indien défend l'attribution administrative au nom du partage du spectre et de la coordination  » — La source [3] coupe avant la défense du gouvernement (partage du spectre, UIT)"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 500.3,
+ "prompt_tokens": 15120,
+ "completion_tokens": 14532,
+ "words": 1224,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 149.36090465799998
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 138.36388743600003
+  }
+ ],
+ "quiet": false
+}

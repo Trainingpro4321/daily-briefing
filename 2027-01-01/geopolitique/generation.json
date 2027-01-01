@@ -1,0 +1,90 @@
+{
+ "briefing_id": "geopolitique",
+ "date": "2027-01-01T07:16:43.309316+00:00",
+ "articles": 25,
+ "article_ids": [
+  "989827f5c475",
+  "995b37efc85a",
+  "bfe63719aa3e",
+  "2f11eec13d2f",
+  "bd24e638885e",
+  "bfa51a557574",
+  "4d50b6a0d8c8",
+  "91075afc965a",
+  "263a82a42752",
+  "6d86ad8a0198",
+  "91d13ef02081",
+  "2a43c101902b",
+  "8264b9201e3a",
+  "ca6632fe9e20",
+  "0f7a5b2fca35",
+  "3cfcb479c4c5",
+  "7cf650697d85",
+  "0c125b4020c5",
+  "1bd2ead7b72e",
+  "253063ff423c",
+  "50d028ff98fa",
+  "4270fa96179d",
+  "5185cf4898cd",
+  "5f032e08d870",
+  "66f388b5247b"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 9,
+  "RÉSUMÉ": 10,
+  "TITRE SEUL": 6
+ },
+ "estimated_prompt_tokens": 10669,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "angle africain": "warn",
+  "attribution": "ok",
+  "points de vue": "ok",
+  "réparations": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [
+  "phrase retirée (supposition « pourrait » sur un simple titre) : Le sommet du Golfe à Riyadh le 7 janvier pourrait inscrire la crise iranienne à son ordre du jour ."
+ ],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 35 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Africanews rapporte qu’un scientifique iranien, Ali Asghar Abhari, a été tué le 20 décembre dans l’explosion d » — la source [18] ne mentionne pas l'accusation contre Israël",
+   "« Arabe et Golfe : Al Jazeera (média d’État), Gulf News et The National (proches du pouvoir) mettent en avant l’ » — la source [12] est Al Jazeera arabe, pas The National ; les trois sources ne couvrent pas chacune les trois éléments",
+   "« La visite prévue des ministres régionaux à Téhéran dimanche pourrait déboucher sur un cadre de sécurité région » — les sources ne mentionnent ni cadre de sécurité régional ni cessez-le-feu de juin"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 191.9,
+ "prompt_tokens": 10308,
+ "completion_tokens": 15078,
+ "words": 1372,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 125.40614467599997
+  }
+ ],
+ "quiet": false
+}

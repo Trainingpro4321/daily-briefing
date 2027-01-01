@@ -1,0 +1,74 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "28% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "4 sujets, 3 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1224 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "10 articles cités sur 23",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "ok",
+  "detail": "noms et chiffres présents dans les articles cités",
+  "items": []
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "5 phrase(s) sur 30 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Starlink et sa version militaire Starshield subissent des interruptions et du brouillage russe en Ukraine, pou » — La source [3] ne mentionne pas IRIS² ni GOVSATCOM (texte coupé à « Several European initiatives »)",
+   "« L'UE a réservé 22 lancements pour IRIS², constellation de 348 satellites, dont le premier lancement n'est pas  » — La source [3] ne contient pas ces détails sur IRIS² (texte coupé)",
+   "« L'Ukraine pourrait rejoindre GOVSATCOM début 2027 . » — La source [3] ne mentionne pas GOVSATCOM ni 2027",
+   "« ICEYE et Nokia ont signé une lettre d'intention avec le ministère ukrainien de la Défense pour un système alla » — La source [3] ne mentionne pas Nokia, lettre d'intention, 50 satellites/an ni 2028",
+   "« Le gouvernement indien défend l'attribution administrative au nom du partage du spectre et de la coordination  » — La source [3] coupe avant la défense du gouvernement (partage du spectre, UIT)"
+  ]
+ }
+]

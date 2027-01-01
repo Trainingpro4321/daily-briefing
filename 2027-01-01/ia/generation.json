@@ -1,0 +1,93 @@
+{
+ "briefing_id": "ia",
+ "date": "2027-01-01T07:32:21.382903+00:00",
+ "articles": 25,
+ "article_ids": [
+  "14584c3ab39b",
+  "3c8f64f39899",
+  "34fef4105913",
+  "667b41448bbf",
+  "2e8ebdb5aba7",
+  "7b48e10e3559",
+  "fddd3f3a3523",
+  "678537726a53",
+  "5ea0af967842",
+  "690a1f6dd70f",
+  "efb944ebd1bf",
+  "9e0dc98209db",
+  "060f93bc6b42",
+  "cdb6a8978558",
+  "995e846fc8b2",
+  "53f01f9d4d73",
+  "022d77a85ab5",
+  "4069037eb30c",
+  "63cb026cf807",
+  "6d4f137a5ac7",
+  "2550bd5f3d45",
+  "f8ebe6eb58dd",
+  "d22ef8c1f37a",
+  "0f50aab9089a",
+  "c84dc8300059"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 8,
+  "RÉSUMÉ": 10,
+  "TITRE SEUL": 7
+ },
+ "estimated_prompt_tokens": 12613,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1606,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 31 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« La loi ne couvre pas les modèles qu'une entreprise utilise uniquement en interne, ce qui laisse un angle mort  » — la source indique que la loi de New York couvre les modèles internes pour les résumés de risques, et l'incertitude des c",
+   "« Anthropic loue toute la capacité du supercalculateur Colossus 1 à Memphis ; SpaceXSI entraîne sur Colossus 2 . » — la source [4] ne mentionne pas Colossus 1, Colossus 2, Memphis ni une location par Anthropic",
+   "« XPENG teste son robot IRION comme assistant commercial début 2027, avec un lancement mondial au second semestr » — le nom du robot est IRON (source) et non IRION (affirmation)",
+   "« China Telecom publie en open source Xing4.1-Flash, un modèle MoE de 285 milliards de paramètres entraîné sur 8 » — la source [18] (résumé) ne contient pas l'interprétation « illustrant la montée en puissance des puces chinoises pour l'"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 371.0,
+ "prompt_tokens": 12246,
+ "completion_tokens": 15410,
+ "words": 1182,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": false,
+   "detail": "EmptyAnswer: réponse vide ou trop courte (0 caractères, fin : length)",
+   "elapsed_s": 119.28233941400003
+  },
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 112.494039295
+  }
+ ],
+ "quiet": false
+}

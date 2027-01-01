@@ -1,0 +1,81 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "34% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 1 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1182 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "10 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "4 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 1 800 » — SpaceXSI lance Grok 5, un modèle de 1 800 milliards de paramètres, tandis que la Chine accélère la production  [4, 6]",
+   "« 1 800 » — SpaceXSI lance une bêta de Grok 5, un modèle de 1 800 milliards de paramètres entraîné sur 100 000 milliards d [4]",
+   "« 100 000 » — SpaceXSI lance une bêta de Grok 5, un modèle de 1 800 milliards de paramètres entraîné sur 100 000 milliards d [4]",
+   "« 35 » — L'évaluateur indépendant Artificial Analysis place Grok 5 à 60 sur son Intelligence Index, contre environ 35 p [4]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "1 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« Bourse » absent des articles cités — Unitree a atteint une valorisation de 444,9 milliards de yuans à son entrée en Bourse en août, avant une chute [7]",
+   "« 220 000 » sans source (ligne d'analyse) — Piste : un opérateur africain souhaitant héberger un modèle de frontière devrait anticiper les besoins en puce"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 31 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« La loi ne couvre pas les modèles qu'une entreprise utilise uniquement en interne, ce qui laisse un angle mort  » — la source indique que la loi de New York couvre les modèles internes pour les résumés de risques, et l'incertitude des c",
+   "« Anthropic loue toute la capacité du supercalculateur Colossus 1 à Memphis ; SpaceXSI entraîne sur Colossus 2 . » — la source [4] ne mentionne pas Colossus 1, Colossus 2, Memphis ni une location par Anthropic",
+   "« XPENG teste son robot IRION comme assistant commercial début 2027, avec un lancement mondial au second semestr » — le nom du robot est IRON (source) et non IRION (affirmation)",
+   "« China Telecom publie en open source Xing4.1-Flash, un modèle MoE de 285 milliards de paramètres entraîné sur 8 » — la source [18] (résumé) ne contient pas l'interprétation « illustrant la montée en puissance des puces chinoises pour l'"
+  ]
+ }
+]

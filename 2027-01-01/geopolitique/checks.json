@@ -1,0 +1,98 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "31% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "3 sujets, 1 signal(aux) faible(s), 4 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "1372 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "20 articles cités sur 25",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "warn",
+  "detail": "1 chiffre(s) absent(s) des articles cités (invention, conversion ou calcul ? à vérifier)",
+  "items": [
+   "« 23 » — L’Iran affirme que sept tankers ont pris feu après avoir heurté des mines dans le détroit d’Ormuz depuis le me [7, 14]"
+  ]
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "3 nom(s) absent(s) des articles cités, 0 chiffre(s) sans source",
+  "items": [
+   "« Affaires » absent des articles cités — Le ministre iranien des Affaires étrangères Abbas Araghchi, parlant depuis l’école de Minab où 175 enfants et  [1, 2, 16]",
+   "« Affaires » absent des articles cités — Les ministres des Affaires étrangères du Qatar, de Turquie, d’Arabie saoudite, d’Égypte et du Pakistan devraie [1, 4, 6, 9]",
+   "« Golfe » absent des articles cités — Arabe et Golfe : The National (proche du pouvoir) détaille les mines de la coalition saoudienne, le missile in [3, 21]"
+  ]
+ },
+ {
+  "name": "sujets majeurs",
+  "status": "ok",
+  "detail": "2 sujet(s) majeur(s) du jour traité(s)",
+  "items": []
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "angle africain",
+  "status": "warn",
+  "detail": "« aucun article/fait africain » répété 2 fois (une fois suffit)",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "points de vue",
+  "status": "ok",
+  "detail": "6 points de vue : arab_gulf, chinese, indian, iranian, russian, western",
+  "items": []
+ },
+ {
+  "name": "réparations",
+  "status": "warn",
+  "detail": "1 correction(s) automatique(s)",
+  "items": [
+   "phrase retirée (supposition « pourrait » sur un simple titre) : Le sommet du Golfe à Riyadh le 7 janvier pourrait inscrire la crise iranienne à son ordre du jour ."
+  ]
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 35 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Africanews rapporte qu’un scientifique iranien, Ali Asghar Abhari, a été tué le 20 décembre dans l’explosion d » — la source [18] ne mentionne pas l'accusation contre Israël",
+   "« Arabe et Golfe : Al Jazeera (média d’État), Gulf News et The National (proches du pouvoir) mettent en avant l’ » — la source [12] est Al Jazeera arabe, pas The National ; les trois sources ne couvrent pas chacune les trois éléments",
+   "« La visite prévue des ministres régionaux à Téhéran dimanche pourrait déboucher sur un cadre de sécurité région » — les sources ne mentionnent ni cadre de sécurité régional ni cessez-le-feu de juin"
+  ]
+ }
+]

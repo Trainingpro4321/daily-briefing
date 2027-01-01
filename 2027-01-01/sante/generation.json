@@ -1,0 +1,78 @@
+{
+ "briefing_id": "sante",
+ "date": "2027-01-01T07:43:04.549716+00:00",
+ "articles": 18,
+ "article_ids": [
+  "bdbd8020402b",
+  "d4efa2d5c961",
+  "da545c2dd99f",
+  "33318d619c14",
+  "ae5d0d5d7f6f",
+  "b413c3bf8f84",
+  "176ebdafbde9",
+  "ee79850714a6",
+  "0d00bb72f46c",
+  "bdb04ec910b8",
+  "066974d70b2f",
+  "e89f8a8f01ef",
+  "f4f1b605a7bd",
+  "e622891fdbe5",
+  "51347e380370",
+  "8c547ebf1257",
+  "77e70c258fd3",
+  "f17ba685b239"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 0,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 14075,
+ "title_only_dropped": 4,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 968,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 12 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Étude diagnostique observationnelle publiée dans JAMA Neurology, portant sur 3 345 patients aux États-Unis, en » — le terme « observationnelle » n'apparaît pas dans la source",
+   "« Le test est réservé aux patients symptomatiques ; près d’un résultat sur cinq reste indécis . » — la source ne mentionne pas de taux de résultats indécis",
+   "« Une agence militaire américaine organisera en mars un concours de robots chirurgiens autonomes dans une salle  » — la source [7] ne contient aucune information sur un concours de robots chirurgiens militaires"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 168.4,
+ "prompt_tokens": 13129,
+ "completion_tokens": 10000,
+ "words": 692,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 92.29959971000017
+  }
+ ],
+ "quiet": false
+}

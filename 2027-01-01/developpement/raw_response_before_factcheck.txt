@@ -1,0 +1,30 @@
+## 📌 L'essentiel
+
+Pékin érige l'IA en infrastructure nationale stratégique face aux sanctions américaines [2]. New Delhi remplace le MGNREGA par le Viksit Bharat–G RAM G, élargissant l'emploi garanti à 125 jours et citant 50 crore d'Indiens sortis de la pauvreté [1]. L'hydraulique reste tendue en Inde et au Nigeria [3, 7, 10].
+
+## 🔎 Analyse
+
+### ▶ Pékin fait de l'IA une infrastructure souveraine
+
+**Faits :** Xi Jinping a dédié un paragraphe séparé à l'IA dans son discours du Nouvel An, citant les clusters de calcul intelligents nationaux, les grands modèles et la gouvernance mondiale de l'IA [2]. Il a visité Ulanqab, transformée en « vallée du cloud » [2]. La Chine table sur 4,6 % de croissance et un 매일경제 de 148 000 milliards de yuans [2], avant l'entrée en vigueur de contrôles américains sur les semi-conducteurs [2].
+
+**Analyse :** La rupture est politique : l'IA n'est plus un secteur parmi d'autres, mais une infrastructure nationale de premier plan, affichée comme réponse aux sanctions américaines. Cela confirme la course à l'autonomie technologique, mais les détails sur les financements ou les capacités réelles des clusters manquent.
+
+**Monde / Afrique :** Piste : un pays comme le Kenya ou le Nigeria pourrait coopérer avec la Chine sur les centres de données et l'IA, à condition de disposer d'une connectivité fiable et d'un cadre de protection des données.
+
+### ▶ New Delhi transforme son filet de sécurité rural
+
+**Faits :** Le ministère indien du Développement rural a remplacé le MGNREGA par le Viksit Bharat–G RAM G depuis le 1er juillet 2026, avec un budget de 1 51 282 crore de roupies [1]. La garantie d'emploi passe de 100 à 125 jours (175 jours en zones de sécheresse), avec 84 crore de jours-personnes en six mois et un salaire minimum de 300 roupies [1]. Le ministre cite 50 crore d'Indiens sortis de la pauvreté selon la Banque mondiale [1]. 4,19 crore de femmes sont devenues Lakhpati Didis [1]. Le MoD revendique aussi sa contribution à la réduction de la pauvreté via les infrastructures frontalières [5].
+
+**Analyse :** La rupture est institutionnelle : l'accent bascule des travaux temporaires vers les actifs durables, avec décentralisation aux Gram Sabhas et authentification faciale contre la fraude. Les chiffres officiels sont impressionnants, mais leur méthode de mesure n'est pas détaillée ici.
+
+**Monde / Afrique :** Piste : le modèle des « Lakhpati Didis » et des groupes d'entraide féminines est transposable en Éthiopie ou au Sénégal, sous réserve d'un accès au crédit et d'un suivi du taux de créances douteuses (1,8 % ici) [1].
+
+## 📡 Signaux faibles
+
+Le gouvernement nigérian annonce le lancement des travaux du barrage de Mambilla en 2027, avec un partenariat renforcé avec la North West Development Commission [10, 20] ; détails non disponibles sur le financement et le calendrier précis.
+
+## 🎯 Recommandations
+
+- **Court terme :** Réformer l'emploi rural pour privilégier les actifs durables, sur le modèle du Viksit Bharat–G RAM G [1]. *À revoir si* : la fraude persiste malgré l'authentification faciale ou les salaires stagnent.
+- **Moyen terme :** Négocier avec Pékin et New Delhi des partenariats hydrauliques et numériques pour l'Afrique, en exigeant la publication des accords de partage de l'eau [7, 10]. *À revoir si* : les termes restent confidentiels ou la dette s'alourdit.

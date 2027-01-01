@@ -1,0 +1,88 @@
+{
+ "briefing_id": "monde",
+ "date": "2027-01-01T07:19:55.222942+00:00",
+ "articles": 25,
+ "article_ids": [
+  "07987b967247",
+  "81efba785c02",
+  "bed0b6d24ff9",
+  "cc2d398edb77",
+  "d7951bbd2af6",
+  "330764f30804",
+  "cbe5bc4a346b",
+  "ed667064be0c",
+  "d103c623ee7d",
+  "c2534d072a86",
+  "2b575b4a43a1",
+  "003de7d9374d",
+  "19cb6759128d",
+  "311c1c8f0ab2",
+  "583fab992c6f",
+  "735d0d13c7db",
+  "d47fc5ec7fc3",
+  "9d1272344df4",
+  "e45d057e0b87",
+  "5189b8a76eca",
+  "574ee5656d1a",
+  "96ea8e884bc4",
+  "1b128871ce36",
+  "c3cf08da823a",
+  "8eaa27096950"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 11,
+  "RÉSUMÉ": 10,
+  "TITRE SEUL": 4
+ },
+ "estimated_prompt_tokens": 13976,
+ "title_only_dropped": 0,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "condensed_from_words": 1829,
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "warn",
+  "titres seuls": "ok",
+  "détails sourcés": "warn",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "points de vue": "warn",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "4 phrase(s) sur 29 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Une trêve de 48 heures entre la Russie et l'Ukraine tient globalement au Nouvel An, mais les deux camps s'accu » — chiffre incorrect (700 prisonniers au total au lieu de 700 de chaque côté soit 1400 au total sur deux jours selon Meduza",
+   "« Ottawa a déjà accordé des aides, dont un contrat de trois ans à 159 millions de dollars canadiens par an pour  » — information absente de la source [1] (aucun chiffre d'aide ou contrat pour Stellantis mentionné)",
+   "« Un nouvel échange de 500 de chaque côté est prévu vers le 7 janvier . » — la source [7] mentionne 500 Ukrainiens attendus, pas explicitement 500 de chaque côté ; source [2] n'en parle pas",
+   "« Russe : Meduza décrit l'échange de 350 + 350 à Novaya Guta, la médiation américaine et émiratie, et les pourpa » — la source [6] ne mentionne pas la médiation émiratie (seulement américaine), elle est mentionnée dans [7] mais pas dans "
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 245.8,
+ "prompt_tokens": 13100,
+ "completion_tokens": 14074,
+ "words": 1410,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 104.348921566
+  }
+ ],
+ "quiet": false
+}

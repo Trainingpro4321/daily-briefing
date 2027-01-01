@@ -1,0 +1,87 @@
+{
+ "briefing_id": "defense",
+ "date": "2027-01-01T07:38:32.356017+00:00",
+ "articles": 24,
+ "article_ids": [
+  "be2669ff613f",
+  "a07fb02c2aca",
+  "4239eef7bd21",
+  "5a676954447f",
+  "5c43a0c504a7",
+  "a2a3a45052c8",
+  "df8bee78e0ca",
+  "7e03abe7d33f",
+  "d8f91ce5fe15",
+  "a97b695ba5fc",
+  "15446f2013b4",
+  "a8dc35f89ca4",
+  "532a09e48d57",
+  "ddb599d9adca",
+  "e61f5f89110c",
+  "7e009d154049",
+  "701bdf636a5a",
+  "d9942e49f038",
+  "490e21a93ae7",
+  "9f94195a17ca",
+  "ff8b48f2b4a9",
+  "ac5ff1e98c89",
+  "0777be07e2a9",
+  "84540126f6b5"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 10,
+  "RÉSUMÉ": 6,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 13854,
+ "title_only_dropped": 1,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "warn",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "6 phrase(s) sur 28 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Un drone a tué un cameraman d'Al Jazeera dans un hôtel de Gedaref, au Soudan ; Al Jazeera (média d'État du Gol » — « média d'État du Golfe » non mentionné dans la source",
+   "« En République démocratique du Congo et en Colombie, des groupes armés et des armées intensifient l'usage de dr » — origine turque/chinoise non mentionnée pour la Colombie dans la source [3]",
+   "« L'ONU s'inquiète de l'escalade dans cet État jusque-là épargné . » — aucune mention de l'ONU ni d'État « jusque-là épargné » dans la source [1]",
+   "« Le ministère prévoit d'acquérir quatre-vingts drones de combat collaboratif (CCA) pour environ 3,5 milliards d » — coût de 3,5 milliards d'euros pour 80 drones non mentionné dans la source [8]",
+   "« Le M23, soutenu par le Rwanda selon plusieurs sources, aurait utilisé des drones d'attaque turcs YIHA-III lors » — modèle YIHA-III non confirmé pour l'attaque de Kisangani dans la source [10] (seuls « drones kamikazes »)",
+   "« Le site minier de Rubaya, qui produit environ 15 % du coltan mondial, rapporte environ 800 000 dollars par moi » — informations sur Rubaya, coltan et revenus absentes de la source [10]"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 124.5,
+ "prompt_tokens": 12658,
+ "completion_tokens": 12339,
+ "words": 1252,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 88.32559546899984
+  }
+ ],
+ "quiet": false
+}

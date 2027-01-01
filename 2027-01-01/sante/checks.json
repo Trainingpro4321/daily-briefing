@@ -1,0 +1,68 @@
+[
+ {
+  "name": "français",
+  "status": "ok",
+  "detail": "32% de mots français courants",
+  "items": []
+ },
+ {
+  "name": "structure",
+  "status": "ok",
+  "detail": "2 sujets, 2 signal(aux) faible(s), 3 recommandation(s)",
+  "items": []
+ },
+ {
+  "name": "longueur",
+  "status": "ok",
+  "detail": "692 mots",
+  "items": []
+ },
+ {
+  "name": "citations",
+  "status": "ok",
+  "detail": "5 articles cités sur 18",
+  "items": []
+ },
+ {
+  "name": "chiffres sourcés",
+  "status": "ok",
+  "detail": "tous les chiffres cités figurent dans les articles",
+  "items": []
+ },
+ {
+  "name": "titres seuls",
+  "status": "ok",
+  "detail": "aucun détail ajouté à un titre seul",
+  "items": []
+ },
+ {
+  "name": "détails sourcés",
+  "status": "warn",
+  "detail": "0 nom(s) absent(s) des articles cités, 1 chiffre(s) sans source",
+  "items": [
+   "« 10 » sans source (ligne d'analyse) — *À revoir si* : la décision de la FDA du 10 mars est négative ou si un nouveau décès survient dans les essais."
+  ]
+ },
+ {
+  "name": "jargon interne",
+  "status": "ok",
+  "detail": "aucun terme interne visible",
+  "items": []
+ },
+ {
+  "name": "attribution",
+  "status": "ok",
+  "detail": "noms de médias cohérents avec les numéros cités",
+  "items": []
+ },
+ {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 12 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« Étude diagnostique observationnelle publiée dans JAMA Neurology, portant sur 3 345 patients aux États-Unis, en » — le terme « observationnelle » n'apparaît pas dans la source",
+   "« Le test est réservé aux patients symptomatiques ; près d’un résultat sur cinq reste indécis . » — la source ne mentionne pas de taux de résultats indécis",
+   "« Une agence militaire américaine organisera en mars un concours de robots chirurgiens autonomes dans une salle  » — la source [7] ne contient aucune information sur un concours de robots chirurgiens militaires"
+  ]
+ }
+]

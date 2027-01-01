@@ -1,0 +1,59 @@
+## 📌 L'essentiel
+
+Un drone a tué un cameraman d'Al Jazeera dans un hôtel de Gedaref, au Soudan ; Al Jazeera (média d'État du Golfe) attribue l'attaque aux Forces de soutien rapide (RSF), tandis que le Soudan accuse l'Éthiopie de les abriter [1]. En Ukraine, la guerre des drones atteint des niveaux records en 2026, avec des centaines de milliers d'appareils neutralisés ou lancés [5, 9]. Le Japon révise sa stratégie pour remplacer des chasseurs par des drones collaboratifs et augmente son budget défense de 50 % [8]. En République démocratique du Congo et en Colombie, des groupes armés et des armées intensifient l'usage de drones, souvent d'origine turque ou chinoise [3, 10].
+
+## 🔎 Analyse
+
+### ▶ Soudan : un drone tue un journaliste et ravive la crise avec l'Éthiopie
+
+**Faits :** Un drone a frappé l'hôtel Al-Rabwa à Gedaref, près de la frontière éthiopienne, tuant le cameraman d'Al Jazeera Al-Tayeb Hassan et blessant plusieurs personnes [1]. Al Jazeera, citant des sources militaires soudanaises, attribue le drone aux Forces de soutien rapide (RSF) ; le groupe n'a pas commenté [1]. Le Conseil de sécurité et de défense soudanais a déclaré l'Éthiopie « État agresseur », l'accusant de laisser les RSF lancer des attaques depuis son territoire ; l'Éthiopie dénie et demande de l'aide pour contrôler sa frontière poreuse [1]. L'ONU s'inquiète de l'escalade dans cet État jusque-là épargné [1].
+
+**Analyse :** Cette frappe montre la banalisation des drones contre des civils et des journalistes dans un conflit interne, et le risque qu'un voisin soit impliqué, transformant une guerre civile en crise régionale. L'absence de commentaire des RSF laisse l'allégation non confirmée.
+
+**Monde / Afrique :** Piste : les armées et groupes armés de la Corne de l'Afrique pourraient adopter des frappes par drone transfrontalières, sous réserve de disposer de tels systèmes ; le Soudan et l'Éthiopie sont directement concernés.
+
+### ▶ Ukraine-Russie : une guerre d'usure par drones à des niveaux records
+
+**Faits :** L'Ukraine affirme avoir neutralisé 561 116 drones opérationnels-tactiques russes en 2026, soit 85 % des 659 569 détruits depuis le début de l'invasion [5]. La Russie aurait lancé 70 150 drones et 3 526 missiles contre l'Ukraine en 2026, pour une valeur combinée de 21,7 milliards de dollars, en hausse de 30 % pour les drones par rapport à 2025 [9]. Kiev rapporte aussi plus de 102 000 cibles aériennes et 488 000 drones de niveau tactique neutralisés en 2026 [9]. Plus de 150 000 soldats russes auraient rejoint les unités de systèmes sans pilote ; l'Ukraine vise à porter ces forces à 5 % de ses effectifs totaux [5].
+
+**Analyse :** Ces chiffres, émanant des belligérants et non confirmés indépendamment, illustrent une saturation des espaces aériens par des drones bon marché et une course entre production, interception et guerre électronique. Le volume suggère une doctrine d'usure aérienne plutôt qu'une supériorité aérienne classique.
+
+**Monde / Afrique :** Piste : les pays africains confrontés à des insurgences pourraient tirer des leçons sur la nécessité de détection et de guerre électronique à bas coût, mais l'intensité ukrainienne reste hors de portée budgétaire pour la plupart d'entre eux.
+
+### ▶ Japon : basculement vers les drones collaboratifs et hausse massive du budget défense
+
+**Faits :** Le Japon révise sa stratégie de sécurité et de défense, jugeant son environnement dégradé par la Chine, la Russie et la Corée du Nord [8]. Tokyo prévoit de porter ses dépenses militaires à 3 % du PIB entre 2027 et 2032, soit 66 300 milliards de yens (382 milliards d'euros), avec une première tranche de 13 400 milliards de yens (77 milliards d'euros) validée le 25 décembre [8]. Le budget japonais de la défense devrait augmenter de 50 % l'an prochain [8]. Le ministère prévoit d'acquérir quatre-vingts drones de combat collaboratif (CCA) pour environ 3,5 milliards d'euros, en remplacement de trente avions de chasse prévus initialement [8]. La flotte navale doit passer de cinquante-quatre à quarante-six navires, avec davantage de drones de surface et MALE MQ-9B SeaGuardian [8].
+
+**Analyse :** Le Japon opère un basculement doctrinal : face à des contraintes démographiques et budgétaires, il mise sur l'automatisation et les systèmes sans pilote pour maintenir sa dissuasion. Cette « dronisation » touche l'aviation, la marine et les forces terrestres.
+
+**Monde / Afrique :** Piste : ce modèle de substitution des plateformes habitées par des drones en réseau pourrait intéresser les pays africains cherchant à étendre leur surveillance maritime ou frontalière avec des effectifs limités, à condition d'assurer maintenance et soutien logistique.
+
+### ▶ République démocratique du Congo : drones turcs et chinois au cœur du conflit à l'Est
+
+**Faits :** Depuis 2022, les Forces armées de la RDC (FARDC) et le M23 intensifient l'acquisition et l'usage de drones [10]. Le M23, soutenu par le Rwanda selon plusieurs sources, aurait utilisé des drones d'attaque turcs YIHA-III lors de la prise d'Uvira en décembre 2025 et lors de l'attaque de l'aéroport de Kisangani en février 2026 [10]. Les FARDC auraient utilisé des drones turcs à longue endurance avec assistance technique externe, ainsi que des drones chinois CH-4 et CH-5, selon le rapport final du Groupe d'experts de l'ONU de juin 2026 [10]. Le site minier de Rubaya, qui produit environ 15 % du coltan mondial, rapporte environ 800 000 dollars par mois au M23 [10].
+
+**Analyse :** L'Est de la RDC devient un laboratoire de la prolifération drone, avec des acteurs étatiques et non-étatiques utilisant des systèmes militaires et commerciaux adaptés. Les exportations turques et chinoises alimentent directement ce théâtre, tandis que le contrôle de ressources minières finance l'arsenal.
+
+**Monde / Afrique :** L'enjeu est directement africain : les groupes armés de la Corne de l'Afrique et des Grands Lacs peuvent désormais disposer d'une portée aérienne régulière, modifiant l'équilibre entre États et rebelles [10].
+
+### ▶ Colombie : explosion des attaques de drones par des groupes armés et tension avec Cuba
+
+**Faits :** Entre le 7 août et le 23 décembre 2026, la moitié des 46 soldats tués en Colombie l'ont été dans des attaques de drones, selon des chiffres militaires obtenus par Caracol Radio [3]. Les attaques de drones ont bondi de 146 % au cours des cinq premiers mois de 2026 par rapport à 2025, avec 21 tués et 145 blessés, dont près d'un tiers de civils, selon le bureau du médiateur [3]. Plus de 400 attaques de drones ont eu lieu en 2026, dont près de la moitié attribuées à l'Armée de libération nationale (ELN) selon la fondation Ideas for Peace [3]. Le président colombien accuse des factions dissidentes des Forces armées révolutionnaires de Colombie (FARC) et l'ELN, et évoque un rôle de Cuba dans l'approvisionnement en drones [3].
+
+**Analyse :** Les drones deviennent une arme de guérilla accessible, modifiant les tactiques des groupes armés non-étatiques en Amérique latine. Les allégations d'implication d'un État tiers dans l'approvisionnement restent des revendications non vérifiées.
+
+**Monde / Afrique :** Piste : cette montée en puissance des drones par des groupes armés illustre un risque de prolifération vers des milices et mouvements rebelles africains, sous réserve de voies d'approvisionnement similaires.
+
+## 📡 Signaux faibles
+
+Les États-Unis testent des lasers et des micro-ondes contre les drones sur des sites nucléaires, avec 50 incidents recensés en 2025 contre 18 auparavant, selon des rapports non confirmés indépendamment [7].
+
+The Defense Post annonce qu'un drone naval turc TB3 a tiré pour la première fois une munition guidée TOLUN F [24] ; détails non disponibles.
+
+CGTN (média d'État chinois) annonce qu'un dirigeant nord-coréen affirme qu'un système de défense aérienne a intercepté des missiles balistiques lors d'un test [17] ; détails non disponibles.
+
+## 🎯 Recommandations
+
+- **Court terme :** Prioriser les systèmes de détection et de guerre électronique anti-drones pour protéger les sites sensibles et les frontières, face à la prolifération observée au Soudan, en RDC et en Colombie [1, 3, 10]. *À revoir si :* une attaque de drone majeure touche une infrastructure critique africaine.
+- **Moyen terme :** Négocier des partenariats industriels avec les pays exportateurs de drones (Turquie, Chine, Israël, États-Unis) pour équiper les armées africaines tout en encadrant l'usage et le transfert de technologie [8, 10]. *À revoir si :* des sanctions ciblent ces exportations vers des zones de conflit.
+- **Long terme :** Investir dans la formation d'unités de systèmes sans pilote et dans la maintenance locale, sur le modèle ukrainien et japonais, pour réduire la dépendance aux opérateurs étrangers [5, 8]. *À revoir si :* les budgets de défense africains ne couvrent pas le soutien logistique.

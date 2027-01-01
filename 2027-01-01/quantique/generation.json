@@ -1,0 +1,82 @@
+{
+ "briefing_id": "quantique",
+ "date": "2027-01-01T07:40:36.897880+00:00",
+ "articles": 22,
+ "article_ids": [
+  "8e7e446bb3ca",
+  "49086740ac2c",
+  "6dd07692d339",
+  "3b9c82f848b1",
+  "e7cbceb1bb23",
+  "8c680a717a52",
+  "e6c4dfbecc10",
+  "2fedb51ba5ce",
+  "d4530165e821",
+  "bb4fbc4f8889",
+  "79a099a44f46",
+  "5e1ecd933e47",
+  "71cc48d9bf2d",
+  "d8d0b15f5ccc",
+  "1ebf3f88f8fc",
+  "1bf9610ef660",
+  "a3c78161b1e9",
+  "fc8def7e2eb7",
+  "fe3dac60a20f",
+  "9750d05c2069",
+  "67d9254ba4eb",
+  "e7552629f9db"
+ ],
+ "content_levels": {
+  "TEXTE COMPLET": 12,
+  "RÉSUMÉ": 2,
+  "TITRE SEUL": 8
+ },
+ "estimated_prompt_tokens": 16362,
+ "title_only_dropped": 3,
+ "edition": {
+  "hour": 5,
+  "number": 1,
+  "total": 1,
+  "update": false,
+  "since": null
+ },
+ "checks": {
+  "français": "ok",
+  "structure": "ok",
+  "longueur": "ok",
+  "citations": "ok",
+  "chiffres sourcés": "ok",
+  "titres seuls": "ok",
+  "détails sourcés": "ok",
+  "sujets majeurs": "ok",
+  "jargon interne": "ok",
+  "attribution": "ok",
+  "vérification IA": "warn"
+ },
+ "repairs": [],
+ "fact_check": {
+  "name": "vérification IA",
+  "status": "warn",
+  "detail": "3 phrase(s) sur 22 retirée(s) : non soutenues par leurs sources (nemotron-ultra)",
+  "items": [
+   "« L'argument du \"harvest now, decrypt later\" est avancé : les données sensibles volées aujourd'hui pourraient re » — la source [1] ne mentionne pas explicitement l'argument « harvest now, decrypt later » (texte coupé)",
+   "« Une étude publiée dans Nature Machine Intelligence décrit un décodeur neuronal récurrent de type transformateu » — la source [2] ne nomme pas le processeur « Zuchongzhi 3.2 », elle dit « a superconducting quantum processor »",
+   "« Le Royaume-Uni confie à IQM un consortium de 14 millions de livres pour un testbed supraconducteur de 150 qubi » — la source [5] ne mentionne pas l'année 2027 pour l'ouverture du hub R&D à Édimbourg"
+  ]
+ },
+ "status": "ok",
+ "model": "nemotron-super",
+ "elapsed_s": 147.6,
+ "prompt_tokens": 13929,
+ "completion_tokens": 14601,
+ "words": 1011,
+ "attempts": [
+  {
+   "model_id": "nemotron-super",
+   "ok": true,
+   "detail": "ok",
+   "elapsed_s": 104.73472950500013
+  }
+ ],
+ "quiet": false
+}

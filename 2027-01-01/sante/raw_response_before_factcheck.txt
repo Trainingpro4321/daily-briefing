@@ -1,0 +1,32 @@
+## 📌 L'essentiel
+
+Une prise de sang pour Alzheimer validée sur 3 345 patients aux États-Unis, en Suède, à Taïwan et en Corée du Sud [2]. La FDA doit se prononcer le 10 mars sur une thérapie d’édition génique à l’intérieur du corps contre l’angioedème héréditaire, tandis qu’un vaccin personnalisé contre le cancer montre une baisse de 42 % des récidives [7]. Des nanorobots franchissent la barrière hémato-encéphalique chez la souris, mais restent au stade préclinique [8].
+
+## 🔎 Analyse
+
+### ▶ Test sanguin d’Alzheimer : un outil d’aide au diagnostic, pas un dépistage de masse
+
+**Faits :** Étude diagnostique observationnelle publiée dans JAMA Neurology, portant sur 3 345 patients aux États-Unis, en Suède, à Taïwan et en Corée du Sud [2]. Le test sanguin PrecivityAD2 (C2N Diagnostics) confirme la présence de plaques amyloïdes dans 94 % des cas lorsqu’il est positif, et leur absence dans 92 % des cas lorsqu’il est négatif [2]. Chez 1 194 patients suédois, l’examen clinique seul était juste dans 65 % des cas ; ce taux atteint 93 % avec un test sanguin positif [2]. Le test est réservé aux patients symptomatiques ; près d’un résultat sur cinq reste indécis [2].
+
+**Analyse :** Avancée diagnostique concrète et peer-reviewée qui pourrait réduire les ponctions lombaires et les imageries lourdes. Ce n’est pas un traitement et il ne cible pas les personnes sans symptômes. Une validation sur des populations plus variées est encore nécessaire.
+
+**Monde / Afrique :** Piste : déploiement possible dans les centres de mémoire d’Afrique du Sud, du Kenya ou du Nigeria pour accélérer le diagnostic et orienter vers les traitements anti-amyloïdes quand ils seront accessibles. Condition : prix abordable, validation sur des cohortes africaines et intégration dans les soins primaires, les infrastructures d’imagerie y étant rares.
+
+### ▶ Édition génique à l’intérieur du corps, vaccins personnalisés et chirurgie robotique : annonces à échéance 2027
+
+**Faits :** La FDA doit décider le 10 mars d’un traitement qui édite les gènes à l’intérieur du patient contre l’angioedème héréditaire ; un essai de phase avancée a réduit les crises de 87 % par rapport au placebo, mais un patient est décédé dans un autre essai [7]. Moderna et Merck développent un vaccin personnalisé contre le cancer, fabriqué pour chaque patient ; associé au Keytruda chez des patients atteints de mélanome, il a réduit le risque de récidive ou de décès de 42 % dans un essai de phase avancée, avec un lancement espéré en 2027 sous réserve d’approbation [7]. Une agence militaire américaine organisera en mars un concours de robots chirurgiens autonomes dans une salle de traumatisme simulée, sans patients réels, pour 3,5 millions de dollars de prix [7].
+
+**Analyse :** Ce sont des annonces de produits ou d’essais avancés, pas encore des applications cliniques généralisées. L’édition à l’intérieur du corps et le vaccin personnalisé sont proches du marché mais dépendent des régulateurs ; le robot chirurgical reste une preuve de concept militaire simulée.
+
+**Monde / Afrique :** Piste : l’édition génique à l’intérieur du corps pourrait un jour concerner la drépanocytose, priorité majeure en Afrique subsaharienne, mais le coût et la chaîne du froid rendront l’accès difficile sans partenariats de production locale ou de tarification différenciée. Le vaccin personnalisé contre le cancer est peu transposable à court terme en raison de son coût unitaire et de la nécessité de séquençage tumoral.
+
+## 📡 Signaux faibles
+
+- AllSci annonce une première étude chez l’homme de thérapie génique chemogénétique rapportant 92,6 % de réduction des crises d’épilepsie ; détails non disponibles [16].
+- Bioengineer.org signale que la nanomédecine du foie doit prouver sa livraison au-delà de l’accumulation ; détails non disponibles [13].
+
+## 🎯 Recommandations
+
+- **Court terme :** Décider de financer une évaluation du test sanguin d’Alzheimer autorisé aux États-Unis dans deux centres de mémoire africains (Afrique du Sud, Kenya) pour préparer l’accès au diagnostic précoce [2]. *À revoir si* : le prix reste prohibitif ou les données sur les populations africaines font défaut.
+- **Moyen terme :** Engager un dialogue avec les régulateurs et les développeurs d’édition génique à l’intérieur du corps pour anticiper l’accès aux thérapies contre la drépanocytose, en conditionnant tout partenariat à une tarification différenciée [7]. *À revoir si* : la décision de la FDA du 10 mars est négative ou si un nouveau décès survient dans les essais.
+- **Long terme :** Investir dans la recherche sur les nanorobots franchissant la barrière hémato-encéphalique uniquement via des partenariats internationaux, sans engager de budget national d’achat avant une validation clinique humaine [8]. *À revoir si* : un essai chez l’homme démontre l’innocuité et l’efficacité.
