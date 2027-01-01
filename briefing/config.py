@@ -205,7 +205,8 @@ def load_config(path: str | Path | None = None) -> Config:
     for i, m in enumerate(top.get("model", list, []) or []):
         c = _Checker(errors, f"[[model]] n°{i + 1}", m, {
             "id", "provider", "base_url", "model", "api_key_env",
-            "max_output_tokens", "temperature", "enabled"})
+            "max_output_tokens", "temperature", "enabled",
+            "reasoning_max_tokens", "provider_sort", "writing_only"})
         c.where = f"[[model]] « {c.table.get('id', i + 1)} »"
         models.append(ModelConfig(
             id=c.get("id", str), provider=c.get("provider", str),
@@ -214,7 +215,16 @@ def load_config(path: str | Path | None = None) -> Config:
             max_output_tokens=c.get("max_output_tokens", int, 6000, min_value=256),
             temperature=c.get("temperature", float, 0.3),
             enabled=c.get("enabled", bool, True),
+            reasoning_max_tokens=c.get("reasoning_max_tokens", int, 0, min_value=0),
+            provider_sort=c.get("provider_sort", str, ""),
+            writing_only=c.get("writing_only", bool, False),
         ))
+        m = models[-1]
+        if m.provider_sort not in ("", "price", "throughput", "latency"):
+            errors.append(f"{c.where} : provider_sort doit être price, throughput ou latency")
+        if m.reasoning_max_tokens and m.max_output_tokens and m.reasoning_max_tokens >= m.max_output_tokens:
+            errors.append(f"{c.where} : reasoning_max_tokens doit rester sous max_output_tokens "
+                          "(sinon il ne reste rien pour la réponse)")
     _ids_unique(errors, "[[model]]", [m.id for m in models if m.id])
     if not any(m.enabled for m in models):
         errors.append("[[model]] : au moins un modèle d'IA doit être activé (enabled = true)")

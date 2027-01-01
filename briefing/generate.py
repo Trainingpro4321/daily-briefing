@@ -69,7 +69,7 @@ def condense(cfg: Config, text: str, log=print) -> str | None:
     log(f"  ✂️  {len(text.split())} mots : demande de version raccourcie (~{target} mots)")
     prompt = CONDENSE_PROMPT.format(target=target, max_words=s.max_words, text=text)
     try:
-        res = generate([{"role": "user", "content": prompt}], cfg.models, log=log)
+        res = generate([{"role": "user", "content": prompt}], side_models(cfg.models), log=log)
     except LLMError as e:
         log(f"  ✂️  échec du raccourcissement ({e}) : version longue conservée")
         return None
@@ -154,6 +154,12 @@ def blocking_failures(checks) -> list:
     return [c for c in checks if c.status == "fail" and c.name in BLOCKING_CHECKS]
 
 
+def side_models(models) -> list:
+    """Models allowed for the cheap side steps (shortening, fact check): not the writing-only
+    ones, so a paid backup is spent on writing briefings only."""
+    return [m for m in models if not m.writing_only]
+
+
 def models_after(models, used_id: str) -> list:
     """The enabled models in config order, starting AFTER the one that produced a bad briefing."""
     enabled = [m for m in models if m.enabled]
@@ -193,7 +199,8 @@ def produce(cfg: Config, briefing: Briefing, chosen: list[Article], messages: li
         verified = None
         if cfg.settings.fact_check:
             # an independent reader: the model after the writer (or the list again if it is alone)
-            checker = models_after(cfg.models, res.model_id) or list(cfg.models)
+            checker = (side_models(models_after(cfg.models, res.model_id))
+                       or side_models(cfg.models))
             checked, verified = factcheck.fact_check(cfg, text, chosen, checker, log)
             if checked != text:
                 (out / "raw_response_before_factcheck.txt").write_text(text, encoding="utf-8")

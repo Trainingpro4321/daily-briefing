@@ -3,10 +3,14 @@
     0. editions  per theme: full briefing, or short update since the last edition sent today
     1. prepare   collect → clean → rank → real links → full text   (pipeline.prepare_day)
                  an update with too few new articles stops here (« rien de nouveau », not sent)
-    2. write     the briefings, EACH ISOLATED: an error in one (even a bug) never stops the others
+    2. write + deliver, ONE THEME AT A TIME, each isolated (an error in one never stops the
+                 others): as soon as a theme is written it goes to Telegram (only with --send; a
+                 failed briefing → short notice), and run_summary.json is saved again.
+                 So a run stopped by the time limit has still delivered every finished theme, and
+                 the workflow leaves a marker for each one: the next hourly check only writes the
+                 themes still missing (never the whole day again).
     3. render    briefing.md, checks.json, index.html
-    4. deliver   Telegram, only with --send (a failed briefing → short notice)
-    5. summary   terminal table + run_summary.json + run_summary.md
+    4. summary   terminal table + run_summary.json + run_summary.md
 
 Exit code: 0 if every briefing was produced (and delivered, when delivery is on), else 1 —
 the scheduler turns a non-zero exit into a failure e-mail to the repository owner.
@@ -81,8 +85,10 @@ def run_daily(cfg: Config, briefings: list[Briefing], deliver: bool = False, log
     from .editions import plan
     from .generate import generate_briefing, render_outputs
     from .pipeline import prepare_day
-    from .storage import OUTPUT, load_articles
+    from .storage import OUTPUT
+    from .llm import reset_quota_state
 
+    reset_quota_state()              # a new run starts with no "free quota used up" memory
     start = time.monotonic()
     rep = RunReport(date=today(), started=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                     mode="normal" if deliver else "test",
@@ -135,12 +141,14 @@ def run_daily(cfg: Config, briefings: list[Briefing], deliver: bool = False, log
         for b in rep.briefings:
             b.status, b.error = "failed", rep.fatal
 
-    # 2. write — one briefing at a time, each isolated
-    if not rep.fatal:
-        articles = load_articles()
-        for b, out in zip(briefings, rep.briefings):
-            if out.status == "skipped":
-                continue
+    _save(rep, start)              # themes not reached yet stay « pending » (no marker → retried)
+
+    # 2. write + deliver — one theme at a time, each isolated
+    articles = load_articles_safe() if not rep.fatal else []
+    if deliver:
+        log("Envoi Telegram : chaque thème part dès qu'il est écrit")
+    for b, out in zip(briefings, rep.briefings):
+        if not rep.fatal and out.status != "skipped":
             log(f"\n=== {b.emoji} {b.title}" + (f" — {editions[b.id].label}" if editions[b.id].update else ""))
             try:
                 meta = generate_briefing(cfg, b, articles, log=log, edition=editions[b.id])
@@ -154,69 +162,65 @@ def run_daily(cfg: Config, briefings: list[Briefing], deliver: bool = False, log
             except Exception as e:               # LLM failure, quality failure, or an unexpected bug
                 out.status, out.error = "failed", _short(e)
                 log(f"  ❌ {out.error}")
+        if deliver:
+            _deliver_one(cfg, b, out, articles, rep, log)
+        _save(rep, start)
 
     # 3. render — even with failures (the page shows « synthèse indisponible »)
     try:
-        rep.index = str(render_outputs(cfg, list(cfg.briefings), load_articles(), log))
+        rep.index = str(render_outputs(cfg, list(cfg.briefings), load_articles_safe(), log))
     except Exception as e:
         log(f"⚠️ rendu impossible : {_short(e)}")
-
-    # 4. deliver — every briefing produced, a short notice for each failed one
-    if deliver:
-        from .deliver import TelegramError, deliver_day
-        log("\n══ Envoi Telegram")
-        # a failed UPDATE sends nothing (the reader has the day's briefing; no « indisponible » notice)
-        quiet_fail = {o.id for o in rep.briefings if o.update and o.status == "failed"}
-        to_send = [b for b, out in zip(briefings, rep.briefings)
-                   if out.status != "skipped" and out.id not in quiet_fail]
-        try:
-            sent = {r.briefing_id: r for r in deliver_day(cfg, to_send, load_articles_safe(), log=log)}
-            for b in rep.briefings:
-                if b.status == "skipped" or b.id in quiet_fail:
-                    continue
-                r = sent.get(b.id)
-                b.delivered = r.status if r else "failed"
-                if r and r.errors:
-                    b.error = (b.error + " ; " if b.error else "") + "envoi : " + r.errors[0]
-        except TelegramError as e:
-            log(f"❌ envoi impossible : {e}")
-            for b in rep.briefings:
-                if b.status == "skipped" or b.id in quiet_fail:
-                    continue
-                b.delivered = "failed"
-                b.error = (b.error + " ; " if b.error else "") + f"envoi : {e}"
-
-        _remember_sent(cfg, briefings, rep, log)
 
     # 5. benchmark — after delivery, so it never delays sending; full briefings only
     if cfg.settings.benchmark and not rep.fatal:
         _benchmark(cfg, briefings, rep, log)
 
-    rep.duration_s = round(time.monotonic() - start, 1)
-    _save(rep)
+    _save(rep, start)
     log("\n" + summary_markdown(rep))
     return rep
 
 
-def _remember_sent(cfg: Config, briefings: list[Briefing], rep: RunReport, log) -> None:
-    """Record the articles CITED by every briefing that reached Telegram (sent_history.csv), so
-    that the next days do not serve them again. Never stops the run."""
+def _deliver_one(cfg: Config, b: Briefing, out: BriefingOutcome, articles, rep: RunReport, log) -> None:
+    """Send one theme right after it was written (a failed briefing → short notice). A skipped
+    edition sends nothing, nor does a failed UPDATE (the reader already has the day's briefing)."""
+    from .deliver import TelegramError, deliver_day
+    if out.status == "skipped" or (out.update and out.status == "failed"):
+        return
+    try:
+        res = deliver_day(cfg, [b], articles, log=log)
+        r = res[0] if res else None
+        out.delivered = r.status if r else "failed"
+        if r and r.errors:
+            out.error = (out.error + " ; " if out.error else "") + "envoi : " + r.errors[0]
+    except TelegramError as e:
+        log(f"  ❌ envoi impossible : {e}")
+        out.delivered = "failed"
+        out.error = (out.error + " ; " if out.error else "") + f"envoi : {e}"
+    except Exception as e:                       # never let one theme's delivery stop the others
+        log(f"  ❌ envoi impossible : {_short(e)}")
+        out.delivered = "failed"
+        out.error = (out.error + " ; " if out.error else "") + f"envoi : {_short(e)}"
+    if out.delivered == "sent":
+        _remember_sent(b, out, rep, articles, log)
+
+
+def _remember_sent(b: Briefing, out: BriefingOutcome, rep: RunReport, articles, log) -> None:
+    """Record the articles CITED by a briefing that reached Telegram (sent_history.csv), so that
+    later editions and the next days do not serve them again. Never stops the run."""
     from . import sent
     from .generate import generation_articles
     from .storage import OUTPUT, day_dir
     try:
-        articles = load_articles_safe()
-        total = 0
-        for b, out in zip(briefings, rep.briefings):
-            raw = day_dir() / b.id / "raw_response.txt"
-            if out.delivered != "sent" or not raw.exists():
-                continue
-            used = sent.cited_articles(raw.read_text(encoding="utf-8"), generation_articles(b.id, articles))
-            edition = f"{out.edition_hour:02d}" if out.edition_hour is not None else ""
-            total += sent.record(OUTPUT / sent.FILE, rep.date, b.id, used, edition, rep.started)
-        log(f"Mémoire des envois : {total} article(s) cité(s) enregistré(s) (ne seront pas resservis)")
+        raw = day_dir() / b.id / "raw_response.txt"
+        if not raw.exists():
+            return
+        used = sent.cited_articles(raw.read_text(encoding="utf-8"), generation_articles(b.id, articles))
+        edition = f"{out.edition_hour:02d}" if out.edition_hour is not None else ""
+        n = sent.record(OUTPUT / sent.FILE, rep.date, b.id, used, edition, rep.started)
+        log(f"  Mémoire des envois : {n} article(s) cité(s) enregistré(s) (ne seront pas resservis)")
     except Exception as e:
-        log(f"⚠️ mémoire des envois non mise à jour : {_short(e)}")
+        log(f"  ⚠️ mémoire des envois non mise à jour : {_short(e)}")
 
 
 def _benchmark(cfg: Config, briefings: list[Briefing], rep: RunReport, log) -> None:
@@ -305,7 +309,11 @@ def summary_markdown(rep: RunReport) -> str:
     return "\n".join(L) + "\n"
 
 
-def _save(rep: RunReport) -> None:
+def _save(rep: RunReport, start: float | None = None) -> None:
+    """Written after preparation, after EVERY theme and at the end: if the run is stopped (time
+    limit), the workflow still knows which themes were delivered and leaves their markers."""
+    if start is not None:
+        rep.duration_s = round(time.monotonic() - start, 1)
     d = day_dir()
     data = asdict(rep)
     data["exit_code"] = rep.exit_code

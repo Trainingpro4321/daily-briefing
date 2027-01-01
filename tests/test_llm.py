@@ -121,3 +121,78 @@ def test_key_never_in_error_messages(monkeypatch):
     with pytest.raises(LLMError) as e:
         run([model("a"), model("b")])
     assert "sk-secret-123" not in str(e.value)
+
+
+def test_gemini_list_shaped_error_is_read_and_retried():
+    """Gemini can answer `[{"error": {...}}]`: it must read as an HTTP error (retried on 429/503),
+    not crash with « 'list' object has no attribute 'get' »."""
+    import requests
+    from briefing.llm import _error_text, _transient
+    r = requests.Response()
+    r.status_code = 503
+    r._content = b'[{"error": {"code": 503, "message": "The model is overloaded.", "status": "UNAVAILABLE"}}]'
+    assert _error_text(r) == "The model is overloaded."
+    assert _transient(requests.HTTPError("HTTP 503", response=r))
+
+
+# ---- reliability fixes (January 2027) --------------------------------------------------------
+from dataclasses import replace
+
+
+@pytest.fixture(autouse=True)
+def fresh_quota():
+    llm.reset_quota_state()
+    yield
+    llm.reset_quota_state()
+
+
+def free(id_):
+    return replace(model(id_), model=f"m/{id_}:free")
+
+
+QUOTA = "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day"
+
+
+def test_daily_free_quota_skips_every_openrouter_free_model_without_waiting(monkeypatch):
+    other = replace(model("gemini"), provider="gemini")
+    calls = script(monkeypatch, [err(429, QUOTA), ok(), ok()])
+    res, waits = run([free("a"), free("b"), other])
+    assert res.model_id == "gemini"
+    assert calls == ["m/a:free", "m/gemini"]          # b never called: same exhausted quota
+    assert waits == []                                  # no pointless retry waits
+    # the next theme in the same run goes straight past the free models
+    calls.clear()
+    res, _ = run([free("a"), other])
+    assert res.model_id == "gemini" and calls == ["m/gemini"]
+
+
+def test_quota_message_on_a_paid_model_is_an_ordinary_429(monkeypatch):
+    calls = script(monkeypatch, [err(429, QUOTA), ok()])
+    res, waits = run([model("paid")])
+    assert res.model_id == "paid" and len(calls) == 2 and waits
+
+
+def test_slow_model_gets_no_more_retries_after_its_time_budget(monkeypatch):
+    clock = [0.0]
+    monkeypatch.setattr(llm.time, "monotonic", lambda: clock[0])
+    def slow_timeout(url, **kw):
+        clock[0] += 300                                  # each try burns 5 minutes
+        if kw["json"]["model"] == "m/slow":
+            raise requests.Timeout("read timed out")
+        return ok()
+    monkeypatch.setattr(llm.requests, "post", slow_timeout)
+    seen = []
+    res = generate([{"role": "user", "content": "x"}], [model("slow"), model("next")],
+                   log=lambda *a: None, sleep=lambda s: seen.append(s))
+    assert res.model_id == "next"
+    assert [a.model_id for a in res.attempts] == ["slow", "slow", "next"]   # 2 tries, not 3
+
+
+def test_request_options_are_sent_to_openrouter_only():
+    m = replace(model("a"), reasoning_max_tokens=6000, provider_sort="price")
+    body = llm.request_body(m, [], None)
+    assert body["reasoning"] == {"max_tokens": 6000} and body["provider"] == {"sort": "price"}
+    g = replace(m, provider="gemini")
+    assert "reasoning" not in llm.request_body(g, [], None)
+    assert "provider" not in llm.request_body(g, [], None)
+    assert "reasoning" not in llm.request_body(model("plain"), [], None)

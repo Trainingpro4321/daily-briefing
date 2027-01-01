@@ -87,6 +87,14 @@ class ModelConfig:
     max_output_tokens: int
     temperature: float
     enabled: bool = True
+    # cap on the model's hidden "thinking" (tokens); 0 = not sent. Without it a reasoning model
+    # can spend its whole max_output_tokens thinking and return an empty answer.
+    reasoning_max_tokens: int = 0
+    # OpenRouter only: "price" = cheapest provider first (for a paid model)
+    provider_sort: str = ""
+    # true = used only to WRITE a briefing, never for the cheap side steps (shortening,
+    # fact check): keeps a paid backup from being spent on them
+    writing_only: bool = False
 
 
 @dataclass(frozen=True)

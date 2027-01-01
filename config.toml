@@ -190,7 +190,14 @@ already_sent_factor = 0.35        # score × 0,35 pour un sujet déjà envoyé
 #  Liste des modèles gratuits du jour :  python -m briefing models
 #  Tous ces modèles « réfléchissent » avant de répondre, ce qui consomme des jetons :
 #  max_output_tokens doit rester élevé (16000), sinon la réponse peut être vide.
-#  Ordre choisi le 30/11/2026 après test (exactitude, français, rapidité).
+#  Ordre revu le 01/01/2027 après les pannes de décembre (modèle gratuit lent ou saturé) :
+#    1. nemotron-super gratuit (OpenRouter)      : le modèle habituel, presque tous les jours
+#    2. gemini-flash-lite gratuit (Google)       : autre entreprise, donc rarement en panne en même
+#       temps ; très rapide, style un peu moins bon. Sans secret GEMINI_API_KEY : ignoré.
+#    3. gemma-31b puis openrouter/free           : derniers recours gratuits
+#    4. nemotron-super-payant : DÉSACTIVÉ tant que le client n'a pas approuvé la dépense.
+#  reasoning_max_tokens limite la « réflexion » cachée : sans ce plafond, le modèle pouvait
+#  épuiser ses 16000 jetons à réfléchir et rendre une réponse vide (pannes de décembre).
 
 [[model]]
 id = "nemotron-super"
@@ -199,26 +206,34 @@ base_url = "https://openrouter.ai/api/v1"
 model = "nvidia/nemotron-3.5-super-vl:free"
 api_key_env = "OPENROUTER_API_KEY"
 max_output_tokens = 16000
+reasoning_max_tokens = 6000
 temperature = 0.3
 
+# Secours payant : MÊME modèle, MÊME qualité, sans file d'attente gratuite ni limite de 50/jour.
+# Utilisé seulement si les gratuits au-dessus échouent, et seulement pour rédiger (jamais pour
+# raccourcir ou vérifier : writing_only). Fournisseur le moins cher d'abord (provider_sort).
+# Coût estimé : ~0,004 $ par requête, < 1 $/mois. Pour l'activer (après accord du client) :
+#   1. 10 $ de crédit sur OpenRouter + plafond de dépense (ex. 2 $) sur la clé ;
+#   2. enabled = true ci-dessous.
 [[model]]
-id = "ernie-flash"
+id = "nemotron-super-payant"
 provider = "openrouter"
 base_url = "https://openrouter.ai/api/v1"
-model = "baidu/ernie-5.5-flash-preview:free"
+model = "nvidia/nemotron-3.5-super-vl"
 api_key_env = "OPENROUTER_API_KEY"
 max_output_tokens = 16000
+reasoning_max_tokens = 6000
+provider_sort = "price"
+writing_only = true
 temperature = 0.3
-# 7 déc. 2026 : OpenRouter répond « unavailable for free » (HTTP 404). Désactivé : chaque essai
-# raté compte dans la limite de 50 requêtes/jour.
 enabled = false
 
 [[model]]
-id = "nemotron-ultra"
-provider = "openrouter"
-base_url = "https://openrouter.ai/api/v1"
-model = "nvidia/nemotron-3-ultra-550b-a55b:free"
-api_key_env = "OPENROUTER_API_KEY"
+id = "gemini-flash-lite"
+provider = "gemini"
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
+model = "gemini-3.5-flash-lite"
+api_key_env = "GEMINI_API_KEY"
 max_output_tokens = 16000
 temperature = 0.3
 
@@ -241,7 +256,30 @@ api_key_env = "OPENROUTER_API_KEY"
 max_output_tokens = 16000
 temperature = 0.3
 
-# Retiré : n'est plus gratuit depuis novembre 2026 (« unavailable for free »).
+# ---- Désactivés ----
+# Décembre 2026 : HTTP 404 à chaque essai (plus proposé gratuitement).
+[[model]]
+id = "nemotron-ultra"
+provider = "openrouter"
+base_url = "https://openrouter.ai/api/v1"
+model = "nvidia/nemotron-3-ultra-550b-a55b:free"
+api_key_env = "OPENROUTER_API_KEY"
+max_output_tokens = 16000
+temperature = 0.3
+enabled = false
+
+# 7 déc. 2026 : « unavailable for free » (HTTP 404).
+[[model]]
+id = "ernie-flash"
+provider = "openrouter"
+base_url = "https://openrouter.ai/api/v1"
+model = "baidu/ernie-5.5-flash-preview:free"
+api_key_env = "OPENROUTER_API_KEY"
+max_output_tokens = 16000
+temperature = 0.3
+enabled = false
+
+# N'est plus gratuit depuis novembre 2026.
 [[model]]
 id = "deepseek-chat"
 provider = "openrouter"
@@ -252,8 +290,7 @@ max_output_tokens = 16000
 temperature = 0.3
 enabled = false
 
-# Second fournisseur, pour ne pas dépendre d'OpenRouter seul.
-# Désactivé tant que le propriétaire n'a pas approuvé ce service.
+# Remplacé par gemini-flash-lite (même clé).
 [[model]]
 id = "gemini-flash"
 provider = "gemini"

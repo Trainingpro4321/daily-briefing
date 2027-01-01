@@ -6,6 +6,10 @@
 # themes are then collected and written. Free on a public repository (unlimited minutes):
 # 24 checks/day × ~10 s, plus one real run per distinct send hour (~5–25 min each).
 #
+# Each theme is sent to Telegram as soon as it is written. If a slow AI makes the run hit its time
+# limit, the themes already sent are kept (marker per theme) and the next hourly check — within
+# the 2-hour grace period — writes only the missing ones.
+#
 # Manual run: Actions tab → « Daily briefing » → Run workflow, with a mode:
 #   normal  = write and SEND the briefings now (even if already sent today)
 #   test    = write the briefings, send nothing (results in the run's summary and artifact)
@@ -135,6 +139,10 @@ jobs:
 
       - name: Veille
         id: run
+        # Stopped at 65 min (job limit 75): the steps below then still save the markers of every
+        # theme already delivered (each theme is sent as soon as it is written), so the next
+        # hourly check only writes the themes still missing.
+        timeout-minutes: 65
         run: |
           set +e
           only=""; [ -n "$ONLY" ] && only="--only $ONLY"
